@@ -1,0 +1,92 @@
+/* Fill tokens are bg-raised / bg-canvas / bg-sunken. These are the named chrome. */
+
+@utility surface {
+  /* Three beats off one start, never a delay: staggered settles read as a sequence
+     without the lag a delayed start gives. Feedback answers "did it register?",
+     identity answers "what is this now?", structure is what the eye tracks. */
+  --surface-feedback:
+    background-color var(--duration-press) var(--ease-out),
+    border-color var(--duration-press) var(--ease-out),
+    color var(--duration-press) var(--ease-out),
+    opacity var(--duration-press) var(--ease-out);
+  --surface-identity:
+    backdrop-filter var(--duration-snappy) var(--ease-out),
+    border-radius var(--duration-snappy) var(--ease-out),
+    box-shadow var(--duration-snappy) var(--ease-out);
+  /* Tailwind 4 emits these as independent properties; a `transform` entry misses them. */
+  --surface-structure:
+    rotate var(--duration-base) var(--ease-in-out),
+    scale var(--duration-press) var(--ease-out),
+    translate var(--duration-base) var(--ease-in-out);
+
+  transition:
+    var(--surface-feedback), var(--surface-identity), var(--surface-structure);
+}
+
+@utility surface-banner {
+  @apply surface flex items-center gap-3 rounded-2xl border border-border bg-raised text-fg;
+
+  &[data-surface-tone="error"] {
+    @apply border-error/30 bg-error-soft text-error;
+  }
+  &[data-surface-tone="info"] {
+    @apply border-info/30 bg-info-soft text-info;
+  }
+  &[data-surface-tone="primary"] {
+    @apply border-primary/30 bg-primary-soft text-primary;
+  }
+  &[data-surface-tone="success"] {
+    @apply border-success/30 bg-success-soft text-success;
+  }
+  &[data-surface-tone="warning"] {
+    @apply border-warning/30 bg-warning-soft text-warning;
+  }
+}
+
+@utility surface-canvas {
+  @apply surface bg-canvas rounded-2xl;
+}
+
+@utility surface-card {
+  @apply surface bg-raised border-border rounded-2xl border shadow-sm;
+}
+
+@utility surface-divided {
+  @apply surface divide-border divide-y;
+}
+
+@utility surface-flat {
+  @apply surface bg-raised border-border rounded-2xl border-(length:--surface-border-width);
+}
+
+@utility surface-glass {
+  @apply surface cela-glass rounded-2xl;
+}
+
+@utility surface-glass-liquid {
+  @apply surface cela-liquid-glass rounded-2xl;
+}
+
+@utility surface-raised {
+  @apply surface bg-raised border-border rounded-2xl border shadow-lg;
+}
+
+@utility surface-sunken {
+  @apply surface bg-sunken rounded-2xl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface,
+  .surface-banner,
+  .surface-canvas,
+  .surface-card,
+  .surface-divided,
+  .surface-flat,
+  .surface-glass,
+  .surface-glass-liquid,
+  .surface-raised,
+  .surface-sunken {
+    --surface-identity: backdrop-filter 0ms;
+    --surface-structure: scale 0ms;
+  }
+}

@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "./palette.css";
+@import "./theme.css";
+@import "./shared.css";
+
+/* Tailwind only emits utilities for classes it can see, and the components that
+   use them live in this package rather than in the consuming app's source tree. */
+@source "../components";

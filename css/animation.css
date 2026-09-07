@@ -1,0 +1,65 @@
+/* Animation timing tokens — the single source of truth for durations.
+ *
+ * A codegen step (scripts/gen-motion.mts, run as a vite plugin on
+ * dev/build) emits typed constants from these into utils/motion-tokens.gen.ts,
+ * which utils/motion.ts imports — CSS is the one source and JS never hardcodes a
+ * duration (fast 180 / base 300 / slow 400). Easing curves live in
+ * main.css @theme (--ease-*) instead of here, because Tailwind generates the
+ * ease-* utilities from that namespace — durations have no such utility tie, so
+ * they live here as plain custom properties.
+ *
+ * Reference as var(--duration-*) in any <style> block; never hardcode a raw
+ * `ms`. Reduced-motion resets (0ms / 0.01ms) intentionally stay literal. */
+:root {
+  --duration-instant: 50ms; /* stagger steps, near-instant */
+  --duration-press: 120ms; /* tap/press feedback */
+  --duration-fast: 180ms; /* exits, small popovers — MOTION_DURATION.fast */
+  --duration-snappy: 200ms; /* the workhorse UI transition */
+  --duration-moderate: 240ms; /* soft transitions */
+  --duration-base: 300ms; /* standard transition — MOTION_DURATION.base */
+  --duration-slow: 400ms; /* deliberate reveals, drawers — MOTION_DURATION.slow */
+  --duration-slower: 480ms; /* the slowest panels */
+  --duration-spin: 750ms; /* continuous spinner rotation */
+  --duration-spotlight: 1100ms; /* one Cela spotlight pulse (runs twice) */
+}
+
+/* Cela's "look here" — a primary ring that pulses out of the element while a
+ * soft tint holds beneath it. Applied by the `spotlight()` helper in
+ * utils/motion.ts (adds the class, removes it on animationend). CSS-driven so
+ * it stays off the main thread; reduced-motion drops the outward motion and
+ * keeps a brief static tint (meaning preserved, movement removed). */
+@keyframes cela-spotlight {
+  0% {
+    background-color: var(--color-primary-soft);
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-primary) 45%, transparent);
+  }
+  70% {
+    background-color: var(--color-primary-soft);
+    box-shadow: 0 0 0 12px transparent;
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.cela-spotlight {
+  animation: cela-spotlight var(--duration-spotlight) var(--ease-out) 2;
+  border-radius: var(--radius-field);
+}
+
+/* Held variant — pulses until acknowledged. `spotlightHold()` removes the
+ * class on hover/click (or a 12s cap), so the loop never runs unattended. */
+.cela-spotlight-hold {
+  animation: cela-spotlight var(--duration-spotlight) var(--ease-out) infinite;
+  border-radius: var(--radius-field);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cela-spotlight,
+  .cela-spotlight-hold {
+    animation: none;
+    background-color: var(--color-primary-soft);
+    transition: background-color var(--duration-base) var(--ease-out);
+  }
+}

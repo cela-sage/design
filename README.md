@@ -1,0 +1,119 @@
+# @cela/design
+
+The components, directives and tokens Cela and the Mode sidecar share. One copy,
+two consumers — Cela installs it from the workspace, the sidecar by relative path.
+
+This file is the contract. It is frozen for the v6 build: names here do not change
+without the build lead saying so.
+
+## Public exports
+
+```ts
+import {
+  // components
+  Avatar, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu,
+  Island, Popover, Surface, Textarea, ThemeToggle, Toast,
+  // directives
+  vFade, vFlip, vIslandPop, vLiquidGlass, vPress, vReveal, vScrollReveal, vTweenCount,
+  // canvas contract
+  CANVAS, capturePointer,
+} from "@cela/design";
+
+import type {
+  CanvasContext, CanvasEntry, CanvasMenuEvent, CanvasPoint, CanvasRect, CanvasViewport,
+  SurfacePad, SurfaceResponsive, SurfaceShape, SurfaceTone, SurfaceVariant,
+} from "@cela/design";
+```
+
+One stylesheet entry point, imported once by the app:
+
+```ts
+// nuxt.config.ts
+css: ["@cela/design/css"]
+```
+
+## Component surfaces
+
+| Export | Props | Models / events |
+|---|---|---|
+| `Surface` | `as? interactive? pad? responsive? shape? tone? variant?` | — |
+| `Island` | `Surface`'s, plus its own dismiss behaviour | `v-model:open` |
+| `Canvas` | — | `v-model:viewport`, `v-model:selection`, `v-model:selecting`, `@menu`; exposes `planePoint` `organize` `selectAll` `clearSelection` `zoomToFit` `zoomToSelection` |
+| `CanvasItem` | `id` and the sizing props | `v-model:position`, `v-model:width` |
+| `CanvasSelection` | `rect?` | — |
+| `ContextMenu` | `label? width?` | exposes `openAt`, `close` |
+| `Popover` | anchor and placement props | exposes `open`, `close`, `toggle` |
+| `Chip` | `selected? size? disabled?` | — |
+| `Avatar` | `initials src? size? variant? interactive?` | — |
+| `Textarea` | `variant?` (`field` default, `bare`) `autoFit?` `rows? placeholder? disabled? readonly?` | `v-model` |
+| `Toast` | `variant?` — `neutral` (default) `success` `warning` `destructive` | — |
+| `ThemeToggle` | — | writes `data-theme` on `<html>` |
+
+`Surface` variants: `banner card canvas divided flat glass glass-liquid invisible raised section sunken`.
+Pads: `xs sm md lg none`. Shapes: `island pill`. Tones: `neutral primary success warning error info`.
+
+`Textarea` is **not** a port of Cela's `ui/textarea.vue`, which `@apply`s DaisyUI's `textarea`
+classes that do not exist here. It is rebuilt on the package's own tokens, so the two are
+independent and Cela keeps its own. `autoFit` is opt-in rather than always-on: a box that
+silently resizes is the surprising behaviour, and `bare` drops the chrome for a parent that is
+already the field surface. It carries no `error` state — add one when something needs it.
+
+`Toast` defaults to `neutral` — a pill on ink with no status dot. Most v6 toasts acknowledge
+that a request left the app ("Asked Claude to send explainer.md") while the outcome arrives turns
+later, so a status colour would assert something nobody knows yet. Reach for `success`,
+`warning` or `destructive` only when the outcome is actually in hand.
+
+`Canvas` exposes `planePoint(clientX, clientY)` because it owns the viewport transform and is the
+only thing that can undo it. `@menu` carries plane coordinates already; any *other* gesture that
+places something — double-click, paste, drop — converts through this instead of getting its own
+emit. Call it from a pointer handler, where the canvas is mounted: it falls back to the plane
+origin if it cannot measure itself.
+
+`Canvas` writes `selecting` while a marquee runs and never reads it. The package holds no state
+for it: Cela binds `v-model:selecting="cursor.selecting"` so its custom cursor steps aside, and
+the sidecar binds nothing.
+
+## Tokens
+
+Two spellings, one palette. Nothing here was renamed and nothing here may be.
+
+- **Bare custom properties** — `--ink --raised --canvas --sunken --muted --subtle --border
+  --border-strong --primary --primary-soft --accent --success --warning --error --info`
+  and the `--shadow-* --glass-* --radius-* --duration-* --ease-*` families. This is the
+  vocabulary the sidecar and the v6 mock are written in.
+- **Tailwind utilities** — `bg-raised`, `text-muted`, `border-border`, `shadow-sm`. This is
+  the vocabulary Cela's components are written in. They compile against `--color-raised`,
+  `--color-muted` and friends.
+
+`css/theme.css` aliases the second onto the first (`--color-raised: var(--raised)`), so both
+spellings resolve to one value and a theme switch moves both at once. Themes are stamped as
+`data-theme="light"` / `"dark"` on `<html>`; the sidecar's artifact frame copies that stamp
+into the iframe, which is why those two exact strings are load-bearing.
+
+## Directives
+
+Register them once per app, in a Nuxt plugin:
+
+```ts
+import { vFade, vPress /* … */ } from "@cela/design";
+
+export default defineNuxtPlugin((nuxt) => {
+  nuxt.vueApp.directive("fade", vFade);
+  nuxt.vueApp.directive("press", vPress);
+});
+```
+
+`v-liquid-glass` reads `--glass-refraction-*` through `getComputedStyle`, so a call site
+retunes the rim with a plain CSS override rather than a prop.
+
+## House rules for this package
+
+- **Components import each other explicitly.** A library cannot rely on its consumer's
+  auto-import config, so `surface.vue` really does `import ResponsiveBox from "./responsive-box.vue"`.
+  That is not a violation of Cela's no-redundant-auto-import rule — these files no longer live
+  in Cela's `app/`, where the rule applies. Do not "fix" them.
+- **Cela reaches the same components through auto-import.** `nuxt.config.ts` registers
+  `packages/design/components` under the `Ui` prefix, so every existing `<UiSurface>` call site
+  in Cela is untouched. Cela code keeps writing the tag; sidecar code writes the named import.
+- Styling lives in CSS. Script derives state, the template stamps `data-*`, the scoped block
+  `@apply`s against it.
