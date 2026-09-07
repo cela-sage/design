@@ -1,0 +1,122 @@
+<script lang="ts" setup generic="T extends string">
+import { useResizeObserver } from "@vueuse/core";
+import { nextTick, onMounted, ref, watch, type Component } from "vue";
+
+import {
+  animate,
+  MOTION_DURATION,
+  MOTION_EASE,
+  prefersReducedMotion,
+} from "../utils/motion";
+import { vPress } from "../directives/press";
+import Icon from "./icon.vue";
+
+const model = defineModel<T>({ required: true });
+
+const { options } = defineProps<{
+  options: {
+    count?: number;
+    hint?: string;
+    icon?: Component;
+    label: string;
+    value: T;
+  }[];
+}>();
+
+const groupRef = ref<HTMLElement>();
+const highlightRef = ref<HTMLElement>();
+
+function positionHighlight(animated: boolean) {
+  const group = groupRef.value;
+  const highlight = highlightRef.value;
+  if (!group || !highlight) return;
+  const active = group.querySelector<HTMLElement>(
+    `[data-value="${CSS.escape(model.value)}"]`,
+  );
+  if (!active) return;
+
+  // offset* is relative to the padding edge — same containing block absolute
+  // `left` uses — so the border on .segmented doesn't skew the pill.
+  const left = active.offsetLeft;
+  const width = active.offsetWidth;
+
+  if (animated && !prefersReducedMotion()) {
+    animate(highlight, {
+      duration: MOTION_DURATION.base,
+      ease: MOTION_EASE.standard,
+      left,
+      width,
+    });
+  } else {
+    highlight.style.left = `${left}px`;
+    highlight.style.width = `${width}px`;
+  }
+}
+
+onMounted(() => {
+  void nextTick(() => positionHighlight(false));
+});
+
+watch(model, () => positionHighlight(true));
+watch(
+  () => options,
+  () => void nextTick(() => positionHighlight(false)),
+  { deep: true },
+);
+
+useResizeObserver(groupRef, () => positionHighlight(false));
+</script>
+
+<template>
+  <div ref="groupRef" class="segmented" role="radiogroup">
+    <span ref="highlightRef" aria-hidden="true" class="segmented__highlight" />
+    <button
+      v-for="option in options"
+      :key="option.value"
+      v-press
+      :aria-checked="model === option.value"
+      :data-value="option.value"
+      :title="option.hint"
+      class="segmented-option"
+      role="radio"
+      type="button"
+      @click="model = option.value"
+    >
+      <Icon v-if="option.icon" :icon="option.icon" size="xs" />
+      {{ option.label }}
+      <span
+        v-if="option.count != null"
+        class="typo-mono-micro tabular-nums opacity-60"
+      >
+        {{ option.count }}
+      </span>
+    </button>
+  </div>
+</template>
+
+<style scoped>
+.segmented {
+  @apply relative inline-flex items-center gap-0.5;
+  @apply rounded-full p-0.5;
+  @apply bg-sunken border-border border;
+}
+
+.segmented__highlight {
+  @apply absolute top-0.5 bottom-0.5;
+  @apply rounded-full shadow-sm;
+  @apply bg-raised pointer-events-none;
+}
+
+.segmented-option {
+  @apply relative z-10 flex items-center gap-1.5;
+  @apply h-8 rounded-full px-3;
+  @apply typo-caption-strong cursor-pointer transition-colors;
+
+  &[aria-checked="false"] {
+    @apply text-muted hover:text-fg;
+  }
+  &[aria-checked="true"] {
+    @apply text-fg;
+  }
+}
+</style>

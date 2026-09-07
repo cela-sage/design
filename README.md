@@ -11,8 +11,8 @@ without the build lead saying so.
 ```ts
 import {
   // components
-  Avatar, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu,
-  Island, Popover, Surface, Textarea, ThemeToggle, Toast,
+  Avatar, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu, Island,
+  Popover, Segmented, Surface, Textarea, TextInput, ThemeToggle, Toast,
   // directives
   vFade, vFlip, vIslandPop, vLiquidGlass, vPress, vReveal, vScrollReveal, vTweenCount,
   // canvas contract
@@ -45,18 +45,32 @@ css: ["@cela/design/css"]
 | `Popover` | anchor and placement props | exposes `open`, `close`, `toggle` |
 | `Chip` | `selected? size? disabled?` | — |
 | `Avatar` | `initials src? size? variant? interactive?` | — |
+| `Segmented` | `options` — `{ label, value, icon?, hint?, count? }[]`, generic over the value | `v-model` (required) |
 | `Textarea` | `variant?` (`field` default, `bare`) `autoFit?` `rows? placeholder? disabled? readonly?` | `v-model` |
+| `TextInput` | `variant?` (`field` default, `bare`) `type?` (`text` default, `search`) `placeholder? disabled? readonly?` | `v-model` |
 | `Toast` | `variant?` — `neutral` (default) `success` `warning` `destructive` | — |
 | `ThemeToggle` | — | writes `data-theme` on `<html>` |
 
 `Surface` variants: `banner card canvas divided flat glass glass-liquid invisible raised section sunken`.
 Pads: `xs sm md lg none`. Shapes: `island pill`. Tones: `neutral primary success warning error info`.
 
-`Textarea` is **not** a port of Cela's `ui/textarea.vue`, which `@apply`s DaisyUI's `textarea`
-classes that do not exist here. It is rebuilt on the package's own tokens, so the two are
-independent and Cela keeps its own. `autoFit` is opt-in rather than always-on: a box that
-silently resizes is the surprising behaviour, and `bare` drops the chrome for a parent that is
-already the field surface. It carries no `error` state — add one when something needs it.
+`Segmented` was moved out of Cela whole rather than rebuilt — it carries no DaisyUI, so it
+travelled intact with its animated highlight pill and its `role="radiogroup"` / `role="radio"` /
+`aria-checked` semantics. It does **not** implement roving tabindex, so every option is a tab
+stop; correct ARIA would move focus with the arrow keys instead. Left as it was rather than
+changed during an integration, because fixing it alters tab order at Cela's two call sites.
+
+`Textarea` and `TextInput` are **not** ports of Cela's `ui/textarea.vue` and `ui/text-input.vue`, which `@apply`s DaisyUI's `textarea`
+, which `@apply` DaisyUI's `textarea` and `input` classes that do not exist here. Both are
+rebuilt on the package's own tokens, so each has a Cela twin that keeps its own look. `autoFit`
+is opt-in rather than always-on: a box that silently resizes is the surprising behaviour. `bare`
+drops the chrome for a parent that is already the field surface. Neither carries an `error`
+state — add one when something needs it.
+
+**A name in both trees resolves to the app's own file**, because both `nuxt.config.ts` files give
+`~/components` a higher `priority` than this package. Without that, adding a component here
+silently reskins every call site already using the tag. `textarea` and `text-input` are the only
+names that currently live in both.
 
 `Toast` defaults to `neutral` — a pill on ink with no status dot. Most v6 toasts acknowledge
 that a request left the app ("Asked Claude to send explainer.md") while the outcome arrives turns
