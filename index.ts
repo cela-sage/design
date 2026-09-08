@@ -2,6 +2,7 @@ export { default as Avatar } from "./components/avatar.vue";
 export { default as Canvas } from "./components/canvas.vue";
 export { default as CanvasItem } from "./components/canvas-item.vue";
 export { default as CanvasSelection } from "./components/canvas/selection.vue";
+export { default as CanvasZoom } from "./components/canvas/zoom.vue";
 export { default as Chip } from "./components/chip.vue";
 export { default as ContextMenu } from "./components/context-menu.vue";
 export { default as Island } from "./components/island.vue";
@@ -29,6 +30,7 @@ export { Layer } from "./types/keys";
 export type {
   CanvasContext,
   CanvasEntry,
+  CanvasFitOptions,
   CanvasMenuEvent,
   CanvasPoint,
   CanvasRect,

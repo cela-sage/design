@@ -2,11 +2,19 @@
 import { computed, onBeforeUnmount, onMounted, provide, ref, shallowReactive, useTemplateRef, type InjectionKey, type Ref } from "vue";
 import { useShortcuts } from "../composables/useShortcuts";
 import { Layer, Phase } from "../types/keys";
+import { boxOf, clampAxis, measurableChildren } from "../utils/geometry";
 import { DURATION } from "../utils/motion-tokens.gen";
 import CanvasSelection from "./canvas/selection.vue";
-import IconButton from "./icon-button.vue";
-import Surface from "./surface.vue";
-import { Minus, Plus } from "@lucide/vue";
+import CanvasZoom from "./canvas/zoom.vue";
+
+export interface CanvasFitOptions {
+  inset?: {
+    top?: number;
+    right?: number;
+    bottom?: number;
+    left?: number;
+  };
+}
 
 export interface CanvasViewport {
   x: number;
@@ -65,6 +73,10 @@ export function capturePointer(el: HTMLElement, pointerId: number): void {
 </script>
 
 <script lang="ts" setup>
+const { zoomControl = true } = defineProps<{
+  zoomControl?: boolean;
+}>();
+
 const viewport = defineModel<CanvasViewport>("viewport", {
   default: () => ({ x: 0, y: 0, zoom: 1 }),
 });
@@ -77,7 +89,6 @@ const emit = defineEmits<{ menu: [event: CanvasMenuEvent] }>();
 
 const ZOOM_MIN = 0.25;
 const ZOOM_MAX = 2.5;
-const ZOOM_STEP = 1.5;
 const PAN_MARGIN = 1024;
 const FIT_PAD = 64;
 const ORGANIZE_GAP = 32;
@@ -137,27 +148,11 @@ provide(CANVAS, {
   zoom: computed(() => viewport.value.zoom),
 });
 
-function boxOf(
-  els: HTMLElement[],
-): { maxX: number; maxY: number; minX: number; minY: number } | undefined {
-  if (!els.length) return;
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  for (const el of els) {
-    minX = Math.min(minX, el.offsetLeft);
-    minY = Math.min(minY, el.offsetTop);
-    maxX = Math.max(maxX, el.offsetLeft + el.offsetWidth);
-    maxY = Math.max(maxY, el.offsetTop + el.offsetHeight);
-  }
-  return { maxX, maxY, minX, minY };
-}
-
 function contentBounds():
   | { maxX: number; maxY: number; minX: number; minY: number }
   | undefined {
-  const box = boxOf([...(planeEl.value?.children ?? [])] as HTMLElement[]);
+  // an SVG child has no offset box and would poison the bounds with NaN
+  const box = boxOf(measurableChildren(planeEl.value?.children ?? []));
   if (!box) return;
   /* The margin has to outgrow the window, not sit at a fixed plane distance. A world
      smaller than the viewport — a few cards at low zoom — otherwise hits clamp()'s
@@ -181,20 +176,32 @@ function clamp(next: CanvasViewport): CanvasViewport {
   const rect = rootEl.value?.getBoundingClientRect();
   const bounds = contentBounds();
   if (!rect || !bounds) return next;
-  const axis = (
-    pan: number,
-    size: number,
-    min: number,
-    max: number,
-  ): number => {
-    const lo = size - max * next.zoom;
-    const hi = -min * next.zoom;
-    return lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, pan));
-  };
+  const x = clampAxis({
+    pan: next.x,
+    size: rect.width,
+    min: bounds.minX,
+    max: bounds.maxX,
+    zoom: next.zoom,
+  });
+  const y = clampAxis({
+    pan: next.y,
+    size: rect.height,
+    min: bounds.minY,
+    max: bounds.maxY,
+    zoom: next.zoom,
+  });
   return {
     ...next,
-    x: axis(next.x, rect.width, bounds.minX, bounds.maxX),
-    y: axis(next.y, rect.height, bounds.minY, bounds.maxY),
+    x: Number.isFinite(x)
+      ? x
+      : Number.isFinite(viewport.value.x)
+        ? viewport.value.x
+        : 0,
+    y: Number.isFinite(y)
+      ? y
+      : Number.isFinite(viewport.value.y)
+        ? viewport.value.y
+        : 0,
   };
 }
 
@@ -268,7 +275,7 @@ function zoomReset(): void {
   viewport.value = clamp({ x: 0, y: 0, zoom: 1 });
 }
 
-function zoomToBox(ids?: string[]): void {
+function zoomToBox(ids?: string[], options?: CanvasFitOptions): void {
   const rect = rootEl.value?.getBoundingClientRect();
   const pool = ids?.length
     ? ids.map((id) => items.get(id)?.el).filter((el) => !!el)
@@ -277,19 +284,30 @@ function zoomToBox(ids?: string[]): void {
   if (!rect || !box) return;
   const w = Math.max(1, box.maxX - box.minX);
   const h = Math.max(1, box.maxY - box.minY);
+  const padLeft = FIT_PAD + (options?.inset?.left ?? 0);
+  const padRight = FIT_PAD + (options?.inset?.right ?? 0);
+  const padTop = FIT_PAD + (options?.inset?.top ?? 0);
+  const padBottom = FIT_PAD + (options?.inset?.bottom ?? 0);
+  const usableW = rect.width - padLeft - padRight;
+  const usableH = rect.height - padTop - padBottom;
   const zoom = Math.min(
     ZOOM_MAX,
-    Math.max(
-      ZOOM_MIN,
-      Math.min((rect.width - FIT_PAD * 2) / w, (rect.height - FIT_PAD * 2) / h),
-    ),
+    Math.max(ZOOM_MIN, Math.min(usableW / w, usableH / h)),
   );
   animated.value = true;
   viewport.value = clamp({
-    x: rect.width / 2 - ((box.minX + box.maxX) / 2) * zoom,
-    y: rect.height / 2 - ((box.minY + box.maxY) / 2) * zoom,
+    x: padLeft + usableW / 2 - ((box.minX + box.maxX) / 2) * zoom,
+    y: padTop + usableH / 2 - ((box.minY + box.maxY) / 2) * zoom,
     zoom,
   });
+}
+
+function zoomToFit(options?: CanvasFitOptions): void {
+  zoomToBox(undefined, options);
+}
+
+function zoomToSelection(options?: CanvasFitOptions): void {
+  zoomToBox(selection.value, options);
 }
 
 /* Packs into rows inside the set's current width, so a cluster stays a
@@ -742,8 +760,6 @@ const mode = computed(() => {
   return "select";
 });
 
-const percent = computed(() => `${Math.round(viewport.value.zoom * 100)}%`);
-
 const planeStyle = computed(() => ({
   transform: `translate(${viewport.value.x}px, ${viewport.value.y}px) scale(${viewport.value.zoom})`,
 }));
@@ -772,8 +788,10 @@ defineExpose({
   // gesture (double-click, paste, drop) has no other way to reach them.
   planePoint,
   selectAll: () => setSelection([...items.keys()]),
-  zoomToFit: () => zoomToBox(),
-  zoomToSelection: () => zoomToBox(selection.value),
+  zoomReset,
+  zoomStep,
+  zoomToFit,
+  zoomToSelection,
 });
 </script>
 
@@ -803,35 +821,9 @@ defineExpose({
 
     <CanvasSelection :rect="marquee" />
 
-    <!-- Chrome, not background: without this the press bubbles to the root, a
-         marquee starts, and pointer capture eats the button's click. -->
-    <Surface
-      class="canvas-zoom"
-      pad="none"
-      shape="pill"
-      variant="raised"
-      @pointerdown.stop
-    >
-      <IconButton
-        :icon="Minus"
-        label="Zoom out"
-        size="xs"
-        @click="zoomStep(1 / ZOOM_STEP)"
-      />
-      <button
-        class="typo-mono-pico text-muted min-w-11 cursor-pointer text-center"
-        type="button"
-        @click="zoomReset"
-      >
-        {{ percent }}
-      </button>
-      <IconButton
-        :icon="Plus"
-        label="Zoom in"
-        size="xs"
-        @click="zoomStep(ZOOM_STEP)"
-      />
-    </Surface>
+    <div v-if="zoomControl" class="canvas-zoom">
+      <CanvasZoom :zoom="viewport.zoom" @step="zoomStep" @reset="zoomReset" />
+    </div>
   </div>
 </template>
 
@@ -885,7 +877,7 @@ defineExpose({
 }
 
 .canvas-zoom {
-  @apply absolute right-3 bottom-3 z-10 flex items-center gap-0.5 px-1 py-0.5;
+  @apply absolute right-3 bottom-3 z-10;
 
   transition: opacity var(--duration-fast) var(--ease-out);
 }
