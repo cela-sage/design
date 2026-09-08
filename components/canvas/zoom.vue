@@ -4,8 +4,7 @@ import { computed } from "vue";
 
 import { ZOOM_STEP } from "../../utils/geometry";
 import IconButton from "../icon-button.vue";
-import Surface from "../surface.vue";
-import type { Variant } from "../surface.vue";
+import Surface, { type Variant } from "../surface.vue";
 
 const { variant = "raised", zoom } = defineProps<{
   variant?: Variant;
