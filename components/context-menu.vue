@@ -3,6 +3,8 @@ import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import { animate, MOTION_EASE, popIn, prefersReducedMotion } from "../utils/motion";
 import { useShortcuts } from "../composables/useShortcuts";
 import { Layer } from "../types/keys";
+
+defineOptions({ inheritAttrs: false });
 const { width = "w-56" } = defineProps<{ label?: string; width?: string }>();
 
 const GAP = 8;
@@ -128,8 +130,10 @@ function onLeave(el: Element, done: () => void): void {
 <template>
   <Teleport to="body">
     <Transition :css="false" @enter="onEnter" @leave="onLeave">
+      <!-- The root is a Teleport, so attrs are forwarded by hand to the menu element. -->
       <div
         v-if="shown"
+        v-bind="$attrs"
         ref="panelEl"
         :aria-label="label ?? 'Context menu'"
         :data-flip-x="flip.x"
