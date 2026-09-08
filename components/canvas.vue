@@ -159,11 +159,20 @@ function contentBounds():
   | undefined {
   const box = boxOf([...(planeEl.value?.children ?? [])] as HTMLElement[]);
   if (!box) return;
+  /* The margin has to outgrow the window, not sit at a fixed plane distance. A world
+     smaller than the viewport — a few cards at low zoom — otherwise hits clamp()'s
+     centring branch on every frame, which pins the plane to one point and reads as
+     a canvas that cannot be dragged at all. */
+  const rect = rootEl.value?.getBoundingClientRect();
+  const room = rect
+    ? Math.max(rect.width, rect.height) / viewport.value.zoom
+    : 0;
+  const margin = Math.max(PAN_MARGIN, room);
   return {
-    maxX: box.maxX + PAN_MARGIN,
-    maxY: box.maxY + PAN_MARGIN,
-    minX: box.minX - PAN_MARGIN,
-    minY: box.minY - PAN_MARGIN,
+    maxX: box.maxX + margin,
+    maxY: box.maxY + margin,
+    minX: box.minX - margin,
+    minY: box.minY - margin,
   };
 }
 

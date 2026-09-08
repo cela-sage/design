@@ -211,7 +211,9 @@ function onLeave(el: Element, done: () => void) {
 </script>
 
 <template>
-  <div ref="triggerRef" class="inline-flex w-full" @click.stop="toggle">
+  <!-- Hugs its slot: as a flex item, w-full made the trigger claim the whole row and
+       starved its siblings, which is what collapsed the board's task text to one word a line. -->
+  <div ref="triggerRef" class="inline-flex" @click.stop="toggle">
     <slot :open="open" name="trigger" />
   </div>
 
