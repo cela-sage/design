@@ -238,14 +238,10 @@ export function slideOut(
   }
   const distance = opts.distance ?? 8;
   const dir = opts.direction ?? "up";
-  const t =
-    dir === "up"
-      ? { translateY: -distance }
-      : dir === "down"
-        ? { translateY: distance }
-        : dir === "left"
-          ? { translateX: -distance }
-          : { translateX: distance };
+  const axis = dir === "up" || dir === "down" ? "translateY" : "translateX";
+  const sign = dir === "up" || dir === "left" ? -1 : 1;
+  // a union spread would leave an optional undefined key that animejs 4.5 types reject.
+  const t: Record<string, number> = { [axis]: sign * distance };
   return animate(el, {
     duration: opts.duration ?? MOTION_DURATION.fast,
     ease: MOTION_EASE.out,
