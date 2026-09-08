@@ -133,3 +133,90 @@ body {
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* ---------------------------------------------------------------------------
+   APP-UI COMPONENTS  (resolved from app/components/ui/*.vue + components/*.css)
+   For artifacts that mock the real Cela app surface. Compose these class names;
+   read the matching ui/*.vue for exact markup (references/components.md).
+   --------------------------------------------------------------------------- */
+.surface-canvas { background: var(--canvas); }
+.surface-raised { background: var(--raised); }
+.surface-sunken { background: var(--sunken); }
+
+.card { background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-box); box-shadow: var(--shadow-sm); }
+.hover-lift { transition: transform var(--duration-snappy) var(--ease-out), box-shadow var(--duration-snappy) var(--ease-out); }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+/* Inset ring, not a border: a real border shrinks the content box under border-box,
+   which is why the repo's own utility rings instead. */
+.cela-glass { background: var(--glass-bg); box-shadow: inset 0 0 0 1px var(--glass-border), var(--glass-shadow); backdrop-filter: blur(16px) saturate(180%); isolation: isolate; }
+.cela-glass-strong { background: var(--glass-bg-strong); }
+
+/* The refraction resolves only where backdrop-filter accepts a url(). Everywhere else
+   the blur(0px) fallback leaves the surface exactly as frosted as it was. */
+.cela-liquid-glass { background: var(--glass-liquid-bg); box-shadow: inset 0 0 0 1px var(--glass-liquid-border), var(--glass-liquid-shadow); backdrop-filter: var(--glass-liquid-refraction, blur(0px)) var(--glass-liquid-blur); isolation: isolate; }
+
+/* Holds the per-element lens filters the script mints. Referenced by url(), never
+   painted, so it must take no space and catch no pointer. */
+.glass-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+.btn { display: inline-flex; align-items: center; gap: .5rem; border: 0; border-radius: 9999px; font-family: var(--sans); font-weight: 600; font-size: 14px; line-height: 1.3; padding: .375rem 1rem; cursor: pointer; transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast); }
+.btn:active { transform: scale(.97); }
+.btn-xs { font-size: 11px; padding: .25rem .75rem; }
+.btn-sm { font-size: 14px; padding: .375rem .875rem; }
+.btn-primary { background: linear-gradient(to bottom right, var(--primary), var(--accent)); color: var(--primary-content); box-shadow: inset 0 1px rgba(255,255,255,.35), 0 4px 12px -2px rgba(124,58,237,.2); }
+.btn-secondary { background: var(--secondary); color: var(--canvas); }
+.btn-outline { background: color-mix(in srgb, var(--raised) 22%, transparent); backdrop-filter: blur(12px) saturate(160%); border: 1px solid var(--border); color: var(--ink); }
+.btn-outline:hover { background: color-mix(in srgb, var(--raised) 42%, transparent); border-color: var(--border-strong); }
+.btn-ghost { background: transparent; color: var(--muted); }
+.btn-ghost:hover { background: var(--sunken); color: var(--ink); }
+.btn-error { background: var(--error); color: var(--error-content); }
+
+.badge { display: inline-flex; align-items: center; border: 0; border-radius: 9999px; font-size: 12px; font-weight: 500; padding: .25rem .75rem; }
+.badge-primary { background: var(--primary-soft); color: var(--primary); }
+.badge-success { background: var(--success-soft); color: var(--success); }
+.badge-warning { background: var(--warning-soft); color: var(--warning); }
+.badge-error   { background: var(--error-soft);   color: var(--error); }
+.badge-info    { background: var(--info-soft);    color: var(--info); }
+.badge-neutral { background: var(--sunken); color: var(--muted); }
+
+/* Typography scale (typo-* utilities). Tight negative tracking on headings is a
+   Cela hallmark. */
+.typo-display { font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.typo-heading-xl { font-size: 24px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.typo-heading-lg { font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
+.typo-title { font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+.typo-heading { font-size: 15px; font-weight: 700; line-height: 1.3; letter-spacing: -.005em; }
+.typo-subheading { font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
+.typo-body { font-size: 13px; font-weight: 400; line-height: 1.5; }
+.typo-caption { font-size: 12px; font-weight: 400; }
+.typo-meta { font-size: 11px; font-weight: 400; }
+.typo-eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+.typo-mono-meta { font-family: var(--mono); font-size: 11px; }
+
+/* ---------------------------------------------------------------------------
+   THEME TOGGLE (required on every artifact)
+   --------------------------------------------------------------------------- */
+.theme-toggle {
+  position: fixed; top: 16px; right: 16px; z-index: 50;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; padding: 0;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--raised); color: var(--muted);
+  cursor: pointer; box-shadow: var(--shadow-sm);
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--border-strong); }
+.theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .i-sun { display: none; }
+.theme-toggle .i-moon { display: block; }
+/* Unstamped roots fall to the media query, so the icon must swap there too. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
+}
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .i-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .i-moon { display: block; }
