@@ -5,8 +5,12 @@ import { computed } from "vue";
 import { ZOOM_STEP } from "../../utils/geometry";
 import IconButton from "../icon-button.vue";
 import Surface from "../surface.vue";
+import type { Variant } from "../surface.vue";
 
-const { zoom } = defineProps<{ zoom: number }>();
+const { variant = "raised", zoom } = defineProps<{
+  variant?: Variant;
+  zoom: number;
+}>();
 const emit = defineEmits<{
   step: [factor: number];
   reset: [];
@@ -22,7 +26,7 @@ const percent = computed((): string => `${Math.round(zoom * 100)}%`);
     class="canvas-zoom-pill"
     pad="none"
     shape="pill"
-    variant="raised"
+    :variant="variant"
     @pointerdown.stop
   >
     <IconButton
