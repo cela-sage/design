@@ -1,8 +1,24 @@
 <script lang="ts">
-import { computed, onBeforeUnmount, onMounted, provide, ref, shallowReactive, useTemplateRef, type InjectionKey, type Ref } from "vue";
+import {
+  computed,
+  type InjectionKey,
+  onBeforeUnmount,
+  onMounted,
+  provide,
+  ref,
+  type Ref,
+  shallowReactive,
+  useTemplateRef,
+} from "vue";
+
 import { useShortcuts } from "../composables/useShortcuts";
 import { Layer, Phase } from "../types/keys";
-import { boxOf, clampAxis, measurableChildren } from "../utils/geometry";
+import {
+  boxOf,
+  clampAxis,
+  fitScale,
+  measurableChildren,
+} from "../utils/geometry";
 import { DURATION } from "../utils/motion-tokens.gen";
 import CanvasSelection from "./canvas/selection.vue";
 import CanvasZoom from "./canvas/zoom.vue";
@@ -282,18 +298,20 @@ function zoomToBox(ids?: string[], options?: CanvasFitOptions): void {
     : [...items.values()].map((entry) => entry.el);
   const box = boxOf(pool);
   if (!rect || !box) return;
-  const w = Math.max(1, box.maxX - box.minX);
-  const h = Math.max(1, box.maxY - box.minY);
   const padLeft = FIT_PAD + (options?.inset?.left ?? 0);
   const padRight = FIT_PAD + (options?.inset?.right ?? 0);
   const padTop = FIT_PAD + (options?.inset?.top ?? 0);
   const padBottom = FIT_PAD + (options?.inset?.bottom ?? 0);
   const usableW = rect.width - padLeft - padRight;
   const usableH = rect.height - padTop - padBottom;
-  const zoom = Math.min(
-    ZOOM_MAX,
-    Math.max(ZOOM_MIN, Math.min(usableW / w, usableH / h)),
-  );
+  // Fit's own ceiling of 1 — never magnify to fill the viewport, unlike manual zoom's ZOOM_MAX.
+  const zoom = fitScale({
+    boxWidth: box.maxX - box.minX,
+    boxHeight: box.maxY - box.minY,
+    usableWidth: usableW,
+    usableHeight: usableH,
+    min: ZOOM_MIN,
+  });
   animated.value = true;
   viewport.value = clamp({
     x: padLeft + usableW / 2 - ((box.minX + box.maxX) / 2) * zoom,

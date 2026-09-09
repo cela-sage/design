@@ -49,3 +49,26 @@ export function measurableChildren(children: Iterable<Element>): HTMLElement[] {
     (el): el is HTMLElement => el instanceof HTMLElement,
   );
 }
+
+export type FitScaleOptions = {
+  boxWidth: number;
+  boxHeight: number;
+  usableWidth: number;
+  usableHeight: number;
+  min: number;
+};
+
+// Ceilinged at 1 so fit never magnifies; boxWidth/boxHeight are floored to
+// avoid a 0/0 usable-size race producing NaN.
+export function fitScale({
+  boxWidth,
+  boxHeight,
+  usableWidth,
+  usableHeight,
+  min,
+}: FitScaleOptions): number {
+  const w = Math.max(1, boxWidth);
+  const h = Math.max(1, boxHeight);
+  const ratio = Math.min(usableWidth / w, usableHeight / h);
+  return Math.max(min, Math.min(1, ratio));
+}
