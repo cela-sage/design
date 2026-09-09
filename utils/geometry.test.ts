@@ -78,7 +78,7 @@ test("fitScale shrinks content larger than the viewport and still respects the f
   );
 });
 
-test("fitScale floors instead of going non-positive when inset exhausts the usable size", () => {
+test("fitScale leaves scale at 1 when inset exhausts the usable size", () => {
   assert.equal(
     fitScale({
       boxWidth: 200,
@@ -87,7 +87,7 @@ test("fitScale floors instead of going non-positive when inset exhausts the usab
       usableHeight: 0,
       usableWidth: 0,
     }),
-    0.25,
+    1,
   );
   assert.equal(
     fitScale({
@@ -97,7 +97,33 @@ test("fitScale floors instead of going non-positive when inset exhausts the usab
       usableHeight: -50,
       usableWidth: -50,
     }),
-    0.25,
+    1,
+  );
+});
+
+test("fitScale ignores a non-positive axis so a small box is not minified to the floor", () => {
+  assert.equal(
+    fitScale({
+      boxWidth: 320,
+      boxHeight: 250,
+      min: 0.25,
+      usableHeight: -78,
+      usableWidth: 1072,
+    }),
+    1,
+  );
+});
+
+test("fitScale lets the usable axis alone decide the scale", () => {
+  assert.equal(
+    fitScale({
+      boxWidth: 800,
+      boxHeight: 200,
+      min: 0.25,
+      usableHeight: -78,
+      usableWidth: 400,
+    }),
+    0.5,
   );
 });
 
@@ -110,7 +136,7 @@ test("fitScale stays finite for degenerate content", () => {
       usableHeight: 0,
       usableWidth: 0,
     }),
-    0.25,
+    1,
   );
   assert.ok(
     Number.isFinite(

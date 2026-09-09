@@ -189,25 +189,27 @@ function contentBounds():
 
 // A window larger than the padded world holds the content centered, never adrift.
 function clamp(next: CanvasViewport): CanvasViewport {
+  const zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, next.zoom));
   const rect = rootEl.value?.getBoundingClientRect();
   const bounds = contentBounds();
-  if (!rect || !bounds) return next;
+  if (!rect || !bounds) return { ...next, zoom };
   const x = clampAxis({
     pan: next.x,
     size: rect.width,
     min: bounds.minX,
     max: bounds.maxX,
-    zoom: next.zoom,
+    zoom,
   });
   const y = clampAxis({
     pan: next.y,
     size: rect.height,
     min: bounds.minY,
     max: bounds.maxY,
-    zoom: next.zoom,
+    zoom,
   });
   return {
     ...next,
+    zoom,
     x: Number.isFinite(x)
       ? x
       : Number.isFinite(viewport.value.x)

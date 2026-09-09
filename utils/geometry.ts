@@ -69,6 +69,9 @@ export function fitScale({
 }: FitScaleOptions): number {
   const w = Math.max(1, boxWidth);
   const h = Math.max(1, boxHeight);
-  const ratio = Math.min(usableWidth / w, usableHeight / h);
-  return Math.max(min, Math.min(1, ratio));
+  const fits: number[] = [];
+  if (usableWidth > 0) fits.push(usableWidth / w);
+  if (usableHeight > 0) fits.push(usableHeight / h);
+  if (!fits.length) return 1;
+  return Math.max(min, Math.min(1, Math.min(...fits)));
 }
