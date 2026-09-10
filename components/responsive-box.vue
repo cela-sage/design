@@ -72,14 +72,24 @@ function measure(): { width: number; height: number } | undefined {
   };
 }
 
-function lockFromMeasure(size: { width: number; height: number }) {
-  emit("resize", size);
-  locked.value = size;
+let queuedLock = 0;
+let pendingLock: { width: number; height: number } | undefined;
 
-  if (firstFire) {
-    firstFire = false;
-    requestAnimationFrame(() => (animated.value = true));
-  }
+// rAF: a sync write here resizes rootEl, which a caller may itself be observing as an ancestor.
+function lockFromMeasure(size: { width: number; height: number }) {
+  const target = pendingLock ?? locked.value;
+  if (target?.width === size.width && target?.height === size.height) return;
+  emit("resize", size);
+  pendingLock = size;
+  cancelAnimationFrame(queuedLock);
+  queuedLock = requestAnimationFrame(() => {
+    locked.value = size;
+    pendingLock = undefined;
+    if (firstFire) {
+      firstFire = false;
+      requestAnimationFrame(() => (animated.value = true));
+    }
+  });
 
   clearTimeout(settleTimer);
   settleTimer = setTimeout(() => emit("resize:end", size), SETTLE_MS);
@@ -110,6 +120,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   clearTimeout(settleTimer);
+  cancelAnimationFrame(queuedLock);
   mutations?.disconnect();
 });
 
