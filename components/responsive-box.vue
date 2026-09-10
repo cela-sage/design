@@ -45,7 +45,8 @@ function measure(): { width: number; height: number } | undefined {
   if (!inner || !root) return;
 
   const previous = inner.style.cssText;
-  inner.style.width = "max-content";
+  // Width is the parent's here, and max-content would measure prose unwrapped.
+  if (axis !== "height") inner.style.width = "max-content";
   inner.style.height = "max-content";
   const { width, height } = inner.getBoundingClientRect();
   inner.style.cssText = previous;
