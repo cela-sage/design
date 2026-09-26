@@ -3,11 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "scripts": {
+    "gen:swift": "node scripts/gen-swift.ts"
+  },
   "exports": {
     ".": "./index.ts",
     "./css": "./css/index.css",
     "./css/shared": "./css/shared.css",
     "./css/prose": "./css/prose.css",
+    "./css/palette": "./css/palette.css",
     "./utils/motion": "./utils/motion.ts",
     "./types/keys": "./types/keys.ts",
     "./types/enum": "./types/enum.ts",

@@ -1,7 +1,8 @@
 # @cela/design
 
-The components, directives and tokens Cela and the Mode sidecar share. One copy,
-two consumers — Cela installs it from the workspace, the sidecar by relative path.
+The components, directives and tokens Cela, the Mode sidecar and Sage share. One copy,
+three consumers — Cela installs it from the workspace, the sidecar by relative path, and Sage
+from `git+ssh://git@github.com/cela-sage/design.git`, where this folder is published.
 
 This file is the contract. It is frozen for the v6 build: names here do not change
 without the build lead saying so.
@@ -30,6 +31,12 @@ One stylesheet entry point, imported once by the app:
 ```ts
 // nuxt.config.ts
 css: ["@cela/design/css"]
+```
+
+An app without Tailwind takes the palette alone, as plain custom properties and the `typo-*` classes:
+
+```ts
+css: ["@cela/design/css/palette"]
 ```
 
 ## Component surfaces
@@ -119,6 +126,27 @@ export default defineNuxtPlugin((nuxt) => {
 
 `v-liquid-glass` reads `--glass-refraction-*` through `getComputedStyle`, so a call site
 retunes the rim with a plain CSS override rather than a prop.
+
+## Swift
+
+`CelaDesign` gives a SwiftUI app the same palette, motion, radii and type as `Palette`,
+`Motion`, `Radius` and `Typo`, with every color switching between light and dark on its own.
+`swift/CelaDesign/Tokens.gen.swift` is generated from `css/palette.css` and `css/animation.css`,
+so edit the CSS and run `pnpm gen:swift`, never the Swift. `Package.swift` sits at the package
+root rather than under `swift/` so a SwiftPM client can depend on this folder, or on the repo
+it's published to, the same way a JS client does. Sage points at its installed copy:
+
+```swift
+.package(path: "../../node_modules/@cela/design")
+```
+
+## Publishing
+
+This folder is published whole as `cela-sage/design`. From the Cela root:
+
+```sh
+git subtree split --prefix=packages/design -b design-publish && git push git@github.com:cela-sage/design.git design-publish:main
+```
 
 ## House rules for this package
 
