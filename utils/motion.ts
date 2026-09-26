@@ -27,7 +27,7 @@ export {
 };
 
 // Canonical ladder rungs — generated from CSS (--duration-* in animation.css) by
-// scripts/gen-motion.mts into ./motion-tokens.gen. Edit the CSS, not here.
+// scripts/gen-motion.ts into ./motion-tokens.gen. Edit the CSS, not here.
 export const MOTION_DURATION = {
   base: DURATION.base,
   fast: DURATION.fast,

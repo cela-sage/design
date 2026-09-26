@@ -1,8 +1,7 @@
 # @cela/design
 
-The components, directives and tokens Cela, the Mode sidecar and Sage share. One copy,
-three consumers — Cela installs it from the workspace, the sidecar by relative path, and Sage
-from `git+ssh://git@github.com/cela-sage/design.git`, where this folder is published.
+The components, directives and tokens Cela, the Mode sidecar, Sage and the extension share.
+This repository is `cela-sage/design`. Every consumer installs `github:cela-sage/design`.
 
 This file is the contract. It is frozen for the v6 build: names here do not change
 without the build lead saying so.
@@ -142,11 +141,7 @@ it's published to, the same way a JS client does. Sage points at its installed c
 
 ## Publishing
 
-This folder is published whole as `cela-sage/design`. From the Cela root:
-
-```sh
-git subtree split --prefix=packages/design -b design-publish && git push git@github.com:cela-sage/design.git design-publish:main
-```
+Push `main`. Consumers pick it up with `pnpm update @cela/design`.
 
 ## House rules for this package
 
@@ -155,7 +150,7 @@ git subtree split --prefix=packages/design -b design-publish && git push git@git
   That is not a violation of Cela's no-redundant-auto-import rule — these files no longer live
   in Cela's `app/`, where the rule applies. Do not "fix" them.
 - **Cela reaches the same components through auto-import.** `nuxt.config.ts` registers
-  `packages/design/components` under the `Ui` prefix, so every existing `<UiSurface>` call site
+  `node_modules/@cela/design/components` under the `Ui` prefix, so every existing `<UiSurface>` call site
   in Cela is untouched. Cela code keeps writing the tag; sidecar code writes the named import.
 - Styling lives in CSS. Script derives state, the template stamps `data-*`, the scoped block
   `@apply`s against it.

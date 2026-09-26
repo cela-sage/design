@@ -1,8 +1,7 @@
 /* Animation timing tokens — the single source of truth for durations.
  *
- * A codegen step (scripts/gen-motion.mts, run as a vite plugin on
- * dev/build) emits typed constants from these into utils/motion-tokens.gen.ts,
- * which utils/motion.ts imports — CSS is the one source and JS never hardcodes a
+ * A codegen step (scripts/gen-motion.ts) emits typed constants from these into
+ * utils/motion-tokens.gen.ts, which utils/motion.ts imports — CSS is the one source and JS never hardcodes a
  * duration (fast 180 / base 300 / slow 400). Easing curves live in
  * main.css @theme (--ease-*) instead of here, because Tailwind generates the
  * ease-* utilities from that namespace — durations have no such utility tie, so
