@@ -1,5 +1,5 @@
 import { Active, LAYER_ORDER, Layer, Phase } from "../../types/keys";
-import { shallowRef, type MaybeRefOrGetter, type ShallowRef } from "vue";
+import { shallowRef, toValue, type MaybeRefOrGetter, type ShallowRef } from "vue";
 
 import { canonical, type ParsedChord } from "./match";
 

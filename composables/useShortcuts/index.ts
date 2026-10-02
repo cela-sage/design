@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, onScopeDispose, useTemplateRef, type ComputedRef, type MaybeRefOrGetter } from "vue";
+import { computed, isRef, onBeforeUnmount, onScopeDispose, toValue, useTemplateRef, type ComputedRef, type MaybeRefOrGetter } from "vue";
 import { Active, Key, Layer, type IsCombo } from "../../types/keys";
 import { attach, detachIfIdle } from "./dispatch";
 import { comboGlyphs } from "./glyphs";
