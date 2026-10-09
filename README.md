@@ -171,6 +171,15 @@ it's published to, the same way a JS client does. Sage points at its installed c
 
 Push `main`. Consumers pick it up with `pnpm update @cela/design`.
 
+## Claude Design
+
+The [Cela Design](https://claude.ai/design/p/ceef061d-4b30-4fe5-9778-3d746fc37972) project gets
+this package's compiled stylesheet and fonts through the `/design-sync` skill. It gets no components,
+because Claude Design renders React. The design agent builds plain React styled with the classes
+`.design-sync/conventions.md` names, and `.design-sync/tailwind.css` is the full list of classes it
+can use. A class that gets a new look or a new name changes in both files. `.design-sync/NOTES.md`
+says how to re-run the sync.
+
 ## House rules for this package
 
 - **Components import each other explicitly.** A library cannot rely on its consumer's
