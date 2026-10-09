@@ -16,7 +16,7 @@
   --canvas: #f9f8f5;          /* base-200 */
   --raised: #ffffff;          /* base-100 */
   --sunken: #f3f1ed;          /* base-300 */
-  --ink: #0d0425;             /* base-content */
+  --ink: #17151e;             /* base-content */
   --muted: #6e6882;
   --subtle: #9b96ab;
   --border: #e8e5df;
@@ -25,7 +25,7 @@
   --primary-deep: #6d28d9;    /* = accent; chip/link text */
   --primary-content: #ffffff;
   --primary-soft: #ede9fe;
-  --secondary: #0d0425;
+  --secondary: #17151e;
   --accent: #6d28d9;
   --success: #2d8a56;  --success-soft: #e8f5ee;
   --warning: #d4820c;  --warning-soft: #fef3e2;
@@ -44,18 +44,18 @@
   --duration-base: 300ms;
 
   /* warm-tinted elevation (not neutral grey) */
-  --shadow-sm: 0 1px 3px rgba(13,4,37,.06), 0 1px 2px rgba(13,4,37,.04);
-  --shadow-md: 0 4px 12px rgba(13,4,37,.06), 0 2px 4px rgba(13,4,37,.04);
-  --shadow-lg: 0 12px 32px rgba(13,4,37,.08), 0 4px 8px rgba(13,4,37,.04);
+  --shadow-sm: 0 1px 3px rgba(23,21,30,.06), 0 1px 2px rgba(23,21,30,.04);
+  --shadow-md: 0 4px 12px rgba(23,21,30,.06), 0 2px 4px rgba(23,21,30,.04);
+  --shadow-lg: 0 12px 32px rgba(23,21,30,.08), 0 4px 8px rgba(23,21,30,.04);
 
   --glass-bg: rgba(255,255,255,.65);
   --glass-bg-strong: rgba(255,255,255,.78);
   --glass-border: rgba(255,255,255,.5);
-  --glass-shadow: inset 0 1px 0 0 rgba(255,255,255,.8), 0 4px 16px -2px rgba(13,4,37,.04), 0 12px 32px -4px rgba(13,4,37,.06);
+  --glass-shadow: inset 0 1px 0 0 rgba(255,255,255,.8), 0 4px 16px -2px rgba(23,21,30,.04), 0 12px 32px -4px rgba(23,21,30,.06);
   --glass-liquid-bg: rgba(255,255,255,.15);
   --glass-liquid-blur: blur(8px) saturate(120%);
-  --glass-liquid-border: rgba(13,4,37,.12);
-  --glass-liquid-shadow: inset 0 1px 0 0 rgba(255,255,255,.85), inset 0 1.5px 3px 0 rgba(255,255,255,.35), 0 4px 16px -2px rgba(13,4,37,.05), 0 12px 32px -4px rgba(13,4,37,.07);
+  --glass-liquid-border: rgba(23,21,30,.12);
+  --glass-liquid-shadow: inset 0 1px 0 0 rgba(255,255,255,.85), inset 0 1.5px 3px 0 rgba(255,255,255,.35), 0 4px 16px -2px rgba(23,21,30,.05), 0 12px 32px -4px rgba(23,21,30,.07);
 
   /* Read by the lens script through getComputedStyle, never by CSS, so a call site
      retunes the rim with a plain override. Scale is px of displacement. */
@@ -74,13 +74,13 @@
     --canvas: #111113; --raised: #09090b; --sunken: #18181b;
     --ink: #fafafa; --muted: rgba(250,250,250,.6); --subtle: rgba(250,250,250,.38);
     --border: rgba(255,255,255,.06); --border-strong: rgba(255,255,255,.12);
-    --primary: #a78bfa; --primary-deep: #c4b5fd; --primary-content: #0d0425;
+    --primary: #a78bfa; --primary-deep: #c4b5fd; --primary-content: #17151e;
     --primary-soft: rgba(167,139,250,.15); --secondary: #fafafa; --accent: #9d5ff5;
     --success: #4ade80; --success-soft: rgba(74,222,128,.15);
     --warning: #fbbf24; --warning-soft: rgba(251,191,36,.15);
     --error:   #fb7185; --error-soft:   rgba(251,113,133,.15); --error-content: #09090b;
     --info:    #60a5fa; --info-soft:    rgba(96,165,250,.15);
-    --rec-fg: #0d0425;
+    --rec-fg: #17151e;
     --shadow-sm: 0 1px 3px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.25);
     --shadow-md: 0 4px 12px rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.2);
     --shadow-lg: 0 12px 32px rgba(0,0,0,.5), 0 4px 8px rgba(0,0,0,.3);
@@ -93,29 +93,29 @@
 }
 /* Explicit theme stamps win over the media query in both directions. */
 :root[data-theme="light"] {
-  --canvas: #f9f8f5; --raised: #ffffff; --sunken: #f3f1ed; --ink: #0d0425;
+  --canvas: #f9f8f5; --raised: #ffffff; --sunken: #f3f1ed; --ink: #17151e;
   --muted: #6e6882; --subtle: #9b96ab; --border: #e8e5df; --border-strong: #d4d0c9;
   --primary: #7c3aed; --primary-deep: #6d28d9; --primary-content: #ffffff;
-  --primary-soft: #ede9fe; --secondary: #0d0425; --accent: #6d28d9;
+  --primary-soft: #ede9fe; --secondary: #17151e; --accent: #6d28d9;
   --success: #2d8a56; --success-soft: #e8f5ee; --warning: #d4820c; --warning-soft: #fef3e2;
   --error: #d1344b; --error-soft: #fde8ec; --error-content: #ffffff; --info: #3b82f6; --info-soft: #eff6ff; --rec-fg: #ffffff;
-  --shadow-sm: 0 1px 3px rgba(13,4,37,.06), 0 1px 2px rgba(13,4,37,.04);
-  --shadow-md: 0 4px 12px rgba(13,4,37,.06), 0 2px 4px rgba(13,4,37,.04);
-  --shadow-lg: 0 12px 32px rgba(13,4,37,.08), 0 4px 8px rgba(13,4,37,.04);
+  --shadow-sm: 0 1px 3px rgba(23,21,30,.06), 0 1px 2px rgba(23,21,30,.04);
+  --shadow-md: 0 4px 12px rgba(23,21,30,.06), 0 2px 4px rgba(23,21,30,.04);
+  --shadow-lg: 0 12px 32px rgba(23,21,30,.08), 0 4px 8px rgba(23,21,30,.04);
   --glass-bg: rgba(255,255,255,.65); --glass-bg-strong: rgba(255,255,255,.78);
   --glass-border: rgba(255,255,255,.5);
-  --glass-shadow: inset 0 1px 0 0 rgba(255,255,255,.8), 0 4px 16px -2px rgba(13,4,37,.04), 0 12px 32px -4px rgba(13,4,37,.06);
-  --glass-liquid-bg: rgba(255,255,255,.15); --glass-liquid-border: rgba(13,4,37,.12);
-  --glass-liquid-shadow: inset 0 1px 0 0 rgba(255,255,255,.85), inset 0 1.5px 3px 0 rgba(255,255,255,.35), 0 4px 16px -2px rgba(13,4,37,.05), 0 12px 32px -4px rgba(13,4,37,.07);
+  --glass-shadow: inset 0 1px 0 0 rgba(255,255,255,.8), 0 4px 16px -2px rgba(23,21,30,.04), 0 12px 32px -4px rgba(23,21,30,.06);
+  --glass-liquid-bg: rgba(255,255,255,.15); --glass-liquid-border: rgba(23,21,30,.12);
+  --glass-liquid-shadow: inset 0 1px 0 0 rgba(255,255,255,.85), inset 0 1.5px 3px 0 rgba(255,255,255,.35), 0 4px 16px -2px rgba(23,21,30,.05), 0 12px 32px -4px rgba(23,21,30,.07);
 }
 :root[data-theme="dark"] {
   --canvas: #111113; --raised: #09090b; --sunken: #18181b; --ink: #fafafa;
   --muted: rgba(250,250,250,.6); --subtle: rgba(250,250,250,.38);
   --border: rgba(255,255,255,.06); --border-strong: rgba(255,255,255,.12);
-  --primary: #a78bfa; --primary-deep: #c4b5fd; --primary-content: #0d0425;
+  --primary: #a78bfa; --primary-deep: #c4b5fd; --primary-content: #17151e;
   --primary-soft: rgba(167,139,250,.15); --secondary: #fafafa; --accent: #9d5ff5;
   --success: #4ade80; --success-soft: rgba(74,222,128,.15); --warning: #fbbf24; --warning-soft: rgba(251,191,36,.15);
-  --error: #fb7185; --error-soft: rgba(251,113,133,.15); --error-content: #09090b; --info: #60a5fa; --info-soft: rgba(96,165,250,.15); --rec-fg: #0d0425;
+  --error: #fb7185; --error-soft: rgba(251,113,133,.15); --error-content: #09090b; --info: #60a5fa; --info-soft: rgba(96,165,250,.15); --rec-fg: #17151e;
   --shadow-sm: 0 1px 3px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.25);
   --shadow-md: 0 4px 12px rgba(0,0,0,.35), 0 2px 4px rgba(0,0,0,.2);
   --shadow-lg: 0 12px 32px rgba(0,0,0,.5), 0 4px 8px rgba(0,0,0,.3);
