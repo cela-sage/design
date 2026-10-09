@@ -79,6 +79,9 @@ state — add one when something needs it.
 silently reskins every call site already using the tag. `textarea` and `text-input` are the only
 names that currently live in both.
 
+Every interactive component shows the `focus-ring` utility on `:focus-visible`, and an app's
+own controls `@apply focus-ring` rather than drawing their own.
+
 `Toast` defaults to `neutral` — a pill on ink with no status dot. Most v6 toasts acknowledge
 that a request left the app ("Asked Claude to send explainer.md") while the outcome arrives turns
 later, so a status colour would assert something nobody knows yet. Reach for `success`,

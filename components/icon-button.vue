@@ -83,7 +83,7 @@ const isLink = computed(() => !!href);
 
 <style scoped>
 .icon-button {
-  @apply inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 transition-colors;
+  @apply inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 outline-primary transition-colors;
 
   &[data-shape="icon"] {
     &[data-size="xs"] {
@@ -130,6 +130,10 @@ const isLink = computed(() => !!href);
     &[data-tone="destructive"] {
       @apply bg-error text-error-content hover:opacity-90;
     }
+  }
+
+  &:focus-visible {
+    @apply focus-ring;
   }
 
   /* The anchor branch has no :disabled, so both spellings of the state are needed. */

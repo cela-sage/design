@@ -83,8 +83,7 @@ watch(model, () => void nextTick(fit));
     @apply bg-sunken border-border rounded-2xl border px-3 py-2;
 
     &:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
+      @apply focus-ring;
     }
   }
 

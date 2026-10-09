@@ -44,5 +44,8 @@ const {
   &[aria-pressed="true"] {
     @apply border-primary bg-primary-soft text-primary;
   }
+  &:focus-visible {
+    @apply focus-ring;
+  }
 }
 </style>

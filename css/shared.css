@@ -1,5 +1,6 @@
 @import "./animation.css";
 @import "./glass.css";
+@import "./components/focus.css";
 @import "./components/surface.css";
 @import "./components/tip.css";
 @import "./components/typography.css";

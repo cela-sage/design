@@ -110,13 +110,16 @@ useResizeObserver(groupRef, () => positionHighlight(false));
 .segmented-option {
   @apply relative z-10 flex items-center gap-1.5;
   @apply h-8 rounded-full px-3;
-  @apply typo-caption-strong cursor-pointer transition-colors;
+  @apply typo-caption-strong cursor-pointer outline-primary transition-colors;
 
   &[aria-checked="false"] {
     @apply text-muted hover:text-fg;
   }
   &[aria-checked="true"] {
     @apply text-fg;
+  }
+  &:focus-visible {
+    @apply focus-ring;
   }
 }
 </style>
