@@ -133,7 +133,9 @@ body {
   font-size: 17px; line-height: 1.68; font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
-@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
 
 /* ---------------------------------------------------------------------------
    APP-UI COMPONENTS  (resolved from app/components/ui/*.vue + components/*.css)
