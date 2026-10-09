@@ -20,6 +20,7 @@
   --duration-slower: 480ms; /* the slowest panels */
   --duration-spin: 750ms; /* continuous spinner rotation */
   --duration-spotlight: 1100ms; /* one Cela spotlight pulse (runs twice) */
+  --duration-tip-delay: 350ms; /* hover before the first tooltip opens */
 }
 
 /* Cela's "look here" — a primary ring that pulses out of the element while a

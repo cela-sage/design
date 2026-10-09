@@ -8,9 +8,11 @@ import { vPress } from "./directives/press";
 import { vReveal } from "./directives/reveal";
 import { vScrollReveal } from "./directives/scroll-reveal";
 import { vTweenCount } from "./directives/tween-count";
+import { watchTips } from "./utils/tip";
 
 export const CelaDesign: Plugin = {
   install(app: App): void {
+    watchTips();
     app.directive("fade", vFade);
     app.directive("flip", vFlip);
     app.directive("island-pop", vIslandPop);

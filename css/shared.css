@@ -1,6 +1,7 @@
 @import "./animation.css";
 @import "./glass.css";
 @import "./components/surface.css";
+@import "./components/tip.css";
 @import "./components/typography.css";
 
 :root {

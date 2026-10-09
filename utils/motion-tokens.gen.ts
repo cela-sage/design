@@ -13,6 +13,7 @@ export const DURATION = {
   snappy: 200,
   spin: 750,
   spotlight: 1100,
+  tipDelay: 350,
 } as const;
 
 export type DurationName = keyof typeof DURATION;

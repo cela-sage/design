@@ -114,7 +114,7 @@ into the iframe, which is why those two exact strings are load-bearing.
 ## Directives
 
 Install the package once per app, in a Nuxt plugin. It registers every directive under its
-`v-` name, and its `GlobalDirectives` types come with the import,
+`v-` name, starts the tooltip listener, and its `GlobalDirectives` types come with the import,
 so the app keeps no declaration file of its own (one would clash with the package's):
 
 ```ts
@@ -130,6 +130,14 @@ is deprecated: a directive added later never reaches that app.
 
 `v-liquid-glass` reads `--glass-refraction-*` through `getComputedStyle`, so a call site
 retunes the rim with a plain CSS override rather than a prop.
+
+## Tooltips
+
+`data-tip="Comment on anything · ⌘K"` on any control. The text names the action's outcome in
+sentence case, then ` · ` and its shortcut when it has one, with no closing full stop. The
+first tip waits `--duration-tip-delay`; once one has shown, the next along the row opens at
+once. `data-tip-side` (`top`, `bottom`) and `data-tip-align` (`start`, `center`, `end`) place
+it, and when neither is set the install opens it away from the nearest viewport edge.
 
 ## Motion
 
