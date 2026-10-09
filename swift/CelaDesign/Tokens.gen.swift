@@ -46,6 +46,7 @@ public enum Motion {
   public static let spotlight: Double = 1.1
   public static func easeOut(_ duration: Double) -> Animation { .timingCurve(0.23, 1, 0.32, 1, duration: duration) }
   public static func easeInOut(_ duration: Double) -> Animation { .timingCurve(0.77, 0, 0.175, 1, duration: duration) }
+  public static func easeDrawer(_ duration: Double) -> Animation { .timingCurve(0.32, 0.72, 0, 1, duration: duration) }
 }
 
 public enum Radius {

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
-import { animate, MOTION_EASE, popIn, prefersReducedMotion } from "../utils/motion";
+import { animate, MOTION_DURATION, MOTION_EASE, popIn, prefersReducedMotion } from "../utils/motion";
 import { useShortcuts } from "../composables/useShortcuts";
 import { Layer } from "../types/keys";
 
@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
 defineExpose({ close, openAt });
 
 function onEnter(el: Element, done: () => void): void {
-  const anim = popIn(el as HTMLElement, { duration: 140 });
+  const anim = popIn(el as HTMLElement, { duration: MOTION_DURATION.fast });
   if (!anim) {
     done();
     return;
@@ -119,7 +119,7 @@ function onLeave(el: Element, done: () => void): void {
     return;
   }
   void animate(el as HTMLElement, {
-    duration: 100,
+    duration: MOTION_DURATION.press,
     ease: MOTION_EASE.out,
     opacity: 0,
     scale: 0.96,

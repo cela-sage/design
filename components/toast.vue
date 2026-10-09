@@ -79,13 +79,13 @@ onMounted(() => requestAnimationFrame(() => (visible.value = true)));
 .ui-toast-enter-active {
   transition-property: transform, opacity;
   transition-duration: var(--duration-snappy);
-  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); /* ease-out */
+  transition-timing-function: var(--ease-out);
 }
 
 .ui-toast-leave-active {
   transition-property: transform, opacity;
   transition-duration: var(--duration-press);
-  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); /* ease-out */
+  transition-timing-function: var(--ease-out);
 }
 
 .ui-toast-enter-from,

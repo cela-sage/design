@@ -26,13 +26,10 @@ export {
   utils,
 };
 
-// Canonical ladder rungs — generated from CSS (--duration-* in animation.css) by
-// scripts/gen-motion.ts into ./motion-tokens.gen. Edit the CSS, not here.
-export const MOTION_DURATION = {
-  base: DURATION.base,
-  fast: DURATION.fast,
-  slow: DURATION.slow,
-} as const;
+// The whole ladder, generated from --duration-* in animation.css. Edit the CSS, not here.
+export const MOTION_DURATION = DURATION;
+
+export { EASE_CSS } from "./motion-tokens.gen";
 
 // Curated curves. Built-in eases are too weak; these are the canonical
 // strong variants. Mirror them in CSS via the --ease-* tokens in main.css so
@@ -298,7 +295,7 @@ export function pulse(
   if (prefersReducedMotion()) return null;
   const intensity = opts.intensity ?? 1.06;
   return animate(el, {
-    duration: opts.duration ?? 400,
+    duration: opts.duration ?? MOTION_DURATION.slow,
     ease: MOTION_EASE.spring,
     scale: [1, intensity, 1],
   });
@@ -307,7 +304,7 @@ export function pulse(
 export function press(el: HTMLElement): JSAnimation | null {
   if (prefersReducedMotion()) return null;
   return animate(el, {
-    duration: 120,
+    duration: MOTION_DURATION.press,
     ease: MOTION_EASE.out,
     scale: [0.97, 1],
   });

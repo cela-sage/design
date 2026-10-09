@@ -131,6 +131,12 @@ is deprecated: a directive added later never reaches that app.
 `v-liquid-glass` reads `--glass-refraction-*` through `getComputedStyle`, so a call site
 retunes the rim with a plain CSS override rather than a prop.
 
+## Motion
+
+`MOTION_DURATION` is the whole `--duration-*` ladder and `EASE_CSS` the `--ease-*` curves as
+strings `element.animate` takes, both generated from the CSS by `pnpm gen:motion`. A timing
+with a token never appears as a number.
+
 ## Swift
 
 `CelaDesign` gives a SwiftUI app the same palette, motion, radii and type as `Palette`,

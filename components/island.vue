@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
-import { popIn, prefersReducedMotion, reveal } from "../utils/motion";
+import { MOTION_DURATION, popIn, prefersReducedMotion, reveal } from "../utils/motion";
 import ResponsiveBox from "./responsive-box.vue";
 import Surface from "./surface.vue";
 import type { Responsive, Shape, Variant } from "./surface.vue";
@@ -97,7 +97,7 @@ onMounted(() => {
   }
   el.style.opacity = "0";
   el.style.transform = "scale(0.95)";
-  popIn(el, { duration: 200 });
+  popIn(el, { duration: MOTION_DURATION.snappy });
 });
 </script>
 
