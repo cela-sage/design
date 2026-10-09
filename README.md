@@ -13,7 +13,8 @@ import {
   // components
   Avatar, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu, Island,
   Popover, Segmented, Surface, Textarea, TextInput, ThemeToggle, Toast,
-  // directives
+  // the install, and the directives it registers
+  CelaDesign,
   vFade, vFlip, vIslandPop, vLiquidGlass, vPress, vReveal, vScrollReveal, vTweenCount,
   // canvas contract
   CANVAS, capturePointer,
@@ -112,16 +113,20 @@ into the iframe, which is why those two exact strings are load-bearing.
 
 ## Directives
 
-Register them once per app, in a Nuxt plugin:
+Install the package once per app, in a Nuxt plugin. It registers every directive under its
+`v-` name, and its `GlobalDirectives` types come with the import,
+so the app keeps no declaration file of its own (one would clash with the package's):
 
 ```ts
-import { vFade, vPress /* … */ } from "@cela/design";
+import { CelaDesign } from "@cela/design";
 
 export default defineNuxtPlugin((nuxt) => {
-  nuxt.vueApp.directive("fade", vFade);
-  nuxt.vueApp.directive("press", vPress);
+  nuxt.vueApp.use(CelaDesign);
 });
 ```
+
+Registering directives one by one with `nuxt.vueApp.directive("press", vPress)` still works and
+is deprecated: a directive added later never reaches that app.
 
 `v-liquid-glass` reads `--glass-refraction-*` through `getComputedStyle`, so a call site
 retunes the rim with a plain CSS override rather than a prop.

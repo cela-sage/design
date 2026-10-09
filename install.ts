@@ -1,0 +1,36 @@
+import type { App, Plugin } from "vue";
+
+import { vFade } from "./directives/fade";
+import { vFlip } from "./directives/flip";
+import { vIslandPop } from "./directives/island-pop";
+import { vLiquidGlass } from "./directives/liquid-glass";
+import { vPress } from "./directives/press";
+import { vReveal } from "./directives/reveal";
+import { vScrollReveal } from "./directives/scroll-reveal";
+import { vTweenCount } from "./directives/tween-count";
+
+export const CelaDesign: Plugin = {
+  install(app: App): void {
+    app.directive("fade", vFade);
+    app.directive("flip", vFlip);
+    app.directive("island-pop", vIslandPop);
+    app.directive("liquid-glass", vLiquidGlass);
+    app.directive("press", vPress);
+    app.directive("reveal", vReveal);
+    app.directive("scroll-reveal", vScrollReveal);
+    app.directive("tween-count", vTweenCount);
+  },
+};
+
+declare module "vue" {
+  interface GlobalDirectives {
+    vFade: typeof vFade;
+    vFlip: typeof vFlip;
+    vIslandPop: typeof vIslandPop;
+    vLiquidGlass: typeof vLiquidGlass;
+    vPress: typeof vPress;
+    vReveal: typeof vReveal;
+    vScrollReveal: typeof vScrollReveal;
+    vTweenCount: typeof vTweenCount;
+  }
+}

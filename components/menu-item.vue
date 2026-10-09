@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { Component } from "vue";
+import { vPress } from "../directives/press";
 import Icon from "./icon.vue";
 type Tone = "neutral" | "destructive";
 

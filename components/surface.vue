@@ -43,6 +43,7 @@ export type Responsive = {
 </script>
 <script lang="ts" setup>
 // Chrome only — teleport/dismiss/scrim live on the floating primitives that wrap this.
+import { vLiquidGlass } from "../directives/liquid-glass";
 
 const {
   as,

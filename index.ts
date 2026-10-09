@@ -23,6 +23,8 @@ export { vReveal } from "./directives/reveal";
 export { vScrollReveal } from "./directives/scroll-reveal";
 export { vTweenCount } from "./directives/tween-count";
 
+export { CelaDesign } from "./install";
+
 export { CANVAS, capturePointer } from "./components/canvas.vue";
 export { useShortcuts } from "./composables/useShortcuts";
 export { Layer } from "./types/keys";

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { computed, useSlots, type Component } from "vue";
+import { vPress } from "../directives/press";
 import Icon from "./icon.vue";
 type Tone = "neutral" | "primary" | "destructive";
 type Size = "xs" | "sm" | "md";
