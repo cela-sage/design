@@ -1,5 +1,6 @@
 import { fadeOut, prefersReducedMotion, reveal } from "../utils/motion";
 import type { Directive } from "vue";
+import { ghostOf } from "./ghost";
 
 type RevealOpts = { delay?: number; duration?: number; distance?: number };
 type RevealValue = number | RevealOpts | undefined;
@@ -25,11 +26,11 @@ export const vReveal: Directive<HTMLElement, RevealValue> = {
     reveal(el, opts);
   },
   beforeUnmount(el) {
-    if (!el.parentNode || prefersReducedMotion()) return;
-    const clone = el.cloneNode(true) as HTMLElement;
-    el.parentNode.insertBefore(clone, el.nextSibling);
-    fadeOut(clone)
-      ?.then(() => clone.remove())
-      .catch(() => clone.remove());
+    if (prefersReducedMotion()) return;
+    const ghost = ghostOf(el);
+    if (!ghost) return;
+    fadeOut(ghost)
+      ?.then(() => ghost.remove())
+      .catch(() => ghost.remove());
   },
 };

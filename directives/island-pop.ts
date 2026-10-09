@@ -1,5 +1,6 @@
 import { popIn, popOut, prefersReducedMotion } from "../utils/motion";
 import type { Directive } from "vue";
+import { ghostOf } from "./ghost";
 
 // The binding value sets transform-origin, so it scales from its trigger edge.
 export const vIslandPop: Directive<HTMLElement, string | undefined> = {
@@ -16,11 +17,11 @@ export const vIslandPop: Directive<HTMLElement, string | undefined> = {
     popIn(el);
   },
   beforeUnmount(el): void {
-    if (!el.parentNode || prefersReducedMotion()) return;
-    const clone = el.cloneNode(true) as HTMLElement;
-    el.parentNode.insertBefore(clone, el.nextSibling);
-    popOut(clone)
-      ?.then(() => clone.remove())
-      .catch(() => clone.remove());
+    if (prefersReducedMotion()) return;
+    const ghost = ghostOf(el);
+    if (!ghost) return;
+    popOut(ghost)
+      ?.then(() => ghost.remove())
+      .catch(() => ghost.remove());
   },
 };
