@@ -4,10 +4,12 @@
 
 export const DURATION = {
   base: 300,
+  breathe: 2200,
   fast: 180,
   instant: 50,
   moderate: 240,
   press: 120,
+  shimmer: 2000,
   slow: 400,
   slower: 480,
   snappy: 200,

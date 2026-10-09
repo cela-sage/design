@@ -21,6 +21,37 @@
   --duration-spin: 750ms; /* continuous spinner rotation */
   --duration-spotlight: 1100ms; /* one Cela spotlight pulse (runs twice) */
   --duration-tip-delay: 350ms; /* hover before the first tooltip opens */
+  --duration-shimmer: 2000ms; /* one sweep across a line that is still working */
+  --duration-breathe: 2200ms; /* one breath of something running or listening */
+}
+
+/* A sweep reads as progress where a pulse reads as a fault. */
+@keyframes cela-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@utility shimmer {
+  @apply bg-linear-93 from-subtle via-fg to-subtle bg-clip-text text-transparent;
+  animation: cela-shimmer var(--duration-shimmer) linear infinite;
+  background-size: 200% 100%;
+
+  @media (prefers-reduced-motion: reduce) {
+    @apply bg-none text-muted;
+    animation: none;
+  }
+}
+
+@keyframes cela-breathe {
+  50% { opacity: 0.35; }
+}
+
+@utility breathe {
+  animation: cela-breathe var(--duration-breathe) var(--ease-in-out) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 /* Cela's "look here" — a primary ring that pulses out of the element while a

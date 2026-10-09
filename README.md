@@ -143,7 +143,8 @@ it, and when neither is set the install opens it away from the nearest viewport 
 
 `MOTION_DURATION` is the whole `--duration-*` ladder and `EASE_CSS` the `--ease-*` curves as
 strings `element.animate` takes, both generated from the CSS by `pnpm gen:motion`. A timing
-with a token never appears as a number.
+with a token never appears as a number. `shimmer` sweeps a line that is still working and
+`breathe` marks something running or listening; both calm down under reduced motion.
 
 ## Swift
 
