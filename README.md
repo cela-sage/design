@@ -12,7 +12,7 @@ without the build lead saying so.
 import {
   // components
   Avatar, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu, Island,
-  Popover, Segmented, Surface, Textarea, TextInput, ThemeToggle, Toast,
+  Popover, Segmented, StateMessage, Surface, Textarea, TextInput, ThemeToggle, Toast,
   // the install, and the directives it registers
   CelaDesign,
   vFade, vFlip, vIslandPop, vLiquidGlass, vPress, vReveal, vScrollReveal, vTweenCount,
@@ -53,6 +53,7 @@ css: ["@cela/design/css/palette"]
 | `Chip` | `selected? size? disabled?` | — |
 | `Avatar` | `initials src? size? variant? interactive?` | — |
 | `Segmented` | `options` — `{ label, value, icon?, hint?, count? }[]`, generic over the value | `v-model` (required) |
+| `StateMessage` | `kind?` (`empty` default, `loading`, `error`) `align?` (`start` default, `center`) | default slot for the sentence, `#action` for one follow-up control |
 | `Textarea` | `variant?` (`field` default, `bare`) `autoFit?` `rows? placeholder? disabled? readonly?` | `v-model` |
 | `TextInput` | `variant?` (`field` default, `bare`) `type?` (`text` default, `search`) `placeholder? disabled? readonly?` | `v-model` |
 | `Toast` | `variant?` — `neutral` (default) `success` `warning` `destructive` | — |
@@ -78,6 +79,10 @@ state — add one when something needs it.
 `~/components` a higher `priority` than this package. Without that, adding a component here
 silently reskins every call site already using the tag. `textarea` and `text-input` are the only
 names that currently live in both.
+
+`StateMessage` is the one way to say a pane is empty, still loading or failed: one or two short
+sentences in sentence case, ending in a full stop, or in an ellipsis while loading. Loading sweeps with
+`shimmer` and sets `aria-busy`; an error is `role="alert"`, so it is announced.
 
 Every interactive component shows the `focus-ring` utility on `:focus-visible`, and an app's
 own controls `@apply focus-ring` rather than drawing their own.

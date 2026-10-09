@@ -8,6 +8,7 @@ export { default as ContextMenu } from "./components/context-menu.vue";
 export { default as Island } from "./components/island.vue";
 export { default as Popover } from "./components/popover.vue";
 export { default as Segmented } from "./components/segmented.vue";
+export { default as StateMessage } from "./components/state-message.vue";
 export { default as Surface } from "./components/surface.vue";
 export { default as TextInput } from "./components/text-input.vue";
 export { default as Textarea } from "./components/textarea.vue";
