@@ -11,13 +11,15 @@ without the build lead saying so.
 ```ts
 import {
   // components
-  Avatar, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu, Island,
+  Avatar, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu, Island, Kbd,
   Popover, Segmented, StateMessage, Surface, Textarea, TextInput, ThemeToggle, Toast,
   // the install, and the directives it registers
   CelaDesign,
   vFade, vFlip, vIslandPop, vLiquidGlass, vPress, vReveal, vScrollReveal, vTweenCount,
   // canvas contract
   CANVAS, capturePointer,
+  // keys, for a surface that cannot mount Kbd and for a tip's aria-label
+  keycaps, tipText,
 } from "@cela/design";
 
 import type {
@@ -52,6 +54,7 @@ css: ["@cela/design/css/palette"]
 | `Popover` | anchor and placement props | exposes `open`, `close`, `toggle` |
 | `Chip` | `selected? size? disabled?` | — |
 | `Avatar` | `initials src? size? variant? interactive?` | — |
+| `Kbd` | `keys` `label?` `tone?` (`default`, `inverse`) | — |
 | `Segmented` | `options` — `{ label, value, icon?, hint?, count? }[]`, generic over the value | `v-model` (required) |
 | `StateMessage` | `kind?` (`empty` default, `loading`, `error`) `align?` (`start` default, `center`) | default slot for the sentence, `#action` for one follow-up control |
 | `Textarea` | `variant?` (`field` default, `bare`) `autoFit?` `rows? placeholder? disabled? readonly?` | `v-model` |
@@ -86,6 +89,14 @@ sentences in sentence case, ending in a full stop, or in an ellipsis while loadi
 
 Every interactive component shows the `focus-ring` utility on `:focus-visible`, and an app's
 own controls `@apply focus-ring` rather than drawing their own.
+
+`Kbd` is the one way to show a key. `keys` is space-separated, one keycap per token: `cmd`,
+`shift`, `opt`/`alt`, `ctrl`, `enter`, `escape`, `tab`, the arrows `up` `down` `left` `right`,
+`backspace` and `delete` become their glyphs, and anything else shows as typed, so
+`<Kbd keys="cmd shift Z" />` is ⌘ ⇧ Z and `<Kbd keys="esc" label="cancel" />` adds the action
+after the caps. `inverse` is for an ink or primary ground, such as a primary button or a banner.
+Where a component cannot mount, as in Monaco's hover, `keycaps("cmd K")` gives the glyphs to wrap
+in bare `<kbd>` elements, styled with `@apply kbd-cap`.
 
 `Toast` defaults to `neutral` — a pill on ink with no status dot. Most v6 toasts acknowledge
 that a request left the app ("Asked Claude to send explainer.md") while the outcome arrives turns
@@ -141,8 +152,12 @@ retunes the rim with a plain CSS override rather than a prop.
 
 ## Tooltips
 
-`data-tip="Comment on anything · ⌘K"` on any control. The text names the action's outcome in
-sentence case, then ` · ` and its shortcut when it has one, with no closing full stop. The
+`data-tip="Comment on anything · {cmd K}"` on any control. The text names the action's outcome in
+sentence case, then ` · ` and its shortcut when it has one, with no closing full stop. A shortcut
+goes in braces in `Kbd`'s `keys` syntax and shows as inverse keycaps, and text may follow it, as
+in `"Back · {esc}"` or `"Comment on anything · {cmd K} or hold {C}"`. A tip with keys is drawn
+by the install as one fixed element that follows its control, since a pseudo-element holds only
+text, and `tipText(tip)` gives the same tip as plain glyphs for an `aria-label`. The
 first tip waits `--duration-tip-delay`; once one has shown, the next along the row opens at
 once. `data-tip-side` (`top`, `bottom`) and `data-tip-align` (`start`, `center`, `end`) place
 it, and when neither is set the install opens it away from the nearest viewport edge.

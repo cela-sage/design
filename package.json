@@ -6,7 +6,7 @@
   "scripts": {
     "gen:motion": "node scripts/gen-motion.ts",
     "gen:swift": "node scripts/gen-swift.ts",
-    "test": "node --test --experimental-strip-types utils/geometry.test.ts"
+    "test": "node --test --experimental-strip-types utils/*.test.ts"
   },
   "exports": {
     ".": "./index.ts",

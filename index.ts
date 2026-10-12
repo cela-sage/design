@@ -6,6 +6,7 @@ export { default as CanvasZoom } from "./components/canvas/zoom.vue";
 export { default as Chip } from "./components/chip.vue";
 export { default as ContextMenu } from "./components/context-menu.vue";
 export { default as Island } from "./components/island.vue";
+export { default as Kbd } from "./components/kbd.vue";
 export { default as Popover } from "./components/popover.vue";
 export { default as Segmented } from "./components/segmented.vue";
 export { default as StateMessage } from "./components/state-message.vue";
@@ -29,6 +30,7 @@ export { CelaDesign } from "./install";
 export { CANVAS, capturePointer } from "./components/canvas.vue";
 export { useShortcuts } from "./composables/useShortcuts";
 export { Layer } from "./types/keys";
+export { keycaps, tipText } from "./utils/kbd";
 
 export type {
   CanvasContext,

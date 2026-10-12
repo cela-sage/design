@@ -38,6 +38,7 @@ Cela's code has these components. Draw them with these classes so a design maps 
 - **StateMessage**: one or two short sentences in `typo-body`: `text-muted` when empty, `shimmer` while loading, `text-error` on failure.
 - **Avatar**: `rounded-full border font-bold` initials at `size-8`, `bg-sunken text-muted border-border-strong`, or `bg-primary text-primary-content`.
 - **Island**: a floating toolbar, `surface-glass rounded-3xl` pinned `absolute top-4 left-4` (or any corner) over the page.
+- **Kbd**: every key shown to the reader, one `<kbd>` per key, as `<span className="kbd"><span className="kbd-caps"><kbd>⌘</kbd><kbd>K</kbd></span><span className="kbd-label">cancel</span></span>`, the label optional. Add `data-tone="inverse"` on an ink or primary ground, such as a primary button, a banner or a tooltip. Keys are glyphs `⌘ ⇧ ⌥ ⌃ ↵ ↑ ↓ ← → ⇥ ⌫` or lowercase `esc` and `space`.
 
 ## Motion
 

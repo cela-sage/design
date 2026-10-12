@@ -67,8 +67,56 @@
     transition-duration: 0ms;
   }
 
+  /* A {keys} group needs keycaps, which utils/tip.ts draws in .tip-float instead. */
+  [data-tip*="{"]:not(.tooltip)::after {
+    content: none;
+  }
+
+  .tip-float {
+    @apply bg-fg text-canvas font-sans;
+    --tip-x: 0;
+    --tip-from: -2px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-top: 6px;
+    opacity: 0;
+    padding: 4px 9px;
+    pointer-events: none;
+    position: fixed;
+    transition:
+      opacity var(--duration-press) var(--ease-out),
+      translate var(--duration-press) var(--ease-out);
+    translate: var(--tip-x) var(--tip-from);
+    white-space: nowrap;
+    z-index: 100;
+  }
+
+  .tip-float[data-tip-side="top"] {
+    --tip-from: 2px;
+    margin-bottom: 6px;
+    margin-top: 0;
+  }
+
+  .tip-float[data-tip-align="center"] {
+    --tip-x: -50%;
+  }
+
+  .tip-float[data-open] {
+    opacity: 1;
+    transition-delay: var(--duration-tip-delay);
+    translate: var(--tip-x) 0;
+  }
+
+  :root[data-tip-warm] .tip-float[data-open] {
+    transition-delay: 0ms;
+    transition-duration: 0ms;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    [data-tip]:not(.tooltip) {
+    [data-tip]:not(.tooltip),
+    .tip-float {
       --tip-from: 0;
     }
   }
