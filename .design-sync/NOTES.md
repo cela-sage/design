@@ -6,6 +6,7 @@
 - **Converter deps install with pnpm, not npm:** `cd .ds-sync && pnpm add esbuild ts-morph @types/react react react-dom @tailwindcss/cli@<design's tailwindcss version> @fontsource/plus-jakarta-sans @fontsource/dm-mono`, after writing `{"name":"ds-sync-deps","private":true}` to `.ds-sync/package.json`. Keep `@tailwindcss/cli` on the same version as `node_modules/tailwindcss`.
 - **Fonts come from Fontsource**, the same families and weights the apps load from Google Fonts: Plus Jakarta Sans 300 to 800 and DM Mono 300, 300 italic and 400. `extraFonts` reads them from `.ds-sync/node_modules`, so they exist only after the install above.
 - **Run with `--no-render-check`.** the user owns visual checks and a tokens-only bundle has no component cards to render.
+- **Pass `--node-modules .ds-sync/node_modules --entry .design-sync/entry.ts`.** The package is Vue, so its own `node_modules` has no React and the build stops at `react not found under --node-modules`; the converter install above is where React lives.
 - **Checking the header's names:** extract every class and token in `conventions.md` and grep each one in `ds-bundle/_ds_bundle.css` as `.<escaped-name>` or `--<token>:`. Only prose words and prefixes such as `bg-` may come back missing.
 
 ## Known render warns
