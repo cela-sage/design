@@ -85,7 +85,8 @@ names that currently live in both.
 
 `StateMessage` is the one way to say a pane is empty, still loading or failed: one or two short
 sentences in sentence case, ending in a full stop, or in an ellipsis while loading. Loading sweeps with
-`shimmer` and sets `aria-busy`; an error is `role="alert"`, so it is announced.
+`shimmer` and sets `aria-busy`, and it fades in only after `--duration-fast`, so a read that lands
+sooner never flashes it; an error is `role="alert"`, so it is announced.
 
 Every interactive component shows the `focus-ring` utility on `:focus-visible`, and an app's
 own controls `@apply focus-ring` rather than drawing their own.

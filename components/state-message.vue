@@ -28,8 +28,9 @@ const { kind = "empty", align = "start" } = defineProps<{ kind?: Kind; align?: A
   &[data-kind="empty"] {
     @apply text-muted;
   }
+  /* Waits a beat before fading in, so a read that lands quickly never flashes its loading line. */
   &[data-kind="loading"] {
-    @apply text-subtle;
+    @apply text-subtle transition-opacity delay-(--duration-fast) duration-(--duration-fast) ease-out motion-reduce:transition-none starting:opacity-0;
   }
   &[data-kind="loading"] .state-line {
     @apply shimmer;
