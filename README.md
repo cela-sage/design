@@ -155,9 +155,10 @@ retunes the rim with a plain CSS override rather than a prop.
 `data-tip="Comment on anything · {cmd K}"` on any control. The text names the action's outcome in
 sentence case, then ` · ` and its shortcut when it has one, with no closing full stop. A shortcut
 goes in braces in `Kbd`'s `keys` syntax and shows as inverse keycaps, and text may follow it, as
-in `"Back · {esc}"` or `"Comment on anything · {cmd K} or hold {C}"`. A tip with keys is drawn
-by the install as one fixed element that follows its control, since a pseudo-element holds only
-text, and `tipText(tip)` gives the same tip as plain glyphs for an `aria-label`. The
+in `"Back · {esc}"` or `"Comment on anything · {cmd K} or hold {C}"`. The install draws every
+tip as one popover in the browser's top layer that follows its control, so no container, frame,
+clipping or stacking context covers it, and without the install a tip falls back to plain text in
+the control's `::after`. `tipText(tip)` gives the same tip as plain glyphs for an `aria-label`. The
 first tip waits `--duration-tip-delay`; once one has shown, the next along the row opens at
 once. `data-tip-side` (`top`, `bottom`) and `data-tip-align` (`start`, `center`, `end`) place
 it, and when neither is set the install opens it away from the nearest viewport edge.

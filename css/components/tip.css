@@ -67,22 +67,27 @@
     transition-duration: 0ms;
   }
 
-  /* A {keys} group needs keycaps, which utils/tip.ts draws in .tip-float instead. */
+  /* With the install running, utils/tip.ts draws every tip in the top layer, and keycaps only ever there. */
+  :root[data-tip-float] [data-tip]:not(.tooltip)::after,
   [data-tip*="{"]:not(.tooltip)::after {
     content: none;
   }
 
+  /* A popover, so border, inset, margin and overflow undo its user-agent box. */
   .tip-float {
     @apply bg-fg text-canvas font-sans;
     --tip-x: 0;
     --tip-from: -2px;
+    border: 0;
     border-radius: 6px;
     font-size: 11.5px;
     font-weight: 500;
+    inset: auto;
     line-height: 1.3;
-    margin-top: 6px;
+    margin: 6px 0 0;
     opacity: 0;
-    padding: 4px 9px;
+    overflow: visible;
+    padding: 5px 9px;
     pointer-events: none;
     position: fixed;
     transition:
@@ -90,13 +95,15 @@
       translate var(--duration-press) var(--ease-out);
     translate: var(--tip-x) var(--tip-from);
     white-space: nowrap;
-    z-index: 100;
+  }
+
+  .tip-float:has(.kbd) {
+    padding-block: 4px;
   }
 
   .tip-float[data-tip-side="top"] {
     --tip-from: 2px;
-    margin-bottom: 6px;
-    margin-top: 0;
+    margin: 0 0 6px;
   }
 
   .tip-float[data-tip-align="center"] {

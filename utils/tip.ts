@@ -17,10 +17,6 @@ function place(tip: HTMLElement): void {
   placed.add(tip);
 }
 
-function isKeyed(tip: HTMLElement): boolean {
-  return !!tip.dataset.tip?.includes("{");
-}
-
 function caps(keys: string[]): HTMLElement {
   const group = document.createElement("span");
   const row = document.createElement("span");
@@ -32,16 +28,18 @@ function caps(keys: string[]): HTMLElement {
   return group;
 }
 
-// A pseudo-element holds only text, so a tip with keycaps is drawn as one fixed element that follows its control.
-function keyedTips(): { show: (tip: HTMLElement) => void; hide: (keep?: string) => void } {
+// One bubble in the top layer, since a control's ::after stays under a later sibling, a frame or a clipping ancestor.
+function floatingTip(): { show: (tip: HTMLElement) => void; hide: (keep?: string) => void } {
   let bubble: HTMLElement | undefined;
   let host: HTMLElement | undefined;
   let drawn = "";
   let frame = 0;
 
   function follow(): void {
-    if (!bubble || !host?.isConnected || !isKeyed(host)) return hide();
-    const text = host.dataset.tip ?? "";
+    const text = host?.dataset.tip;
+    const isShown = !!host?.matches(":hover, :focus-visible") && host.checkVisibility({ visibilityProperty: true });
+    // Read every frame, since a control that fades out or hides under a still pointer sends no pointerout.
+    if (!bubble || !host?.isConnected || !text || !isShown) return hide();
     if (text !== drawn) {
       drawn = text;
       bubble.replaceChildren(...tipParts(text).map((part) => (Array.isArray(part) ? caps(part) : part)));
@@ -66,12 +64,16 @@ function keyedTips(): { show: (tip: HTMLElement) => void; hide: (keep?: string) 
     if (!bubble) {
       bubble = document.createElement("div");
       bubble.className = "tip-float";
+      bubble.popover = "manual";
       bubble.setAttribute("aria-hidden", "true");
       document.body.append(bubble);
     }
     cancelAnimationFrame(frame);
     host = tip;
     drawn = "";
+    // Reopened on every show, so it goes back above a dialog or popover opened since the last tip.
+    if (bubble.matches(":popover-open")) bubble.hidePopover();
+    bubble.showPopover();
     follow();
     if (host !== tip) return;
     // Commits the closed state first, so opening transitions instead of snapping in.
@@ -93,9 +95,10 @@ export function watchTips(): void {
   if (watching || typeof document === "undefined") return;
   watching = true;
   const root = document.documentElement;
-  const keyed = keyedTips();
+  const bubble = floatingTip();
   let warming: ReturnType<typeof setTimeout> | undefined;
   let cooling: ReturnType<typeof setTimeout> | undefined;
+  root.dataset.tipFloat = "";
 
   const enter = (event: FocusEvent | PointerEvent): void => {
     const tip = tipOf(event.target);
@@ -104,12 +107,11 @@ export function watchTips(): void {
     clearTimeout(cooling);
     clearTimeout(warming);
     if (!("tipWarm" in root.dataset)) warming = setTimeout(() => (root.dataset.tipWarm = ""), DURATION.tipDelay);
-    if (!isKeyed(tip)) keyed.hide();
-    else if (event.type === "pointerover" || tip.matches(":focus-visible")) keyed.show(tip);
+    if (event.type === "pointerover" || tip.matches(":focus-visible")) bubble.show(tip);
   };
   const leave = (event: FocusEvent | PointerEvent): void => {
     if (!tipOf(event.target) || tipOf(event.relatedTarget)) return;
-    keyed.hide(event.type === "focusout" ? ":hover" : ":focus-visible");
+    bubble.hide(event.type === "focusout" ? ":hover" : ":focus-visible");
     clearTimeout(warming);
     clearTimeout(cooling);
     cooling = setTimeout(() => delete root.dataset.tipWarm, DURATION.slow);
