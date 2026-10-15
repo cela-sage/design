@@ -83,7 +83,7 @@ useResizeObserver(groupRef, () => positionHighlight(false));
       @click="model = option.value"
     >
       <Icon v-if="option.icon" :icon="option.icon" size="xs" />
-      {{ option.label }}
+      <span class="segmented-label">{{ option.label }}</span>
       <span
         v-if="option.count != null"
         class="typo-mono-micro tabular-nums opacity-60"
