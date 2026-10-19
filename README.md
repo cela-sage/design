@@ -11,11 +11,13 @@ without the build lead saying so.
 ```ts
 import {
   // components
-  Avatar, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu, Island, Kbd,
+  Avatar, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu, FieldMessage, Island, Kbd,
   Popover, Segmented, StateMessage, Surface, Textarea, TextInput, ThemeToggle, Toast,
   // the install, and the directives it registers
   CelaDesign,
-  vFade, vFlip, vIslandPop, vLiquidGlass, vPress, vReveal, vScrollReveal, vTweenCount,
+  vFade, vFlip, vIslandPop, vLiquidGlass, vPress, vReveal, vScrollReveal, vSquash, vTweenCount,
+  // game-feel motion, see Motion
+  Feel,
   // canvas contract
   CANVAS, capturePointer,
   // keys, for a surface that cannot mount Kbd and for a tip's aria-label
@@ -52,13 +54,14 @@ css: ["@cela/design/css/palette"]
 | `CanvasSelection` | `rect?` | — |
 | `ContextMenu` | `label? width?` | exposes `openAt`, `close` |
 | `Popover` | anchor and placement props | exposes `open`, `close`, `toggle` |
-| `Chip` | `selected? size? disabled?` | — |
-| `Avatar` | `initials src? size? variant? interactive?` | — |
+| `Chip` | `selected? count? size? disabled?` | — |
+| `Avatar` | `initials src? size? variant? interactive? online?` | — |
+| `FieldMessage` | `tone?` (`error` default, `success`) | default slot for the sentence; re-key it to replay the mark |
 | `Kbd` | `keys` `label?` `tone?` (`default`, `inverse`) | — |
 | `Segmented` | `options` — `{ label, value, icon?, hint?, count? }[]`, generic over the value | `v-model` (required) |
 | `StateMessage` | `kind?` (`empty` default, `loading`, `error`) `align?` (`start` default, `center`) | default slot for the sentence, `#action` for one follow-up control |
-| `Textarea` | `variant?` (`field` default, `bare`) `autoFit?` `rows? placeholder? disabled? readonly?` | `v-model` |
-| `TextInput` | `variant?` (`field` default, `bare`) `type?` (`text` default, `search`) `placeholder? disabled? readonly?` | `v-model` |
+| `Textarea` | `variant?` (`field` default, `bare`) `autoFit?` `rows? placeholder? disabled? readonly? invalid?` | `v-model` |
+| `TextInput` | `variant?` (`field` default, `bare`) `type?` (`text` default, `search`) `placeholder? disabled? readonly? invalid?` | `v-model` |
 | `Toast` | `variant?` — `neutral` (default) `success` `warning` `destructive` | — |
 | `ThemeToggle` | — | writes `data-theme` on `<html>` |
 
@@ -75,8 +78,9 @@ changed during an integration, because fixing it alters tab order at Cela's two 
 , which `@apply` DaisyUI's `textarea` and `input` classes that do not exist here. Both are
 rebuilt on the package's own tokens, so each has a Cela twin that keeps its own look. `autoFit`
 is opt-in rather than always-on: a box that silently resizes is the surprising behaviour. `bare`
-drops the chrome for a parent that is already the field surface. Neither carries an `error`
-state — add one when something needs it.
+drops the chrome for a parent that is already the field surface. `invalid` only turns the border
+to `error` and sets `aria-invalid`: the message goes in a `FieldMessage` beside the field, whose
+small mark shakes, because an error never moves the field itself.
 
 **A name in both trees resolves to the app's own file**, because both `nuxt.config.ts` files give
 `~/components` a higher `priority` than this package. Without that, adding a component here
@@ -170,6 +174,23 @@ it, and when neither is set the install opens it away from the nearest viewport 
 strings `element.animate` takes, both generated from the CSS by `pnpm gen:motion`. A timing
 with a token never appears as a number. `shimmer` sweeps a line that is still working and
 `breathe` marks something running or listening; both calm down under reduced motion.
+
+`Feel` is Cela's game-feel layer, the same one the Cela Design artifact shows: only the part that
+changed moves, never its row or card. `Feel.beat` marks finished work on the control that finished
+it (wind up, release, hold, follow through, optional `sparks`), `Feel.launch` sends an icon away
+for Send, Archive or Move, `Feel.pop` lands a check, dot or count, `Feel.shake` moves a small error
+mark, `Feel.fly` sends a trail into a count, and `Feel.enter` / `Feel.exit` give each overlay its
+weight (tip, popover, toast, island, drawer), leaving at 0.7 of its enter. Pass the triggering
+`event` and a keyboard action or reduced motion gets the end state with no movement; the
+wind-up and launch curves are the only ease-ins in the system.
+
+`v-press` presses on pointer-down for mouse, pen and touch alike, holds `[data-pressed]` for an
+instant tint, and lets a quick tap land the press before it springs back. `v-press.still` keeps
+the tint without the scale, for rows, segments and icon buttons, and `v-squash` squashes the icon
+inside such a control. The library's own components use them: icon buttons and menu rows stay
+still while their icon squashes or their row tints, a menu item checks with a pop, a chip pops
+its `count`, the segmented pill glides with squash and stretch, and a toast pops or shakes its dot
+once it has arrived.
 
 ## Swift
 

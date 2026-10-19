@@ -42,7 +42,7 @@ Cela's code has these components. Draw them with these classes so a design maps 
 
 ## Motion
 
-Ease-out everywhere, exits faster than enters, transform and opacity only, and nothing animates on a keyboard action. Durations are tokens: `var(--duration-press)` 120ms for presses, `--duration-fast` 180ms for exits and small popovers, `--duration-snappy` 200ms as the default, `--duration-base` 300ms, `--duration-slow` 400ms for drawers with `var(--ease-drawer)`. A press scales to 0.97 (`active:scale-97`). The stylesheet already honours reduced motion.
+Ease-out everywhere except a wind-up or a launch, which accelerate away on purpose (`var(--ease-windup)`, `var(--ease-launch)`). Exits leave at 0.7 of their enter, transform and opacity only, and nothing animates on a keyboard action. Only the part that changed moves: a button, an icon, a check, a dot or a count, never the row, card or field around it. Durations are tokens: `var(--duration-press)` 120ms for presses, `--duration-fast` 180ms for exits and small popovers, `--duration-snappy` 200ms as the default, `--duration-base` 300ms, `--duration-slow` 400ms for drawers with `var(--ease-drawer)`, and `--duration-windup` 80, `--duration-release` 120, `--duration-hold` 70 and `--duration-follow` 220 for the beat that marks finished work. A press scales to 0.97 (`active:scale-97`); a menu row or a segment only tints. The stylesheet already honours reduced motion.
 
 ## Example
 
