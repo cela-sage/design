@@ -1,17 +1,34 @@
 <script lang="ts" setup>
+import { useTemplateRef, watch } from "vue";
 import { vPress } from "../directives/press";
+import { Feel } from "../utils/feel";
 
 type Size = "xs" | "sm";
 
 const {
+  count,
   selected = false,
   size = "sm",
   disabled,
 } = defineProps<{
+  /** Hidden at zero, so an empty filter reads as just its label. */
+  count?: number;
   selected?: boolean;
   size?: Size;
   disabled?: boolean;
 }>();
+
+const countEl = useTemplateRef<HTMLElement>("countEl");
+// The click that turned it on, so a keyboard toggle lands the count without motion.
+let cause: Event | undefined;
+
+watch(
+  () => selected,
+  (on) => {
+    if (on && countEl.value) void Feel.pop(countEl.value, { event: cause });
+    cause = undefined;
+  },
+);
 </script>
 
 <template>
@@ -22,8 +39,10 @@ const {
     :disabled="disabled"
     class="chip inline-flex items-center gap-1.5"
     type="button"
+    @click="cause = $event"
   >
     <slot />
+    <span v-if="count" ref="countEl" class="chip-count typo-mono-micro">{{ count }}</span>
   </button>
 </template>
 
@@ -47,5 +66,9 @@ const {
   &:focus-visible {
     @apply focus-ring;
   }
+}
+
+.chip-count {
+  @apply inline-block opacity-75;
 }
 </style>

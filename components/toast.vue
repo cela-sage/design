@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { onMounted, ref } from "vue";
+import { onMounted, ref, useTemplateRef } from "vue";
+import { Feel } from "../utils/feel";
 // `neutral` is the default because most toasts acknowledge that a request left
 // the app; the outcome lands turns later, and a status colour would assert it now.
 const { variant = "neutral" } = defineProps<{
@@ -10,16 +11,24 @@ const { variant = "neutral" } = defineProps<{
 // stack rapidly — keyframes would restart from zero.
 const visible = ref(false);
 onMounted(() => requestAnimationFrame(() => (visible.value = true)));
+
+// After the toast arrives, so the outcome reads as its own beat.
+const dot = useTemplateRef<HTMLElement>("dot");
+function land(): void {
+  if (!dot.value) return;
+  if (variant === "success") void Feel.pop(dot.value);
+  if (variant === "destructive") void Feel.shake(dot.value);
+}
 </script>
 
 <template>
-  <Transition name="ui-toast">
+  <Transition name="ui-toast" @after-enter="land">
     <div
       v-show="visible"
       :data-variant="variant"
       class="toast typo-body-medium inline-flex items-center gap-2.5 rounded-xl px-4 py-3"
     >
-      <div class="toast-dot size-2 shrink-0 rounded-full" />
+      <div ref="dot" class="toast-dot size-2 shrink-0 rounded-full" />
       <span class="toast-text">
         <slot />
       </span>
@@ -74,17 +83,17 @@ onMounted(() => requestAnimationFrame(() => (visible.value = true)));
 /*
   Enter/exit from the bottom edge — spatial consistency across stacked toasts.
   CSS transitions (not keyframes) so rapid retrigger retargets mid-flight.
-  Exit is ~40% faster than enter (120ms vs 200ms).
+  A toast's weight: it leaves at 0.7 of its enter, like every overlay.
 */
 .ui-toast-enter-active {
   transition-property: transform, opacity;
-  transition-duration: var(--duration-snappy);
+  transition-duration: var(--duration-moderate);
   transition-timing-function: var(--ease-out);
 }
 
 .ui-toast-leave-active {
   transition-property: transform, opacity;
-  transition-duration: var(--duration-press);
+  transition-duration: calc(var(--duration-moderate) * 0.7);
   transition-timing-function: var(--ease-out);
 }
 

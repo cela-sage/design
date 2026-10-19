@@ -5,6 +5,7 @@ export { default as CanvasSelection } from "./components/canvas/selection.vue";
 export { default as CanvasZoom } from "./components/canvas/zoom.vue";
 export { default as Chip } from "./components/chip.vue";
 export { default as ContextMenu } from "./components/context-menu.vue";
+export { default as FieldMessage } from "./components/field-message.vue";
 export { default as Island } from "./components/island.vue";
 export { default as Kbd } from "./components/kbd.vue";
 export { default as Popover } from "./components/popover.vue";
@@ -23,9 +24,11 @@ export { vLiquidGlass } from "./directives/liquid-glass";
 export { vPress } from "./directives/press";
 export { vReveal } from "./directives/reveal";
 export { vScrollReveal } from "./directives/scroll-reveal";
+export { vSquash } from "./directives/squash";
 export { vTweenCount } from "./directives/tween-count";
 
 export { CelaDesign } from "./install";
+export { Feel } from "./utils/feel";
 
 export { CANVAS, capturePointer } from "./components/canvas.vue";
 export { useShortcuts } from "./composables/useShortcuts";

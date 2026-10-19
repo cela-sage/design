@@ -90,9 +90,10 @@
     padding: 5px 9px;
     pointer-events: none;
     position: fixed;
+    /* Leaves at 0.7 of its enter, like every overlay. */
     transition:
-      opacity var(--duration-press) var(--ease-out),
-      translate var(--duration-press) var(--ease-out);
+      opacity calc(var(--duration-press) * 0.7) var(--ease-out),
+      translate calc(var(--duration-press) * 0.7) var(--ease-out);
     translate: var(--tip-x) var(--tip-from);
     white-space: nowrap;
   }
@@ -113,6 +114,7 @@
   .tip-float[data-open] {
     opacity: 1;
     transition-delay: var(--duration-tip-delay);
+    transition-duration: var(--duration-press);
     translate: var(--tip-x) 0;
   }
 

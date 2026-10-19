@@ -3,12 +3,15 @@ const model = defineModel<string>();
 
 const {
   disabled,
+  invalid,
   placeholder,
   readonly,
   type = "text",
   variant = "field",
 } = defineProps<{
   disabled?: boolean;
+  /** The field only turns its border; the message and its shaking mark are a FieldMessage beside it. */
+  invalid?: boolean;
   placeholder?: string;
   readonly?: boolean;
   type?: "search" | "text";
@@ -20,6 +23,7 @@ const {
 <template>
   <input
     v-model="model"
+    :aria-invalid="invalid"
     :data-variant="variant"
     :disabled="disabled"
     :placeholder="placeholder"
@@ -46,6 +50,10 @@ const {
 
     &:focus-visible {
       @apply focus-ring;
+    }
+
+    &[aria-invalid="true"] {
+      @apply border-error;
     }
   }
 

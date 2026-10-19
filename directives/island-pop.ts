@@ -1,4 +1,5 @@
-import { popIn, popOut, prefersReducedMotion } from "../utils/motion";
+import { Feel } from "../utils/feel";
+import { prefersReducedMotion } from "../utils/motion";
 import type { Directive } from "vue";
 import { ghostOf } from "./ghost";
 
@@ -12,16 +13,14 @@ export const vIslandPop: Directive<HTMLElement, string | undefined> = {
   },
   mounted(el, binding): void {
     if (binding.value) el.style.transformOrigin = binding.value;
-    el.style.opacity = "0";
-    el.style.transform = "scale(0.95)";
-    popIn(el);
+    el.style.opacity = "";
+    el.style.transform = "";
+    void Feel.enter(el, "popover");
   },
   beforeUnmount(el): void {
     if (prefersReducedMotion()) return;
     const ghost = ghostOf(el);
     if (!ghost) return;
-    popOut(ghost)
-      ?.then(() => ghost.remove())
-      .catch(() => ghost.remove());
+    void Feel.exit(ghost, "popover").then(() => ghost.remove());
   },
 };

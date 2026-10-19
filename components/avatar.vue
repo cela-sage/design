@@ -1,21 +1,35 @@
 <script lang="ts" setup>
 import { computed, ref, watch } from "vue";
+import { Feel } from "../utils/feel";
+import { fadeOut } from "../utils/motion";
 type Variant = "primary" | "secondary" | "neutral" | "none";
 type Size = "xs" | "sm" | "md" | "lg";
 
 const {
   initials,
   interactive = false,
+  online,
   size = "md",
   src,
   variant = "primary",
 } = defineProps<{
   initials: string;
   interactive?: boolean;
+  online?: boolean;
   size?: Size;
   src?: string;
   variant?: Variant;
 }>();
+
+function arrive(el: Element, done: () => void): void {
+  void Feel.pop(el).then(done);
+}
+
+function leave(el: Element, done: () => void): void {
+  const fade = fadeOut(el as HTMLElement);
+  if (!fade) return done();
+  void fade.then(done);
+}
 
 // A well-formed URL can still 404, and a broken image reads worse than initials.
 const failed = ref(false);
@@ -39,16 +53,20 @@ const showPhoto = computed<boolean>(() => {
     :data-photo="showPhoto"
     :data-size="size"
     :data-variant="variant"
-    class="relative inline-flex items-center justify-center overflow-hidden rounded-full border p-0.75 font-bold"
+    class="relative inline-flex items-center justify-center rounded-full border p-0.75 font-bold"
   >
+    <!-- The photo rounds itself rather than the root clipping, so the online dot can sit on the edge. -->
     <img
       v-if="showPhoto"
       :alt="initials"
       :src="src"
-      class="absolute inset-0 size-full object-cover"
+      class="absolute inset-0 size-full rounded-full object-cover"
       @error="failed = true"
     />
     <template v-else>{{ initials }}</template>
+    <Transition :css="false" @enter="arrive" @leave="leave">
+      <span v-if="online" class="avatar-online breathe" />
+    </Transition>
   </div>
 </template>
 
@@ -70,6 +88,10 @@ const showPhoto = computed<boolean>(() => {
 
 [data-photo="true"] {
   @apply p-0;
+}
+
+.avatar-online {
+  @apply bg-success ring-raised absolute -right-px -bottom-px size-2.5 rounded-full ring-2;
 }
 
 /* xs–md are the design system's person-mark scale (20 / 24 / 32). */

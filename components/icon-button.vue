@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, useSlots, type Component } from "vue";
 import { vPress } from "../directives/press";
+import { vSquash } from "../directives/squash";
 import Icon from "./icon.vue";
 type Tone = "neutral" | "primary" | "destructive";
 type Size = "xs" | "sm" | "md";
@@ -42,7 +43,8 @@ const isLink = computed(() => !!href);
 <template>
   <a
     v-if="isLink"
-    v-press
+    v-press.still
+    v-squash
     :href="disabled ? undefined : href"
     :aria-disabled="disabled || undefined"
     :aria-label="label"
@@ -63,7 +65,8 @@ const isLink = computed(() => !!href);
   </a>
   <button
     v-else
-    v-press
+    v-press.still
+    v-squash
     :aria-label="label"
     :data-shape="shape"
     :data-size="size"
@@ -108,27 +111,56 @@ const isLink = computed(() => !!href);
     }
   }
 
+  /* The button never moves on press: its icon squashes and the button takes its hover tint at once. */
+  &[data-pressed] {
+    @apply transition-none;
+  }
+
   &[data-variant="ghost"] {
     &[data-tone="neutral"] {
       @apply text-muted hover:bg-canvas hover:text-fg;
+
+      &[data-pressed] {
+        @apply bg-canvas text-fg;
+      }
     }
     &[data-tone="primary"] {
       @apply text-muted hover:bg-canvas hover:text-primary;
+
+      &[data-pressed] {
+        @apply bg-canvas text-primary;
+      }
     }
     &[data-tone="destructive"] {
       @apply text-subtle hover:bg-sunken hover:text-error;
+
+      &[data-pressed] {
+        @apply bg-sunken text-error;
+      }
     }
   }
 
   &[data-variant="filled"] {
     &[data-tone="neutral"] {
       @apply bg-canvas text-fg hover:bg-sunken;
+
+      &[data-pressed] {
+        @apply bg-sunken;
+      }
     }
     &[data-tone="primary"] {
       @apply bg-primary text-primary-content hover:opacity-90;
+
+      &[data-pressed] {
+        @apply opacity-90;
+      }
     }
     &[data-tone="destructive"] {
       @apply bg-error text-error-content hover:opacity-90;
+
+      &[data-pressed] {
+        @apply opacity-90;
+      }
     }
   }
 

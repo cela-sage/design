@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
-import { MOTION_DURATION, popIn, prefersReducedMotion, reveal } from "../utils/motion";
+import { Feel } from "../utils/feel";
 import ResponsiveBox from "./responsive-box.vue";
 import Surface from "./surface.vue";
 import type { Responsive, Shape, Variant } from "./surface.vue";
@@ -88,16 +88,7 @@ onClickOutside(rootEl, () => {
 });
 
 onMounted(() => {
-  const el = rootEl.value;
-  if (!el) return;
-  if (prefersReducedMotion()) {
-    el.style.opacity = "1";
-    el.style.transform = "";
-    return;
-  }
-  el.style.opacity = "0";
-  el.style.transform = "scale(0.95)";
-  popIn(el, { duration: MOTION_DURATION.snappy });
+  if (rootEl.value) void Feel.enter(rootEl.value, "island");
 });
 </script>
 

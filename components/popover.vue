@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
-import { animate, MOTION_DURATION, MOTION_EASE, popIn, prefersReducedMotion } from "../utils/motion";
+import { Feel } from "../utils/feel";
 import { useShortcuts } from "../composables/useShortcuts";
 import { Layer } from "../types/keys";
 
@@ -136,12 +136,16 @@ function stopTracking() {
   }
 }
 
-function toggle() {
-  if (open.value) close();
-  else show();
+// The event that opened or closed it, so a keyboard toggle lands without motion.
+let cause: Event | undefined;
+
+function toggle(event?: Event) {
+  if (open.value) close(event);
+  else show(event);
 }
 
-function show() {
+function show(event?: Event) {
+  cause = event;
   open.value = true;
   void nextTick(() => {
     updatePosition();
@@ -149,8 +153,9 @@ function show() {
   });
 }
 
-function close() {
+function close(event?: Event) {
   if (!open.value) return;
+  cause = event;
   open.value = false;
   stopTracking();
 }
@@ -161,7 +166,7 @@ function onDocumentClick(e: MouseEvent) {
   if (!target) return;
   if (triggerRef.value?.contains(target)) return;
   if (panelRef.value?.contains(target)) return;
-  close();
+  close(e);
 }
 
 function onScroll() {
@@ -186,27 +191,11 @@ onBeforeUnmount(() => {
 defineExpose({ close, open: show, toggle });
 
 function onEnter(el: Element, done: () => void) {
-  const a = popIn(el as HTMLElement, { duration: MOTION_DURATION.fast });
-  if (!a) {
-    done();
-    return;
-  }
-  void a.then(() => done());
+  void Feel.enter(el, "popover", { event: cause }).then(done);
 }
 
 function onLeave(el: Element, done: () => void) {
-  const panel = el as HTMLElement;
-  if (prefersReducedMotion()) {
-    panel.style.opacity = "0";
-    done();
-    return;
-  }
-  void animate(panel, {
-    duration: MOTION_DURATION.press,
-    ease: MOTION_EASE.out,
-    opacity: 0,
-    scale: 0.96,
-  }).then(() => done());
+  void Feel.exit(el, "popover", { event: cause }).then(done);
 }
 </script>
 

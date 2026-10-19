@@ -2,12 +2,7 @@
 import { useResizeObserver } from "@vueuse/core";
 import { nextTick, onMounted, ref, watch, type Component } from "vue";
 
-import {
-  animate,
-  MOTION_DURATION,
-  MOTION_EASE,
-  prefersReducedMotion,
-} from "../utils/motion";
+import { Feel } from "../utils/feel";
 import { vPress } from "../directives/press";
 import Icon from "./icon.vue";
 
@@ -26,6 +21,14 @@ const { options } = defineProps<{
 const groupRef = ref<HTMLElement>();
 const highlightRef = ref<HTMLElement>();
 
+// The click that picked the option, so a keyboard pick moves the pill without motion.
+let cause: Event | undefined;
+
+function pick(value: T, event: Event): void {
+  cause = event;
+  model.value = value;
+}
+
 function positionHighlight(animated: boolean) {
   const group = groupRef.value;
   const highlight = highlightRef.value;
@@ -35,22 +38,13 @@ function positionHighlight(animated: boolean) {
   );
   if (!active) return;
 
+  const from = highlight.getBoundingClientRect();
   // offset* is relative to the padding edge — same containing block absolute
   // `left` uses — so the border on .segmented doesn't skew the pill.
-  const left = active.offsetLeft;
-  const width = active.offsetWidth;
-
-  if (animated && !prefersReducedMotion()) {
-    animate(highlight, {
-      duration: MOTION_DURATION.base,
-      ease: MOTION_EASE.standard,
-      left,
-      width,
-    });
-  } else {
-    highlight.style.left = `${left}px`;
-    highlight.style.width = `${width}px`;
-  }
+  highlight.style.left = `${active.offsetLeft}px`;
+  highlight.style.width = `${active.offsetWidth}px`;
+  if (animated) void Feel.glide(highlight, from, { event: cause });
+  cause = undefined;
 }
 
 onMounted(() => {
@@ -73,14 +67,14 @@ useResizeObserver(groupRef, () => positionHighlight(false));
     <button
       v-for="option in options"
       :key="option.value"
-      v-press
+      v-press.still
       :aria-checked="model === option.value"
       :data-value="option.value"
       :title="option.hint"
       class="segmented-option"
       role="radio"
       type="button"
-      @click="model = option.value"
+      @click="pick(option.value, $event)"
     >
       <Icon v-if="option.icon" :icon="option.icon" size="xs" />
       <span class="segmented-label">{{ option.label }}</span>
@@ -115,8 +109,12 @@ useResizeObserver(groupRef, () => positionHighlight(false));
   &[aria-checked="false"] {
     @apply text-muted hover:text-fg;
   }
-  &[aria-checked="true"] {
+  &[aria-checked="true"],
+  &[data-pressed] {
     @apply text-fg;
+  }
+  &[data-pressed] {
+    @apply transition-none;
   }
   &:focus-visible {
     @apply focus-ring;

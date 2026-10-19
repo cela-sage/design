@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
-import { animate, MOTION_DURATION, MOTION_EASE, popIn, prefersReducedMotion } from "../utils/motion";
+import { Feel } from "../utils/feel";
 import { useShortcuts } from "../composables/useShortcuts";
 import { Layer } from "../types/keys";
 
@@ -15,6 +15,8 @@ const pos = ref({ left: 0, top: 0 });
 const flip = ref({ x: false, y: false });
 
 let point = { x: 0, y: 0 };
+// The event that closed it, so Escape or Tab closes without motion.
+let cause: Event | undefined;
 
 function focusables(): HTMLElement[] {
   return [
@@ -45,6 +47,7 @@ function openAt(clientX: number, clientY: number): void {
     place();
     return;
   }
+  cause = undefined;
   shown.value = true;
   void nextTick(() => {
     place();
@@ -54,13 +57,14 @@ function openAt(clientX: number, clientY: number): void {
   });
 }
 
-function close(): void {
+function close(event?: Event): void {
   if (!shown.value) return;
+  cause = event;
   shown.value = false;
 }
 
 function onPointerDown(event: PointerEvent): void {
-  if (shown.value && !panelEl.value?.contains(event.target as Node)) close();
+  if (shown.value && !panelEl.value?.contains(event.target as Node)) close(event);
 }
 
 function moveFocus(step: number): boolean {
@@ -105,25 +109,11 @@ onBeforeUnmount(() => {
 defineExpose({ close, openAt });
 
 function onEnter(el: Element, done: () => void): void {
-  const anim = popIn(el as HTMLElement, { duration: MOTION_DURATION.fast });
-  if (!anim) {
-    done();
-    return;
-  }
-  void anim.then(() => done());
+  void Feel.enter(el, "popover").then(done);
 }
 
 function onLeave(el: Element, done: () => void): void {
-  if (prefersReducedMotion()) {
-    done();
-    return;
-  }
-  void animate(el as HTMLElement, {
-    duration: MOTION_DURATION.press,
-    ease: MOTION_EASE.out,
-    opacity: 0,
-    scale: 0.96,
-  }).then(() => done());
+  void Feel.exit(el, "popover", { event: cause }).then(done);
 }
 </script>
 

@@ -6,6 +6,7 @@ const model = defineModel<string>();
 const {
   autoFit,
   disabled,
+  invalid,
   placeholder,
   readonly,
   rows,
@@ -13,6 +14,8 @@ const {
 } = defineProps<{
   autoFit?: boolean;
   disabled?: boolean;
+  /** The field only turns its border; the message and its shaking mark are a FieldMessage beside it. */
+  invalid?: boolean;
   placeholder?: string;
   readonly?: boolean;
   rows?: number;
@@ -56,6 +59,7 @@ watch(model, () => void nextTick(fit));
   <textarea
     ref="el"
     v-model="model"
+    :aria-invalid="invalid"
     :data-auto-fit="autoFit"
     :data-variant="variant"
     :disabled="disabled"
@@ -84,6 +88,10 @@ watch(model, () => void nextTick(fit));
 
     &:focus-visible {
       @apply focus-ring;
+    }
+
+    &[aria-invalid="true"] {
+      @apply border-error;
     }
   }
 
