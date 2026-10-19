@@ -1,6 +1,6 @@
 import type { AutoLayout, JSAnimation, Spring, SpringParams } from "animejs";
 
-import { DURATION } from "./motion-tokens.gen";
+import { DURATION, EASE_CSS } from "./motion-tokens.gen";
 
 import {
   animate,
@@ -301,13 +301,32 @@ export function pulse(
   });
 }
 
-export function press(el: HTMLElement): JSAnimation | null {
-  if (prefersReducedMotion()) return null;
-  return animate(el, {
-    duration: MOTION_DURATION.press,
-    ease: MOTION_EASE.out,
-    scale: [0.97, 1],
-  });
+// WAAPI, not anime: an inline transform would be swallowed by a CSS transition on transform.
+const pressing = new WeakMap<HTMLElement, Animation>();
+
+export function press(el: HTMLElement): () => void {
+  if (prefersReducedMotion()) return () => {};
+  pressing.get(el)?.cancel();
+  const pressIn = el.animate(
+    [{ transform: "none" }, { transform: "scale(.97)" }],
+    { duration: MOTION_DURATION.press, easing: EASE_CSS.out, fill: "forwards" },
+  );
+  pressing.set(el, pressIn);
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    // A quick tap lifts before the press lands, so the spring back waits for it, the same as a click.
+    pressIn.finished.then(() => {
+      if (pressing.get(el) !== pressIn) return;
+      pressing.delete(el);
+      pressIn.cancel();
+      el.animate(
+        [{ transform: "scale(.97)" }, { transform: "scale(1.01)", offset: 0.6 }, { transform: "none" }],
+        { duration: MOTION_DURATION.press + 40, easing: EASE_CSS.out },
+      );
+    }, () => {});
+  };
 }
 
 export function shake(
