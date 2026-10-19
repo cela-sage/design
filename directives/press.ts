@@ -4,16 +4,16 @@ import type { Directive } from "vue";
 const RELEASES = ["pointerup", "pointercancel", "pointerleave"] as const;
 const cleanups = new WeakMap<HTMLElement, () => void>();
 
-export const vPress: Directive<HTMLElement> = {
+export const vPress: Directive<HTMLElement, unknown, "still"> = {
   beforeUnmount(el) {
     cleanups.get(el)?.();
     cleanups.delete(el);
   },
-  mounted(el) {
+  mounted(el, { modifiers }) {
     let release = (): void => {};
     const down = (e: PointerEvent): void => {
       if (e.button > 0) return;
-      release = press(el);
+      release = press(el, { still: modifiers.still });
     };
     const up = (): void => release();
     el.addEventListener("pointerdown", down);

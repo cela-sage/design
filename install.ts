@@ -7,6 +7,7 @@ import { vLiquidGlass } from "./directives/liquid-glass";
 import { vPress } from "./directives/press";
 import { vReveal } from "./directives/reveal";
 import { vScrollReveal } from "./directives/scroll-reveal";
+import { vSquash } from "./directives/squash";
 import { vTweenCount } from "./directives/tween-count";
 import { watchTips } from "./utils/tip";
 
@@ -20,6 +21,7 @@ export const CelaDesign: Plugin = {
     app.directive("press", vPress);
     app.directive("reveal", vReveal);
     app.directive("scroll-reveal", vScrollReveal);
+    app.directive("squash", vSquash);
     app.directive("tween-count", vTweenCount);
   },
 };
@@ -33,6 +35,7 @@ declare module "vue" {
     vPress: typeof vPress;
     vReveal: typeof vReveal;
     vScrollReveal: typeof vScrollReveal;
+    vSquash: typeof vSquash;
     vTweenCount: typeof vTweenCount;
   }
 }

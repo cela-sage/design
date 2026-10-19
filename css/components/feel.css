@@ -1,0 +1,30 @@
+/* Sparks and trails fly in one fixed layer above everything, so no container clips them. */
+@layer components {
+  .feel-layer {
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+    position: fixed;
+    z-index: 2147483000;
+  }
+
+  .feel-spark {
+    background: var(--primary);
+    border-radius: 2px;
+    height: 2px;
+    margin-top: -1px;
+    position: absolute;
+    transform-origin: 0 50%;
+    width: 12px;
+  }
+
+  .feel-trail {
+    background: var(--primary);
+    border-radius: 9999px;
+    height: 8px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 8px;
+  }
+}

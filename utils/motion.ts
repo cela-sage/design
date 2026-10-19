@@ -304,11 +304,13 @@ export function pulse(
 // WAAPI, not anime: an inline transform would be swallowed by a CSS transition on transform.
 const pressing = new WeakMap<HTMLElement, Animation>();
 
-export function press(el: HTMLElement): () => void {
-  if (prefersReducedMotion()) return () => {};
+export function press(el: HTMLElement, { still = false }: { still?: boolean } = {}): () => void {
+  const moves = !still && !prefersReducedMotion();
   pressing.get(el)?.cancel();
+  el.setAttribute("data-pressed", "");
+  // A still press only tints, and its empty animation times how long the tint holds.
   const pressIn = el.animate(
-    [{ transform: "none" }, { transform: "scale(.97)" }],
+    moves ? [{ transform: "none" }, { transform: "scale(.97)" }] : [],
     { duration: MOTION_DURATION.press, easing: EASE_CSS.out, fill: "forwards" },
   );
   pressing.set(el, pressIn);
@@ -316,14 +318,16 @@ export function press(el: HTMLElement): () => void {
   return () => {
     if (released) return;
     released = true;
-    // A quick tap lifts before the press lands, so the spring back waits for it, the same as a click.
+    // A quick tap lifts before the press lands, so the release waits for it, the same as a click.
     pressIn.finished.then(() => {
       if (pressing.get(el) !== pressIn) return;
       pressing.delete(el);
       pressIn.cancel();
+      el.removeAttribute("data-pressed");
+      if (!moves) return;
       el.animate(
         [{ transform: "scale(.97)" }, { transform: "scale(1.01)", offset: 0.6 }, { transform: "none" }],
-        { duration: MOTION_DURATION.press + 40, easing: EASE_CSS.out },
+        { duration: MOTION_DURATION.settle, easing: EASE_CSS.out },
       );
     }, () => {});
   };
@@ -336,9 +340,9 @@ export function shake(
   if (prefersReducedMotion()) return null;
   const d = opts.distance ?? 6;
   return animate(el, {
-    duration: opts.duration ?? 360,
+    duration: opts.duration ?? MOTION_DURATION.burst,
     ease: "linear",
-    translateX: [-d, d, -d / 2, d / 2, 0],
+    translateX: [0, -d, d, -d * 0.66, d * 0.5, -d * 0.16, 0],
   });
 }
 
