@@ -35,10 +35,17 @@ public enum Palette {
 
 public enum Motion {
   public static let instant: Double = 0.05
+  public static let hold: Double = 0.07
+  public static let windup: Double = 0.08
   public static let press: Double = 0.12
+  public static let release: Double = 0.12
+  public static let anticipate: Double = 0.14
+  public static let settle: Double = 0.16
   public static let fast: Double = 0.18
   public static let snappy: Double = 0.2
+  public static let follow: Double = 0.22
   public static let moderate: Double = 0.24
+  public static let burst: Double = 0.26
   public static let base: Double = 0.3
   public static let slow: Double = 0.4
   public static let slower: Double = 0.48
@@ -50,6 +57,9 @@ public enum Motion {
   public static func easeOut(_ duration: Double) -> Animation { .timingCurve(0.23, 1, 0.32, 1, duration: duration) }
   public static func easeInOut(_ duration: Double) -> Animation { .timingCurve(0.77, 0, 0.175, 1, duration: duration) }
   public static func easeDrawer(_ duration: Double) -> Animation { .timingCurve(0.32, 0.72, 0, 1, duration: duration) }
+  public static func easeWindup(_ duration: Double) -> Animation { .timingCurve(0.55, 0, 1, 0.45, duration: duration) }
+  public static func easeLaunch(_ duration: Double) -> Animation { .timingCurve(0.5, 0, 0.75, 0, duration: duration) }
+  public static func easeAnticipate(_ duration: Double) -> Animation { .timingCurve(0.3, 0, 0.2, 1, duration: duration) }
 }
 
 public enum Radius {

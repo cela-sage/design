@@ -40,6 +40,10 @@
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-in-out: cubic-bezier(.77, 0, .175, 1);
   --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  /* The only ease-ins: a wind-up and a launch accelerate away from the eye on purpose. */
+  --ease-windup: cubic-bezier(.55, 0, 1, .45);
+  --ease-launch: cubic-bezier(.5, 0, .75, 0);
+  --ease-anticipate: cubic-bezier(.3, 0, .2, 1);
   --duration-fast: 180ms;
   --duration-snappy: 200ms;
   --duration-base: 300ms;
