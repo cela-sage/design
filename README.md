@@ -11,8 +11,9 @@ without the build lead saying so.
 ```ts
 import {
   // components
-  Avatar, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu, FieldMessage, Island, Kbd,
-  Popover, Segmented, StateMessage, Surface, Textarea, TextInput, ThemeToggle, Toast,
+  Avatar, Badge, Button, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu, FieldMessage,
+  IconButton, Island, Kbd, MenuItem, Popover, Segmented, StateMessage, Surface, Textarea,
+  TextInput, ThemeToggle, Toast,
   // the install, and the directives it registers
   CelaDesign,
   vFade, vFlip, vIslandPop, vLiquidGlass, vPress, vReveal, vScrollReveal, vSquash, vTweenCount,
@@ -54,14 +55,18 @@ css: ["@cela/design/css/palette"]
 | `CanvasSelection` | `rect?` | — |
 | `ContextMenu` | `label? width?` | exposes `openAt`, `close` |
 | `Popover` | anchor and placement props | exposes `open`, `close`, `toggle` |
+| `Button` | `variant?` (`primary` default, `secondary`, `outline`, `ghost`, `destructive`, `link`) `size?` (`sm` default, `xs`) `tone?` (`neutral` default, `destructive`) `icon? to? type? disabled?` | default slot for the label |
+| `IconButton` | `icon` `label?` `variant?` (`ghost` default, `filled`) `tone?` (`neutral` default, `primary`, `success`, `destructive`) `size?` `iconSize? href? type? disabled?` | default slot for an optional label; pass `aria-pressed` to make it a toggle |
 | `Chip` | `selected? count? size? disabled?` | — |
-| `Avatar` | `initials src? size? variant? interactive? online?` | — |
+| `Badge` | `tone?` (`neutral` default, `primary`, `success`, `warning`, `error`, `info`, `ink`) `size?` (`sm` default, `xs`) | default slot for the label |
+| `Avatar` | `initials src? size? variant?` (`primary` default, `secondary`, `soft`, `neutral`, `none`) `interactive? online?` | — |
+| `MenuItem` | `icon? tone?` (`neutral` default, `destructive`) `to? disabled? ariaPressed?` | default slot for the label |
 | `FieldMessage` | `tone?` (`error` default, `success`) | default slot for the sentence; re-key it to replay the mark |
 | `Kbd` | `keys` `label?` `tone?` (`default`, `inverse`) | — |
-| `Segmented` | `options` — `{ label, value, icon?, hint?, count? }[]`, generic over the value | `v-model` (required) |
+| `Segmented` | `options` — `{ label, value, icon?, hint?, count? }[]`, generic over the value; `variant?` (`track` default, `bare`) `fill?` | `v-model` (required) |
 | `StateMessage` | `kind?` (`empty` default, `loading`, `error`) `align?` (`start` default, `center`) | default slot for the sentence, `#action` for one follow-up control |
-| `Textarea` | `variant?` (`field` default, `bare`) `autoFit?` `rows? placeholder? disabled? readonly? invalid?` | `v-model` |
-| `TextInput` | `variant?` (`field` default, `bare`) `type?` (`text` default, `search`) `placeholder? disabled? readonly? invalid?` | `v-model` |
+| `Textarea` | `variant?` (`field` default, `bare`) `autoFit? maxRows?` `rows? placeholder? disabled? readonly? invalid?` | `v-model` |
+| `TextInput` | `variant?` (`field` default, `bare`) `type?` (`text` default, `search`) `placeholder? disabled? readonly? invalid?` | `v-model`, `#leading` for an icon inside the field |
 | `Toast` | `variant?` — `neutral` (default) `success` `warning` `destructive` | — |
 | `ThemeToggle` | — | writes `data-theme` on `<html>` |
 
@@ -82,10 +87,19 @@ drops the chrome for a parent that is already the field surface. `invalid` only 
 to `error` and sets `aria-invalid`: the message goes in a `FieldMessage` beside the field, whose
 small mark shakes, because an error never moves the field itself.
 
+`Button` and `Badge` are the `btn` and `badge` looks `css/palette.css` and Claude Design already
+draw, rebuilt on tokens like the fields above, so Cela's DaisyUI `ui/button.vue` and `ui/badge.vue`
+are their twins. `tone="destructive"` colours an outline or ghost button for a reject that should
+stay quieter than the `destructive` fill. `IconButton` has no pressed prop, because Vue casts an
+absent boolean to `false` and every button would announce itself as a toggle; a toggle passes
+`aria-pressed` and gets its tone's on state. `Segmented` with `fill` stretches across its row and,
+once the labels stop fitting, shows each option's icon with the label kept for screen readers
+and its `hint` as the tip. `Textarea`'s `maxRows` is where `autoFit` stops growing and scrolls.
+
 **A name in both trees resolves to the app's own file**, because both `nuxt.config.ts` files give
 `~/components` a higher `priority` than this package. Without that, adding a component here
-silently reskins every call site already using the tag. `textarea` and `text-input` are the only
-names that currently live in both.
+silently reskins every call site already using the tag. `textarea`, `text-input`, `button` and
+`badge` are the names that currently live in both.
 
 `StateMessage` is the one way to say a pane is empty, still loading or failed: one or two short
 sentences in sentence case, ending in a full stop, or in an ellipsis while loading. Loading sweeps with
@@ -224,8 +238,8 @@ says how to re-run the sync.
   auto-import config, so `surface.vue` really does `import ResponsiveBox from "./responsive-box.vue"`.
   That is not a violation of Cela's no-redundant-auto-import rule — these files no longer live
   in Cela's `app/`, where the rule applies. Do not "fix" them.
-- **Cela reaches the same components through auto-import.** `nuxt.config.ts` registers
-  `node_modules/@cela/design/components` under the `Ui` prefix, so every existing `<UiSurface>` call site
-  in Cela is untouched. Cela code keeps writing the tag; sidecar code writes the named import.
+- **Cela and the sidecar reach the same components through auto-import.** Both `nuxt.config.ts`
+  files register `node_modules/@cela/design/components` under the `Ui` prefix, so both write the
+  tag (`<UiSurface>`), and the named import is for a type or for a component outside a template.
 - Styling lives in CSS. Script derives state, the template stamps `data-*`, the scoped block
   `@apply`s against it.

@@ -29,14 +29,16 @@ Tailwind class names, compiled ahead of time: only the families below exist, and
 
 Cela's code has these components. Draw them with these classes so a design maps back onto the code.
 
+- **Button**: the `btn` classes above, `btn-sm` by default and `btn-xs` in a dense bar. `btn-primary` is the one main action, `btn-secondary` the ink pill for a confirm inside a card, `btn-outline` for the rest, `btn-ghost` for a quiet one, and an outline or ghost reject takes `text-error`.
+- **Badge**: the `badge` classes above, a static label that never acts.
 - **Chip**: `rounded-full border typo-meta-strong px-2.5 py-1`. Off is `border-border bg-raised text-muted`, on is `border-primary bg-primary-soft text-primary`.
-- **IconButton**: a lucide icon, ghost `rounded-lg p-1.5 text-muted hover:bg-canvas hover:text-fg`, filled `bg-primary text-primary-content`.
+- **IconButton**: a lucide icon, ghost `rounded-lg p-1.5 text-muted hover:bg-canvas hover:text-fg`, filled `bg-primary text-primary-content`. A toggle that is on takes `bg-sunken text-fg`, or `bg-primary text-primary-content` when it arms a mode.
 - **Segmented**: `inline-flex rounded-full p-0.5 bg-sunken border border-border`. Options are `h-8 px-3 rounded-full typo-caption-strong text-muted`, and the active one sits on a `bg-raised shadow-sm rounded-full` pill.
 - **TextInput, Textarea**: `typo-body bg-sunken border border-border rounded-2xl px-3 py-2`, placeholder `text-subtle`.
 - **Popover, ContextMenu**: `bg-raised border border-border rounded-xl shadow-lg`, the menu `p-1 flex flex-col gap-0.5`. **MenuItem**: `typo-body rounded-2xl px-2 py-1.5 text-muted hover:bg-primary-soft hover:text-fg`.
 - **Toast**: neutral is a dark pill `bg-fg text-canvas rounded-full px-3.5 py-2 shadow-lg`. Status toasts are `rounded-xl px-4 py-3 typo-body-medium` on `bg-success-soft` (or warning, error) with a `size-2 rounded-full` dot.
 - **StateMessage**: one or two short sentences in `typo-body`: `text-muted` when empty, `shimmer` while loading, `text-error` on failure.
-- **Avatar**: `rounded-full border font-bold` initials at `size-8`, `bg-sunken text-muted border-border-strong`, or `bg-primary text-primary-content`.
+- **Avatar**: `rounded-full border font-bold` initials at `size-8`, `bg-sunken text-muted border-border-strong`, `bg-primary text-primary-content`, or soft `bg-primary-soft text-primary` with no border for a small mark beside a message.
 - **Island**: a floating toolbar, `surface-glass rounded-3xl` pinned `absolute top-4 left-4` (or any corner) over the page.
 - **Kbd**: every key shown to the reader, one `<kbd>` per key, as `<span className="kbd"><span className="kbd-caps"><kbd>⌘</kbd><kbd>K</kbd></span><span className="kbd-label">cancel</span></span>`, the label optional. Add `data-tone="inverse"` on an ink or primary ground, such as a primary button, a banner or a tooltip. Keys are glyphs `⌘ ⇧ ⌥ ⌃ ↵ ↑ ↓ ← → ⇥ ⌫` or lowercase `esc` and `space`.
 
