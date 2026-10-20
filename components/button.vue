@@ -36,7 +36,7 @@ const {
     :data-tone="tone"
     :data-variant="variant"
     :tabindex="disabled ? -1 : undefined"
-    :to="disabled ? undefined : to"
+    :to="to"
     class="button"
   >
     <Icon v-if="icon" :icon="icon" size="sm" />
@@ -103,10 +103,14 @@ const {
     @apply focus-ring;
   }
 
-  /* The link branch has no :disabled, so both spellings of the state are needed. */
   &:disabled,
-  &[aria-disabled="true"] {
+  &[href][aria-disabled="true"] {
     @apply pointer-events-none cursor-not-allowed opacity-50;
+  }
+
+  /* A button the caller marks aria-disabled stays hoverable, so its tip can still say why it is off. */
+  &[aria-disabled="true"] {
+    @apply cursor-not-allowed opacity-50;
   }
 }
 </style>
