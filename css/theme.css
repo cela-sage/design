@@ -46,6 +46,7 @@
   --color-primary: var(--primary);
   --color-primary-content: var(--primary-content);
   --color-primary-soft: var(--primary-soft);
+  --color-primary-deep: var(--primary-deep);
   --color-secondary: var(--secondary);
   --color-secondary-content: var(--on-secondary);
   --color-accent: var(--accent);
