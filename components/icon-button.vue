@@ -3,7 +3,7 @@ import { computed, useSlots, type Component } from "vue";
 import { vPress } from "../directives/press";
 import { vSquash } from "../directives/squash";
 import Icon from "./icon.vue";
-type Tone = "neutral" | "primary" | "destructive";
+type Tone = "neutral" | "primary" | "success" | "destructive";
 type Size = "xs" | "sm" | "md";
 type Variant = "ghost" | "filled";
 
@@ -131,11 +131,34 @@ const isLink = computed(() => !!href);
         @apply bg-canvas text-primary;
       }
     }
+    &[data-tone="success"] {
+      @apply text-muted hover:bg-success-soft hover:text-success;
+
+      &[data-pressed] {
+        @apply bg-success-soft text-success;
+      }
+    }
     &[data-tone="destructive"] {
       @apply text-subtle hover:bg-sunken hover:text-error;
 
       &[data-pressed] {
         @apply bg-sunken text-error;
+      }
+    }
+
+    /* Read off a passed aria-pressed, not a prop: Vue casts an absent boolean to false, which would make every button a toggle. */
+    &[aria-pressed="true"] {
+      &[data-tone="neutral"] {
+        @apply bg-sunken text-fg hover:bg-sunken hover:text-fg;
+      }
+      &[data-tone="primary"] {
+        @apply bg-primary text-primary-content hover:bg-primary hover:text-primary-content;
+      }
+      &[data-tone="success"] {
+        @apply bg-success-soft text-success hover:bg-success-soft hover:text-success;
+      }
+      &[data-tone="destructive"] {
+        @apply bg-error-soft text-error hover:bg-error-soft hover:text-error;
       }
     }
   }
@@ -150,6 +173,13 @@ const isLink = computed(() => !!href);
     }
     &[data-tone="primary"] {
       @apply bg-primary text-primary-content hover:opacity-90;
+
+      &[data-pressed] {
+        @apply opacity-90;
+      }
+    }
+    &[data-tone="success"] {
+      @apply bg-success text-success-content hover:opacity-90;
 
       &[data-pressed] {
         @apply opacity-90;

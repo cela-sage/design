@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { nextTick, onBeforeUnmount, onMounted, useTemplateRef, watch } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
 
 const model = defineModel<string>();
 
@@ -7,6 +7,7 @@ const {
   autoFit,
   disabled,
   invalid,
+  maxRows,
   placeholder,
   readonly,
   rows,
@@ -16,6 +17,7 @@ const {
   disabled?: boolean;
   /** The field only turns its border; the message and its shaking mark are a FieldMessage beside it. */
   invalid?: boolean;
+  maxRows?: number;
   placeholder?: string;
   readonly?: boolean;
   rows?: number;
@@ -24,6 +26,7 @@ const {
 }>();
 
 const el = useTemplateRef<HTMLTextAreaElement>("el");
+const capped = ref(false);
 
 /* Resetting to auto first is what keeps `rows` as the floor: an unsized textarea
    still measures at least that tall. */
@@ -32,6 +35,7 @@ function fit(): void {
   if (!autoFit || !node) return;
   node.style.height = "auto";
   node.style.height = `${node.scrollHeight}px`;
+  capped.value = node.scrollHeight > node.offsetHeight;
 }
 
 let observer: ResizeObserver | undefined;
@@ -61,7 +65,9 @@ watch(model, () => void nextTick(fit));
     v-model="model"
     :aria-invalid="invalid"
     :data-auto-fit="autoFit"
+    :data-capped="capped"
     :data-variant="variant"
+    :style="{ '--max-rows': maxRows }"
     :disabled="disabled"
     :placeholder="placeholder"
     :readonly="readonly"
@@ -85,6 +91,7 @@ watch(model, () => void nextTick(fit));
 
   &[data-variant="field"] {
     @apply bg-sunken border-border rounded-2xl border px-3 py-2;
+    --textarea-chrome: calc(var(--spacing) * 4 + 2px);
 
     &:focus-visible {
       @apply focus-ring;
@@ -99,8 +106,13 @@ watch(model, () => void nextTick(fit));
     @apply border-0 bg-transparent p-0;
   }
 
+  /* Without --max-rows the calc is invalid, so max-height falls back to none. */
   &[data-auto-fit="true"] {
-    @apply overflow-y-hidden;
+    @apply max-h-[calc(var(--max-rows)*1lh+var(--textarea-chrome,0px))] overflow-y-hidden;
+
+    &[data-capped="true"] {
+      @apply overflow-y-auto;
+    }
   }
 }
 </style>

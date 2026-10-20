@@ -2,7 +2,7 @@
 import { computed, ref, watch } from "vue";
 import { Feel } from "../utils/feel";
 import { fadeOut } from "../utils/motion";
-type Variant = "primary" | "secondary" | "neutral" | "none";
+type Variant = "primary" | "secondary" | "soft" | "neutral" | "none";
 type Size = "xs" | "sm" | "md" | "lg";
 
 const {
@@ -78,6 +78,9 @@ const showPhoto = computed<boolean>(() => {
 }
 [data-variant="secondary"] {
   @apply border-secondary bg-secondary text-secondary-content;
+}
+[data-variant="soft"] {
+  @apply border-transparent bg-primary-soft text-primary-deep;
 }
 [data-variant="neutral"] {
   @apply border-border-strong bg-sunken text-muted;

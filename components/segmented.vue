@@ -8,7 +8,13 @@ import Icon from "./icon.vue";
 
 const model = defineModel<T>({ required: true });
 
-const { options } = defineProps<{
+const {
+  fill = false,
+  options,
+  variant = "track",
+} = defineProps<{
+  /** Stretches across the row, and falls back to each option's icon when the labels no longer fit. */
+  fill?: boolean;
   options: {
     count?: number;
     hint?: string;
@@ -16,6 +22,7 @@ const { options } = defineProps<{
     label: string;
     value: T;
   }[];
+  variant?: "track" | "bare";
 }>();
 
 const groupRef = ref<HTMLElement>();
@@ -62,21 +69,21 @@ useResizeObserver(groupRef, () => positionHighlight(false));
 </script>
 
 <template>
-  <div ref="groupRef" class="segmented" role="radiogroup">
+  <div ref="groupRef" :data-fill="fill" :data-variant="variant" class="segmented" role="radiogroup">
     <span ref="highlightRef" aria-hidden="true" class="segmented__highlight" />
     <button
       v-for="option in options"
       :key="option.value"
       v-press.still
       :aria-checked="model === option.value"
+      :data-tip="option.hint"
       :data-value="option.value"
-      :title="option.hint"
       class="segmented-option"
       role="radio"
       type="button"
       @click="pick(option.value, $event)"
     >
-      <Icon v-if="option.icon" :icon="option.icon" size="xs" />
+      <Icon v-if="option.icon" :icon="option.icon" class="segmented-icon" size="xs" />
       <span class="segmented-label">{{ option.label }}</span>
       <span
         v-if="option.count != null"
@@ -93,6 +100,35 @@ useResizeObserver(groupRef, () => positionHighlight(false));
   @apply relative inline-flex items-center gap-0.5;
   @apply rounded-full p-0.5;
   @apply bg-sunken border-border border;
+
+  &[data-variant="bare"] {
+    @apply border-transparent bg-transparent;
+  }
+
+  &[data-fill="true"] {
+    @apply @container flex w-full;
+
+    .segmented-option {
+      @apply flex-auto justify-center px-2.5;
+    }
+    .segmented-icon {
+      @apply hidden;
+    }
+  }
+}
+
+@container (width < 280px) {
+  .segmented[data-fill="true"] {
+    .segmented-option {
+      @apply gap-0;
+    }
+    .segmented-label {
+      @apply sr-only;
+    }
+    .segmented-icon {
+      @apply block;
+    }
+  }
 }
 
 .segmented__highlight {
