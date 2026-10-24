@@ -1,5 +1,5 @@
 import { reveal } from "../utils/motion";
-import type { Directive } from "vue";
+import type { Directive, DirectiveBinding } from "vue";
 
 type ScrollRevealOpts = {
   delay?: number;
