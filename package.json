@@ -7,6 +7,8 @@
   "scripts": {
     "gen:motion": "node scripts/gen-motion.ts",
     "gen:swift": "node scripts/gen-swift.ts",
+    "story:build": "storybook build",
+    "story:dev": "storybook dev -p 6007 --no-open",
     "test": "node --test --experimental-strip-types utils/*.test.ts"
   },
   "exports": {
@@ -34,7 +36,15 @@
     "@vueuse/core": "^14.3.0"
   },
   "devDependencies": {
+    "@storybook/addon-docs": "^10.6.3",
+    "@storybook/vue3-vite": "^10.6.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-vue": "^6.0.10",
     "daisyui": "^5.5.19",
-    "tailwindcss": "^4.3.0"
+    "storybook": "^10.6.3",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.5",
+    "vite-plugin-vue-tailwind-auto-reference": "^2.0.2"
   }
 }
