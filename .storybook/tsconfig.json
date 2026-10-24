@@ -8,7 +8,8 @@
     "noEmit": true,
     "skipLibCheck": true,
     "strict": true,
-    "target": "ESNext"
+    "target": "ESNext",
+    "types": ["vite/client"]
   },
-  "include": ["../components/**/*", "../directives/**/*"]
+  "include": ["../components/**/*", "../directives/**/*", "./foundations/**/*"]
 }

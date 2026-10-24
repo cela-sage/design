@@ -46,5 +46,6 @@ export default {
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
     docs: { theme: themes.light },
     layout: "centered",
+    options: { storySort: { order: ["Foundations", "UI", "*"] } },
   },
 } satisfies Preview;

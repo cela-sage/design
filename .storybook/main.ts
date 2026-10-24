@@ -16,7 +16,7 @@ export default {
       },
     },
   },
-  stories: ["../components/**/*.stories.ts"],
+  stories: ["./foundations/*.stories.ts", "../components/**/*.stories.ts"],
   viteFinal: (config) => ({
     ...config,
     plugins: [

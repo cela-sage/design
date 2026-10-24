@@ -225,7 +225,9 @@ it's published to, the same way a JS client does. Sage points at its installed c
 Storybook on 6006, and `pnpm story:build` builds them. Each story sits beside its component as
 `<component>.stories.ts` and follows the story rules in Cela's `CLAUDE.md`. The preview loads
 `css/index.css`, the fonts the apps load and the install, so components render the way the apps
-see them, and its toolbar switches `data-theme` between `light` and `dark`.
+see them, and its toolbar switches `data-theme` between `light` and `dark`. Foundations/Color reads
+every colour token from `css/palette.css` and `css/theme.css`, so a new token shows up there without
+touching the story.
 
 ## Publishing
 
