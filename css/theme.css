@@ -9,7 +9,8 @@
   --on-secondary: #f9f8f5;
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   --on-status: #09090b;
   --on-secondary: #09090b;
 }
@@ -85,7 +86,8 @@
   --row-inset: rgba(255, 255, 255, 0.9);
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   --row-inset: rgba(255, 255, 255, 0.05);
 }
 

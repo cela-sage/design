@@ -147,7 +147,9 @@ Two spellings, one palette. Nothing here was renamed and nothing here may be.
 `css/theme.css` aliases the second onto the first (`--color-raised: var(--raised)`), so both
 spellings resolve to one value and a theme switch moves both at once. Themes are stamped as
 `data-theme="light"` / `"dark"` on `<html>`; the sidecar's artifact frame copies that stamp
-into the iframe, which is why those two exact strings are load-bearing.
+into the iframe, which is why those two exact strings are load-bearing. `data-theme="dark"` on
+any element draws that subtree on the dark tokens whatever `<html>` says, which is how the
+sidecar keeps its terminal dark in the light theme.
 
 ## Directives
 
