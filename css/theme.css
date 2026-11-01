@@ -11,14 +11,14 @@
 
 :root[data-theme="dark"],
 [data-theme="dark"] {
-  --on-status: #09090b;
-  --on-secondary: #09090b;
+  --on-status: #0e0f12;
+  --on-secondary: #18191b;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --on-status: #09090b;
-    --on-secondary: #09090b;
+    --on-status: #0e0f12;
+    --on-secondary: #18191b;
   }
 }
 
@@ -88,11 +88,11 @@
 
 :root[data-theme="dark"],
 [data-theme="dark"] {
-  --row-inset: rgba(255, 255, 255, 0.05);
+  --row-inset: rgba(223, 225, 229, 0.05);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --row-inset: rgba(255, 255, 255, 0.05);
+    --row-inset: rgba(223, 225, 229, 0.05);
   }
 }
