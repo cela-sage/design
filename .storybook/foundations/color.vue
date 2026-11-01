@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import palette from "../../css/palette.css?raw";
 import theme from "../../css/theme.css?raw";
+import tokenCss from "../../css/tokens.css?raw";
 
 interface Token {
   dark: string;
@@ -17,7 +17,7 @@ interface Group {
 
 const declarations = (selectors: string[]): Map<string, string> => {
   const found = new Map<string, string>();
-  for (const css of [palette, theme]) {
+  for (const css of [tokenCss, theme]) {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(css);
     for (const rule of sheet.cssRules) {
@@ -93,7 +93,7 @@ const over = (value: string, base?: string): string => `linear-gradient(${value}
     <header class="flex flex-col gap-3">
       <h1 class="typo-heading-xl text-fg">Color</h1>
       <p class="typo-body-md text-muted border-primary/40 max-w-3xl border-l-2 pl-3">
-        Never hardcode a colour. Every token here is read from css/palette.css and css/theme.css, the large swatch
+        Never hardcode a colour. Every token here is read from css/tokens.css and css/theme.css, the large swatch
         follows the toolbar theme and the strip under it puts the light value beside the dark one.
       </p>
     </header>

@@ -17,6 +17,7 @@
     "./css/shared": "./css/shared.css",
     "./css/prose": "./css/prose.css",
     "./css/palette": "./css/palette.css",
+    "./css/tokens": "./css/tokens.css",
     "./directives/liquid-glass": "./directives/liquid-glass.ts",
     "./utils/motion": "./utils/motion.ts",
     "./types/keys": "./types/keys.ts",

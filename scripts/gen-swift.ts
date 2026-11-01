@@ -6,6 +6,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = resolve(root, "css");
 const out = resolve(root, "swift/CelaDesign/Tokens.gen.swift");
 
+const tokens = readFileSync(resolve(css, "tokens.css"), "utf8");
 const palette = readFileSync(resolve(css, "palette.css"), "utf8");
 const animation = readFileSync(resolve(css, "animation.css"), "utf8");
 
@@ -15,7 +16,7 @@ const camel = (name: string): string =>
 const block = (theme: "dark" | "light"): Map<string, string> => {
   const body =
     new RegExp(`:root\\[data-theme="${theme}"\\][^{]*\\{([^}]*)\\}`).exec(
-      palette,
+      tokens,
     )?.[1] ?? "";
   return new Map(
     [...body.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [
@@ -60,18 +61,18 @@ const durations = [
   seconds: Number(m[2]) / 1000,
 }));
 const eases = [
-  ...palette.matchAll(/--ease-([\w-]+)\s*:\s*cubic-bezier\(([^)]+)\)/g),
+  ...tokens.matchAll(/--ease-([\w-]+)\s*:\s*cubic-bezier\(([^)]+)\)/g),
 ].map((m) => ({
   name: m[1]!,
   points: m[2]!.split(",").map((p) => Number(p.trim())),
 }));
-const radii = [...palette.matchAll(/--radius-([\w-]+)\s*:\s*([\d.]+)rem/g)].map(
+const radii = [...tokens.matchAll(/--radius-([\w-]+)\s*:\s*([\d.]+)rem/g)].map(
   (m) => ({
     name: m[1]!,
     points: Number(m[2]) * 16,
   }),
 );
-const sans = /--sans:\s*"([^"]+)"/.exec(palette)?.[1] ?? "Plus Jakarta Sans";
+const sans = /--sans:\s*"([^"]+)"/.exec(tokens)?.[1] ?? "Plus Jakarta Sans";
 const typos = [...palette.matchAll(/\.typo-([\w-]+)\s*\{([^}]*)\}/g)]
   .map((m) => ({
     name: m[1]!,

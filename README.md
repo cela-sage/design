@@ -44,6 +44,9 @@ An app without Tailwind takes the palette alone, as plain custom properties and 
 css: ["@cela/design/css/palette"]
 ```
 
+An app with a component layer of its own, like Cela's DaisyUI, takes only the custom properties from
+`@cela/design/css/tokens`, because `palette.css` also styles `body`, `.btn`, `.badge` and `.card`.
+
 ## Component surfaces
 
 | Export | Props | Models / events |
@@ -212,7 +215,8 @@ once it has arrived.
 
 `CelaDesign` gives a SwiftUI app the same palette, motion, radii and type as `Palette`,
 `Motion`, `Radius` and `Typo`, with every color switching between light and dark on its own.
-`swift/CelaDesign/Tokens.gen.swift` is generated from `css/palette.css` and `css/animation.css`,
+`swift/CelaDesign/Tokens.gen.swift` is generated from `css/tokens.css`, the `typo-*` classes in
+`css/palette.css` and `css/animation.css`,
 so edit the CSS and run `pnpm gen:swift`, never the Swift. `Package.swift` sits at the package
 root rather than under `swift/` so a SwiftPM client can depend on this folder, or on the repo
 it's published to, the same way a JS client does. Sage points at its installed copy:
@@ -228,7 +232,7 @@ Storybook on 6006, and `pnpm story:build` builds them. Each story sits beside it
 `<component>.stories.ts` and follows the story rules in Cela's `CLAUDE.md`. The preview loads
 `css/index.css`, the fonts the apps load and the install, so components render the way the apps
 see them, and its toolbar switches `data-theme` between `light` and `dark`. Foundations/Color reads
-every colour token from `css/palette.css` and `css/theme.css`, so a new token shows up there without
+every colour token from `css/tokens.css` and `css/theme.css`, so a new token shows up there without
 touching the story.
 
 ## Publishing
