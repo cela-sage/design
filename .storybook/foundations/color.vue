@@ -21,7 +21,8 @@ const declarations = (selectors: string[]): Map<string, string> => {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(css);
     for (const rule of sheet.cssRules) {
-      if (!(rule instanceof CSSStyleRule) || !selectors.includes(rule.selectorText)) continue;
+      if (!(rule instanceof CSSStyleRule)) continue;
+      if (!rule.selectorText.split(",").some((one) => selectors.includes(one.trim()))) continue;
       for (const property of rule.style) found.set(property.slice(2), rule.style.getPropertyValue(property).trim());
     }
   }
