@@ -45,7 +45,8 @@ css: ["@cela/design/css/palette"]
 ```
 
 An app with a component layer of its own, like Cela's DaisyUI, takes only the custom properties from
-`@cela/design/css/tokens`, because `palette.css` also styles `body`, `.btn`, `.badge` and `.card`.
+`@cela/design/css/tokens`, because `palette.css` also styles `body`, `.btn`, `.badge` and `.card`, and
+the Tailwind spelling from `@cela/design/css/theme`.
 
 ## Component surfaces
 
