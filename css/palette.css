@@ -1,17 +1,3 @@
-/* ============================================================================
-   Cela design system — plain-CSS, CSP-safe artifact stylesheet.
-   Inline this whole file into a published claude.ai Artifact's <style>.
-
-   Source of truth: ~/Notes/projects/Cela/cela/app/assets/css/main.css
-   (DaisyUI @plugin "cela"/"cela-dark" + @theme) and the approved document
-   reference docs/design-labs/thread-intent-synthesis.html. This file TRANSLATES
-   those (which need the Tailwind/DaisyUI build) into plain CSS that renders
-   standalone. Regenerate/verify against those files if they drift.
-
-   Theme: light = DaisyUI "cela", dark = "cela-dark". Artifacts render in the
-   viewer's theme — prefers-color-scheme + the [data-theme] stamp both handled.
-   ========================================================================== */
-
 :root {
   --canvas: #f9f8f5;          /* base-200 */
   --raised: #ffffff;          /* base-100 */
