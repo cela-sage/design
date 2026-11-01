@@ -44,9 +44,9 @@ An app without Tailwind takes the palette alone, as plain custom properties and 
 css: ["@cela/design/css/palette"]
 ```
 
-An app with a component layer of its own, like Cela's DaisyUI, takes only the custom properties from
-`@cela/design/css/tokens`, because `palette.css` also styles `body`, `.btn`, `.badge` and `.card`, and
-the Tailwind spelling from `@cela/design/css/theme`.
+Cela cannot import the tokens, because DaisyUI reads `--border` as a width where the palette spells it as
+a colour, so its `pnpm gen:palette` copies the values of `css/tokens.css` into its DaisyUI theme on every
+install. A colour therefore changes here and reaches Cela through `pnpm update @cela/design`.
 
 ## Component surfaces
 
