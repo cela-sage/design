@@ -14,7 +14,7 @@ const camel = (name: string): string =>
 
 const block = (theme: "dark" | "light"): Map<string, string> => {
   const body =
-    new RegExp(`:root\\[data-theme="${theme}"\\]\\s*\\{([^}]*)\\}`).exec(
+    new RegExp(`:root\\[data-theme="${theme}"\\][^{]*\\{([^}]*)\\}`).exec(
       palette,
     )?.[1] ?? "";
   return new Map(
