@@ -43,6 +43,7 @@
   --color-subtle: var(--subtle);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-scrim: var(--scrim);
 
   --color-primary: var(--primary);
   --color-primary-content: var(--primary-content);

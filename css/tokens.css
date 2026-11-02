@@ -18,6 +18,8 @@
   --error:   #b6424e;  --error-soft:   #ffebea;  --error-content: #ffffff;
   --info:    #3369c1;  --info-soft:    #e8f1ff;
   --rec-fg: #ffffff;
+  /* The veil under a preview. It is dark in both themes, so no dark block restates it. */
+  --scrim: color-mix(in oklch, oklch(0.14 0.01 285) 68%, transparent);
 
   --radius-box: .75rem;
   --radius-field: .625rem;
