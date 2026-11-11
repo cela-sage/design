@@ -29,15 +29,17 @@ function caps(keys: string[]): HTMLElement {
 }
 
 // One bubble in the top layer, since a control's ::after stays under a later sibling, a frame or a clipping ancestor.
-function floatingTip(): { show: (tip: HTMLElement) => void; hide: (keep?: string) => void } {
+function floatingTip(): { show: (tip: HTMLElement, isHeld?: boolean) => void; hide: (keep?: string) => void } {
   let bubble: HTMLElement | undefined;
   let host: HTMLElement | undefined;
+  let isHostHeld = false;
   let drawn = "";
   let frame = 0;
 
   function follow(): void {
     const text = host?.dataset.tip;
-    const isShown = !!host?.matches(":hover, :focus-visible") && host.checkVisibility({ visibilityProperty: true });
+    const isPointed = isHostHeld || !!host?.matches(":hover, :focus-visible");
+    const isShown = isPointed && !!host?.checkVisibility({ visibilityProperty: true });
     // Read every frame, since a control that fades out or hides under a still pointer sends no pointerout.
     if (!bubble || !host?.isConnected || !text || !isShown) return hide();
     if (text !== drawn) {
@@ -59,7 +61,8 @@ function floatingTip(): { show: (tip: HTMLElement) => void; hide: (keep?: string
     frame = requestAnimationFrame(follow);
   }
 
-  function show(tip: HTMLElement): void {
+  function show(tip: HTMLElement, isHeld = false): void {
+    isHostHeld = isHeld;
     if (host === tip) return;
     if (!bubble) {
       bubble = document.createElement("div");
@@ -91,11 +94,20 @@ function floatingTip(): { show: (tip: HTMLElement) => void; hide: (keep?: string
   return { hide, show };
 }
 
+let floating: ReturnType<typeof floatingTip> | undefined;
+const floatingOf = (): ReturnType<typeof floatingTip> => (floating ??= floatingTip());
+
+export const holdTip = (host?: HTMLElement): void => {
+  if (!host) return floatingOf().hide(":hover, :focus-visible");
+  place(host);
+  floatingOf().show(host, true);
+};
+
 export function watchTips(): void {
   if (watching || typeof document === "undefined") return;
   watching = true;
   const root = document.documentElement;
-  const bubble = floatingTip();
+  const bubble = floatingOf();
   let warming: ReturnType<typeof setTimeout> | undefined;
   let cooling: ReturnType<typeof setTimeout> | undefined;
   root.dataset.tipFloat = "";

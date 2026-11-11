@@ -187,6 +187,9 @@ the control's `::after`. `tipText(tip)` gives the same tip as plain glyphs for a
 first tip waits `--duration-tip-delay`; once one has shown, the next along the row opens at
 once. `data-tip-side` (`top`, `bottom`) and `data-tip-align` (`start`, `center`, `end`) place
 it, and when neither is set the install opens it away from the nearest viewport edge.
+`holdTip(element)` shows an element's tip without a pointer or focus on it, for a target the page
+cannot hover, such as a part inside a frame drawn by an element laid over it, and `holdTip()`
+takes it away.
 
 ## Motion
 

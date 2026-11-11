@@ -38,6 +38,7 @@ export { CANVAS, capturePointer } from "./components/canvas.vue";
 export { useShortcuts } from "./composables/useShortcuts";
 export { Layer } from "./types/keys";
 export { keycaps, tipText } from "./utils/kbd";
+export { holdTip } from "./utils/tip";
 
 export type {
   CanvasContext,
