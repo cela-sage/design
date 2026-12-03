@@ -239,6 +239,39 @@ see them, and its toolbar switches `data-theme` between `light` and `dark`. Foun
 every colour token from `css/tokens.css` and `css/theme.css`, so a new token shows up there without
 touching the story.
 
+### The private Storybook
+
+`.github/workflows/storybook.yml` publishes Storybook to Cloudflare as the Worker named in
+`wrangler.json`, and only its owner can open it. A push to `main` goes to
+`https://cela-design-storybook.<subdomain>.workers.dev`. A pull request gets its own Preview at
+`https://pr-<number>-cela-design-storybook.<subdomain>.workers.dev`, with the link in one comment
+that follows every push, and closing the pull request deletes the Preview.
+
+`scripts/storybook.ts` uploads only while Cloudflare Access answers for the Worker. Before every
+upload it opens the production URL the way a stranger would:
+
+| What answers | What the script does |
+|---|---|
+| Cloudflare Access, asking for a sign-in | Publishes |
+| Nothing, because the Worker does not exist yet | Puts up the lock page, then stops |
+| The lock page | Stops |
+| The Storybook itself, so anyone could read it | Replaces it with the lock page, then stops |
+| Anything else | Stops and uploads nothing |
+
+A new Preview is checked the same way, and one that answers without a sign-in is deleted at once.
+
+To set it up on a new account:
+
+1. Create a Cloudflare API token with the permission *Account, Workers Scripts, Edit*, and add it
+   and the account id as the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+2. Run the *Storybook* workflow. It puts up the lock page and stops.
+3. In the Cloudflare dashboard open the Worker's **Access** tab, protect it, choose **All traffic**
+   and the policy **Cloudflare account**. *Previews only* leaves production open, and the script
+   refuses to publish while it is.
+4. Run the workflow again.
+
+Wrangler is pinned to an exact version in `package.json`, because Worker Previews are in open beta.
+
 ## Publishing
 
 Push `main`. Consumers pick it up with `pnpm update @cela/design`.

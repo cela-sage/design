@@ -1,3 +1,4 @@
 allowBuilds:
   esbuild: true
   vite-plugin-vue-tailwind-auto-reference: true
+  workerd: false
