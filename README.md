@@ -57,7 +57,7 @@ A Nuxt app can register `node_modules/@cela/design/components` as a components d
 @import "@cela/design/css/tailwind";
 ```
 
-That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `shadow-float` and `duration-quick`, and switches Tailwind's own palette off, so there is one set of colours. The type styles are classes: `ink-text-title`, `ink-text-body`, `ink-label`.
+That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `shadow-float` and `duration-quick`, and switches Tailwind's own palette off, so there is one set of colours. The type styles are classes, `ink-text-title`, `ink-text-body` and `ink-label`, and utilities too, so a scoped style can `@apply ink-text-body`.
 
 **Tokens** live in `tokens.json`, which says what every one is for. `css/tokens.css` and the Swift package are generated from it.
 
