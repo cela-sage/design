@@ -195,12 +195,14 @@ The top edge of the window: where you are, find anything, run, and the one count
 - `needs` is the only count in the frame. It reads "2 need you" beside the Chief of Staff's face, and the face hops while it is above zero. At zero there is no number.
 - There is no bell and no toast for arrivals. When something new needs the person, this count changes and nothing else moves.
 - Search is also the command palette (`⌘K`). New, theme, forward and every rare action live there, not in the bar.
-- `run` shows the project's run command; leave it out and the chip is gone.
+- Back carries its tooltip, `backTip` naming where it goes ("Back to Board") and `backKbd` its key, and `backDisabled` when there is nowhere to go back to.
+- `projectOpen` marks the project menu as open. `@project` passes the click, so the menu can open under the chip.
+- `run` shows the project's run command; leave it out and the chip is gone. An app whose run needs more than a chip, such as stop and restart while it runs, puts its own control in the `#run` slot, in the same place.
 - `chiefOpen` marks the Chief of Staff panel as open.
 - Don't add a sixth thing. A control earns a place here only if it is used on every screen.
 - It emits `@back`, `@project`, `@search`, `@run` and `@chief`. It draws the frame and opens nothing itself.
 
-Props: `chiefOpen`, `needs`, `project*`, `run`, `search`, `searchKbd` · Events: `@back`, `@chief`, `@project`, `@run`, `@search`
+Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `projectOpen`, `run`, `search`, `searchKbd` · Slots: `#run` · Events: `@back`, `@chief`, `@project`, `@run`, `@search`
 
 ### Rail
 
@@ -220,10 +222,11 @@ Props: `bottom`, `items*`, `label` · Events: `@select`
 The bottom edge of the window. It holds the usage meter and nothing else by default.
 
 - `usage` is a percentage. It shows the word, the bar and the number together ("Weekly usage 13%"), because a number without its word is noise.
+- `usageTip` is the detail behind the number, such as when the window resets, shown on hover.
 - The default slot sits at the left for the rare case of a second item. Leave it empty otherwise.
 - It does not repeat where you are. The sidebar and the header already say that.
 
-Props: `usage`, `usageLabel` · Slots: `#default`
+Props: `usage`, `usageLabel`, `usageTip` · Slots: `#default`
 
 ## Input
 

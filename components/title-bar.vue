@@ -3,42 +3,57 @@ import AgentAvatar from "./agent-avatar.vue";
 import Chip from "./chip.vue";
 import IconButton from "./icon-button.vue";
 import Icon from "./icon.vue";
+import Tooltip from "./tooltip.vue";
 
 const {
+  backDisabled = false,
+  backKbd,
+  backTip = "Back",
   chiefOpen = false,
   needs = 0,
   project,
+  projectOpen = false,
   run,
   search = "Search, or run a command",
   searchKbd = "⌘K",
 } = defineProps<{
+  backDisabled?: boolean;
+  backKbd?: string;
+  backTip?: string;
   chiefOpen?: boolean;
   needs?: number;
   project: string;
+  projectOpen?: boolean;
   run?: string;
   search?: string;
   searchKbd?: string;
 }>();
 
-const emit = defineEmits<{ back: []; chief: []; project: []; run: []; search: [] }>();
+const emit = defineEmits<{ back: []; chief: []; project: [event: MouseEvent]; run: []; search: [] }>();
 </script>
 
 <template>
   <header class="ink-titlebar">
-    <IconButton icon="chevronLeft" label="Back" @click="emit('back')" />
+    <Tooltip :kbd="backKbd" :label="backTip" side="bottom">
+      <IconButton :disabled="backDisabled" icon="chevronLeft" label="Back" @click="emit('back')" />
+    </Tooltip>
     <Chip
+      :aria-expanded="projectOpen"
       :aria-label="`Switch project, current project ${project}`"
       :value="project"
+      aria-haspopup="menu"
       caret
       dot
-      @click="emit('project')"
+      @click="emit('project', $event)"
     />
     <button class="ink-titlebar__search" type="button" @click="emit('search')">
       <Icon name="search" />
       <span>{{ search }}</span>
       <kbd class="ink-titlebar__key">{{ searchKbd }}</kbd>
     </button>
-    <Chip v-if="run" :aria-label="`Run ${run}`" :value="run" caret icon="play" mono @click="emit('run')" />
+    <slot name="run">
+      <Chip v-if="run" :aria-label="`Run ${run}`" :value="run" caret icon="play" mono @click="emit('run')" />
+    </slot>
     <button
       :aria-current="chiefOpen ? 'page' : undefined"
       aria-label="Chief of Staff"
