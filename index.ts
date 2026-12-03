@@ -1,58 +1,55 @@
-export { default as Avatar } from "./components/avatar.vue";
+export { default as AgentAvatar } from "./components/agent-avatar.vue";
+export { default as AgentCard } from "./components/agent-card.vue";
+export { default as ApprovalBar } from "./components/approval-bar.vue";
+export { default as AskCard } from "./components/ask-card.vue";
 export { default as Badge } from "./components/badge.vue";
+export { default as BoardCard } from "./components/board-card.vue";
+export { default as BriefCard } from "./components/brief-card.vue";
+export { default as BrowserHandoff } from "./components/browser-handoff.vue";
 export { default as Button } from "./components/button.vue";
-export { default as Canvas } from "./components/canvas.vue";
-export { default as CanvasItem } from "./components/canvas-item.vue";
-export { default as CanvasSelection } from "./components/canvas/selection.vue";
-export { default as CanvasZoom } from "./components/canvas/zoom.vue";
+export { default as ChannelHeader } from "./components/channel-header.vue";
 export { default as Chip } from "./components/chip.vue";
-export { default as ContextMenu } from "./components/context-menu.vue";
-export { default as FieldMessage } from "./components/field-message.vue";
+export { default as Composer } from "./components/composer.vue";
+export { default as DiffBlock } from "./components/diff-block.vue";
+export { default as FileList } from "./components/file-list.vue";
+export { default as Icon } from "./components/icon.vue";
 export { default as IconButton } from "./components/icon-button.vue";
-export { default as Island } from "./components/island.vue";
-export { default as Kbd } from "./components/kbd.vue";
-export { default as MenuItem } from "./components/menu-item.vue";
-export { default as Popover } from "./components/popover.vue";
-export { default as Segmented } from "./components/segmented.vue";
-export { default as StateMessage } from "./components/state-message.vue";
-export { default as Surface } from "./components/surface.vue";
-export { default as TextInput } from "./components/text-input.vue";
-export { default as Textarea } from "./components/textarea.vue";
-export { default as ThemeToggle } from "./components/theme-toggle.vue";
+export { default as Menu } from "./components/menu.vue";
+export { default as Message } from "./components/message.vue";
+export { default as OrgTree } from "./components/org-tree.vue";
+export { default as QuestionCard } from "./components/question-card.vue";
+export { default as Rail } from "./components/rail.vue";
+export { default as ReviewCard } from "./components/review-card.vue";
+export { default as ReviewQueue } from "./components/review-queue.vue";
+export { default as RosterRow } from "./components/roster-row.vue";
+export { default as Select } from "./components/select.vue";
+export { default as StatePill } from "./components/state-pill.vue";
+export { default as StatusBar } from "./components/status-bar.vue";
+export { default as StatusLine } from "./components/status-line.vue";
+export { default as Switch } from "./components/switch.vue";
+export { default as Tabs } from "./components/tabs.vue";
+export { default as Tag } from "./components/tag.vue";
+export { default as TeamRow } from "./components/team-row.vue";
+export { default as TerminalBlock } from "./components/terminal-block.vue";
+export { default as TextField } from "./components/text-field.vue";
+export { default as Timeline } from "./components/timeline.vue";
+export { default as TitleBar } from "./components/title-bar.vue";
 export { default as Toast } from "./components/toast.vue";
+export { default as ToolCall } from "./components/tool-call.vue";
+export { default as Tooltip } from "./components/tooltip.vue";
+export { default as Trace } from "./components/trace.vue";
 
-export { vFade } from "./directives/fade";
-export { vFlip } from "./directives/flip";
-export { vIslandPop } from "./directives/island-pop";
-export { vLiquidGlass } from "./directives/liquid-glass";
-export { vPress } from "./directives/press";
-export { vReveal } from "./directives/reveal";
-export { vScrollReveal } from "./directives/scroll-reveal";
-export { vSquash } from "./directives/squash";
-export { vTweenCount } from "./directives/tween-count";
+export type { BriefSection } from "./components/brief-card.vue";
+export type { DiffLine } from "./components/diff-block.vue";
+export type { ChangedFile } from "./components/file-list.vue";
+export type { MenuAction, MenuEntry } from "./components/menu.vue";
+export type { OrgAgent } from "./components/org-node.vue";
+export type { OrgDomain } from "./components/org-tree.vue";
+export type { RailItem } from "./components/rail.vue";
+export type { SelectOption } from "./components/select.vue";
+export type { Tab } from "./components/tabs.vue";
+export type { TimelineItem } from "./components/timeline.vue";
 
-export { CelaDesign } from "./install";
-export { Feel } from "./utils/feel";
-
-export { CANVAS, capturePointer } from "./components/canvas.vue";
-export { useShortcuts } from "./composables/useShortcuts";
-export { Layer } from "./types/keys";
-export { keycaps, tipText } from "./utils/kbd";
-export { holdTip } from "./utils/tip";
-
-export type {
-  CanvasContext,
-  CanvasEntry,
-  CanvasFitOptions,
-  CanvasMenuEvent,
-  CanvasPoint,
-  CanvasRect,
-  CanvasViewport,
-} from "./components/canvas.vue";
-export type {
-  Pad as SurfacePad,
-  Responsive as SurfaceResponsive,
-  Shape as SurfaceShape,
-  Tone as SurfaceTone,
-  Variant as SurfaceVariant,
-} from "./components/surface.vue";
+export { Agent } from "./utils/agent";
+export { ICONS } from "./utils/icons";
+export type { IconName } from "./utils/icons";

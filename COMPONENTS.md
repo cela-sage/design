@@ -1,0 +1,554 @@
+# Components
+
+How to use each of the 39 components: when it is the right one, what you provide, and the rule that goes with it.
+The guidance is Ink's own, from the design system. Storybook has a page for each with every prop documented.
+
+**Reading the API lines.** A prop marked `*` is required. `v-model` and `v-model:open` are two-way. `@name` is an event.
+`#default` is the slot between the tags. `class`, `@click` and other attributes land on the component's root element,
+or on the control itself for `TextField`, `Select` and `Switch`. An agent is passed as `{ name, rank?, state?, shape?, eyes?, color? }`.
+
+## Actions
+
+You press them, so they are pills.
+
+### Button
+
+A verb that does one thing. It is a pill, because a pill is what you press.
+
+- **primary** (`invert` fill): once per view, for the action the screen is for. Merge it, Sign off, Continue.
+- **secondary** (raised grey fill, no outline): the safe alternative, such as Edit or Resume.
+- **ghost** (words only): the way out, such as Look first, Not now or Cancel.
+- **danger** (`danger` words on the raised fill): only for what cannot be undone, and the label names what is lost ("Delete agent"). Never fill a button red.
+- Use the real verb. "Merge it" beats "Approve"; "Sign off" beats "OK".
+- Add `kbd` when a shortcut exists (`↵`, `E`, `esc`). The primary action of a card takes `↵`.
+- Sizes: `sm` (28px) in dense rows, `md` (32px) by default, `lg` (40px) on sign-in and the phone.
+- Inside a raised card the secondary fill steps down to `surface` by itself, so two raised layers never stack.
+- The default slot is the label. `@click` and any other button attribute pass through.
+- Don't put two primaries in one view, and don't draw an outline to make a button look like one.
+
+Props: `kbd`, `size`, `variant` · Slots: `#default`
+
+### IconButton
+
+A round control that carries one icon. Use it where the icon is known at a glance and a word would crowd the row.
+
+- `label` is required: it is the spoken name and the tooltip. Write it as the action or the place: "Close", "Artifacts".
+- `current` marks where you are (a view in the rail). `pressed` marks a switch that is on (the artifact viewer is open). Both fill the circle with the raised grey.
+- 32px by default, `size="sm"` for 28px in headers and panels.
+- Keep icon buttons to places where they repeat on every screen. A rare action gets a word, in a `Button` or a menu.
+- Don't add a count inside the circle. A count sits beside it, as the `Rail` does.
+- Leave `pressed` out for a plain button: only a toggle announces a pressed state.
+
+Props: `current`, `icon`, `label*`, `pressed`, `size` · Slots: `#default`
+
+### Chip
+
+A small pill you press to switch or filter: the project, a team, "Needs you".
+
+- `label` says what it sets and `value` says what it is set to: "Team All". The value is `ink`; the label is quieter.
+- `caret` when pressing opens a list. `pressed` (true or false) when it is a filter that turns on and off.
+- `dot` marks the project chip. `icon` with `mono` is for a command to run.
+- A chip never shows a bare number. A count always has its word beside it: "Needs you 4".
+- Use `Badge` for something you only read, and `Tag` for a named thing inside a sentence.
+
+Props: `caret`, `dot`, `icon`, `label`, `mono`, `pressed`, `value` · Slots: `#default`
+
+### Tag
+
+A named thing inside a sentence. An id never shows on screen: its tag shows the name, and pressing it opens the thing.
+
+- Six kinds: `agent`, `channel`, `ticket`, `page` (an artifact), `file` and `commit`. Each has its own small mark, so the kind reads before the words.
+- The label is the thing's name as a person would say it: a ticket's title, a commit's subject line, a file's name and line. Never a slug, a hash, a key or a number.
+- When an agent writes an id into a message, the app swaps it for a tag before it is shown.
+- `agent` takes the agent's `name`, `rank` and dealt face in `agent`, and draws the same face as everywhere else.
+- Pass `href` or listen to `@click`. A tag that opens nothing should be plain words.
+- Long names cut off with an ellipsis at 280px; give the full name in `title`.
+
+Props: `agent`, `href`, `kind` · Slots: `#default`
+
+## Status
+
+You read them, so they are rectangles, except the avatar.
+
+### StatePill
+
+The fixed vocabulary of agent state as a small uppercase mono label: Idle, Working, Thinking, Needs you, Blocked, Done, Failed.
+
+- It is something you read, so it is a rectangle with a quiet fill, not a pill and not an outline.
+- `needs` is the only inverted one. It is how the person finds what is waiting on them, so never use it for anything else.
+- Working and Thinking animate their dot; Blocked shows a hollow dot; Done shows a check; Failed shows an x in `danger`.
+- Fill the default slot only to show a past result in the same style, such as "Approved" or "Rejected". Don't invent new states.
+- Where an `AgentAvatar` is on screen, its motion already says the state. Add the pill only where the state decides something and no face is near.
+
+Props: `state` · Slots: `#default`
+
+### Badge
+
+A small rectangle you read and never press: where a ticket stands, what a check found, what an action will do.
+
+- It is a rectangle on purpose. Pills are pressed; rectangles are read. Don't give a badge a hover or a click.
+- One or two words in sentence case: "Draft", "QA passed", "Push".
+- On an `AskCard` it names the risk of the action: Push, Delete, Spend.
+- An agent's state is not a badge. Use `StatePill` for Idle, Working, Needs you and the rest.
+- Don't colour it. If it must be told apart, change the word.
+
+Slots: `#default`
+
+### AgentAvatar
+
+An agent's face: a flat coloured silhouette with two large eyes that sit on an implied sphere, so the agent turns its head, taps, hops and slumps while the interface around it stays flat.
+
+- **One element, every framework.** The avatar is the `<ink-avatar>` custom element, and `AgentAvatar` is a thin Vue wrapper around it. The wrapper loads the element on the client, so it is safe in a server render, and its props match the element's attributes. `element.play('nod' | 'hop' | 'shake' | 'spin')` plays a one-shot gesture.
+- **The character is data.** Shapes, eyes, colours, the rig and every state's motion live in the spec inside `utils/ink-avatar.js`, which is copied from the Ink design system. Tune motion in Ink, never in component code; `window.InkAvatar.use(spec)` swaps the spec at run time.
+- **Identity is three traits, dealt at random:** a silhouette, an eye shape (round, tall, square, half, band) and one of seven colours (`agent-amber`, `agent-lime`, `agent-teal`, `agent-sky`, `agent-iris`, `agent-violet`, `agent-pink`). Each trait is drawn on its own from the agent's `name`, so any silhouette can meet any eyes and any colour: 175 faces. The same name gives the same face in every component.
+- **For a whole team, deal instead of drawing.** `Agent.deal(agents, seed)` shuffles each trait and deals it in order, so no two teammates share a colour until all seven are out. Store the look it returns with the agent and pass `shape`, `eyes` and `color` wherever that agent is drawn.
+- **Rank.** `chief` is the Chief of Staff: the only agent drawn as the tile, and the only one in `ink` instead of a colour. `lead` draws from angular silhouettes (hex, shield); `member` from soft ones (drop, pill, clover).
+- **Flat fills, depth from motion.** No gradients, highlights or shadows. The eyes slide across the silhouette, narrow near its edge and tilt with the curve; the body leans, squashes and stretches from its base.
+- **State is a short performance**, pose to pose with holds, readable without colour:
+  - idle: looks one way and holds, back to you, the other way, a double blink; breathes
+  - working: reads a line in quick steps with a small tap on each, holds at the end, snaps back
+  - thinking: looks up to one side and holds, blinks, then the other side; leans into each look
+  - needs: two hops, then faces you and waits inside an `invert` outline; hops again every few seconds until answered
+  - blocked: slumped, eyes almost shut, a slow glance to each side
+  - done: one jump with a full spin in the air, a smaller second hop, then two arcs
+  - error: a quick head shake, then it sags to one side; two crosses on a `danger` body
+- **Gaze can point at real things.** `follow="pointer"` makes the head follow the cursor (used by `BrowserHandoff`); a CSS selector aims it at something on screen, such as the card the agent prepared. Use it where the agent is the subject or is waiting on the person, not on every avatar in a list.
+- **Gestures are one-shots over any state:** `element.play('nod')`, `'hop'`, `'shake'` or `'spin'`, for a reaction that is not a change of state (a message arrived, a check passed).
+- Every hop has weight: it gathers (squash), rises while slowing, falls while speeding up, lands and settles. Never move an avatar at one flat speed.
+- Sizes: 20px in cards, 32px in rows and messages, 40px and up where the agent is the subject (hand-off, sign-in, profile, the Chief of Staff at the top of a team). Leave 6px of clear space above an avatar so a hop is not clipped.
+- Pass `activity` to show what the agent is doing on hover. Don't print step text under every avatar.
+- The accessible label is "name, state". People never use this component; they get an outlined monogram (see `Message`).
+- Under `prefers-reduced-motion`, or with `:animated="false"`, each state holds one still pose that still tells the states apart. Use `mono` with `:animated="false"` on the thermal printer and other one-bit displays: the body prints in `ink`.
+- Colour never carries meaning: it only helps tell agents apart, next to silhouette and eyes. Don't use an `agent-*` colour for a state, and don't add gradients, mouths, limbs, fur, hats or other accessories.
+
+Props: `activity`, `animated`, `color`, `eyes`, `follow`, `mono`, `name`, `rank`, `shape`, `size`, `state`
+
+## The curtain
+
+What an agent's work looks like: one line while it runs, one line when it lands, one card when it needs you.
+
+### StatusLine
+
+What an agent is doing right now, in one line that changes in place.
+
+- While an agent works, this line is all the person sees. It replaces the stream of tool calls: each new step rewrites the line instead of adding a row.
+- Write it as the agent and a verb in the present: "Nova is planning rate limiting". No counts, no ids, no file lists.
+- `agent` is `{ name, role, state }` with its dealt face. The avatar's motion carries the state, so don't add a `StatePill`.
+- `quiet` is for something that happened to an agent, not by it: "Pike went offline". It is grey and still.
+- `time` is "now" while it runs, then a clock time.
+- When the work finishes, the line gives way to one `Trace`.
+
+Props: `agent`, `quiet`, `time` · Slots: `#default`
+
+### Trace
+
+Finished work, or a message between agents, folded to one line. Pressing it opens the detail.
+
+- This is the second step of the curtain: a `StatusLine` while it runs, one trace when it is done, the machinery only on a press.
+- `summary` is the gist in one line. For work, say what was done in plain counts: "Read 2 files, ran 16 shell commands". For a message, give its first sentence.
+- `lead` names who spoke to whom ("Auth to Nova") and `agent` draws the speaker. Leave both out for an agent's own work, which gets a dot.
+- Agent-to-agent traffic is always a trace, never a full message. A full `Message` is for words addressed to the person.
+- The default slot is the full text, shown in a raised box when open, and `v-model:open` holds whether it is. With no slot it is one row: pass `href`, or listen to `@open`, to open a thread or a panel.
+- `replies` and `time` sit at the right. Don't add buttons to a trace.
+
+Props: `agent`, `href`, `lead`, `replies`, `summary*`, `time` · Models: `v-model:open` · Events: `@open` · Slots: `#default`
+
+### AskCard
+
+The one thing that needs you, with the real verb on the button.
+
+- One card asks one thing. `title` is the decision as a question or an instruction; `reason` is one line on why it is safe or why it matters.
+- `action` is the verb that will happen ("Merge it", "Wake and ask", "Sign off"), on the view's only primary button, with `↵`. `dismiss` is the way out, "Not now" by default, and an empty string removes it.
+- `risk` names what the action does that cannot be taken back: Push, Delete, Spend. Leave it out when nothing is at risk.
+- `runs` shows the command in plain words, so nothing happens that the person did not read. Never an id.
+- The default slot is the evidence: a before and after, a diff, a picture. Show what changed, not a description of it.
+- `danger` turns the action into the danger button, for a delete.
+- Agents raise an ask only for a push, a delete, a spend or a real choice. Anything that can be undone, they do and report in a `Trace`.
+- It is the lighter sibling of `ReviewCard`. Use the review card when the person must read a draft before deciding.
+- `@action` and `@dismiss` say which button was pressed. The card shows the key cap and the app binds the key, so pass `kbd=""` where no key is bound.
+
+Props: `action*`, `danger`, `dismiss`, `kbd`, `kicker`, `reason`, `risk`, `runs`, `title*` · Events: `@action`, `@dismiss` · Slots: `#default`
+
+### QuestionCard
+
+An open choice from an agent, as lettered options with a reason each.
+
+- Use it when the answer is a choice between ways forward, not a yes or no. A yes or no is an `AskCard`.
+- `question` is one sentence. Each option is `{ label, reason }`: a short verb phrase, and one line on what follows from it.
+- Two to four options. The last row, "Something else", is always there and opens the composer, so the person is never boxed in.
+- The letters are the shortcuts: A, B, C. `@pick` carries the option's index, or `'other'`. The app binds the letter keys.
+- `agent` draws who is asking, hopping in its needs-you state. `kicker` says who and where: "Auth asks, in the thread on sign-in".
+- `footer` says once what the answer does: "Your answer wakes Auth."
+- Answer in place. The card must not send the person somewhere else to reply.
+
+Props: `agent`, `footer`, `kicker`, `options*`, `other`, `question*` · Events: `@pick`
+
+## Frame
+
+The window around the work.
+
+### TitleBar
+
+The top edge of the window: where you are, find anything, run, and the one count of what needs you.
+
+- Five things, always in this order: Back, the project `Chip`, search, the run chip, the Chief of Staff.
+- `needs` is the only count in the frame. It reads "2 need you" beside the Chief of Staff's face, and the face hops while it is above zero. At zero there is no number.
+- There is no bell and no toast for arrivals. When something new needs the person, this count changes and nothing else moves.
+- Search is also the command palette (`⌘K`). New, theme, forward and every rare action live there, not in the bar.
+- `run` shows the project's run command; leave it out and the chip is gone.
+- `chiefOpen` marks the Chief of Staff panel as open.
+- Don't add a sixth thing. A control earns a place here only if it is used on every screen.
+- It emits `@back`, `@project`, `@search`, `@run` and `@chief`. It draws the frame and opens nothing itself.
+
+Props: `chiefOpen`, `needs`, `project*`, `run`, `search`, `searchKbd` · Events: `@back`, `@chief`, `@project`, `@run`, `@search`
+
+### Rail
+
+One side edge of the window, as a column of icon buttons.
+
+- The left rail holds the views: Org and Board on top, Terminal at the bottom. One is `current`.
+- The right rail holds what opens beside the work: Artifacts. Pressing it splits the screen into two windows, the conversation and the artifact.
+- `items` sit at the top and `bottom` at the foot; each is `{ icon, label, id, current, pressed, count }`.
+- `count` is how many the open place has (its artifacts), shown under the icon and only above zero.
+- Three icons on the left and one on the right is the whole set. Review, files and history live in the conversation's "more" menu.
+- `@select` carries the item that was pressed. Give each item an `id` to tell them apart.
+
+Props: `bottom`, `items*`, `label` · Events: `@select`
+
+### StatusBar
+
+The bottom edge of the window. It holds the usage meter and nothing else by default.
+
+- `usage` is a percentage. It shows the word, the bar and the number together ("Weekly usage 13%"), because a number without its word is noise.
+- The default slot sits at the left for the rare case of a second item. Leave it empty otherwise.
+- It does not repeat where you are. The sidebar and the header already say that.
+
+Props: `usage`, `usageLabel` · Slots: `#default`
+
+## Input
+
+### Composer
+
+The one text box where a person asks, answers or hands work over. Enter sends, Shift+Enter adds a line.
+
+- One pill on the raised grey: an optional plus, your words, one hint, send. No outline; focus shows as a thin ring.
+- `hint` is the one thing worth knowing before sending, in two or three words: "Wakes Auth", "Notifies no one", "Optional". One hint, never two.
+- `attach` adds the plus button for attachments and mentions, and pressing it emits `@attach`. Model and mode pickers, if ever needed, go behind it.
+- The send button is the `invert` disc and is quiet until there is text.
+- Placeholders are short and verb-first: "Hand something over, or ask", "Message # auth", "Comment, or tell Kai what to change".
+- `@send` carries the text, and the field clears after sending. `v-model` holds the draft when the app needs it. Set `label` when the placeholder alone would not name the box for a screen reader.
+- Don't add a toolbar, and don't put rules about how the channel works under the box.
+
+Props: `attach`, `attachLabel`, `hint`, `label`, `placeholder` · Models: `v-model` · Events: `@attach`, `@send`
+
+### TextField
+
+One line of text with a label above it and one line of help or error below.
+
+- Always give a `label`; a placeholder is an example, not a name. `hint` explains what the value is for.
+- `error` replaces the hint, rings the field in `danger` and adds a cross. Write it as what happened and what to do next: "I can't reach this repository. Check the name or connect GitHub."
+- `size` is `md` (32px, desktop) or `lg` (40px, phone and sign-in; 16px text so the phone doesn't zoom). `mono` is for paths, commands and tokens. `icon="search"` puts an icon before the text.
+- `v-model` holds the text, and every other `<input>` attribute passes through (`type`, `placeholder`, `disabled`).
+- For a message to an agent use `Composer`, not this.
+
+Props: `error`, `hint`, `icon`, `id`, `label`, `mono`, `size` · Models: `v-model`
+
+### Select
+
+A choice of one from a short list, with the same label, hint and error as `TextField`.
+
+- It is the platform's own select, so the list opens the way people expect on their device, including the phone's picker.
+- `options` are strings or `{ value, label, disabled }`. Use it for 3 to 12 options; for two, use a `Switch` or two buttons; for more, a searchable list.
+- `placeholder` shows until something is chosen ("Choose a team"). Options are sentence case and parallel.
+- `v-model` holds the value, and every other `<select>` attribute passes through (`disabled`, `name`). `size` is `md` or `lg`.
+
+Props: `error`, `hint`, `id`, `label`, `options*`, `placeholder`, `size` · Models: `v-model`
+
+### Switch
+
+A setting that is on or off and takes effect at once.
+
+- The label names the thing that is on, not the action: "Print the morning brief". `description` says what on or off means in one line.
+- On and off differ by position and by a solid or hollow thumb, not by a fill, so the switch stays quiet and still reads in one bit.
+- `v-model` holds whether it is on. `disabled` keeps the state visible but fixed; say why in the description.
+- For a choice that needs a Save button, or between two named options, use a `Select` or two buttons.
+
+Props: `description`, `disabled`, `id`, `label` · Models: `v-model`
+
+## Navigation
+
+### Tabs
+
+Views of the same thing, one visible at a time.
+
+- Use tabs for views of one channel or ticket (Messages, DMs, Scope). Moving between teams is the sidebar's job, and moving between Org and Board is the rail's.
+- Each tab is a small pill; the open one takes the raised grey fill. There is no underline.
+- `tabs` are `{ id, label, count, attention }`. Labels are one word where possible. `count` is quiet; add `attention` only when that count is waiting on the person, which inverts it.
+- `v-model` holds the id of the selected tab, the first one when unset. Give the row a `label` for screen readers.
+- Left and Right arrows move between tabs, Home and End jump to the ends.
+- Keep it to four tabs. A view that is rarely opened belongs in a menu.
+
+Props: `label`, `tabs*` · Models: `v-model`
+
+## Overlays
+
+The only layers that take `shadow-float`.
+
+### Menu
+
+A button that opens a short list of actions.
+
+- Use it for the secondary actions of an agent, a task or a channel. The main action of a screen is always a visible button, never an item in a menu.
+- With `label` the trigger is a button with a chevron; without it, an icon button with three dots, which needs an `aria-label` ("More actions for Nova").
+- `items` are `{ id, label, kbd, danger, disabled }` or `{ separator: true }`. Labels are verbs, with no icon beside them. Put the destructive item last, after a separator, with `danger`.
+- `@select` carries the item's id and the menu closes. `v-model:open` holds whether it is open. Arrow keys move, Enter chooses, Escape closes and returns focus to the trigger; a click outside closes it.
+- It floats (`surface-raised`, `shadow-float`) under the trigger; `align="end"` lines it up with the trigger's right edge. Keep it to seven items.
+
+Props: `align`, `id`, `items*`, `label`, `size`, `variant` · Models: `v-model:open` · Events: `@select`
+
+### Tooltip
+
+A one-line hint that appears when the person hovers or focuses a control.
+
+- Use it to name an icon button, show a shortcut (`kbd`), or give the detail behind a state ("Waiting on staging keys since 09:31"). It is detail on demand: nothing a person needs in order to act belongs only in a tooltip.
+- It wraps exactly one child and describes it for screen readers. `label` is a few words, sentence case, no full stop.
+- It opens after 400ms on hover (`delay`), at once on focus, and closes on leave, blur or Escape. `side` is `top` or `bottom`. `open` forces it, for tests and tours.
+- Touch screens have no hover, so on the phone the same text must be reachable another way, usually by opening the thing.
+- The default slot is the one control it describes.
+
+Props: `delay`, `id`, `kbd`, `label*`, `open`, `side`
+
+### Toast
+
+A short confirmation of what just happened, with a way back.
+
+- Show one after every decision the person makes: approved, rejected, edited. The sentence states the result in the past tense: "Reply sent to Luca."
+- `actionLabel` adds one action, which emits `@action`; for anything that can be reversed it is "Undo". Never put a second decision in a toast.
+- `duration` (milliseconds) emits `@close`, the app's cue to remove it, and draws a one-pixel line that drains. Hovering or focusing it pauses the countdown. Give an undoable action at least 8 seconds.
+- It floats (`surface-raised`, `shadow-float`) at the bottom centre on the phone and the bottom left on the desktop, one at a time.
+- Failures are not toasts. An error stays on the thing that failed, says what happened and what to do next.
+- `dismissible` shows the close button, which also emits `@close`.
+
+Props: `actionLabel`, `dismissible`, `duration` · Events: `@action`, `@close` · Slots: `#default`
+
+## Sidecar, the team
+
+### TeamRow
+
+A team in the sidebar: its name and its lead's face. A second line appears only when something is off.
+
+- One row per team, named as its channel. `lead` is the team's lead with its dealt face; the face's motion is the team's state, so there is no pill and no count.
+- `note` adds the second line, and only for something the person must know: "Billing is waiting on you". When nothing is off, there is no second line.
+- `current` marks the open team.
+- A team with nobody working shows its name alone. An empty row is the calm state, not a gap to fill.
+- Use `OrgTree` for the whole org as a map, and `RosterRow` for one agent.
+- `@open` is the row and `@note` is the second line.
+
+Props: `current`, `lead`, `name*`, `note` · Events: `@note`, `@open`
+
+### RosterRow
+
+One agent in the sidebar roster: avatar, name, one line of activity, and an inverted count when items wait on the person.
+
+- The roster replaces a list of chats. Agents are the objects; people come back to the same agent over time.
+- Put rows inside a `ink-roster` container (`sidebar-width`, `surface`). Group them under mono labels such as "Team" or "Domains".
+- `activity` is one line, present tense, no trailing period: "Reviewing 2 pull requests". It truncates; the full text lives in the channel.
+- `waiting` shows the inverted badge. Use it only for items that need the person, never for unread messages.
+- The Chief of Staff (`rank="chief"`) is always the first row, above the domains; it needs no `title`.
+- Mark the open channel with `current`. Order rows by what needs the person first, then by recent activity.
+
+Props: `activity`, `color`, `current`, `eyes`, `name*`, `rank`, `shape`, `state`, `title`, `waiting`
+
+### OrgTree
+
+The whole team in one view: the Chief of Staff on top, one lead per domain under it, and each lead's contributors below.
+
+- This is the map of who hands work to whom. Use it for the team overview and for picking a channel; use `RosterRow` for the everyday sidebar.
+- `chief` is one agent. `domains` is a list of `{ name, lead, members }`; every agent is `{ name, state, activity, waiting }` and may carry the `shape`, `eyes` and `color` it was dealt.
+- It lays itself out by the width it is given, not the screen: a chart with `line-strong` connectors when there is room, an indented outline under 520px (phone, sidebar). Same markup, same reading order.
+- Each agent is a button. Pass `current` (a name) to mark the open one and listen to `@select`, which carries the name, to open another.
+- `activity` is one line, present tense. `waiting` shows the inverted count, only for items that need the person.
+- The avatars carry the state; don't add state pills here. Keep it to what fits without scrolling sideways: beyond five domains, show the outline.
+
+Props: `chief`, `current`, `domains`, `label` · Events: `@select`
+
+### ChannelHeader
+
+The top of a channel: what it is, who is in it, and the few actions that apply to the whole channel.
+
+- `kicker` says what kind of channel it is ("Domain", "Team"); leave it out for a direct channel with one agent.
+- `title` is the domain, team or agent name. `meta` is one line of counts in plain words: "3 agents · 2 tasks in progress · 1 blocked".
+- `agents` shows up to five 24px avatars, lead first; the rest collapse into "+3". Their motion is the status of the channel at a glance.
+- The default slot holds the channel's actions: at most two, small, never primary. The primary action of a channel lives in the composer or the approval bar.
+- It sits on `canvas` with a `line` rule below; keep it one row tall.
+
+Props: `agents`, `kicker`, `max`, `meta`, `title*` · Slots: `#default`
+
+### AgentCard
+
+One agent's profile: who it is, what it is doing now, a few facts, and what you can do with it.
+
+- Use it as a hover card on any avatar or name, or as the header of an agent's side panel. It is 320px wide and never the main content of a screen.
+- `name`, `rank` and `state` draw the 56px avatar and the state pill; pass the dealt `shape`, `eyes` and `color` so the face matches the roster.
+- `title` is a short mono line: the domain and the role ("Auth · contributor"). `activity` is one sentence about now.
+- `facts` are up to four `{ label, value }` pairs. Use numbers and names, not sentences.
+- The default slot holds actions, small. Use a primary button only when the agent is waiting on the person ("Review 2").
+
+Props: `activity`, `color`, `eyes`, `facts`, `name*`, `rank`, `shape`, `state`, `title` · Slots: `#default`
+
+### Message
+
+One entry in a channel's timeline: an agent's message, a person's message, or a system event.
+
+- Agents get an `AgentAvatar`; people get an outlined monogram. Never mix the two looks.
+- `from="event"` renders a centred mono line between hairlines for things that happened rather than were said: "Routine created · daily 08:00", "Rate limiting moved to Review".
+- Put messages in an `ink-thread` container (max `column-width`) on `canvas`. Inline `code` gets a `surface-raised` chip.
+- Agents write in the first person and lead with the outcome. Long output collapses; the full log is one click away, not on screen.
+- Interactive results (a draft ready to send, a diff to approve) go in a `ReviewCard` inside the thread, not in plain text.
+
+Props: `color`, `eyes`, `from`, `name`, `rank`, `shape`, `state`, `time` · Slots: `#default`
+
+### BoardCard
+
+A ticket on the board: its title, its team, and the one line that says where it stands.
+
+- Columns are the standard five, left to right in the order work flows: Backlog, Todo, In progress, Review, Done. Don't reorder or rename them, and don't add a Blocked column.
+- The title comes first. The card shows the ticket's `team` under it and never shows an id.
+- `needs` is `{ verb, note }` for a ticket that waits on the person: the verb they will do ("Sign off", "Answer") and, when it helps, who asked. A blocked ticket stays in its column and is marked this way.
+- `doing` is `{ agent, text }` for a ticket in progress: one present-tense line, with the agent's moving face.
+- `badge` is one read-only word about the ticket: "Draft", "To refine", "Refined", "QA passed".
+- `agents` stacks small avatars of who is on it. `meta` is a short count such as "3/5 checks".
+- Titles are outcomes, not activities: "Rate limiting on login", not "Working on login".
+- The whole card is the click target; it opens the ticket in a panel beside the board. The verb on a card is a label, not a second button.
+
+Props: `agents`, `badge`, `doing`, `meta`, `needs`, `state`, `team`, `title*`
+
+## Sidecar, the work
+
+### ToolCall
+
+One thing an agent did with a tool: what kind, on what, how it went and how long it took.
+
+- This is detail on demand. Show tool calls inside an expanded message or a task log, never as the default view of a channel.
+- `kind` is `read`, `edit`, `run`, `search`, `web` or `think`; it sets the icon and the word. `target` is the path, command, query or address, in mono, cut with an ellipsis.
+- `status` is `running` (a breathing dot), `ok` (a check) or `error` (a `danger` cross). `duration` is short: "0.4s", "2m".
+- The default slot is the detail (a few lines of output or a diff summary). With a slot the row becomes a button that opens it. `v-model:open` holds whether it is open, and it starts closed.
+- Stack rows in an `ink-tools` container. Group a long run under one line ("Ran 14 tools") and open it on request.
+
+Props: `duration`, `id`, `kind`, `label`, `status`, `target*` · Models: `v-model:open` · Slots: `#default`
+
+### Timeline
+
+What happened on a task, in order: a time, who, what, and how each step stands.
+
+- Use it for the history of one task or one review card ("How I got here"), newest last. It answers "what did the agents do while I was away".
+- Each item is `{ time, agent, title, detail, state }`. Write `title` as the rest of a sentence that starts with the agent's name: "wrote the plan".
+- `state` uses the seven agent states and sets the mark: a check for done, a breathing dot for working or thinking, a dashed ring for blocked, a `danger` cross for failed, and the one inverted mark for the step that needs you.
+- Times are 24-hour in mono. `detail` is one line; longer output belongs in a `ToolCall` or `TerminalBlock`.
+- At most one item should be inverted. If several steps wait on the person, they belong in the review queue, not here.
+
+Props: `items*`
+
+### TerminalBlock
+
+A command an agent ran and what came back: the command, its exit status, how long it took, and the tail of the output.
+
+- The header is the summary: the command in mono, then "exit 0" with a check, or a `danger` cross and the code, then the duration. While it runs, a breathing dot and "running".
+- `output` shows its last `maxLines` lines (8 by default), because the end of a log is where the answer is. A button reveals the earlier lines.
+- No colour inside the output, and no ANSI styling: strip escape codes before passing the text in.
+- Long lines scroll sideways inside the block; the block itself never grows wider than `column-width`.
+- For the files a command changed use `FileList`; for the changes themselves use `DiffBlock`.
+
+Props: `command*`, `duration`, `exitCode`, `maxLines`, `output`, `running`
+
+### FileList
+
+The files an agent changed, with what happened to each and how much.
+
+- This is the left side of a code review: the list here, the selected file's `DiffBlock` beside it. Pass `current` (a path) and listen to `@select`, which carries the path.
+- Each file is `{ path, status, additions, deletions, reviewed }`. `status` is `added`, `modified`, `deleted` or `renamed`.
+- Meaning never rests on colour: added is "+" in `success`, modified is "~", deleted is "-" in `danger` with the name struck through, renamed is ">".
+- The folder is quiet and is cut first when space is short; the file name is never cut.
+- `reviewed` adds a check once the person has opened the file. The header totals the list; override its text with `title`.
+
+Props: `current`, `files*`, `title` · Events: `@select`
+
+### DiffBlock
+
+What an agent changed in one file: line numbers, a + or - sign and a row tint, in Geist Mono.
+
+- The consumer provides `file` and `lines` (`{ n, type: 'add' | 'del', text }`). The header counts added and removed lines.
+- Added rows use `diff-add-bg` with a `success` sign; removed rows use `diff-remove-bg` with a `danger` sign. Text stays `ink`. The sign always carries the meaning, so the block reads in one bit and for colour-blind people.
+- Inside a `ReviewCard` preview the block bleeds to the preview's edges. Show only the changed region with two lines of context; link the full file instead of pasting it.
+- One file per block. For several files, stack blocks, largest change first.
+
+Props: `file*`, `lines*`
+
+## Assistant
+
+### ReviewQueue
+
+The home screen of the assistant: how many decisions are waiting, then one review card for each, or the Chief of Staff with nothing to ask.
+
+- The default slot holds `ReviewCard`s, the newest decision first. `count` is how many decisions wait: the title shows it ("2 to review"), and zero shows the empty state.
+- `subtitle` sets expectations in one line: who prepared this and how long it will take ("Prepared while you were away. About 2 minutes.").
+- With nothing to review it shows the empty state: the idle Chief of Staff, "Nothing needs you", and one sentence about what happens next. Never a blank page, never a spinner.
+- The queue is the only place where several inverted actions may be on screen, one per card. Do not put an `ApprovalBar` over an open queue.
+- It stops at `column-width`. On the phone it is the whole screen; on the desktop it sits beside the roster.
+
+Props: `agentName`, `count*`, `emptyText`, `emptyTitle`, `subtitle`, `title` · Slots: `#default`
+
+### ReviewCard
+
+One decision prepared by an agent, built to be approved, edited or rejected in about ten seconds.
+
+- **The title is the decision, as a question**: "Send reply to Luca about Thursday?" Not "New email".
+- **One line of why** in `why`, with the `source` linked so the person can check it: "He asked to move the demo; you're free at 15:00."
+- **Show what will happen, not the whole document**: the default slot is the exact text it will send, or a `DiffBlock` of what changes.
+- **Approve · Edit · Reject**, always in that order from right to left, with key hints ↵, E, R. Approve is the only primary on the card. `approveLabel` may say what Approve does ("Approve and send").
+- **Risk routing**: `risk="low"` tells the person this kind can run on its own next time; `risk="high"` says it will always ask. Anything that spends money, sends to someone new or deletes data is high.
+- After a decision the card collapses to one line with Undo for a few seconds. Rejecting should ask for a short reason, which the agent learns from.
+- Stack cards in an `ink-queue` (gap `space-6`), newest decision first. Never more than one card's actions in focus at a time.
+- Don't use a coloured left border, an icon per kind, or a second primary button.
+- `v-model:status` holds `open`, `approved` or `rejected`. `@approve`, `@reject` and `@edit` say which button was pressed.
+
+Props: `agent*`, `approveLabel`, `kind`, `risk`, `source`, `time`, `title*`, `why` · Models: `v-model:status` · Events: `@approve`, `@edit`, `@reject` · Slots: `#default`
+
+### ApprovalBar
+
+The decision for whatever is open, docked at the bottom of the view: what will happen, then Reject, Edit and Approve.
+
+- Use it when one piece of prepared work fills the screen (a diff, a document, a draft) and its buttons would otherwise scroll away. In a list of cards, the cards carry their own actions.
+- `title` repeats the decision as the card asked it. `meta` is short context in mono: size of the change and the position in the queue.
+- The three actions are fixed and in this order: Reject (ghost, R), Edit (secondary, E), Approve (primary, Enter). Rename them with `rejectLabel`, `editLabel` and `approveLabel` so the verb says what happens: "Approve and merge".
+- It is the one inverted action of the view. It floats, so it takes `surface-raised` and `shadow-float`.
+- `busy` disables all three while the action runs. Confirm the result with a `Toast` that offers Undo.
+- It emits `@approve`, `@edit` and `@reject`. `busy` turns the three buttons off while the answer is carried out.
+
+Props: `approveLabel`, `busy`, `editLabel`, `label`, `meta`, `rejectLabel`, `title*` · Events: `@approve`, `@edit`, `@reject`
+
+### BriefCard
+
+The brief: what the assistant prepared and what it needs from you, as short labelled lists for a screen, the desk display or a thermal printer.
+
+- Sections in this order: **Decide** (marked `needs`, so its count inverts), **Prepared**, **Today**. Leave a section out when it is empty.
+- Items are one line each. Times are 24-hour, tabular, in mono ("09:30"). Lead with the person or thing, then the action: "Luca: demo moved to Thursday 15:00".
+- `variant="print"` forces the light theme, sets everything in Geist Mono at 384px (58mm paper), turns every grey into `ink` and draws dashed rules, so the brief survives a 1-bit thermal printer.
+- The kicker is the occasion and date: "Morning brief · Wed 3 Dec". The title is the one-sentence summary: "2 decisions, then a quiet morning."
+- Print only when something is worth paper: a morning brief, an incident summary. Never print a novelty.
+
+Props: `footer`, `kicker`, `sections*`, `title*`, `variant`
+
+### BrowserHandoff
+
+The waiting screen while the person finishes something only they can do, such as signing in, approving a login on their phone or solving a check, in another window.
+
+- The working avatar is the progress indicator: no spinner, no progress bar.
+- The avatar follows the pointer: while it waits for you, it watches what you do. On a touch screen it glances at each tap, then lets go. Set `:follow="false"` to turn this off; under reduced motion it holds still.
+- Title says where to go ("Continue in your browser", "Approve on your phone"); the text says what happens next ("This window updates by itself").
+- Actions are always the same three, in this order: Reopen link (secondary), Copy link (ghost), Cancel (ghost).
+- `note` handles the common failure in one sentence: "Wrong browser? Copy the link and open it where you're signed in."
+- The agent never sees or stores the person's credentials. Say so in the note when the hand-off is for a sensitive account.
+- It emits `@reopen`, `@copy` and `@cancel`.
+
+Props: `agentName`, `follow`, `note`, `state`, `text`, `title` · Events: `@cancel`, `@copy`, `@reopen`

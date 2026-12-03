@@ -1,0 +1,10 @@
+/storybook-static/
+/css/ink.css
+/css/tokens.css
+/css/tailwind.css
+/swift/
+/utils/ink-avatar.js
+/utils/ink-avatar.d.ts
+/tokens.json
+/pnpm-lock.yaml
+*.md

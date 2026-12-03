@@ -1,51 +1,42 @@
 {
   "name": "@cela/design",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.15.0",
   "scripts": {
-    "gen:motion": "node scripts/gen-motion.ts",
-    "gen:swift": "node scripts/gen-swift.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "gen": "node scripts/gen-tokens.ts",
     "story:build": "storybook build",
     "story:dev": "storybook dev -p 6007 --no-open",
-    "test": "node --test --experimental-strip-types utils/*.test.ts"
+    "test": "node scripts/gen-tokens.ts --check",
+    "typecheck": "vue-tsc --noEmit"
   },
   "exports": {
     ".": "./index.ts",
     "./css": "./css/index.css",
-    "./css/shared": "./css/shared.css",
-    "./css/prose": "./css/prose.css",
-    "./css/palette": "./css/palette.css",
-    "./directives/liquid-glass": "./directives/liquid-glass.ts",
-    "./utils/motion": "./utils/motion.ts",
-    "./types/keys": "./types/keys.ts",
-    "./types/enum": "./types/enum.ts",
+    "./css/tokens": "./css/tokens.css",
+    "./css/ink": "./css/ink.css",
+    "./css/tailwind": "./css/tailwind.css",
+    "./tokens.json": "./tokens.json",
     "./components/*": "./components/*",
-    "./composables/*": "./composables/*/index.ts",
-    "./utils/motion-tokens.gen": "./utils/motion-tokens.gen.ts",
-    "./package.json": "./package.json",
-    "./utils/dom": "./utils/dom.ts"
+    "./utils/ink-avatar": "./utils/ink-avatar.js",
+    "./package.json": "./package.json"
   },
   "peerDependencies": {
-    "animejs": "^4.4.1",
     "vue": "^3.5.34"
-  },
-  "dependencies": {
-    "@lucide/vue": "^1.16.0",
-    "@vueuse/core": "^14.3.0"
   },
   "devDependencies": {
     "@storybook/addon-docs": "^10.6.3",
     "@storybook/vue3-vite": "^10.6.3",
-    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.0.10",
-    "daisyui": "^5.5.19",
+    "prettier": "^3.10.1",
     "storybook": "^10.6.3",
-    "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3",
     "vite": "^8.3.5",
-    "vite-plugin-vue-tailwind-auto-reference": "^2.0.2",
+    "vue-tsc": "^3.1.5",
     "wrangler": "4.170.0",
     "zod": "^4.6.7"
   }

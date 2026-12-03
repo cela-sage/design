@@ -1,25 +1,8 @@
 import type { Preview } from "@storybook/vue3-vite";
 
-import { setup } from "@storybook/vue3-vite";
 import { themes } from "storybook/theming";
-import { defineComponent, h } from "vue";
 
-import { CelaDesign } from "../install";
 import "../css/index.css";
-
-// Button and MenuItem render NuxtLink for `to`; both apps get it from Nuxt.
-const NuxtLink = defineComponent({
-  props: { to: { required: true, type: String } },
-  setup:
-    (props, { slots }) =>
-    () =>
-      h("a", { href: props.to }, slots.default?.()),
-});
-
-setup((app) => {
-  app.use(CelaDesign);
-  app.component("NuxtLink", NuxtLink);
-});
 
 export default {
   decorators: [
@@ -30,22 +13,38 @@ export default {
   ],
   globalTypes: {
     theme: {
-      description: "Cela theme",
+      description: "Ink theme",
       toolbar: {
         dynamicTitle: true,
         icon: "paintbrush",
         items: [
-          { title: "Light", value: "light" },
           { title: "Dark", value: "dark" },
+          { title: "Light", value: "light" },
         ],
       },
     },
   },
-  initialGlobals: { theme: "light" },
+  initialGlobals: { theme: "dark" },
+  tags: ["autodocs"],
   parameters: {
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
-    docs: { theme: themes.light },
+    docs: { theme: themes.dark },
     layout: "centered",
-    options: { storySort: { order: ["Foundations", "UI", "*"] } },
+    options: {
+      storySort: {
+        order: [
+          "Foundations",
+          "Actions",
+          "Status",
+          "The curtain",
+          "Frame",
+          "Input",
+          "Navigation",
+          "Overlays",
+          "Sidecar",
+          "Assistant",
+        ],
+      },
+    },
   },
 } satisfies Preview;

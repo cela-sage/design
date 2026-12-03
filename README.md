@@ -1,254 +1,299 @@
 # @cela/design
 
-The components, directives and tokens Cela, the Mode sidecar, Sage and the extension share.
-This repository is `cela-sage/design`. Every consumer installs `github:cela-sage/design`.
+**Ink, for Vue.** Ink is the shared design system for the proactive assistant and Sidecar. Agents do the work; a person hands it over, answers the few things that need them, and signs off. The interface is simple because the hard things happen behind the curtain.
 
-This file is the contract. It is frozen for the v6 build: names here do not change
-without the build lead saying so.
+**1.0 is a new library.** Nothing from 0.1 is kept: no component, no token name, no directive, no glass. [Coming from 0.1](#coming-from-01) lists what replaces what, and how an app stays on the old library until it is ready.
 
-## Public exports
+This repository is `cela-sage/design`. Every app installs `github:cela-sage/design`.
 
-```ts
-import {
-  // components
-  Avatar, Badge, Button, Canvas, CanvasItem, CanvasSelection, Chip, ContextMenu, FieldMessage,
-  IconButton, Island, Kbd, MenuItem, Popover, Segmented, StateMessage, Surface, Textarea,
-  TextInput, ThemeToggle, Toast,
-  // the install, and the directives it registers
-  CelaDesign,
-  vFade, vFlip, vIslandPop, vLiquidGlass, vPress, vReveal, vScrollReveal, vSquash, vTweenCount,
-  // game-feel motion, see Motion
-  Feel,
-  // canvas contract
-  CANVAS, capturePointer,
-  // keys, for a surface that cannot mount Kbd and for a tip's aria-label
-  keycaps, tipText,
-} from "@cela/design";
+- [Use it](#use-it)
+- [Principles](#principles), and the rules for voice, colour, type, shape, motion and agents that follow from them
+- [Components](#components), 39 of them, with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
+- [ICONS.md](./ICONS.md): the icon set, how one is drawn on demand, and the name each Lucide icon maps to
+- [Working on the package](#working-on-the-package)
 
-import type {
-  CanvasContext, CanvasEntry, CanvasMenuEvent, CanvasPoint, CanvasRect, CanvasViewport,
-  SurfacePad, SurfaceResponsive, SurfaceShape, SurfaceTone, SurfaceVariant,
-} from "@cela/design";
-```
+## Use it
 
-One stylesheet entry point, imported once by the app:
+Import the stylesheet once. It holds the tokens and every component's styles:
 
 ```ts
 // nuxt.config.ts
 css: ["@cela/design/css"]
 ```
 
-An app without Tailwind takes the palette alone, as plain custom properties and the `typo-*` classes:
+Load the fonts in the app. The package names **Geist** and **Geist Mono** (400 and 500) and ships neither.
 
-```ts
-css: ["@cela/design/css/palette"]
+Then import components by name:
+
+```vue
+<script lang="ts" setup>
+import { AskCard, StatusLine } from "@cela/design";
+</script>
+
+<template>
+  <StatusLine :agent="{ name: 'Nova', state: 'working' }" time="now">Nova is planning rate limiting</StatusLine>
+
+  <AskCard
+    title="Merge rate limiting on login?"
+    reason="Five failed sign-ins lock an account for 15 minutes. Every check passes."
+    action="Merge it"
+    dismiss="Look first"
+    risk="Push"
+    runs="merge, then deploy to staging"
+    @action="merge"
+  />
+</template>
 ```
 
-Cela cannot import the tokens, because DaisyUI reads `--border` as a width where the palette spells it as
-a colour, so its `pnpm gen:palette` copies the values of `css/tokens.css` into its DaisyUI theme on every
-install. A colour therefore changes here and reaches Cela through `pnpm update @cela/design`.
+A Nuxt app can register `node_modules/@cela/design/components` as a components directory instead, with `extensions: ["vue"]` so the stories beside them are left out.
 
-## Component surfaces
+**Themes.** Dark is the default. Put `data-theme="light"` on `<html>`, or on any element to draw that subtree light, and `data-theme="dark"` to force a subtree dark.
 
-| Export | Props | Models / events |
-|---|---|---|
-| `Surface` | `as? interactive? pad? responsive? shape? tone? variant?` | — |
-| `Island` | `Surface`'s, plus its own dismiss behaviour | `v-model:open` |
-| `Canvas` | — | `v-model:viewport`, `v-model:selection`, `v-model:selecting`, `@menu`; exposes `planePoint` `organize` `selectAll` `clearSelection` `zoomToFit` `zoomToSelection` |
-| `CanvasItem` | `id` and the sizing props | `v-model:position`, `v-model:width` |
-| `CanvasSelection` | `rect?` | — |
-| `ContextMenu` | `label? width?` | exposes `openAt`, `close` |
-| `Popover` | anchor and placement props | exposes `open`, `close`, `toggle` |
-| `Button` | `variant?` (`primary` default, `secondary`, `outline`, `ghost`, `destructive`, `link`) `size?` (`sm` default, `xs`) `tone?` (`neutral` default, `destructive`) `icon? to? type? disabled?` | default slot for the label |
-| `IconButton` | `icon` `label?` `variant?` (`ghost` default, `filled`) `tone?` (`neutral` default, `primary`, `success`, `destructive`) `size?` `iconSize? href? type? disabled?` | default slot for an optional label; pass `aria-pressed` to make it a toggle |
-| `Chip` | `selected? count? size? disabled?` | — |
-| `Badge` | `tone?` (`neutral` default, `primary`, `success`, `warning`, `error`, `info`, `ink`) `size?` (`sm` default, `xs`) | default slot for the label |
-| `Avatar` | `initials src? size? variant?` (`primary` default, `secondary`, `soft`, `neutral`, `none`) `interactive? online?` | — |
-| `MenuItem` | `icon? tone?` (`neutral` default, `destructive`) `to? disabled? ariaPressed?` | default slot for the label |
-| `FieldMessage` | `tone?` (`error` default, `success`) | default slot for the sentence; re-key it to replay the mark |
-| `Kbd` | `keys` `label?` `tone?` (`default`, `inverse`) | — |
-| `Segmented` | `options` — `{ label, value, icon?, hint?, count? }[]`, generic over the value; `variant?` (`track` default, `bare`) `fill?` | `v-model` (required) |
-| `StateMessage` | `kind?` (`empty` default, `loading`, `error`) `align?` (`start` default, `center`) | default slot for the sentence, `#action` for one follow-up control |
-| `Textarea` | `variant?` (`field` default, `bare`) `autoFit? maxRows?` `rows? placeholder? disabled? readonly? invalid?` | `v-model` |
-| `TextInput` | `variant?` (`field` default, `bare`) `type?` (`text` default, `search`) `placeholder? disabled? readonly? invalid?` | `v-model`, `#leading` for an icon inside the field |
-| `Toast` | `variant?` — `neutral` (default) `success` `warning` `destructive` | — |
-| `ThemeToggle` | — | writes `data-theme` on `<html>` |
+**Your own layout.** Style the app's own markup with the same tokens, either as custom properties (`var(--surface)`, `var(--space-4)`) or, in a Tailwind app, as utilities:
 
-`Surface` variants: `banner card canvas divided flat glass glass-liquid invisible raised section sunken`.
-Pads: `xs sm md lg none`. Shapes: `island pill`. Tones: `neutral primary success warning error info`.
-
-`Segmented` was moved out of Cela whole rather than rebuilt — it carries no DaisyUI, so it
-travelled intact with its animated highlight pill and its `role="radiogroup"` / `role="radio"` /
-`aria-checked` semantics. It does **not** implement roving tabindex, so every option is a tab
-stop; correct ARIA would move focus with the arrow keys instead. Left as it was rather than
-changed during an integration, because fixing it alters tab order at Cela's two call sites.
-
-`Textarea` and `TextInput` are **not** ports of Cela's `ui/textarea.vue` and `ui/text-input.vue`, which `@apply`s DaisyUI's `textarea`
-, which `@apply` DaisyUI's `textarea` and `input` classes that do not exist here. Both are
-rebuilt on the package's own tokens, so each has a Cela twin that keeps its own look. `autoFit`
-is opt-in rather than always-on: a box that silently resizes is the surprising behaviour. `bare`
-drops the chrome for a parent that is already the field surface. `invalid` only turns the border
-to `error` and sets `aria-invalid`: the message goes in a `FieldMessage` beside the field, whose
-small mark shakes, because an error never moves the field itself.
-
-`Button` and `Badge` are the `btn` and `badge` looks `css/palette.css` and Claude Design already
-draw, rebuilt on tokens like the fields above, so Cela's DaisyUI `ui/button.vue` and `ui/badge.vue`
-are their twins. `tone="destructive"` colours an outline or ghost button for a reject that should
-stay quieter than the `destructive` fill. `IconButton` has no pressed prop, because Vue casts an
-absent boolean to `false` and every button would announce itself as a toggle; a toggle passes
-`aria-pressed` and gets its tone's on state. `Segmented` with `fill` stretches across its row and,
-once the labels stop fitting, shows each option's icon with the label kept for screen readers
-and its `hint` as the tip. `Textarea`'s `maxRows` is where `autoFit` stops growing and scrolls.
-
-**A name in both trees resolves to the app's own file**, because both `nuxt.config.ts` files give
-`~/components` a higher `priority` than this package. Without that, adding a component here
-silently reskins every call site already using the tag. `textarea`, `text-input`, `button` and
-`badge` are the names that currently live in both.
-
-`StateMessage` is the one way to say a pane is empty, still loading or failed: one or two short
-sentences in sentence case, ending in a full stop, or in an ellipsis while loading. Loading sweeps with
-`shimmer` and sets `aria-busy`, and it fades in only after `--duration-fast`, so a read that lands
-sooner never flashes it; an error is `role="alert"`, so it is announced.
-
-Every interactive component shows the `focus-ring` utility on `:focus-visible`, and an app's
-own controls `@apply focus-ring` rather than drawing their own.
-
-`Kbd` is the one way to show a key. `keys` is space-separated, one keycap per token: `cmd`,
-`shift`, `opt`/`alt`, `ctrl`, `enter`, `escape`, `tab`, the arrows `up` `down` `left` `right`,
-`backspace` and `delete` become their glyphs, and anything else shows as typed, so
-`<Kbd keys="cmd shift Z" />` is ⌘ ⇧ Z and `<Kbd keys="esc" label="cancel" />` adds the action
-after the caps. `inverse` is for an ink or primary ground, such as a primary button or a banner.
-Where a component cannot mount, as in Monaco's hover, `keycaps("cmd K")` gives the glyphs to wrap
-in bare `<kbd>` elements, styled with `@apply kbd-cap`.
-
-`Toast` defaults to `neutral` — a pill on ink with no status dot. Most v6 toasts acknowledge
-that a request left the app ("Asked Claude to send explainer.md") while the outcome arrives turns
-later, so a status colour would assert something nobody knows yet. Reach for `success`,
-`warning` or `destructive` only when the outcome is actually in hand.
-
-`Canvas` exposes `planePoint(clientX, clientY)` because it owns the viewport transform and is the
-only thing that can undo it. `@menu` carries plane coordinates already; any *other* gesture that
-places something — double-click, paste, drop — converts through this instead of getting its own
-emit. Call it from a pointer handler, where the canvas is mounted: it falls back to the plane
-origin if it cannot measure itself.
-
-`Canvas` writes `selecting` while a marquee runs and never reads it. The package holds no state
-for it: Cela binds `v-model:selecting="cursor.selecting"` so its custom cursor steps aside, and
-the sidecar binds nothing.
-
-## Tokens
-
-Two spellings, one palette. Nothing here was renamed and nothing here may be.
-
-- **Bare custom properties** — `--ink --raised --canvas --sunken --muted --subtle --border
-  --border-strong --primary --primary-soft --accent --success --warning --error --info`
-  and the `--shadow-* --glass-* --radius-* --duration-* --ease-*` families. This is the
-  vocabulary the sidecar and the v6 mock are written in.
-- **Tailwind utilities** — `bg-raised`, `text-muted`, `border-border`, `shadow-sm`. This is
-  the vocabulary Cela's components are written in. They compile against `--color-raised`,
-  `--color-muted` and friends.
-
-`css/theme.css` aliases the second onto the first (`--color-raised: var(--raised)`), so both
-spellings resolve to one value and a theme switch moves both at once. Themes are stamped as
-`data-theme="light"` / `"dark"` on `<html>`; the sidecar's artifact frame copies that stamp
-into the iframe, which is why those two exact strings are load-bearing. `data-theme="dark"` on
-any element draws that subtree on the dark tokens whatever `<html>` says, which is how the
-sidecar keeps its terminal dark in the light theme.
-
-## Directives
-
-Install the package once per app, in a Nuxt plugin. It registers every directive under its
-`v-` name, starts the tooltip listener, and its `GlobalDirectives` types come with the import,
-so the app keeps no declaration file of its own (one would clash with the package's):
-
-```ts
-import { CelaDesign } from "@cela/design";
-
-export default defineNuxtPlugin((nuxt) => {
-  nuxt.vueApp.use(CelaDesign);
-});
+```css
+@import "tailwindcss";
+@import "@cela/design/css";
+@import "@cela/design/css/tailwind";
 ```
 
-Registering directives one by one with `nuxt.vueApp.directive("press", vPress)` still works and
-is deprecated: a directive added later never reaches that app.
+That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `shadow-float` and `duration-quick`, and switches Tailwind's own palette off, so there is one set of colours. The type styles are classes: `ink-text-title`, `ink-text-body`, `ink-label`.
 
-`v-liquid-glass` reads `--glass-refraction-*` through `getComputedStyle`, so a call site
-retunes the rim with a plain CSS override rather than a prop.
+**Tokens** live in `tokens.json`, which says what every one is for. `css/tokens.css` and the Swift package are generated from it.
 
-## Tooltips
+## Principles
 
-`data-tip="Comment on anything · {cmd K}"` on any control. The text names the action's outcome in
-sentence case, then ` · ` and its shortcut when it has one, with no closing full stop. A shortcut
-goes in braces in `Kbd`'s `keys` syntax and shows as inverse keycaps, and text may follow it, as
-in `"Back · {esc}"` or `"Comment on anything · {cmd K} or hold {C}"`. The install draws every
-tip as one popover in the browser's top layer that follows its control, so no container, frame,
-clipping or stacking context covers it, and without the install a tip falls back to plain text in
-the control's `::after`. `tipText(tip)` gives the same tip as plain glyphs for an `aria-label`. The
-first tip waits `--duration-tip-delay`; once one has shown, the next along the row opens at
-once. `data-tip-side` (`top`, `bottom`) and `data-tip-align` (`start`, `center`, `end`) place
-it, and when neither is set the install opens it away from the nearest viewport edge.
-`holdTip(element)` shows an element's tip without a pointer or focus on it, for a target the page
-cannot hover, such as a part inside a frame drawn by an element laid over it, and `holdTip()`
-takes it away.
+**Calm**
+
+1. **Black, white, and one inversion.** Screens are built from `canvas`, `surface`, `ink` and the grey `ink-*` steps. The only fill that shouts is `invert` with `on-invert` on it, and it always means the same thing: this is what you do now. Colour belongs to agents alone: the seven `agent-*` colours fill avatars and nothing else.
+2. **Loud only when you're needed.** Agents working, thinking or done are shown in grey and motion. Never invert anything for decoration.
+3. **Nothing shows until it has something to say.** A count appears above zero, a second line appears when something is off, a control appears when it can be used. An empty row is the calm state, not a gap to fill. The window frame holds ten things and no more.
+
+**Delegation**
+
+4. **Behind the curtain.** While an agent works the person sees one `StatusLine` that changes in place. When it is done they see one folded `Trace`. The machinery (tool calls, messages between agents) shows only on a press.
+5. **Act first.** An agent does whatever can be undone, then reports it. It stops only for a push, a delete, a spend or a real choice, and asks once. It never hands work back as a command for the person to run.
+6. **One decision per card.** An `AskCard` asks one thing, shows the evidence, and puts the real verb on its one filled button. A `QuestionCard` offers lettered ways forward and always "Something else". Both are answered in place.
+7. **One count, one place.** Everything that waits on the person is counted once, beside the Chief of Staff: "2 need you". There is no bell, no badge on a row, and no toast when something arrives.
+
+**Clarity**
+
+8. **Names, never ids.** Nothing on screen is called by an id, a slug, a hash or a key. A thing is called by its name, and inside a sentence it is a `Tag` that opens it.
+9. **Fills, not outlines.** Depth comes from the grey steps: `canvas`, then `surface`, then `surface-raised`. Controls are filled, never outlined. A `line` hairline is for where two areas of the same grey meet, and only layers that float (menus, popovers) take `shadow-float`.
+10. **Press a pill, read a rectangle.** Anything you press is a pill or a circle: buttons, chips, tabs, tags, the composer. Anything you only read is a rectangle: badges, state pills, key hints.
+11. **Standard things stay standard.** A board has Backlog, Todo, In progress, Review and Done, in that order. Calm comes from showing less on a familiar shape, never from inventing a new one.
+
+**Durable**
+
+12. **It must survive one bit.** Every layout is legible in pure black on white, so it works on the phone, the desk display and a thermal printer. Agent colour never carries meaning, so avatars print in `ink` (`mono`) and lose nothing.
+13. **Flat interface, living agents.** Panels, cards and controls are flat, still and black and white. Agents are the only things with colour and depth, and the depth comes from how they move, never from gradients, highlights or shadows.
+
+## Voice
+
+- Sentence case everywhere, including buttons and titles: "Approve and send", not "Approve And Send".
+- Agents speak in the first person and get to the point: "I drafted a reply. Your calendar is free at 15:00." People are "you".
+- Lead with the decision, then the reason: "Send reply to Luca about Thursday?" then "He asked to move the demo."
+- Buttons carry the real verb: Merge it, Sign off, Send back, Wake and ask. Never "OK" or "Submit", and not "Approve" when a truer verb exists.
+- A status line is the agent and a present-tense verb: "Nova is planning rate limiting".
+- A number always has its word: "4 need you", "Weekly usage 13%". A bare number is noise.
+- Say a rule once, at the moment it matters ("Your answer wakes Auth."). Never leave an explanation on screen for good.
+- Call things by their names. Never write an id, a slug or a hash where a person will read it.
+- No emoji, no exclamation marks, no "Oops". Errors say what happened and what to do next.
+- Numbers as digits, times in 24-hour format in briefs ("09:30"), relative times in lists ("2 min ago").
+- The state words are fixed: Idle, Working, Thinking, Needs you, Blocked, Done, Failed.
+
+## Colour
+
+- Page background is `canvas`; panels and cards are `surface`; the composer, hovered and selected rows are `surface-raised`. Never stack two raised layers: inside a raised card, a fill steps down to `surface` (the stylesheet does this through `--ink-fill`).
+- Text is `ink`, then `ink-secondary` for descriptions and previews, then `ink-tertiary` for timestamps, counts and placeholders. `ink-disabled` is for disabled labels only.
+- Controls are filled, not outlined: a secondary button, an input, a chip and a tag sit on `surface-raised`. Separate two areas of the same grey with `line` (1px). `line-strong` is kept for the composer's focus ring, a pressed chip and the connectors of the org chart.
+- `invert` is used once per view for the primary action, and for anything that waits on the person (the Needs you state, an attention count on a tab). Text on it is `on-invert`.
+- `success` and `danger` appear only where meaning requires it: checks, diffs, failures, and the words of a button that cannot be undone. Never fill a control with either. Each always comes with a glyph or a word (check and +, x and -), so meaning never rests on hue alone. Diff rows use `diff-add-bg` and `diff-remove-bg` behind `ink` text.
+- The `agent-*` colours (amber, lime, teal, sky, iris, violet, pink) are the bodies of agent avatars. Never set text, a control, a background, a chart or a state in them. There is no red, orange or green among them, so an avatar is never mistaken for `danger` or `success`. The Chief of Staff takes no colour: it is `ink`.
+- Dark is the first theme and the default. Light is a full theme, not an afterthought: every pair above holds 4.5:1 or better in both.
+
+## Type
+
+- Set everything in Geist; set code, commands, paths, timestamps and micro labels in Geist Mono.
+- Two weights only: 400 and 500. Display styles (`display-xl`, `display`, `title`) are 400 with tight negative tracking; never bold a headline.
+- Desktop body is `body` (14/20); phone body is `body-lg` (16/24).
+- `heading` is the decision line of a review card. `label` is the uppercase mono kicker for pills, column names and brief sections.
+- Use tabular numbers (`font-variant-numeric: tabular-nums`) anywhere numbers line up: times in the brief, counts, line numbers.
+
+## Space, size and shape
+
+- Everything sits on a 4px grid: `space-1` to `space-16`.
+- Controls are `control-md` (32px) on desktop and `control-lg` (40px) on sign-in and the phone. Anything tappable on the phone has a `touch-target` (44px) hit area.
+- The roster sidebar is `sidebar-width` (248px). Reading columns (review queue, channel, brief) stop at `column-width` (640px).
+- Corners follow the rule "press a pill, read a rectangle". `radius-full` for everything you press (buttons, icon buttons, chips, tabs, tags, the composer) and for avatars. `radius-xs` for what you only read (badges, state pills, key hints). `radius-md` for rows and diffs, `radius-lg` for inputs and an open trace, 16px for board cards, `radius-xl` for ask cards, question cards and sheets.
+
+## Focus and states
+
+- Keyboard focus is a solid 2px `focus-ring` outline with a 2px offset on every interactive element. The composer shows focus with a thin `line-strong` ring inside its pill.
+- Hover lifts the background one grey step over `duration-quick`: to `surface-raised`, or to `line` for something already raised. Selection uses the same background plus `aria-current`.
+- Disabled controls keep their fill and take `ink-disabled` words; a disabled primary button falls back to `surface-raised`.
 
 ## Motion
 
-`MOTION_DURATION` is the whole `--duration-*` ladder and `EASE_CSS` the `--ease-*` curves as
-strings `element.animate` takes, both generated from the CSS by `pnpm gen:motion`. A timing
-with a token never appears as a number. `shimmer` sweeps a line that is still working and
-`breathe` marks something running or listening; both calm down under reduced motion.
+- Respond on press, not on release: buttons scale to 0.97 over `duration-instant`.
+- Only the thing that changed moves. Never slide or reflow a parent container because a child updated.
+- Default easing is `ease-out`. Agent avatars are the exception: they act pose to pose, with short moves and long holds, and a change of state is a turn of the head, never a cut.
+- An avatar's moves have weight. A hop gathers first (squash), rises while slowing, falls while speeding up, then lands and settles. A step across comes with a small tap of the body. Nothing moves at one flat speed.
+- The interface never flashes, bounces or spins. Avatars may: a spin when one finishes and a head shake when one fails happen once; the hop of an agent that needs you repeats every few seconds until it is answered, and it is the only repeating jump on a screen.
+- A review card that resolves collapses to one line over `duration-base`.
+- Respect `prefers-reduced-motion`: loops stop and each avatar holds the still pose of its state.
 
-`Feel` is Cela's game-feel layer, the same one the Cela Design artifact shows: only the part that
-changed moves, never its row or card. `Feel.beat` marks finished work on the control that finished
-it (wind up, release, hold, follow through, optional `sparks`), `Feel.launch` sends an icon away
-for Send, Archive or Move, `Feel.pop` lands a check, dot or count, `Feel.shake` moves a small error
-mark, `Feel.fly` sends a trail into a count, and `Feel.enter` / `Feel.exit` give each overlay its
-weight (tip, popover, toast, island, drawer), leaving at 0.7 of its enter. Pass the triggering
-`event` and a keyboard action or reduced motion gets the end state with no movement; the
-wind-up and launch curves are the only ease-ins in the system.
+## Agents and people
 
-`v-press` presses on pointer-down for mouse, pen and touch alike, holds `[data-pressed]` for an
-instant tint, and lets a quick tap land the press before it springs back. `v-press.still` keeps
-the tint without the scale, for rows, segments and icon buttons, and `v-squash` squashes the icon
-inside such a control. The library's own components use them: icon buttons and menu rows stay
-still while their icon squashes or their row tints, a menu item checks with a pop, a chip pops
-its `count`, the segmented pill glides with squash and stretch, and a toast pops or shakes its dot
-once it has arrived.
+- An agent is a face: a flat `ink` silhouette with two large eyes cut in `canvas` and `ink` pupils. A person is an outlined monogram. Never give a person eyes or an agent a photo.
+- The face sits on an implied sphere. As the head turns, the eyes slide across the silhouette, narrow near its edge and tilt with the curve, and the pupils lead the turn. The fills stay flat; the movement is what makes the shape read as a solid head.
+- **The Chief of Staff is the core of every team.** There is one per workspace. It takes the person's requests, hands work to the domain leads, and brings results back for review. It is the only agent drawn as the tile and the only one in `ink` instead of a colour, it is always the first row of the roster, and its face stands for the product on sign-in, hand-off and empty screens.
+- Every other agent's face is three traits dealt at random: a silhouette, one of five eye shapes (round, tall, square, half, band) and one of the seven `agent-*` colours. Any silhouette can meet any eyes and any colour. Domain leads take angular silhouettes (hex, shield); contributors take soft ones (drop, pill, clover).
+- A face is dealt once and kept. By default it is drawn from the agent's name, so the same agent looks the same in the roster, in a channel and on the board. For a whole team use `Agent.deal`, which deals the traits so that no two teammates share a colour until all seven are out, and store the result with the agent.
+- The eyes are the largest feature, so the face still reads at 20px. Colour helps tell agents apart but never stands alone: silhouette and eyes differ too.
+- State is a short performance. Idle: looks one way and holds, back to you, the other way, a double blink. Working: reads a line in quick steps with a tap on each, holds, snaps back. Thinking: looks up to one side and holds, then the other, leaning into each look. Needs you: two hops, then it faces you inside an `invert` outline and hops again every few seconds. Blocked: slumped, eyes almost shut, a slow glance to each side. Done: one jump with a full spin, a smaller hop, then two arcs. Failed: a quick head shake, then it sags to one side with two crosses on a `danger` body.
+- An agent can look at real things. On the hand-off screen the Chief of Staff follows the pointer while it waits for you; elsewhere `follow` can aim an agent at the card it prepared. Use it where one agent is the subject, never across a whole list.
+- The cast is defined once, as data. Silhouettes, eyes, colours and each state's motion (head keys, blinks, taps, hops) live in the avatar spec, and every platform reads that one file. Change the character there, never in a component.
+- A silhouette, two eyes, a colour and the way it moves are the whole vocabulary. No gradients, mouths, limbs, fur, hats or other accessories: an agent should feel alive without becoming a pet.
+- On the thermal printer and other one-bit displays, avatars are still and in ink (`:animated="false"` with `mono`); each state has a still pose that can be told apart in one bit.
+- Pair the avatar with a state pill wherever the state matters for a decision. The avatar alone is for peripheral glances (roster, board).
 
-## Swift
+## Surfaces
 
-`CelaDesign` gives a SwiftUI app the same palette, motion, radii and type as `Palette`,
-`Motion`, `Radius` and `Typo`, with every color switching between light and dark on its own.
-`swift/CelaDesign/Tokens.gen.swift` is generated from `css/tokens.css`, the `typo-*` classes in
-`css/palette.css` and `css/animation.css`,
-so edit the CSS and run `pnpm gen:swift`, never the Swift. `Package.swift` sits at the package
-root rather than under `swift/` so a SwiftPM client can depend on this folder, or on the repo
-it's published to, the same way a JS client does. Sage points at its installed copy:
+- **Sidecar (desktop):** a window frame of ten things around the work. `TitleBar` on top (Back, project, search, run, the Chief of Staff with the one count). A `Rail` on the left for the views (Org, Board, Terminal) and one on the right for Artifacts. `StatusBar` below with usage. Inside it: the org as `TeamRow`s on `surface`, and the conversation or channel beside it.
+- **Two windows:** pressing Artifacts puts the conversation and its artifact side by side. A ticket, a thread and the Chief of Staff open as a panel beside the work, so the person never loses their place.
+- **Assistant (phone and desktop):** the Chief of Staff is the one agent the person talks to. What needs them is a short queue of ask and question cards, the first one open, the rest folded to a row; answering one opens the next.
+- **Desk display:** the brief and the count of what needs you at `display` size on `canvas`, nothing else. Dark theme by default.
+- **Thermal printer:** the brief's print variant is forced to the light theme, pure `ink` on `canvas`, 384px wide (58mm paper), dashed `ink` rules between sections, no greys.
+
+## Iconography
+
+- **An icon is a word written on a fill.** It appears only where it replaces a word: in the frame, as a tool's kind, as the mark in a tag. A button whose label already says it has no icon, and an icon always has a name, spoken or written beside it.
+- **Icons are Ink's own, drawn on demand.** One is drawn when a screen needs it and never ahead of time, so the set holds only what is in use. There is no icon library behind it.
+- **A line, never a fill.** Every icon is one path in `currentColor` on a 16px grid: a 1.25px stroke (1.5px from 24px), round caps and joins, an 11px live area with 2.5px clear on every side, and points on half pixels. Fills belong to controls and to agents.
+- **Round, not pointy.** A closed shape has round corners: radius 2 on an outline, 1.5 when it is narrower than 9px, and small parts are circles. A slanted corner takes a radius-1 arc. Open strokes end in their round caps.
+- **The glyph people already know.** A magnifier is search and a chevron is a direction. Invent a shape only for a thing that is Ink's own.
+- **Quiet and still.** One colour, the text's. No dot or badge on an icon: a count is a number beside it. An icon never moves and never looks alive, and it is never an emoji.
+- Storybook shows the whole set under Foundations, Icons, each under the name that `Icon` and every `icon` prop take.
+- [ICONS.md](./ICONS.md) says how to add one, and gives the Ink name for each Lucide icon the sidecar used. The `ink-icons` skill in `.claude/skills` walks an agent through drawing and checking one.
+
+## Identity
+
+- The Chief of Staff's face stands for the product: on sign-in, on hand-off, on an empty screen and in the title bar. There is no separate mark.
+- There is no drawn wordmark. Set the product name in Geist 500 at the size the layout needs, with letter-spacing -0.02em.
+
+## Components
+
+Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md).
+
+**Actions**. You press them, so they are pills.
+
+- `Button`: A verb that does one thing. It is a pill, because a pill is what you press.
+- `IconButton`: A round control that carries one icon. Use it where the icon is known at a glance and a word would crowd the row.
+- `Chip`: A small pill you press to switch or filter: the project, a team, "Needs you".
+- `Tag`: A named thing inside a sentence. An id never shows on screen: its tag shows the name, and pressing it opens the thing.
+
+**Status**. You read them, so they are rectangles, except the avatar.
+
+- `StatePill`: The fixed vocabulary of agent state as a small uppercase mono label: Idle, Working, Thinking, Needs you, Blocked, Done, Failed.
+- `Badge`: A small rectangle you read and never press: where a ticket stands, what a check found, what an action will do.
+- `AgentAvatar`: An agent's face: a flat coloured silhouette with two large eyes that sit on an implied sphere, so the agent turns its head, taps, hops and slumps while the interface around it stays flat.
+
+**The curtain**. What an agent's work looks like: one line while it runs, one line when it lands, one card when it needs you.
+
+- `StatusLine`: What an agent is doing right now, in one line that changes in place.
+- `Trace`: Finished work, or a message between agents, folded to one line. Pressing it opens the detail.
+- `AskCard`: The one thing that needs you, with the real verb on the button.
+- `QuestionCard`: An open choice from an agent, as lettered options with a reason each.
+
+**Frame**. The window around the work.
+
+- `TitleBar`: The top edge of the window: where you are, find anything, run, and the one count of what needs you.
+- `Rail`: One side edge of the window, as a column of icon buttons.
+- `StatusBar`: The bottom edge of the window. It holds the usage meter and nothing else by default.
+
+**Input**
+
+- `Composer`: The one text box where a person asks, answers or hands work over. Enter sends, Shift+Enter adds a line.
+- `TextField`: One line of text with a label above it and one line of help or error below.
+- `Select`: A choice of one from a short list, with the same label, hint and error as `TextField`.
+- `Switch`: A setting that is on or off and takes effect at once.
+
+**Navigation**
+
+- `Tabs`: Views of the same thing, one visible at a time.
+
+**Overlays**. The only layers that take `shadow-float`.
+
+- `Menu`: A button that opens a short list of actions.
+- `Tooltip`: A one-line hint that appears when the person hovers or focuses a control.
+- `Toast`: A short confirmation of what just happened, with a way back.
+
+**Sidecar, the team**
+
+- `TeamRow`: A team in the sidebar: its name and its lead's face. A second line appears only when something is off.
+- `RosterRow`: One agent in the sidebar roster: avatar, name, one line of activity, and an inverted count when items wait on the person.
+- `OrgTree`: The whole team in one view: the Chief of Staff on top, one lead per domain under it, and each lead's contributors below.
+- `ChannelHeader`: The top of a channel: what it is, who is in it, and the few actions that apply to the whole channel.
+- `AgentCard`: One agent's profile: who it is, what it is doing now, a few facts, and what you can do with it.
+- `Message`: One entry in a channel's timeline: an agent's message, a person's message, or a system event.
+- `BoardCard`: A ticket on the board: its title, its team, and the one line that says where it stands.
+
+**Sidecar, the work**
+
+- `ToolCall`: One thing an agent did with a tool: what kind, on what, how it went and how long it took.
+- `Timeline`: What happened on a task, in order: a time, who, what, and how each step stands.
+- `TerminalBlock`: A command an agent ran and what came back: the command, its exit status, how long it took, and the tail of the output.
+- `FileList`: The files an agent changed, with what happened to each and how much.
+- `DiffBlock`: What an agent changed in one file: line numbers, a + or - sign and a row tint, in Geist Mono.
+
+**Assistant**
+
+- `ReviewQueue`: The home screen of the assistant: how many decisions are waiting, then one review card for each, or the Chief of Staff with nothing to ask.
+- `ReviewCard`: One decision prepared by an agent, built to be approved, edited or rejected in about ten seconds.
+- `ApprovalBar`: The decision for whatever is open, docked at the bottom of the view: what will happen, then Reject, Edit and Approve.
+- `BriefCard`: The brief: what the assistant prepared and what it needs from you, as short labelled lists for a screen, the desk display or a thermal printer.
+- `BrowserHandoff`: The waiting screen while the person finishes something only they can do, such as signing in, approving a login on their phone or solving a check, in another window.
+
+How they fit:
+
+- **While work runs:** one `StatusLine`. **When it lands:** one `Trace`. **On a press:** the detail, with `ToolCall`, `TerminalBlock`, `FileList` and `DiffBlock`.
+- **When the person is needed:** a yes or no is an `AskCard`, a choice is a `QuestionCard`, and a draft to read is a `ReviewCard`. The title bar counts them; nothing else announces them.
+- **To name a thing:** in a sentence, a `Tag`. On a card or a row, its title. Never its id.
+- **To show where a ticket stands:** a `Badge` for a word about the ticket, a `StatePill` or an avatar for an agent's state, and the verb on a `BoardCard` when it waits on the person.
+
+Also exported: `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName` and each component's item types.
+
+## Working on the package
+
+| Command | What it does |
+|---|---|
+| `pnpm story:dev` | Storybook at `http://localhost:6007` |
+| `pnpm story:build` | Builds it into `storybook-static` |
+| `pnpm typecheck` | `vue-tsc` over every component, story and script |
+| `pnpm gen` | Rewrites `css/tokens.css`, `css/tailwind.css` and `swift/CelaDesign/Tokens.gen.swift` from `tokens.json` |
+| `pnpm test` | Fails when those generated files are out of date |
+| `pnpm format` | Prettier over the package, at 120 columns |
+
+Three rules keep the package and the design system the same thing:
+
+1. **Values come from `tokens.json`.** Edit it and run `pnpm gen`. Never edit a generated file.
+2. **Looks come from `css/ink.css`**, which is the Ink design system's own stylesheet, copied whole. Change a look in Ink, then copy the file here. A component has no styles of its own.
+3. **A component is markup and behaviour.** It stamps Ink's class names and nothing else, so a change in Ink reaches every component at once. `utils/ink-avatar.js` is Ink's avatar runtime, copied the same way.
+
+A new component earns its place by a principle. If it adds an outline, a second accent, a count of its own or an id on screen, it is the wrong component.
+
+**Swift.** `CelaDesign` gives a SwiftUI app the same tokens as `Palette`, `Space`, `Radius`, `Size`, `Motion` and `Typo`, with every colour switching between light and dark on its own. The app bundles Geist and Geist Mono.
 
 ```swift
 .package(path: "../../node_modules/@cela/design")
 ```
 
-## Storybook
+## The private Storybook
 
-`pnpm story:dev` serves every component's stories at `http://localhost:6007`, clear of the app's
-Storybook on 6006, and `pnpm story:build` builds them. Each story sits beside its component as
-`<component>.stories.ts` and follows the story rules in Cela's `CLAUDE.md`. The preview loads
-`css/index.css`, the fonts the apps load and the install, so components render the way the apps
-see them, and its toolbar switches `data-theme` between `light` and `dark`. Foundations/Color reads
-every colour token from `css/tokens.css` and `css/theme.css`, so a new token shows up there without
-touching the story.
+`.github/workflows/storybook.yml` publishes Storybook to Cloudflare as the Worker named in `wrangler.json`, and only its owner can open it. A push to `main` goes to `https://cela-design-storybook.<subdomain>.workers.dev`. A pull request gets its own Preview at `https://pr-<number>-cela-design-storybook.<subdomain>.workers.dev`, with the link in one comment that follows every push, and closing the pull request deletes the Preview.
 
-### The private Storybook
-
-`.github/workflows/storybook.yml` publishes Storybook to Cloudflare as the Worker named in
-`wrangler.json`, and only its owner can open it. A push to `main` goes to
-`https://cela-design-storybook.<subdomain>.workers.dev`. A pull request gets its own Preview at
-`https://pr-<number>-cela-design-storybook.<subdomain>.workers.dev`, with the link in one comment
-that follows every push, and closing the pull request deletes the Preview.
-
-`scripts/storybook.ts` uploads only while Cloudflare Access answers for the Worker. Before every
-upload it opens the production URL the way a stranger would:
+`scripts/storybook.ts` uploads only while Cloudflare Access answers for the Worker. Before every upload it opens the production URL the way a stranger would:
 
 | What answers | What the script does |
 |---|---|
@@ -262,37 +307,39 @@ A new Preview is checked the same way, and one that answers without a sign-in is
 
 To set it up on a new account:
 
-1. Create a Cloudflare API token with the permission *Account, Workers Scripts, Edit*, and add it
-   and the account id as the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+1. Create a Cloudflare API token with the permission *Account, Workers Scripts, Edit*, and add it and the account id as the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 2. Run the *Storybook* workflow. It puts up the lock page and stops.
-3. In the Cloudflare dashboard open the Worker's **Access** tab, protect it, choose **All traffic**
-   and the policy **Cloudflare account**. *Previews only* leaves production open, and the script
-   refuses to publish while it is.
+3. In the Cloudflare dashboard open the Worker's **Access** tab, protect it, choose **All traffic** and the policy **Cloudflare account**. *Previews only* leaves production open, and the script refuses to publish while it is.
 4. Run the workflow again.
 
 Wrangler is pinned to an exact version in `package.json`, because Worker Previews are in open beta.
 
-## Publishing
+## Coming from 0.1
 
-Push `main`. Consumers pick it up with `pnpm update @cela/design`.
+0.1 is not carried forward. An app that is not ready pins its last commit: `github:cela-sage/design#ac7c7d3`.
 
-## Claude Design
-
-The [Cela Design](https://claude.ai/design/p/ceef061d-4b30-4fe5-9778-3d746fc37972) project gets
-this package's compiled stylesheet and fonts through the `/design-sync` skill. It gets no components,
-because Claude Design renders React. The design agent builds plain React styled with the classes
-`.design-sync/conventions.md` names, and `.design-sync/tailwind.css` is the full list of classes it
-can use. A class that gets a new look or a new name changes in both files. `.design-sync/NOTES.md`
-says how to re-run the sync.
-
-## House rules for this package
-
-- **Components import each other explicitly.** A library cannot rely on its consumer's
-  auto-import config, so `surface.vue` really does `import ResponsiveBox from "./responsive-box.vue"`.
-  That is not a violation of Cela's no-redundant-auto-import rule — these files no longer live
-  in Cela's `app/`, where the rule applies. Do not "fix" them.
-- **Cela and the sidecar reach the same components through auto-import.** Both `nuxt.config.ts`
-  files register `node_modules/@cela/design/components` under the `Ui` prefix, so both write the
-  tag (`<UiSurface>`), and the named import is for a type or for a component outside a template.
-- Styling lives in CSS. Script derives state, the template stamps `data-*`, the scoped block
-  `@apply`s against it.
+| 0.1 | 1.0 |
+|---|---|
+| `canvas` `raised` `sunken` | `canvas` `surface` `surface-raised` |
+| `fg` `muted` `subtle` | `ink` `ink-secondary` `ink-tertiary` |
+| `border` `border-strong` | `line` `line-strong` |
+| `primary` and `primary-content` | `invert` and `on-invert` |
+| `error`, `success` | `danger`, `success` |
+| `secondary` `accent` `warning` `info` and every `-soft` | Gone. Ink has one inversion and no tints |
+| `typo-*` classes | `ink-text-*` classes and `ink-label` |
+| `Button` with `outline` and `link` | `Button` with `primary`, `secondary`, `ghost`, `danger` |
+| `IconButton`, `Chip`, `Badge`, `Toast` | The same names, with Ink's props |
+| `TextInput`, `Textarea` | `TextField`, and `Composer` for a message |
+| `Segmented` | `Tabs` |
+| `Popover`, `ContextMenu`, `MenuItem` | `Menu` |
+| `data-tip` and the tooltip install | `Tooltip` |
+| `Kbd` | The `kbd` prop on `Button`, `Menu` items and `Tooltip` |
+| Icons from `@lucide/vue` | Ink's own icons, through `icon` props and `Icon`. [ICONS.md](./ICONS.md) maps every name |
+| `Avatar` | `AgentAvatar` for an agent. A person is drawn by `Message` |
+| `FieldMessage` | The `hint` and `error` of `TextField` and `Select` |
+| `StateMessage` | Gone, with no replacement in Ink |
+| `Surface`, `Island` and every `glass` | Gone. A panel is a `surface` fill, and nothing is glass |
+| `Canvas`, `CanvasItem`, `CanvasSelection` | Gone, with no replacement in Ink |
+| `v-press` and the other directives, `Feel`, `CelaDesign.install` | Gone. Ink's motion is in its stylesheet, and there is nothing to install |
+| `ThemeToggle` | Set `data-theme` yourself |
+| `.design-sync` | Gone. Designs come from the Ink design system itself |
