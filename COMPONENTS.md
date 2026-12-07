@@ -497,9 +497,10 @@ Several things compared on the same points: an agent's comparison in a chat answ
 - The table takes its container's text size, `body-lg` on a page and `body` in a chat.
 - Wider than its container, it scrolls sideways inside its own box, so the label column is never squeezed.
 - `dim` takes a column number from 2 to 5 and sets that column in `ink-secondary`, for the side a comparison argues against.
+- `stack` lays each row out as a block when the table is narrower than 640px: the column names hide, and each cell starts with its own name, from the `data-label` the caller sets on it. Use it on a page read on a phone. A chat table leaves it off and scrolls sideways.
 - To fix column widths, put a `colgroup` in the slot. No sorting, sticky head, row hover or clickable rows: a row that opens something is a list, not a table.
 
-Props: `dim` · Slots: `#default`
+Props: `dim`, `stack` · Slots: `#default`
 
 ## Assistant
 

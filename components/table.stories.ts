@@ -53,6 +53,36 @@ export const Narrow: Story = {
   }),
 };
 
+const STACKED = `<Table :dim="2" stack>
+  <thead>
+    <tr>
+      <th scope="col"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">What</span></th>
+      <th scope="col">Claude Code in a terminal</th>
+      <th scope="col">Sidecar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr v-for="row in rows" :key="row.what">
+      <th scope="row">{{ row.what }}</th>
+      <td data-label="Terminal">{{ row.terminal }}</td>
+      <td data-label="Sidecar">{{ row.sidecar }}</td>
+    </tr>
+  </tbody>
+</Table>`;
+
+export const Stacked: Story = {
+  parameters: { layout: "fullscreen" },
+  render: () => ({
+    components: { Table },
+    setup: () => ({ rows: ROWS, themes: ["dark", "light"] }),
+    template: `<div style="display: flex">
+  <div v-for="theme in themes" :key="theme" :data-theme="theme" style="padding: 32px; background: var(--canvas); color: var(--ink)">
+    <div class="ink-text-body-lg" style="width: 350px">${STACKED}</div>
+  </div>
+</div>`,
+  }),
+};
+
 export const BothThemes: Story = {
   parameters: { layout: "fullscreen" },
   render: () => ({
