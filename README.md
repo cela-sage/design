@@ -8,7 +8,7 @@ This repository is `cela-sage/design`. Every app installs `github:cela-sage/desi
 
 - [Use it](#use-it)
 - [Principles](#principles), and the rules for voice, colour, type, shape, motion and agents that follow from them
-- [Components](#components), 39 of them, with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
+- [Components](#components), 40 of them, with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
 - [ICONS.md](./ICONS.md): the icon set, how one is drawn on demand, and the name each Lucide icon maps to
 - [Working on the package](#working-on-the-package)
 
@@ -246,6 +246,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `TerminalBlock`: A command an agent ran and what came back: the command, its exit status, how long it took, and the tail of the output.
 - `FileList`: The files an agent changed, with what happened to each and how much.
 - `DiffBlock`: What an agent changed in one file: line numbers, a + or - sign and a row tint, in Geist Mono.
+- `Table`: Rows compared on the same points, with hairlines between rows, mono column names and a label column that never wraps.
 
 **Assistant**
 

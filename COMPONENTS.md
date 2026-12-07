@@ -1,6 +1,6 @@
 # Components
 
-How to use each of the 39 components: when it is the right one, what you provide, and the rule that goes with it.
+How to use each of the 40 components: when it is the right one, what you provide, and the rule that goes with it.
 The guidance is Ink's own, from the design system. Storybook has a page for each with every prop documented.
 
 **Reading the API lines.** A prop marked `*` is required. `v-model` and `v-model:open` are two-way. `@name` is an event.
@@ -486,6 +486,20 @@ What an agent changed in one file: line numbers, a + or - sign and a row tint, i
 - One file per block. For several files, stack blocks, largest change first.
 
 Props: `file*`, `lines*`
+
+### Table
+
+Several things compared on the same points: an agent's comparison in a chat answer, or a page that sets two ways of working side by side.
+
+- The default slot is plain table markup, `thead` and `tbody` with `tr`, `th` and `td`, so a cell holds a link, code or a `Tag` and stays a real table cell.
+- The first column is the label column: weight 500, as wide as its longest label, and never wrapped. The other cells wrap between words. Column names are the uppercase mono `label` in `ink-tertiary`.
+- Rows are split by a `line` hairline. There is no outer border and no line between columns.
+- The table takes its container's text size, `body-lg` on a page and `body` in a chat.
+- Wider than its container, it scrolls sideways inside its own box, so the label column is never squeezed.
+- `dim` takes a column number from 2 to 5 and sets that column in `ink-secondary`, for the side a comparison argues against.
+- To fix column widths, put a `colgroup` in the slot. No sorting, sticky head, row hover or clickable rows: a row that opens something is a list, not a table.
+
+Props: `dim` · Slots: `#default`
 
 ## Assistant
 

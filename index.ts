@@ -27,6 +27,7 @@ export { default as StatePill } from "./components/state-pill.vue";
 export { default as StatusBar } from "./components/status-bar.vue";
 export { default as StatusLine } from "./components/status-line.vue";
 export { default as Switch } from "./components/switch.vue";
+export { default as Table } from "./components/table.vue";
 export { default as Tabs } from "./components/tabs.vue";
 export { default as Tag } from "./components/tag.vue";
 export { default as TeamRow } from "./components/team-row.vue";
