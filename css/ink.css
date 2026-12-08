@@ -411,7 +411,7 @@ button.ink-tool__head:hover { background: var(--surface-raised); }
 .ink-table__grid :is(th, td):last-child { padding-right: 0; }
 .ink-table__grid thead th { padding-top: 0; padding-bottom: var(--space-3); vertical-align: bottom; font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-tertiary); }
 .ink-table__grid tbody :is(th, td) { border-top: 1px solid var(--line); }
-.ink-table__grid tbody tr > :first-child { font-weight: 500; white-space: nowrap; }
+.ink-table__grid tbody tr > :first-child { font-weight: 500; }
 .ink-table[data-dim="2"] tbody :is(th, td):nth-child(2),
 .ink-table[data-dim="3"] tbody :is(th, td):nth-child(3),
 .ink-table[data-dim="4"] tbody :is(th, td):nth-child(4),

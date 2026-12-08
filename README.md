@@ -246,7 +246,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `TerminalBlock`: A command an agent ran and what came back: the command, its exit status, how long it took, and the tail of the output.
 - `FileList`: The files an agent changed, with what happened to each and how much.
 - `DiffBlock`: What an agent changed in one file: line numbers, a + or - sign and a row tint, in Geist Mono.
-- `Table`: Rows compared on the same points, with hairlines between rows, mono column names and a label column that never wraps.
+- `Table`: Rows compared on the same points, with hairlines between rows, mono column names and a label column in weight 500.
 
 **Assistant**
 
