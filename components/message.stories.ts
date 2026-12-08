@@ -45,30 +45,9 @@ export const FollowOn: Story = {
   }),
 };
 
-export const LongFolded: Story = {
-  render: () => ({
-    components: { Message },
-    template: `<div style="width: 560px"><Message clamp name="Nova" time="09:27"><div>${LONG}</div></Message></div>`,
-  }),
-};
-
-export const LongOpen: Story = {
-  render: () => ({
-    components: { Message },
-    template: `<div style="width: 560px"><Message clamp open name="Nova" time="09:27"><div>${LONG}</div></Message></div>`,
-  }),
-};
-
 export const AFoot: Story = {
   render: () => ({
     components: { Message },
-    template: `<div style="width: 560px"><Message clamp name="Nova" time="09:27"><div>${LONG}</div><template #foot><span class="ink-text-caption">Reactions and replies sit here, and stay in view while the body is folded.</span></template></Message></div>`,
-  }),
-};
-
-export const ShortWithClamp: Story = {
-  render: () => ({
-    components: { Message },
-    template: `<div style="width: 560px"><Message clamp name="Nova" time="09:27">A body of one line has no Show more.</Message></div>`,
+    template: `<div style="width: 560px"><Message name="Nova" time="09:27"><div>${LONG}</div><template #foot><span class="ink-text-caption">Reactions and replies sit here, below the whole body.</span></template></Message></div>`,
   }),
 };

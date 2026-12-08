@@ -139,12 +139,7 @@ body {
 .ink-msg__name { font-weight: 500; }
 .ink-msg__time { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
 .ink-msg__body { color: var(--ink); margin-top: 2px; }
-.ink-msg__body--folded {
-  max-height: calc(var(--ink-msg-lines, 6) * 1lh); overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 1lh), transparent); /* no token: a mask reads only alpha */
-}
 .ink-msg__foot { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-1); }
-.ink-msg__more { align-self: flex-start; margin: var(--space-1) 0 0 calc(var(--space-3) * -1); }
 .ink-msg__gutter { flex: none; width: var(--ink-msg-face, 32px); display: flex; justify-content: center; padding-top: 2px; }
 .ink-msg--follow { padding: 0; }
 .ink-msg--follow .ink-msg__time { white-space: nowrap; opacity: 0; transition: opacity var(--duration-quick) var(--ease-out); }
