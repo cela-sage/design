@@ -81,6 +81,7 @@ onBeforeUnmount(() => watching.disconnect());
       <Button v-if="clamp && (isLong || open)" class="ink-msg__more" size="sm" variant="ghost" @click="open = !open">
         {{ open ? "Show less" : "Show more" }}
       </Button>
+      <div v-if="$slots.foot" class="ink-msg__foot"><slot name="foot" /></div>
     </div>
   </div>
 </template>

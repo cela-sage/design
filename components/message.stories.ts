@@ -59,6 +59,13 @@ export const LongOpen: Story = {
   }),
 };
 
+export const AFoot: Story = {
+  render: () => ({
+    components: { Message },
+    template: `<div style="width: 560px"><Message clamp name="Nova" time="09:27"><div>${LONG}</div><template #foot><span class="ink-text-caption">Reactions and replies sit here, and stay in view while the body is folded.</span></template></Message></div>`,
+  }),
+};
+
 export const ShortWithClamp: Story = {
   render: () => ({
     components: { Message },
