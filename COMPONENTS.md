@@ -416,7 +416,7 @@ Props: `color`, `eyes`, `from`, `name`, `rank`, `shape`, `state`, `time` · Slot
 A ticket on the board: its title, its team, and the one line that says where it stands.
 
 - Columns are the standard five, left to right in the order work flows: Backlog, Todo, In progress, Review, Done. Don't reorder or rename them, and don't add a Blocked column.
-- The title comes first. The card shows the ticket's `team` under it and never shows an id.
+- `id` is the ticket's key, such as "CELA-173", at the top left in `ink-label`, above the title. A ticket with no id has no line there. The card shows the ticket's `team` under the title.
 - `needs` is `{ verb, note }` for a ticket that waits on the person: the verb they will do ("Sign off", "Answer") and, when it helps, who asked. A blocked ticket stays in its column and is marked this way.
 - `doing` is `{ agent, text }` for a ticket in progress: one present-tense line, with the agent's moving face.
 - `badge` is one read-only word about the ticket: "Draft", "To refine", "Refined", "QA passed".
@@ -424,7 +424,7 @@ A ticket on the board: its title, its team, and the one line that says where it 
 - Titles are outcomes, not activities: "Rate limiting on login", not "Working on login".
 - The whole card is the click target; it opens the ticket in a panel beside the board. The verb on a card is a label, not a second button.
 
-Props: `agents`, `badge`, `doing`, `meta`, `needs`, `state`, `team`, `title*`
+Props: `agents`, `badge`, `doing`, `id`, `meta`, `needs`, `state`, `team`, `title*`
 
 ## Sidecar, the work
 

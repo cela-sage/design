@@ -9,6 +9,7 @@ const {
   agents = [],
   badge,
   doing,
+  id,
   meta,
   needs,
   state = "idle",
@@ -18,6 +19,7 @@ const {
   agents?: Agent[];
   badge?: string;
   doing?: { agent?: Agent; text: string };
+  id?: string;
   meta?: string;
   needs?: { note?: string; verb: string };
   state?: Agent.State;
@@ -28,6 +30,7 @@ const {
 
 <template>
   <article :class="{ 'ink-card--needs': needs || state === 'needs' }" class="ink-card" tabindex="0">
+    <span v-if="id" class="ink-label ink-card__id">{{ id }}</span>
     <p class="ink-card__title">{{ title }}</p>
     <div class="ink-card__foot">
       <span class="ink-card__team-name">{{ team }}</span>

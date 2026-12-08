@@ -202,6 +202,7 @@ body {
 .ink-card .ink-status__face { width: 16px; }
 .ink-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .ink-card__team-name { flex: 1; min-width: 0; font-size: 12.5px; line-height: 16px; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ink-card__id { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ink-card__title { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; }
 .ink-card__foot { display: flex; align-items: center; gap: var(--space-2); }
 .ink-card__team { display: flex; gap: 4px; }
