@@ -16,6 +16,7 @@ public enum Palette {
   public static let focusRing = Color.cela(light: 0x000000FF, dark: 0xFFFFFFFF)
   public static let success = Color.cela(light: 0x166534FF, dark: 0x4ADE80FF)
   public static let danger = Color.cela(light: 0xB91C1CFF, dark: 0xF87171FF)
+  public static let caution = Color.cela(light: 0xC2410CFF, dark: 0xFB923CFF)
   public static let diffAddBg = Color.cela(light: 0x16653414, dark: 0x4ADE801F)
   public static let diffRemoveBg = Color.cela(light: 0xB91C1C14, dark: 0xF871711F)
   public static let scrim = Color.cela(light: 0x00000066, dark: 0x000000B8)

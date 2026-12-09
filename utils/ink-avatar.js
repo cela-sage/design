@@ -112,7 +112,8 @@
     },
     "glyphs": {
       "arc": "M-3.6 1.8q3.6-5.4 7.2 0",
-      "cross": "M-2.8-2.8l5.6 5.6m0-5.6l-5.6 5.6"
+      "cross": "M-2.8-2.8l5.6 5.6m0-5.6l-5.6 5.6",
+      "shut": "M-3.4-0.6q3.4 3 6.8 0"
     },
     "colors": {
       "amber": {
@@ -524,6 +525,16 @@
           "turns": 1
         }
       }
+    },
+    "asleep": {
+      "about": "Presence, not a state: an agent that is not running. Grey, eyes shut, still. It holds whatever state it had, and Needs you keeps its ring.",
+      "label": "Offline",
+      "face": "shut",
+      "body": "asleep",
+      "slump": 0.05,
+      "still": {
+        "pitch": -6
+      }
     }
   };
   var DEG = Math.PI / 180;
@@ -799,8 +810,8 @@
 
   var CSS =
     ':host{display:inline-block;flex:none;vertical-align:middle;line-height:0;' +
-      '--_ink:var(--ink,#fff);--_canvas:var(--canvas,#000);--_danger:var(--danger,#f87171)}' +
-    ':host([theme="light"]){--_ink:var(--ink,#000);--_canvas:var(--canvas,#fff);--_danger:var(--danger,#b91c1c)}' +
+      '--_ink:var(--ink,#fff);--_canvas:var(--canvas,#000);--_danger:var(--danger,#f87171);--_asleep:var(--line-strong,#666)}' +
+    ':host([theme="light"]){--_ink:var(--ink,#000);--_canvas:var(--canvas,#fff);--_danger:var(--danger,#b91c1c);--_asleep:var(--line-strong,#8a8a8a)}' +
     ':host([hidden]){display:none}' +
     'svg{display:block;width:100%;height:100%;overflow:visible}' +
     '.body{fill:var(--_body,var(--_ink))}' +
@@ -808,7 +819,8 @@
     '.pupil{fill:var(--_ink)}' +
     '.line{fill:none;stroke:var(--_canvas);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}' +
     '.ring{fill:none;stroke:var(--invert,var(--_ink));stroke-width:1.6}' +
-    '.danger .body{fill:var(--_danger)}';
+    '.danger .body{fill:var(--_danger)}' +
+    '.asleep .body{fill:var(--_asleep)}';
   var shared = null;
   try {
     if (root.CSSStyleSheet && 'adoptedStyleSheets' in root.Document.prototype) { shared = new root.CSSStyleSheet(); shared.replaceSync(CSS); }
@@ -828,7 +840,7 @@
   function on(el, name) { return el.hasAttribute(name) && el.getAttribute(name) !== 'false'; }
 
   class InkAvatarElement extends root.HTMLElement {
-    static get observedAttributes() { return ['name', 'rank', 'state', 'size', 'shape', 'eyes', 'color', 'mono', 'theme', 'animated', 'follow', 'activity']; }
+    static get observedAttributes() { return ['name', 'rank', 'state', 'asleep', 'size', 'shape', 'eyes', 'color', 'mono', 'theme', 'animated', 'follow', 'activity']; }
     constructor() {
       super();
       this._rec = null;
@@ -858,7 +870,7 @@
       if (before === after || !this._ready) return;
       if (name === 'follow') { if (after === 'pointer') bindPointer(); return; }
       if (name === 'animated') { this._sync(); return; }
-      this._render(name === 'state');
+      this._render(name === 'state' || name === 'asleep');
       this._sync();
     }
     /* What the avatar looks at: 'pointer', a CSS selector, an element, a point { x, y } in the viewport, or null. */
@@ -878,8 +890,12 @@
     _render(restart) {
       var name = this.getAttribute('name') || '';
       var rank = this.getAttribute('rank') || 'member';
-      var state = SPEC.states[this.getAttribute('state')] ? this.getAttribute('state') : 'idle';
-      var def = SPEC.states[state];
+      var given = SPEC.states[this.getAttribute('state')] ? this.getAttribute('state') : 'idle';
+      /* Asleep is presence, not a state: it takes over the face and the motion, and keeps the state's ring. */
+      var asleep = on(this, 'asleep') && !!SPEC.asleep;
+      var state = asleep ? 'asleep' : given;
+      var def = asleep ? SPEC.asleep : SPEC.states[given];
+      var ringed = !!(def.ring || (asleep && SPEC.states[given].ring));
       var look = lookFor(name, rank);
       var shape = SPEC.silhouettes[this.getAttribute('shape')] ? this.getAttribute('shape') : look.shape;
       var eyes = SPEC.eyes[this.getAttribute('eyes')] ? this.getAttribute('eyes') : look.eyes;
@@ -893,9 +909,9 @@
 
       this._style.textContent = (shared ? '' : CSS) + ':host{width:' + size + 'px;height:' + size + 'px}';
       if (this._svg) this._shadow.removeChild(this._svg);
-      var label = (name || 'Agent') + ', ' + def.label;
-      var el = this._svg = svg('svg', { viewBox: '0 0 32 32', role: 'img', 'aria-label': label, focusable: 'false', 'class': def.body === 'danger' ? 'danger' : undefined });
-      if (color !== 'ink' && SPEC.colors[color]) {
+      var label = (name || 'Agent') + ', ' + (asleep && given !== 'idle' ? def.label + ', ' + SPEC.states[given].label : def.label);
+      var el = this._svg = svg('svg', { viewBox: '0 0 32 32', role: 'img', 'aria-label': label, focusable: 'false', 'class': def.body === 'danger' || def.body === 'asleep' ? def.body : undefined });
+      if (!asleep && color !== 'ink' && SPEC.colors[color]) {
         var hue = SPEC.colors[color];
         el.style.setProperty('--_body', 'var(--agent-' + color + ',' + (this.getAttribute('theme') === 'light' ? hue.light : hue.dark) + ')');
       }
@@ -903,7 +919,7 @@
       var clip = svg('clipPath', { id: 'face' }, svg('defs', {}, el));
       svg('path', { d: sil.path }, clip);
       var rigEl = svg('g', {}, el);
-      if (def.ring) svg('path', { 'class': 'ring', d: sil.path, transform: 'translate(16 16) scale(' + rig.ring + ') translate(-16 -16)' }, rigEl);
+      if (ringed) svg('path', { 'class': 'ring', d: sil.path, transform: 'translate(16 16) scale(' + rig.ring + ') translate(-16 -16)' }, rigEl);
       svg('path', { 'class': 'body', d: sil.path }, rigEl);
       var faceEl = svg('g', { 'clip-path': 'url(#face)' }, rigEl);
       var feats = [];
@@ -934,7 +950,7 @@
     _sync() {
       var rec = this._rec;
       if (!rec || !this._ready) return;
-      var still = this.getAttribute('animated') === 'false' || typeof root.requestAnimationFrame !== 'function' || (reduce && reduce.matches);
+      var still = this.getAttribute('animated') === 'false' || rec.state === 'asleep' || typeof root.requestAnimationFrame !== 'function' || (reduce && reduce.matches);
       if (still) {
         rest(rec);
         rec.pose = stillPose(rec.def); rec.extra = null; rec.gesture = null;
@@ -952,10 +968,12 @@
       set: function (v) { if (v === null || v === undefined || v === false) this.removeAttribute(key); else this.setAttribute(key, String(v)); }
     });
   });
-  Object.defineProperty(InkAvatarElement.prototype, 'mono', {
-    configurable: true,
-    get: function () { return on(this, 'mono'); },
-    set: function (v) { if (v && v !== 'false') this.setAttribute('mono', ''); else this.removeAttribute('mono'); }
+  ['mono', 'asleep'].forEach(function (key) {
+    Object.defineProperty(InkAvatarElement.prototype, key, {
+      configurable: true,
+      get: function () { return on(this, key); },
+      set: function (v) { if (v && v !== 'false') this.setAttribute(key, ''); else this.removeAttribute(key); }
+    });
   });
   Object.defineProperty(InkAvatarElement.prototype, 'animated', {
     configurable: true,

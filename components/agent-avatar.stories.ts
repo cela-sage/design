@@ -21,6 +21,13 @@ export const States: Story = {
   }),
 };
 
+export const Asleep: Story = {
+  render: () => ({
+    components: { AgentAvatar },
+    template: `<div class="ink-stage" style="gap: 24px"><div v-for="s in ['idle', 'needs']" :key="s" style="display: flex; flex-direction: column; align-items: center; gap: 10px"><AgentAvatar asleep name="Pike" :size="48" :state="s" /><span class="ink-label">offline{{ s === 'needs' ? ', needs you' : '' }}</span></div></div>`,
+  }),
+};
+
 export const Cast: Story = {
   render: () => ({
     components: { AgentAvatar },

@@ -6,6 +6,7 @@ import type { Agent } from "../utils/agent";
 const {
   activity,
   animated = true,
+  asleep = false,
   color,
   eyes,
   follow,
@@ -18,6 +19,7 @@ const {
 } = defineProps<{
   activity?: string;
   animated?: boolean;
+  asleep?: boolean;
   color?: Agent.Color;
   eyes?: Agent.Eyes;
   follow?: string;
@@ -36,6 +38,7 @@ const {
     :is="'ink-avatar'"
     :activity.attr="activity"
     :animated.attr="animated ? undefined : 'false'"
+    :asleep.attr="asleep ? '' : undefined"
     :color.attr="color"
     :eyes.attr="eyes"
     :follow.attr="follow"

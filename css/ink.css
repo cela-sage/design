@@ -49,6 +49,11 @@ body {
 }
 
 /* ---------- StatePill ---------- */
+/* Colour means alive: at rest a pill is black and white; only a live mark carries colour.
+   Working and Thinking take the agent's colour (--ink-agent) on their dot and a tint of it behind the word.
+   Working ripples and Thinking breathes, so the two live states differ by motion alone. */
+:root, [data-theme="dark"] { --ink-tint: 18%; }
+[data-theme="light"] { --ink-tint: 12%; }
 .ink-pill {
   display: inline-flex; align-items: center; gap: 6px;
   height: 20px; padding: 0 8px; box-sizing: border-box;
@@ -59,13 +64,33 @@ body {
 }
 .ink-pill__dot { width: 6px; height: 6px; border-radius: var(--radius-full); background: currentColor; flex: none; }
 .ink-pill--working, .ink-pill--thinking { color: var(--ink); }
-.ink-pill--working .ink-pill__dot { animation: ink-blink 1.2s var(--ease-in-out) infinite; }
-.ink-pill--thinking .ink-pill__dot { animation: ink-breathe 1.6s var(--ease-in-out) infinite; }
+.ink-pill--working .ink-pill__dot, .ink-pill--thinking .ink-pill__dot { --ink-live: var(--ink-agent, var(--ink)); background: var(--ink-live); }
+.ink-pill--thinking .ink-pill__dot { animation: ink-breathe-dot 2s var(--ease-in-out) infinite; }
+.ink-pill--tinted { background: color-mix(in srgb, var(--ink-agent) var(--ink-tint), var(--ink-fill, var(--surface-raised))); }
 .ink-pill--needs { background: var(--invert); color: var(--on-invert); }
-.ink-pill--blocked .ink-pill__dot { background: transparent; box-shadow: inset 0 0 0 1.25px currentColor; }
+.ink-pill--blocked .ink-pill__dot { background: transparent; box-shadow: inset 0 0 0 1.25px var(--caution); }
 .ink-pill--done { color: var(--ink-tertiary); }
+.ink-pill--done .ink-icon { color: var(--success); }
+.ink-pill--done.ink-pill--seen .ink-icon { color: currentColor; }
 .ink-pill--error { color: var(--danger); }
 .ink-pill--idle .ink-pill__dot { opacity: 0.5; }
+
+/* ---------- StateMark ---------- */
+/* A state as one mark in a fixed 12px column at the end of a row: the pill's mark without its word.
+   The row says the rest: raised with a bold name for Needs you and Failed, bold for Unread, dimmed when settled. */
+.ink-mark { display: inline-grid; place-items: center; flex: none; width: 12px; height: 12px; color: var(--ink-tertiary); }
+.ink-mark__dot { width: 7px; height: 7px; box-sizing: border-box; border-radius: var(--radius-full); background: currentColor; }
+.ink-mark--working, .ink-mark--thinking, .ink-mark--unread { color: var(--ink-agent, var(--ink)); }
+.ink-mark--working .ink-mark__dot { --ink-live: var(--ink-agent, var(--ink)); }
+.ink-mark--thinking .ink-mark__dot { animation: ink-breathe-dot 2s var(--ease-in-out) infinite; }
+.ink-mark--needs .ink-mark__dot {
+  width: 10px; height: 10px; border: 1.5px solid var(--invert);
+  background: radial-gradient(circle closest-side, var(--invert) 1.6px, transparent 2.2px);
+}
+.ink-mark--error { color: var(--danger); }
+.ink-mark--blocked .ink-mark__dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--caution); }
+.ink-mark--done { color: var(--success); }
+.ink-mark--done.ink-mark--seen { color: var(--ink-tertiary); }
 
 /* ---------- AgentAvatar ---------- */
 /* <ink-avatar> styles itself inside its shadow tree and reads the tokens (ink, canvas, invert, danger, agent-*).
@@ -78,10 +103,34 @@ body {
   font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: var(--ink);
 }
 
-@keyframes ink-breathe { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
-@keyframes ink-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+/* The two loops in the interface, both every 2s, and nothing else moves.
+   Thinking, and anything else running, pulses: it fades out and back, and a live dot also shrinks to 0.7 as it
+   fades (ink-breathe-dot). A line of text only fades (ink-breathe), because shrinking text reads as a jump.
+   Working pulses the same way and ripples too: on every beat a ring of its colour (--ink-live) fades in as it leaves
+   the dot and fades out as it grows. The dot is drawn on ::before and the ring on ::after, so the pulse never dims or
+   shrinks the ring. */
+@keyframes ink-ripple {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink-live, var(--ink)) 0%, transparent); }
+  20% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink-live, var(--ink)) 60%, transparent); }
+  100% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ink-live, var(--ink)) 0%, transparent); }
+}
+.ink-pill--working .ink-pill__dot, .ink-mark--working .ink-mark__dot, .ink-tool__dot { position: relative; background: transparent; }
+.ink-pill--working .ink-pill__dot::before, .ink-mark--working .ink-mark__dot::before, .ink-tool__dot::before,
+.ink-pill--working .ink-pill__dot::after, .ink-mark--working .ink-mark__dot::after, .ink-tool__dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: var(--radius-full);
+}
+.ink-pill--working .ink-pill__dot::before, .ink-mark--working .ink-mark__dot::before, .ink-tool__dot::before {
+  background: var(--ink-live); animation: ink-breathe-dot 2s var(--ease-in-out) infinite;
+}
+.ink-pill--working .ink-pill__dot::after, .ink-mark--working .ink-mark__dot::after, .ink-tool__dot::after {
+  animation: ink-ripple 2s var(--ease-out) infinite;
+}
+@keyframes ink-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes ink-breathe-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.2; transform: scale(0.7); } }
 @media (prefers-reduced-motion: reduce) {
-  .ink-pill__dot { animation: none !important; }
+  .ink-pill__dot, .ink-mark__dot, .ink-tool__dot, .ink-timeline__mark::after,
+  .ink-pill__dot::before, .ink-mark__dot::before, .ink-tool__dot::before,
+  .ink-pill__dot::after, .ink-mark__dot::after, .ink-tool__dot::after, .ink-timeline__mark::before { animation: none !important; }
 }
 
 /* ---------- Composer ---------- */
@@ -349,7 +398,7 @@ button.ink-tool__head:hover { background: var(--surface-raised); }
 .ink-tool__label { flex: none; font-weight: 500; color: var(--ink-secondary); }
 .ink-tool__target { flex: 1; min-width: 0; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ink-tool__status { flex: none; display: inline-grid; place-items: center; width: 12px; height: 12px; }
-.ink-tool__dot { width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--ink); animation: ink-breathe 1.6s var(--ease-in-out) infinite; }
+.ink-tool__dot { --ink-live: var(--ink); width: 6px; height: 6px; border-radius: var(--radius-full); }
 .ink-tool__time { flex: none; font-variant-numeric: tabular-nums; }
 .ink-tool__chev { flex: none; display: inline-grid; place-items: center; width: 12px; height: 12px; }
 .ink-tool--error .ink-tool__status { color: var(--danger); }
@@ -364,7 +413,9 @@ button.ink-tool__head:hover { background: var(--surface-raised); }
 .ink-timeline__time { font-family: var(--font-mono); font-size: 12px; line-height: 20px; color: var(--ink-tertiary); text-align: right; font-variant-numeric: tabular-nums; }
 .ink-timeline__mark { position: relative; display: grid; place-items: center; width: 16px; height: 16px; margin-top: 2px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: var(--radius-full); color: var(--ink-tertiary); }
 .ink-timeline__item--working .ink-timeline__mark, .ink-timeline__item--thinking .ink-timeline__mark { border-color: var(--ink); }
-.ink-timeline__item--working .ink-timeline__mark::after, .ink-timeline__item--thinking .ink-timeline__mark::after { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--ink); animation: ink-breathe 1.6s var(--ease-in-out) infinite; }
+.ink-timeline__item--working .ink-timeline__mark::after, .ink-timeline__item--thinking .ink-timeline__mark::after { --ink-live: var(--ink); content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--ink); }
+.ink-timeline__item--working .ink-timeline__mark::after, .ink-timeline__item--thinking .ink-timeline__mark::after { grid-area: 1 / 1; animation: ink-breathe-dot 2s var(--ease-in-out) infinite; }
+.ink-timeline__item--working .ink-timeline__mark::before { --ink-live: var(--ink); content: ""; grid-area: 1 / 1; width: 6px; height: 6px; border-radius: var(--radius-full); animation: ink-ripple 2s var(--ease-out) infinite; }
 .ink-timeline__item--needs .ink-timeline__mark { background: var(--invert); border-color: var(--invert); }
 .ink-timeline__item--needs .ink-timeline__mark::after { content: ""; width: 4px; height: 4px; border-radius: var(--radius-full); background: var(--on-invert); }
 .ink-timeline__item--blocked .ink-timeline__mark { border-style: dashed; }
@@ -626,6 +677,6 @@ button.ink-tool__head:hover { background: var(--surface-raised); }
 .ink-statusbar__value { color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ink-tool__dot, .ink-timeline__mark::after { animation: none !important; }
+  .ink-tool__dot, .ink-tool__dot::before, .ink-tool__dot::after, .ink-timeline__mark::before, .ink-timeline__mark::after { animation: none !important; }
   .ink-toast__timer { display: none; }
 }

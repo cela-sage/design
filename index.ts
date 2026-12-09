@@ -23,6 +23,7 @@ export { default as ReviewCard } from "./components/review-card.vue";
 export { default as ReviewQueue } from "./components/review-queue.vue";
 export { default as RosterRow } from "./components/roster-row.vue";
 export { default as Select } from "./components/select.vue";
+export { default as StateMark } from "./components/state-mark.vue";
 export { default as StatePill } from "./components/state-pill.vue";
 export { default as StatusBar } from "./components/status-bar.vue";
 export { default as StatusLine } from "./components/status-line.vue";

@@ -1,6 +1,6 @@
 # Components
 
-How to use each of the 40 components: when it is the right one, what you provide, and the rule that goes with it.
+How to use each of the 41 components: when it is the right one, what you provide, and the rule that goes with it.
 The guidance is Ink's own, from the design system. Storybook has a page for each with every prop documented.
 
 **Reading the API lines.** A prop marked `*` is required. `v-model` and `v-model:open` are two-way. `@name` is an event.
@@ -72,15 +72,29 @@ You read them, so they are rectangles, except the avatar.
 
 ### StatePill
 
-The fixed vocabulary of agent state as a small uppercase mono label: Idle, Working, Thinking, Needs you, Blocked, Done, Failed.
+The fixed vocabulary of agent state as a small uppercase mono label: Needs you, Failed, Working, Thinking, Blocked, Done, Idle.
 
 - It is something you read, so it is a rectangle with a quiet fill, not a pill and not an outline.
 - `needs` is the only inverted one. It is how the person finds what is waiting on them, so never use it for anything else.
-- Working and Thinking animate their dot; Blocked shows a hollow dot; Done shows a check; Failed shows an x in `danger`.
+- Colour means alive. Working and Thinking are the live states: pass the agent's `color` and the dot takes that colour, with a tint of it behind the word. Working's dot pulses and ripples, because a tool is running; Thinking's only pulses, because it is reading, reasoning or writing with no tool open. Every other pill is black and white with one coloured mark: Blocked a hollow `caution` dot, Done a `success` check that turns grey once `seen`, Failed an x in `danger`.
+- Failed means the connection was lost: a technical error, never a judgement on the work.
 - Fill the default slot only to show a past result in the same style, such as "Approved" or "Rejected". Don't invent new states.
 - Where an `AgentAvatar` is on screen, its motion already says the state. Add the pill only where the state decides something and no face is near.
 
-Props: `state` · Slots: `#default`
+Props: `color`, `seen`, `state` · Slots: `#default`
+
+### StateMark
+
+A state as one mark at the end of a row, without its word, in a fixed 12px column so the marks of a list line up.
+
+- A row shows one mark. When a row has more than one thing to say, show the first of: Needs you, Failed, Working, Thinking, Unread, Blocked, Done. Idle shows nothing.
+- Needs you is a ringed dot in `invert`, Failed an x in `danger`, Working a pulsing dot that ripples, Thinking a pulsing dot and Unread a still dot, all three in the agent's `color`, Blocked a hollow `caution` dot, and Done a `success` check that turns grey once `seen`.
+- `unread` is a flag on a thread, not a state: pass the colour of whoever wrote last.
+- The row carries the rest of the meaning. Raise the row and set the name in 500 for Needs you and Failed, set it in 500 for Unread, and dim it to `ink-secondary` for Blocked, Done and Idle.
+- The mark has its word as its accessible name. Pass `label` to say more, such as "Working: its own turn".
+- `Agent.colorOf(agent)` gives the colour an agent's face is drawn in, so the mark matches the face beside it.
+
+Props: `color`, `label`, `seen`, `state`
 
 ### Badge
 
@@ -118,10 +132,11 @@ An agent's face: a flat coloured silhouette with two large eyes that sit on an i
 - Sizes: 20px in cards, 32px in rows and messages, 40px and up where the agent is the subject (hand-off, sign-in, profile, the Chief of Staff at the top of a team). Leave 6px of clear space above an avatar so a hop is not clipped.
 - Pass `activity` to show what the agent is doing on hover. Don't print step text under every avatar.
 - The accessible label is "name, state". People never use this component; they get an outlined monogram (see `Message`).
+- **Asleep is presence, not a state.** Pass `asleep` for an agent that is not running: its body turns grey, its eyes shut and it holds still. It keeps its state underneath, so an asleep agent that needs you keeps its `invert` ring. Don't fade or recolour an offline face yourself.
 - Under `prefers-reduced-motion`, or with `:animated="false"`, each state holds one still pose that still tells the states apart. Use `mono` with `:animated="false"` on the thermal printer and other one-bit displays: the body prints in `ink`.
-- Colour never carries meaning: it only helps tell agents apart, next to silhouette and eyes. Don't use an `agent-*` colour for a state, and don't add gradients, mouths, limbs, fur, hats or other accessories.
+- Colour never carries meaning alone: it tells agents apart, next to silhouette and eyes, and a live mark (`StatePill`, `StateMark`) may carry the agent's colour to say who is working. Don't add gradients, mouths, limbs, fur, hats or other accessories.
 
-Props: `activity`, `animated`, `color`, `eyes`, `follow`, `mono`, `name`, `rank`, `shape`, `size`, `state`
+Props: `activity`, `animated`, `asleep`, `color`, `eyes`, `follow`, `mono`, `name`, `rank`, `shape`, `size`, `state`
 
 ## The curtain
 
@@ -434,7 +449,7 @@ One thing an agent did with a tool: what kind, on what, how it went and how long
 
 - This is detail on demand. Show tool calls inside an expanded message or a task log, never as the default view of a channel.
 - `kind` is `read`, `edit`, `run`, `search`, `web` or `think`; it sets the icon and the word. `target` is the path, command, query or address, in mono, cut with an ellipsis.
-- `status` is `running` (a breathing dot), `ok` (a check) or `error` (a `danger` cross). `duration` is short: "0.4s", "2m".
+- `status` is `running` (a rippling dot, since a running tool is Working), `ok` (a check) or `error` (a `danger` cross). `duration` is short: "0.4s", "2m".
 - The default slot is the detail (a few lines of output or a diff summary). With a slot the row becomes a button that opens it. `v-model:open` holds whether it is open, and it starts closed.
 - Stack rows in an `ink-tools` container. Group a long run under one line ("Ran 14 tools") and open it on request.
 
@@ -446,7 +461,7 @@ What happened on a task, in order: a time, who, what, and how each step stands.
 
 - Use it for the history of one task or one review card ("How I got here"), newest last. It answers "what did the agents do while I was away".
 - Each item is `{ time, agent, title, detail, state }`. Write `title` as the rest of a sentence that starts with the agent's name: "wrote the plan".
-- `state` uses the seven agent states and sets the mark: a check for done, a breathing dot for working or thinking, a dashed ring for blocked, a `danger` cross for failed, and the one inverted mark for the step that needs you.
+- `state` uses the seven agent states and sets the mark: a check for done, a pulsing dot that ripples for working, a pulsing dot for thinking, a dashed ring for blocked, a `danger` cross for failed, and the one inverted mark for the step that needs you.
 - Times are 24-hour in mono. `detail` is one line; longer output belongs in a `ToolCall` or `TerminalBlock`.
 - At most one item should be inverted. If several steps wait on the person, they belong in the review queue, not here.
 
@@ -456,7 +471,7 @@ Props: `items*`
 
 A command an agent ran and what came back: the command, its exit status, how long it took, and the tail of the output.
 
-- The header is the summary: the command in mono, then "exit 0" with a check, or a `danger` cross and the code, then the duration. While it runs, a breathing dot and "running".
+- The header is the summary: the command in mono, then "exit 0" with a check, or a `danger` cross and the code, then the duration. While it runs, a pulsing dot that ripples and "running".
 - `output` shows its last `maxLines` lines (8 by default), because the end of a log is where the answer is. A button reveals the earlier lines.
 - No colour inside the output, and no ANSI styling: strip escape codes before passing the text in.
 - Long lines scroll sideways inside the block; the block itself never grows wider than `column-width`.

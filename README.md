@@ -65,28 +65,29 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 
 **Calm**
 
-1. **Black, white, and one inversion.** Screens are built from `canvas`, `surface`, `ink` and the grey `ink-*` steps. The only fill that shouts is `invert` with `on-invert` on it, and it always means the same thing: this is what you do now. Colour belongs to agents alone: the seven `agent-*` colours fill avatars and nothing else.
-2. **Loud only when you're needed.** Agents working, thinking or done are shown in grey and motion. Never invert anything for decoration.
-3. **Nothing shows until it has something to say.** A count appears above zero, a second line appears when something is off, a control appears when it can be used. An empty row is the calm state, not a gap to fill. The window frame holds ten things and no more.
+1. **Black, white, and one inversion.** Screens are built from `canvas`, `surface`, `ink` and the grey `ink-*` steps. The only fill that shouts is `invert` with `on-invert` on it, and it always means the same thing: this is what you do now.
+2. **Colour means alive.** At rest everything is black and white. Anything running may carry colour in its live mark: a working agent's dot pulses and ripples in its own colour and a thinking one only pulses in it, an unread thread shows its last writer's colour. An agent that is not running has no colour at all: a grey face with its eyes shut. Colour says who, motion says now, the word says what.
+3. **Loud only when you're needed.** Working and Thinking are colour and motion, never a fill. Only Needs you inverts, and only Failed is red. Never invert anything for decoration.
+4. **Nothing shows until it has something to say.** A count appears above zero, a second line appears when something is off, a control appears when it can be used. An empty row is the calm state, not a gap to fill. The window frame holds ten things and no more.
 
 **Delegation**
 
-4. **Behind the curtain.** While an agent works the person sees one `StatusLine` that changes in place. When it is done they see one folded `Trace`. The machinery (tool calls, messages between agents) shows only on a press.
-5. **Act first.** An agent does whatever can be undone, then reports it. It stops only for a push, a delete, a spend or a real choice, and asks once. It never hands work back as a command for the person to run.
-6. **One decision per card.** An `AskCard` asks one thing, shows the evidence, and puts the real verb on its one filled button. A `QuestionCard` offers lettered ways forward and always "Something else". Both are answered in place.
-7. **One count, one place.** Everything that waits on the person is counted once, beside the Chief of Staff: "2 need you". There is no bell, no badge on a row, and no toast when something arrives.
+5. **Behind the curtain.** While an agent works the person sees one `StatusLine` that changes in place. When it is done they see one folded `Trace`. The machinery (tool calls, messages between agents) shows only on a press.
+6. **Act first.** An agent does whatever can be undone, then reports it. It stops only for a push, a delete, a spend or a real choice, and asks once. It never hands work back as a command for the person to run.
+7. **One decision per card.** An `AskCard` asks one thing, shows the evidence, and puts the real verb on its one filled button. A `QuestionCard` offers lettered ways forward and always "Something else". Both are answered in place.
+8. **One count, one place.** Everything that waits on the person is counted once, beside the Chief of Staff: "2 need you". There is no bell, no badge on a row, and no toast when something arrives.
 
 **Clarity**
 
-8. **Names, never ids.** Nothing on screen is called by an id, a slug, a hash or a key. A thing is called by its name, and inside a sentence it is a `Tag` that opens it.
-9. **Fills, not outlines.** Depth comes from the grey steps: `canvas`, then `surface`, then `surface-raised`. Controls are filled, never outlined. A `line` hairline is for where two areas of the same grey meet, and only layers that float (menus, popovers) take `shadow-float`.
-10. **Press a pill, read a rectangle.** Anything you press is a pill or a circle: buttons, chips, tabs, tags, the composer. Anything you only read is a rectangle: badges, state pills, key hints.
-11. **Standard things stay standard.** A board has Backlog, Todo, In progress, Review and Done, in that order. Calm comes from showing less on a familiar shape, never from inventing a new one.
+9. **Names, never ids.** Nothing on screen is called by an id, a slug, a hash or a key. A thing is called by its name, and inside a sentence it is a `Tag` that opens it.
+10. **Fills, not outlines.** Depth comes from the grey steps: `canvas`, then `surface`, then `surface-raised`. Controls are filled, never outlined. A `line` hairline is for where two areas of the same grey meet, and only layers that float (menus, popovers) take `shadow-float`.
+11. **Press a pill, read a rectangle.** Anything you press is a pill or a circle: buttons, chips, tabs, tags, the composer. Anything you only read is a rectangle: badges, state pills, key hints.
+12. **Standard things stay standard.** A board has Backlog, Todo, In progress, Review and Done, in that order. Calm comes from showing less on a familiar shape, never from inventing a new one.
 
 **Durable**
 
-12. **It must survive one bit.** Every layout is legible in pure black on white, so it works on the phone, the desk display and a thermal printer. Agent colour never carries meaning, so avatars print in `ink` (`mono`) and lose nothing.
-13. **Flat interface, living agents.** Panels, cards and controls are flat, still and black and white. Agents are the only things with colour and depth, and the depth comes from how they move, never from gradients, highlights or shadows.
+13. **It must survive one bit.** Every layout is legible in pure black on white, so it works on the phone, the desk display and a thermal printer. Colour never carries meaning alone: every live mark has a shape and a word, so avatars print in `ink` (`mono`) and marks lose nothing.
+14. **Flat interface, living agents.** Panels, cards and controls are flat, still and black and white. Agents, and the live marks that stand for them, are the only things with colour, and agents the only things with depth. The depth comes from how they move, never from gradients, highlights or shadows.
 
 ## Voice
 
@@ -100,16 +101,16 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - Call things by their names. Never write an id, a slug or a hash where a person will read it.
 - No emoji, no exclamation marks, no "Oops". Errors say what happened and what to do next.
 - Numbers as digits, times in 24-hour format in briefs ("09:30"), relative times in lists ("2 min ago").
-- The state words are fixed: Idle, Working, Thinking, Needs you, Blocked, Done, Failed.
+- The state words are fixed: Needs you, Failed, Working, Thinking, Blocked, Done, Idle. Working means a tool is running; Thinking means the agent is reading, reasoning or writing with no tool open. Unread is a flag on a thread, not a state, and Offline is presence, not a state.
 
 ## Colour
 
 - Page background is `canvas`; panels and cards are `surface`; the composer, hovered and selected rows are `surface-raised`. Never stack two raised layers: inside a raised card, a fill steps down to `surface` (the stylesheet does this through `--ink-fill`).
 - Text is `ink`, then `ink-secondary` for descriptions and previews, then `ink-tertiary` for timestamps, counts and placeholders. `ink-disabled` is for disabled labels only.
 - Controls are filled, not outlined: a secondary button, an input, a chip and a tag sit on `surface-raised`. Separate two areas of the same grey with `line` (1px). `line-strong` is kept for the composer's focus ring, a pressed chip and the connectors of the org chart.
-- `invert` is used once per view for the primary action, and for anything that waits on the person (the Needs you state, an attention count on a tab). Text on it is `on-invert`.
-- `success` and `danger` appear only where meaning requires it: checks, diffs, failures, and the words of a button that cannot be undone. Never fill a control with either. Each always comes with a glyph or a word (check and +, x and -), so meaning never rests on hue alone. Diff rows use `diff-add-bg` and `diff-remove-bg` behind `ink` text.
-- The `agent-*` colours (amber, lime, teal, sky, iris, violet, pink) are the bodies of agent avatars. Never set text, a control, a background, a chart or a state in them. There is no red, orange or green among them, so an avatar is never mistaken for `danger` or `success`. The Chief of Staff takes no colour: it is `ink`.
+- `invert` is used once per view for the primary action, and for anything that waits on the person (the Needs you state, an attention count on a tab). Text on it is `on-invert`. Needs you stays black and white: it is the loudest thing on screen without a colour.
+- `success`, `danger` and `caution` appear only where meaning requires it. `success` is a passed check, an added line and a Done not yet seen, which turns grey once seen. `danger` is a failure, a removed line, the words of a button that cannot be undone, and Failed, which means the connection was lost. `caution` is the hollow dot of Blocked and nothing else. Never fill a control with any of them. Each always comes with a glyph or a word (check and +, x and -, a hollow dot and Blocked), so meaning never rests on hue alone. Diff rows use `diff-add-bg` and `diff-remove-bg` behind `ink` text.
+- The `agent-*` colours (amber, lime, teal, sky, iris, violet, pink) are the bodies of agent avatars and that agent's live marks: its Working dot, with a tint of the colour behind the word (18% in dark, 12% in light), and the Unread dot of a thread it last wrote in. Never set text, a control, a background or a chart in them. There is no red, orange or green among them, so an agent is never mistaken for `danger`, `caution` or `success`. The Chief of Staff takes no colour: it is `ink`.
 - Dark is the first theme and the default. Light is a full theme, not an afterthought: every pair above holds 4.5:1 or better in both.
 
 ## Type
@@ -139,6 +140,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - Only the thing that changed moves. Never slide or reflow a parent container because a child updated.
 - Default easing is `ease-out`. Agent avatars are the exception: they act pose to pose, with short moves and long holds, and a change of state is a turn of the head, never a cut.
 - An avatar's moves have weight. A hop gathers first (squash), rises while slowing, falls while speeding up, then lands and settles. A step across comes with a small tap of the body. Nothing moves at one flat speed.
+- The interface has two loops, both every 2s. Thinking, and anything else running, pulses: it fades to 0.2 and back on `ease-in-out`, and a live dot also shrinks to 0.7 as it fades (`ink-breathe-dot`); a line of text only fades (`ink-breathe`). Working pulses the same way and ripples too: on every beat a ring of its colour fades in as it leaves the dot and fades out as it grows, on `ease-out` (`ink-ripple`). The dot and the ring are separate layers, so the pulse never dims the ring. Working and Thinking are the only states that move; every other mark is still.
 - The interface never flashes, bounces or spins. Avatars may: a spin when one finishes and a head shake when one fails happen once; the hop of an agent that needs you repeats every few seconds until it is answered, and it is the only repeating jump on a screen.
 - A review card that resolves collapses to one line over `duration-base`.
 - Respect `prefers-reduced-motion`: loops stop and each avatar holds the still pose of its state.
@@ -155,6 +157,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - An agent can look at real things. On the hand-off screen the Chief of Staff follows the pointer while it waits for you; elsewhere `follow` can aim an agent at the card it prepared. Use it where one agent is the subject, never across a whole list.
 - The cast is defined once, as data. Silhouettes, eyes, colours and each state's motion (head keys, blinks, taps, hops) live in the avatar spec, and every platform reads that one file. Change the character there, never in a component.
 - A silhouette, two eyes, a colour and the way it moves are the whole vocabulary. No gradients, mouths, limbs, fur, hats or other accessories: an agent should feel alive without becoming a pet.
+- **Alive or asleep.** Presence is its own axis beside state. An agent that is not running is drawn `asleep`: a grey body, eyes shut, still. It keeps its state underneath, so an asleep agent that needs you still has its `invert` ring, and answering wakes it.
 - On the thermal printer and other one-bit displays, avatars are still and in ink (`:animated="false"` with `mono`); each state has a still pose that can be told apart in one bit.
 - Pair the avatar with a state pill wherever the state matters for a decision. The avatar alone is for peripheral glances (roster, board).
 
@@ -195,7 +198,8 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 
 **Status**. You read them, so they are rectangles, except the avatar.
 
-- `StatePill`: The fixed vocabulary of agent state as a small uppercase mono label: Idle, Working, Thinking, Needs you, Blocked, Done, Failed.
+- `StatePill`: The fixed vocabulary of agent state as a small uppercase mono label: Needs you, Failed, Working, Blocked, Done, Idle.
+- `StateMark`: A state as one mark at the end of a row, without its word, in a fixed column so the marks line up.
 - `Badge`: A small rectangle you read and never press: where a ticket stands, what a check found, what an action will do.
 - `AgentAvatar`: An agent's face: a flat coloured silhouette with two large eyes that sit on an implied sphere, so the agent turns its head, taps, hops and slumps while the interface around it stays flat.
 

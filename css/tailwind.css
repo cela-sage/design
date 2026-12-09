@@ -21,6 +21,7 @@
   --color-focus-ring: var(--focus-ring);
   --color-success: var(--success);
   --color-danger: var(--danger);
+  --color-caution: var(--caution);
   --color-diff-add-bg: var(--diff-add-bg);
   --color-diff-remove-bg: var(--diff-remove-bg);
   --color-scrim: var(--scrim);

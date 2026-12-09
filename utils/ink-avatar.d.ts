@@ -11,6 +11,7 @@ export interface InkAvatarLook { shape: InkAvatarShape; eyes: InkAvatarEyes; col
 
 /** One state or gesture: head keys are held until the next one (pose to pose). Times are seconds. */
 export interface InkAvatarMotion {
+  about?: string;
   label?: string;
   /** Loop length. Without it the motion plays once and holds. */
   loop?: number;
@@ -34,8 +35,8 @@ export interface InkAvatarMotion {
   lid?: number;
   slump?: number;
   ring?: boolean;
-  face?: 'arc' | 'cross';
-  body?: 'danger';
+  face?: 'arc' | 'cross' | 'shut';
+  body?: 'danger' | 'asleep';
   still?: { yaw?: number; pitch?: number; tilt?: number; sq?: number };
   /** Gestures only: how long it lasts. */
   length?: number;
@@ -52,6 +53,8 @@ export interface InkAvatarSpec {
   rig: Record<string, unknown>;
   states: Record<string, InkAvatarMotion>;
   gestures: Record<string, InkAvatarMotion>;
+  /** Presence, not a state: grey, eyes shut and still, for an agent that is not running. */
+  asleep?: InkAvatarMotion;
 }
 
 export interface InkAvatarElement extends HTMLElement {
@@ -68,6 +71,8 @@ export interface InkAvatarElement extends HTMLElement {
   activity: string | null;
   /** Body in ink whatever its colour (print, one-bit displays). */
   mono: boolean;
+  /** Not running: grey, eyes shut, still. Needs you keeps its ring. */
+  asleep: boolean;
   /** false holds the still pose of the state. */
   animated: boolean;
   follow: InkAvatarTarget;
