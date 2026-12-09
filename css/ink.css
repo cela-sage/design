@@ -387,15 +387,22 @@ body {
 /* ---------- ToolCall ---------- */
 .ink-tools { display: flex; flex-direction: column; gap: 2px; width: 100%; max-width: var(--column-width); }
 .ink-tool { width: 100%; max-width: var(--column-width); }
-.ink-tool__row { display: flex; align-items: center; gap: var(--space-1); }
+.ink-tool__row {
+  display: flex; align-items: center; gap: var(--space-2);
+  height: var(--control-sm); box-sizing: border-box; padding: 0 var(--space-2); border-radius: var(--radius-sm);
+  color: var(--ink-tertiary); font-family: var(--font-mono); font-size: 12px; line-height: 16px;
+  transition: background-color var(--duration-quick) var(--ease-out);
+}
+.ink-tool__row:has(> button.ink-tool__head):hover { background: var(--surface-raised); }
+.ink-tool__row:has(> button.ink-tool__head:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ink-tool__head {
   appearance: none; display: flex; align-items: center; gap: var(--space-2);
-  flex: 1; min-width: 0; height: var(--control-sm); box-sizing: border-box; padding: 0 var(--space-2);
-  border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink-tertiary);
-  font-family: var(--font-mono); font-size: 12px; line-height: 16px; text-align: left;
+  flex: 1; min-width: 0; align-self: stretch; padding: 0;
+  border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
 }
-button.ink-tool__head { cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out); }
-button.ink-tool__head:hover { background: var(--surface-raised); }
+button.ink-tool__head, .ink-tool__row:has(> button.ink-tool__head) > .ink-tool__end { cursor: pointer; }
+button.ink-tool__head:focus-visible { outline: none; }
+.ink-tool__end { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); }
 .ink-tool__label { flex: none; font-weight: 500; color: var(--ink-secondary); }
 .ink-tool__target { flex: 1; min-width: 0; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ink-tool__status { flex: none; display: inline-grid; place-items: center; width: 12px; height: 12px; }

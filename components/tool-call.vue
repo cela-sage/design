@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, useId } from "vue";
+import { computed, useId, useSlots } from "vue";
 
 import type { IconName } from "../utils/icons";
 
@@ -43,6 +43,10 @@ const {
 const open = defineModel<boolean>("open", { default: false });
 const id = given ?? useId();
 const tool = computed(() => TOOLS[kind]);
+const slots = useSlots();
+const toggle = (): void => {
+  if (slots.default) open.value = !open.value;
+};
 </script>
 
 <template>
@@ -51,10 +55,11 @@ const tool = computed(() => TOOLS[kind]);
       <component
         :is="$slots.default ? 'button' : 'div'"
         :aria-controls="$slots.default ? id : undefined"
+        :aria-describedby="$slots.default ? `${id}-status` : undefined"
         :aria-expanded="$slots.default ? open : undefined"
         :type="$slots.default ? 'button' : undefined"
         class="ink-tool__head"
-        @click="$slots.default ? (open = !open) : undefined"
+        @click="toggle"
       >
         <Icon :name="tool[0]" />
         <span class="ink-tool__label">{{ label ?? tool[1] }}</span>
@@ -63,17 +68,19 @@ const tool = computed(() => TOOLS[kind]);
           <span v-if="additions" class="ink-diff__add">+{{ additions }}</span>
           <span v-if="deletions" class="ink-diff__del">-{{ deletions }}</span>
         </span>
+      </component>
+      <span v-if="$slots.actions" class="ink-tool__actions"><slot name="actions" /></span>
+      <span class="ink-tool__end" @click="toggle">
         <span class="ink-tool__status">
           <span v-if="status === 'running'" aria-hidden="true" class="ink-tool__dot" />
           <Icon v-else :name="MARKS[status]" :size="12" />
-          <span class="ink-sr">{{ STATUS[status] }}</span>
+          <span :id="`${id}-status`" class="ink-sr">{{ STATUS[status] }}</span>
         </span>
         <span v-if="duration" class="ink-tool__time">{{ duration }}</span>
         <span class="ink-tool__chev">
           <Icon v-if="$slots.default" :name="open ? 'chevronDown' : 'chevronRight'" :size="12" />
         </span>
-      </component>
-      <span v-if="$slots.actions" class="ink-tool__actions"><slot name="actions" /></span>
+      </span>
     </div>
     <div v-if="$slots.default && open" :id="id" class="ink-tool__body"><slot /></div>
   </div>
