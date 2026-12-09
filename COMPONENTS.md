@@ -90,7 +90,7 @@ A state as one mark at the end of a row, without its word, in a fixed 12px colum
 - A row shows one mark. When a row has more than one thing to say, show the first of: Needs you, Failed, Working, Thinking, Unread, Blocked, Done. Idle shows nothing.
 - Needs you is a ringed dot in `invert`, Failed an x in `danger`, Working a pulsing dot that ripples, Thinking a pulsing dot and Unread a still dot, all three in the agent's `color`, Blocked a hollow `caution` dot, and Done a `success` check that turns grey once `seen`.
 - `unread` is a flag on a thread, not a state: pass the colour of whoever wrote last.
-- The row carries the rest of the meaning. Raise the row and set the name in 500 for Needs you and Failed, set it in 500 for Unread, and dim it to `ink-secondary` for Blocked, Done and Idle.
+- The row carries the rest of the meaning with its name: set it in 500 for Needs you, Failed and Unread, and dim it to `ink-secondary` for Blocked, Done and Idle. Never raise the row for a state, because the raised fill already means hovered or selected.
 - The mark has its word as its accessible name. Pass `label` to say more, such as "Working: its own turn".
 - `Agent.colorOf(agent)` gives the colour an agent's face is drawn in, so the mark matches the face beside it.
 

@@ -110,7 +110,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - Controls are filled, not outlined: a secondary button, an input, a chip and a tag sit on `surface-raised`. Separate two areas of the same grey with `line` (1px). `line-strong` is kept for the composer's focus ring, a pressed chip and the connectors of the org chart.
 - `invert` is used once per view for the primary action, and for anything that waits on the person (the Needs you state, an attention count on a tab). Text on it is `on-invert`. Needs you stays black and white: it is the loudest thing on screen without a colour.
 - `success`, `danger` and `caution` appear only where meaning requires it. `success` is a passed check, an added line and a Done not yet seen, which turns grey once seen. `danger` is a failure, a removed line, the words of a button that cannot be undone, and Failed, which means the connection was lost. `caution` is the hollow dot of Blocked and nothing else. Never fill a control with any of them. Each always comes with a glyph or a word (check and +, x and -, a hollow dot and Blocked), so meaning never rests on hue alone. Diff rows use `diff-add-bg` and `diff-remove-bg` behind `ink` text.
-- The `agent-*` colours (amber, lime, teal, sky, iris, violet, pink) are the bodies of agent avatars and that agent's live marks: its Working dot, with a tint of the colour behind the word (18% in dark, 12% in light), and the Unread dot of a thread it last wrote in. Never set text, a control, a background or a chart in them. There is no red, orange or green among them, so an agent is never mistaken for `danger`, `caution` or `success`. The Chief of Staff takes no colour: it is `ink`.
+- The `agent-*` colours (amber, lime, teal, sky, iris, violet, pink) are the bodies of agent avatars and that agent's live marks: its Working and Thinking dots, with a tint of the colour behind the word (18% in dark, 12% in light), and the Unread dot of a thread it last wrote in. Never set text, a control, a background or a chart in them. There is no red, orange or green among them, so an agent is never mistaken for `danger`, `caution` or `success`. The Chief of Staff takes no colour: it is `ink`.
 - Dark is the first theme and the default. Light is a full theme, not an afterthought: every pair above holds 4.5:1 or better in both.
 
 ## Type
@@ -198,7 +198,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 
 **Status**. You read them, so they are rectangles, except the avatar.
 
-- `StatePill`: The fixed vocabulary of agent state as a small uppercase mono label: Needs you, Failed, Working, Blocked, Done, Idle.
+- `StatePill`: The fixed vocabulary of agent state as a small uppercase mono label: Needs you, Failed, Working, Thinking, Blocked, Done, Idle.
 - `StateMark`: A state as one mark at the end of a row, without its word, in a fixed column so the marks line up.
 - `Badge`: A small rectangle you read and never press: where a ticket stands, what a check found, what an action will do.
 - `AgentAvatar`: An agent's face: a flat coloured silhouette with two large eyes that sit on an implied sphere, so the agent turns its head, taps, hops and slumps while the interface around it stays flat.
