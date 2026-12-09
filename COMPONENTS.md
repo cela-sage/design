@@ -448,12 +448,14 @@ Props: `agents`, `badge`, `doing`, `id`, `meta`, `needs`, `state`, `team`, `titl
 One thing an agent did with a tool: what kind, on what, how it went and how long it took.
 
 - This is detail on demand. Show tool calls inside an expanded message or a task log, never as the default view of a channel.
-- `kind` is `read`, `edit`, `run`, `search`, `web` or `think`; it sets the icon and the word. `target` is the path, command, query or address, in mono, cut with an ellipsis.
-- `status` is `running` (a rippling dot, since a running tool is Working), `ok` (a check) or `error` (a `danger` cross). `duration` is short: "0.4s", "2m".
-- The default slot is the detail (a few lines of output or a diff summary). With a slot the row becomes a button that opens it. `v-model:open` holds whether it is open, and it starts closed.
+- `kind` is `read`, `edit`, `run`, `search`, `web`, `think` or `tool`; it sets the icon and the word. `tool` is the wrench, for any tool none of the others name. `target` is the path, command, query or address, in mono, cut with an ellipsis.
+- `status` is `running` (a rippling dot, since a running tool is Working), `ok` (a check), `error` (a `danger` cross) or `stopped` (a dash in `ink-tertiary` and the word Stopped, for a call whose turn ended before it answered, never `caution` or `danger`). `duration` is short: "0.4s", "2m".
+- `additions` and `deletions` count an edit's lines, in `success` and `danger` before the status, with the same +N and -N `FileList` uses.
+- The default slot is the detail (a few lines of output or a diff summary), which scrolls on its own past 20 lines, holds the scroll inside it and shows its scrollbar on hover. With a slot the row becomes a button that opens it. `v-model:open` holds whether it is open, and it starts closed.
+- The `#actions` slot holds the row's buttons, such as Review, after the head and outside its button, so a button never sits inside another.
 - Stack rows in an `ink-tools` container. Group a long run under one line ("Ran 14 tools") and open it on request.
 
-Props: `duration`, `id`, `kind`, `label`, `status`, `target*` · Models: `v-model:open` · Slots: `#default`
+Props: `additions`, `deletions`, `duration`, `id`, `kind`, `label`, `status`, `target*` · Models: `v-model:open` · Slots: `#default`, `#actions`
 
 ### Timeline
 
