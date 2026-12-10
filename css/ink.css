@@ -393,7 +393,7 @@ body {
   color: var(--ink-tertiary); font-family: var(--font-mono); font-size: 12px; line-height: 16px;
   transition: background-color var(--duration-quick) var(--ease-out);
 }
-.ink-tool__row:has(> button.ink-tool__head):hover { background: var(--surface-raised); }
+.ink-tool__row:has(> button.ink-tool__head):hover { background: var(--ink-fill, var(--surface-raised)); }
 .ink-tool__row:has(> button.ink-tool__head:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ink-tool__head {
   appearance: none; display: flex; align-items: center; gap: var(--space-2);
@@ -463,7 +463,7 @@ button.ink-tool__head:focus-visible { outline: none; }
   font-family: var(--font-mono); font-size: 12px; line-height: 16px; text-align: left; cursor: pointer;
   transition: background-color var(--duration-quick) var(--ease-out);
 }
-.ink-file:hover, .ink-file[aria-current="true"] { background: var(--surface-raised); }
+.ink-file:hover, .ink-file[aria-current="true"] { background: var(--ink-fill, var(--surface-raised)); }
 .ink-file__sign { flex: none; width: 10px; text-align: center; font-weight: 500; color: var(--ink-tertiary); }
 .ink-file--added .ink-file__sign { color: var(--success); }
 .ink-file--deleted .ink-file__sign { color: var(--danger); }
