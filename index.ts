@@ -41,6 +41,8 @@ export { default as ToolCall } from "./components/tool-call.vue";
 export { default as Tooltip } from "./components/tooltip.vue";
 export { default as Trace } from "./components/trace.vue";
 
+export type { AskRow } from "./components/ask-card.vue";
+export type { AskTarget, AskTargetGroup } from "./components/ask-target.vue";
 export type { BriefSection } from "./components/brief-card.vue";
 export type { DiffLine } from "./components/diff-block.vue";
 export type { ChangedFile } from "./components/file-list.vue";

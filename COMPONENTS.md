@@ -173,16 +173,20 @@ Props: `agent`, `href`, `lead`, `replies`, `summary*`, `time` · Models: `v-mode
 The one thing that needs you, with the real verb on the button.
 
 - One card asks one thing. `title` is the decision as a question or an instruction; `reason` is one line on why it is safe or why it matters.
-- `action` is the verb that will happen ("Merge it", "Wake and ask", "Sign off"), on the view's only primary button, with `↵`. `dismiss` is the way out, "Not now" by default, and an empty string removes it.
+- `action` is the verb that will happen ("Merge it", "Route it", "Sign off"), on the view's only primary button, with `↵`. `dismiss` is the way out, "Not now" by default, and an empty string removes it.
+- `agent` draws who asks as its face in the kicker. `kicker` says who and where ("Chief of Staff routes", "Jude proposes, in Product"), and it reads "Needs you" when there is no agent.
 - `risk` names what the action does that cannot be taken back: Push, Delete, Spend. Leave it out when nothing is at risk.
 - `runs` shows the command in plain words, so nothing happens that the person did not read. Never an id.
-- The default slot is the evidence: a before and after, a diff, a picture. Show what changed, not a description of it.
+- `target` names where the press sends the work, after "To", with its agent's face. Pass `targets`, groups of domains, teams and agents, when the person may change it: the target opens a picker with a search and a check on the current one, and `@target` carries the picked id. With no `targets` the target is fixed, as on a lead's card that can go to one seat only.
+- `rows` puts several things in one card, each `{ id, title, action, badge?, detail?, target?, sent? }` with its own press, which sends `@row`. With `targets` each row carries its own place, a row with none shows Pick a place and its press stays off, and `@row-target` carries the row and the place. The card's press takes the rows that are left and says how many ("Route all 2", "Do the other 2"). A row with `sent` shows a neutral check and that line in place of its press.
+- `state` is `asked` until the press lands. `sent` turns the card into one line with a neutral check, the `sent` text or the `#sent` slot for where it went, `when`, and `open` with `href` or `@open` to follow it. `failed` keeps the card open with `error` on a danger line and the press reading `retry`, "Try again" by default, so nothing is lost.
+- The default slot is the evidence: a before and after, a diff, a picture, a handover. Show what changed, not a description of it.
 - `danger` turns the action into the danger button, for a delete.
-- Agents raise an ask only for a push, a delete, a spend or a real choice. Anything that can be undone, they do and report in a `Trace`.
+- Agents raise an ask only for a push, a delete, a spend, a handover or a real choice. Anything that can be undone, they do and report in a `Trace`. A choice between ways forward is a `QuestionCard`.
 - It is the lighter sibling of `ReviewCard`. Use the review card when the person must read a draft before deciding.
 - `@action` and `@dismiss` say which button was pressed. The card shows the key cap and the app binds the key, so pass `kbd=""` where no key is bound.
 
-Props: `action*`, `danger`, `dismiss`, `kbd`, `kicker`, `reason`, `risk`, `runs`, `title*` · Events: `@action`, `@dismiss` · Slots: `#default`
+Props: `action*`, `agent`, `danger`, `dismiss`, `error`, `href`, `kbd`, `kicker`, `open`, `reason`, `retry`, `risk`, `rows`, `runs`, `sent`, `state`, `target`, `targets`, `title*`, `when` · Events: `@action`, `@dismiss`, `@open`, `@row`, `@row-target`, `@target` · Slots: `#default`, `#sent`
 
 ### QuestionCard
 
