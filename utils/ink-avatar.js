@@ -160,11 +160,16 @@
       "lead": {
         "silhouettes": [
           "hex",
-          "shield"
+          "shield",
+          "drop",
+          "pill",
+          "clover"
         ]
       },
       "member": {
         "silhouettes": [
+          "hex",
+          "shield",
           "drop",
           "pill",
           "clover"
@@ -573,18 +578,22 @@
       return a;
     }
     var colors = shuffled(Object.keys(SPEC.colors)), eyes = shuffled(Object.keys(SPEC.eyes));
-    var leads = shuffled(SPEC.roles.lead.silhouettes), members = shuffled(SPEC.roles.member.silhouettes);
-    var n = 0, li = 0, mi = 0;
+    /* Roles that draw from the same silhouettes share one deck, so no two of them repeat a shape until every one is out. */
+    var decks = {};
+    function deckFor(silhouettes) {
+      var key = silhouettes.join();
+      return decks[key] || (decks[key] = { cards: shuffled(silhouettes), next: 0 });
+    }
+    var n = 0;
     return (agents || []).map(function (a) {
       var role = a && (a.rank || a.role);
       if (role === 'chief') { var c = SPEC.roles.chief; return { shape: c.silhouettes[0], eyes: c.eyes[0], color: c.colors[0] }; }
-      var lead = role === 'lead';
+      var deck = deckFor(roleOf(role).silhouettes);
       var look = {
-        shape: lead ? leads[li % leads.length] : members[mi % members.length],
+        shape: deck.cards[deck.next++ % deck.cards.length],
         eyes: eyes[n % eyes.length],
         color: colors[n % colors.length]
       };
-      if (lead) li += 1; else mi += 1;
       n += 1;
       return look;
     });
