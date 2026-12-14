@@ -2,35 +2,57 @@
 import { Agent } from "../utils/agent";
 
 import AgentAvatar from "./agent-avatar.vue";
+import Icon from "./icon.vue";
 
 const LETTERS = "ABCDEFGH";
 
 const {
   agent,
+  earlier,
+  earlierLabel = "An earlier version was sent",
   footer,
   kicker,
   options,
   other = "Something else",
   question,
+  replaced = "Replaced by the card below",
+  state = "asked",
+  when,
 } = defineProps<{
   agent?: Agent;
+  earlier?: string;
+  earlierLabel?: string;
   footer?: string;
   kicker?: string;
   options: { label: string; reason?: string }[];
   other?: string;
   question: string;
+  replaced?: string;
+  state?: "asked" | "replaced";
+  when?: string;
 }>();
 
 const emit = defineEmits<{ pick: [choice: "other" | number] }>();
 </script>
 
 <template>
-  <section aria-label="Question" class="ink-question">
+  <section v-if="state === 'replaced'" aria-label="Question" class="ink-ask ink-ask--sent ink-ask--replaced">
+    <div class="ink-ask__done">
+      <span class="ink-ask__said">{{ replaced }}</span>
+      <span v-if="when" class="ink-ask__when">{{ when }}</span>
+    </div>
+  </section>
+  <section v-else aria-label="Question" class="ink-question">
     <div class="ink-question__kicker">
       <AgentAvatar v-if="agent" v-bind="Agent.face(agent)" :size="16" state="needs" />
       {{ kicker ?? (agent ? `${agent.name} asks` : "Question") }}
     </div>
     <h3 class="ink-question__title">{{ question }}</h3>
+    <div v-if="earlier" class="ink-ask__done ink-question__earlier">
+      <Icon :size="14" name="check" />
+      <span class="ink-ask__said">{{ earlierLabel }}</span>
+      <span class="ink-ask__when">{{ earlier }}</span>
+    </div>
     <button
       v-for="(option, index) in options"
       :key="index"

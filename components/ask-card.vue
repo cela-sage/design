@@ -24,12 +24,15 @@ const {
   agent,
   danger = false,
   dismiss = "Not now",
+  earlier,
+  earlierLabel = "An earlier version was sent",
   error,
   href,
   kbd = "↵",
   kicker,
   open,
   reason,
+  replaced = "Replaced by the card below",
   retry = "Try again",
   risk,
   rows,
@@ -45,18 +48,21 @@ const {
   agent?: Agent;
   danger?: boolean;
   dismiss?: string;
+  earlier?: string;
+  earlierLabel?: string;
   error?: string;
   href?: string;
   kbd?: string;
   kicker?: string;
   open?: string;
   reason?: string;
+  replaced?: string;
   retry?: string;
   risk?: string;
   rows?: AskRow[];
   runs?: string;
   sent?: string;
-  state?: "asked" | "failed" | "sent";
+  state?: "asked" | "failed" | "replaced" | "sent";
   target?: AskTarget;
   targets?: AskTargetGroup[];
   title: string;
@@ -75,6 +81,7 @@ const emit = defineEmits<{
 const heading = computed(() => kicker ?? (agent ? `${agent.name} asks` : "Needs you"));
 const isReady = (row: AskRow): boolean => !row.sent && (!targets || !!row.target);
 const left = computed(() => rows?.filter(isReady).length ?? 0);
+const pressed = computed(() => rows?.filter((row) => row.sent) ?? []);
 const press = computed(() => {
   if (state === "failed") return retry;
   return rows ? `${action} ${left.value}` : action;
@@ -82,7 +89,28 @@ const press = computed(() => {
 </script>
 
 <template>
-  <section v-if="state === 'sent'" :aria-label="heading" class="ink-ask ink-ask--sent">
+  <section v-if="state === 'replaced'" :aria-label="heading" class="ink-ask ink-ask--sent ink-ask--replaced">
+    <div class="ink-ask__done">
+      <span class="ink-ask__said">{{ replaced }}</span>
+      <span v-if="when" class="ink-ask__when">{{ when }}</span>
+    </div>
+    <div v-if="pressed.length" class="ink-ask__rows">
+      <div v-for="row in pressed" :key="row.id" class="ink-ask__row">
+        <span class="ink-ask__line">
+          <span class="ink-ask__head">
+            <Badge v-if="row.badge">{{ row.badge }}</Badge>
+            <span class="ink-ask__name">{{ row.title }}</span>
+          </span>
+          <span v-if="row.detail" class="ink-ask__detail">{{ row.detail }}</span>
+        </span>
+        <span class="ink-ask__done">
+          <Icon :size="14" name="check" />
+          <span>{{ row.sent }}</span>
+        </span>
+      </div>
+    </div>
+  </section>
+  <section v-else-if="state === 'sent'" :aria-label="heading" class="ink-ask ink-ask--sent">
     <div class="ink-ask__done">
       <Icon :size="14" name="check" />
       <span class="ink-ask__said">
@@ -137,6 +165,11 @@ const press = computed(() => {
     <div v-if="state === 'failed' && error" class="ink-ask__error" role="alert">
       <Icon :size="14" name="x" />
       <span>{{ error }}</span>
+    </div>
+    <div v-if="earlier" class="ink-ask__done ink-ask__earlier">
+      <Icon :size="14" name="check" />
+      <span class="ink-ask__said">{{ earlierLabel }}</span>
+      <span class="ink-ask__when">{{ earlier }}</span>
     </div>
     <div class="ink-ask__actions">
       <Button :disabled="!!rows && !left" :kbd="kbd" :variant="danger ? 'danger' : 'primary'" @click="emit('action')">

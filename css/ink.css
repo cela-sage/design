@@ -678,6 +678,10 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-ask--sent { padding: var(--space-3) 14px var(--space-3) var(--space-4); }
 .ink-ask__said { flex: 1; min-width: 0; }
 .ink-ask__when { flex: none; font-size: 12px; line-height: 16px; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
+.ink-ask--replaced { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.ink-ask--replaced > .ink-ask__done { color: var(--ink-tertiary); }
+.ink-ask__earlier { margin-top: var(--space-3); }
+.ink-question__earlier { padding: 0 var(--space-2); margin-bottom: var(--space-2); }
 .ink-ask__open { appearance: none; -webkit-appearance: none; flex: none; padding: 0; border: 0; background: none; color: var(--ink-secondary); font: inherit; font-size: 12.5px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .ink-ask__open:hover { color: var(--ink); }
 .ink-ask__error { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-3); font-size: 13px; line-height: 18px; color: var(--ink-secondary); }

@@ -27,3 +27,18 @@ const meta = {
 export default meta;
 
 export const Playground: Story = {};
+
+export const Replaced: Story = {
+  render: (args) => ({
+    components: { QuestionCard },
+    setup: () => ({ args }),
+    template: `<div style="display: flex; flex-direction: column; gap: 12px; width: 480px">
+      <QuestionCard v-bind="args" state="replaced" when="14:02" />
+      <QuestionCard v-bind="args" />
+    </div>`,
+  }),
+};
+
+export const Earlier: Story = {
+  args: { earlier: "14:02" },
+};

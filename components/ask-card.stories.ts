@@ -116,6 +116,25 @@ export const Failed: Story = {
   }),
 };
 
+export const Replaced: Story = {
+  render: () => ({
+    components: { AskCard },
+    setup: () => ({ route }),
+    template: `<div style="display: flex; flex-direction: column; gap: 12px; width: 600px">
+      <AskCard v-bind="route" state="replaced" when="14:02" />
+      <AskCard v-bind="route">${handover}</AskCard>
+    </div>`,
+  }),
+};
+
+export const Earlier: Story = {
+  render: () => ({
+    components: { AskCard },
+    setup: () => ({ route }),
+    template: `<div style="width: 600px"><AskCard v-bind="route" earlier="14:02">${handover}</AskCard></div>`,
+  }),
+};
+
 export const FixedTarget: Story = {
   render: () => ({
     components: { AskCard },
@@ -151,6 +170,17 @@ export const Rows: Story = {
     components: { AskCard },
     setup: () => ({ chief, places, unassigned }),
     template: `<div style="width: 600px"><AskCard :agent="chief" kicker="Chief of Staff routes" title="Route 3 new tickets" reason="None of them has a team yet. I matched each to the domain whose lead judges it." action="Route all" runs="a handover to each Domain Lead" :rows="unassigned" :targets="places" /></div>`,
+  }),
+};
+
+export const ReplacedRows: Story = {
+  render: () => ({
+    components: { AskCard },
+    setup: () => ({ chief, left: unassigned.filter((row) => !row.sent), places, unassigned }),
+    template: `<div style="display: flex; flex-direction: column; gap: 12px; width: 600px">
+      <AskCard :agent="chief" title="Route 3 new tickets" action="Route all" :rows="unassigned" :targets="places" state="replaced" when="14:08" />
+      <AskCard :agent="chief" kicker="Chief of Staff routes" title="Route the other 3 tickets" reason="I matched the weekly digest to Marketing, since its lead judges what goes out." action="Route all" runs="a handover to each Domain Lead" :rows="left" :targets="places" />
+    </div>`,
   }),
 };
 
