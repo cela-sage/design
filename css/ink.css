@@ -310,6 +310,11 @@ body {
 .ink-scroll-edge { position: relative; }
 .ink-scroll-edge::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 1px; background: var(--line); opacity: 0; pointer-events: none; transition: opacity var(--duration-quick) var(--ease-out); }
 .ink-scroll-edge[data-edge="true"]::before { opacity: 1; }
+/* The same hairline for a box that scrolls sideways, drawn by the box around the scroller on the side that has more, so it stays put while the content moves under it. */
+.ink-scroll-edge-x { position: relative; }
+.ink-scroll-edge-x::before, .ink-scroll-edge-x::after { content: ""; position: absolute; inset: 0 auto 0 0; z-index: 1; width: 1px; background: var(--line); opacity: 0; pointer-events: none; transition: opacity var(--duration-quick) var(--ease-out); }
+.ink-scroll-edge-x::after { inset: 0 0 0 auto; }
+.ink-scroll-edge-x[data-edge-start="true"]::before, .ink-scroll-edge-x[data-edge-end="true"]::after { opacity: 1; }
 /* A list that scrolls is cut through a row's text, so the hairline marks only a seam with a fixed part inside the same box: a head the rows pass under, or a part before or after the scroller, and never the box's own border. */
 .ink-scroller:not(.ink-popover):not(:first-child)[data-edge-start="true"] { box-shadow: 0 -1px 0 var(--line); }
 .ink-scroller:not(.ink-popover):not(:last-child)[data-edge-end="true"] { box-shadow: 0 1px 0 var(--line); }
@@ -484,7 +489,8 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-file__seen { flex: none; display: inline-flex; color: var(--ink-tertiary); }
 
 /* ---------- Table ---------- */
-.ink-table { max-width: 100%; overflow-x: auto; }
+.ink-table { max-width: 100%; }
+.ink-table__scroll { overflow-x: auto; }
 .ink-table__grid { width: 100%; border-collapse: collapse; font: inherit; color: var(--ink); }
 .ink-table__grid th, .ink-table__grid td { padding: var(--space-4) var(--space-4) var(--space-4) 0; font-weight: 400; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
 .ink-table__grid :is(th, td):last-child { padding-right: 0; }

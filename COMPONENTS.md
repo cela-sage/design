@@ -552,7 +552,7 @@ Several things compared on the same points: an agent's comparison in a chat answ
 - The first column is the label column, in weight 500. With room, every column is as wide as its longest line, so a short label stays on one line. With less room, every cell wraps between words, the label column too, because an agent writes whole sentences there.
 - Rows are split by a `line` hairline. There is no outer border and no line between columns.
 - The table takes its container's text size, `body-lg` on a page and `body` in a chat.
-- A word never breaks between letters. When the longest words of its columns don't fit, the table scrolls sideways inside its own box.
+- A word never breaks between letters. When its columns don't fit, the table scrolls sideways inside its own box, and a `line` hairline stands on the side that has more, through `ink-scroll-edge-x`.
 - `dim` takes a column number from 2 to 5 and sets that column in `ink-secondary`, for the side a comparison argues against.
 - `stack` lays each row out as a block when the table is narrower than 640px: the column names hide, and each cell starts with its own name, from the `data-label` the caller sets on it. Use it on a page read on a phone. A chat table leaves it off and scrolls sideways.
 - To fix column widths, put a `colgroup` in the slot. No sorting, sticky head, row hover or clickable rows: a row that opens something is a list, not a table.
