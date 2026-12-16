@@ -410,7 +410,7 @@ A short confirmation of what just happened, with a way back.
 - `actionLabel` adds one action, which emits `@action`; for anything that can be reversed it is "Undo". Never put a second decision in a toast.
 - `duration` (milliseconds) emits `@close`, the app's cue to remove it, and draws a one-pixel line that drains. Hovering or focusing it pauses the countdown. Give an undoable action at least 8 seconds.
 - It floats (`surface-raised`, `shadow-float`) at the bottom centre on the phone and the bottom left on the desktop, one at a time.
-- Failures are not toasts. An error stays on the thing that failed, says what happened and what to do next.
+- Failures are not toasts. An error stays on the thing that failed, says what happened and what to do next. The one failure a toast carries is one whose thing is no longer on screen, such as an action from a menu that closed, and that toast says where to go next: "Could not rename Notes. Try again from its menu."
 - `dismissible` shows the close button, which also emits `@close`.
 
 Props: `actionLabel`, `dismissible`, `duration` · Events: `@action`, `@close` · Slots: `#default`
