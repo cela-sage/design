@@ -376,6 +376,16 @@ A one-line hint that appears when the person hovers or focuses a control.
 
 Props: `delay`, `id`, `kbd`, `label*`, `open`, `side`
 
+### CutText
+
+One line of text that ends on Ink's ellipsis when its box is too narrow, such as a commit's subject or a branch's name in a row.
+
+- Only a cut line shows its whole text, in a `Tooltip`, so a line that fits has no hint at all. Never put the whole text in a native `title`.
+- A class given to it lands on its outer box, so a row lays it out like a span, with `flex-1` and `min-w-0`, and the line inside fills it.
+- When the line shows a short form of something longer, such as a path from home, use a `Tooltip` with the long form instead, since that hint adds what the line leaves out.
+
+Props: `text*`
+
 ### Toast
 
 A short confirmation of what just happened, with a way back.
@@ -570,7 +580,7 @@ Props: `file*`, `lines*`
 Several things compared on the same points: an agent's comparison in a chat answer, or a page that sets two ways of working side by side.
 
 - The default slot is plain table markup, `thead` and `tbody` with `tr`, `th` and `td`, so a cell holds a link, code or a `Tag` and stays a real table cell.
-- The first column is the label column, in weight 500. With room, every column is as wide as its longest line, so a short label stays on one line. No column is wider than 20em, where it wraps between words, the label column too, because an agent writes whole sentences there. With less room the columns share the row: a long one gives up width down to 12em, about six words a line, a short one keeps its own width, and only when those floors do not fit does the table scroll sideways.
+- The first column is the label column, in weight 500. With room, every column is as wide as its longest line, so a short label stays on one line. No column is wider than 20em, where it wraps between words, the label column too, because an agent writes whole sentences there. With less room the columns share the row: a long one gives up width down to 9em, about five words a line, a short one keeps its own width, and only when those floors do not fit does the table scroll sideways.
 - Rows are split by a `line` hairline. There is no outer border and no line between columns.
 - The table takes its container's text size, `body-lg` on a page and `body` in a chat.
 - A word never breaks between letters. When its columns don't fit, the table scrolls sideways inside its own box, and a `line` hairline stands on the side that has more, through `ink-scroll-edge-x`.
