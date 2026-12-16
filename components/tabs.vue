@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from "vue";
 
+import Icon from "./icon.vue";
 import Tooltip from "./tooltip.vue";
 
 export interface Tab {
@@ -8,6 +9,8 @@ export interface Tab {
   count?: number;
   id: string;
   label: string;
+  /** A step's state: done shows a check, and waiting cannot be picked yet. */
+  state?: "done" | "waiting";
 }
 
 const { label, tabs } = defineProps<{
@@ -17,6 +20,7 @@ const { label, tabs } = defineProps<{
 
 const model = defineModel<string>();
 const value = computed(() => model.value ?? tabs[0]?.id);
+const isSteps = computed(() => tabs.some((tab) => tab.state));
 const list = useTemplateRef<HTMLDivElement>("list");
 const cut = ref<string[]>([]);
 const wholes = ref<Record<string, number>>({});
@@ -79,6 +83,8 @@ const onKey = (event: KeyboardEvent, index: number): void => {
     >
       <button
         :aria-selected="tab.id === value"
+        :data-state="tab.state"
+        :disabled="tab.state === 'waiting'"
         :tabindex="tab.id === value ? 0 : -1"
         class="ink-tab"
         role="tab"
@@ -86,6 +92,10 @@ const onKey = (event: KeyboardEvent, index: number): void => {
         @click="model = tab.id"
         @keydown="onKey($event, index)"
       >
+        <span v-if="isSteps" aria-hidden="true" class="ink-tab__step">
+          <Icon v-if="tab.state === 'done'" name="check" :size="12" />
+          <template v-else>{{ index + 1 }}</template>
+        </span>
         <span :data-id="tab.id" class="ink-tab__label">{{ tab.label }}</span>
         <span
           v-if="typeof tab.count === 'number'"

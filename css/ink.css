@@ -160,6 +160,12 @@ body {
 .ink-composer__send:active:not(:disabled) { transform: scale(0.94); }
 .ink-composer__send:disabled { background: var(--surface); color: var(--ink-tertiary); cursor: not-allowed; }
 
+/* ---------- Checkbox ---------- */
+/* The to-do's box: an empty box on the line that meets 3:1, and a check in ink once ticked. */
+.ink-checkbox { appearance: none; box-sizing: border-box; display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-xs); background: var(--surface-raised); color: var(--ink); cursor: pointer; }
+.ink-checkbox[aria-checked="true"] { border-color: var(--ink); background: var(--ink); color: var(--canvas); }
+.ink-checkbox:disabled { cursor: default; }
+
 /* ---------- Disclosure ---------- */
 /* The tree's head: a chevron that turns as the group opens, its label and a count, on the row's height and fills. */
 .ink-disclosure__bar {
@@ -628,6 +634,13 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-tab:hover { color: var(--ink); }
 .ink-tab:focus-visible { outline-offset: -2px; }
 .ink-tab[aria-selected="true"] { color: var(--ink); background: var(--ink-fill, var(--surface-raised)); }
+/* New project's step mark: its number in a ring, a check once done, inverted on the step that is open. */
+.ink-tab__step { box-sizing: border-box; display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-full); font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-secondary); }
+.ink-tab[aria-selected="true"] .ink-tab__step { border-color: var(--invert); background: var(--invert); color: var(--on-invert); }
+.ink-tab[data-state="done"] { color: var(--ink); }
+.ink-tab[data-state="done"] .ink-tab__step { border-color: var(--ink); color: var(--ink); }
+.ink-tab:disabled { cursor: default; }
+.ink-tab:disabled:hover { color: var(--ink-secondary); }
 .ink-tab__count { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
 .ink-tab__count--needs { display: inline-grid; place-items: center; min-width: 16px; height: 16px; box-sizing: border-box; padding: 0 4px; border-radius: var(--radius-full); background: var(--invert); color: var(--on-invert); }
 
@@ -695,6 +708,10 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-tag:hover { background: var(--line); }
 .ink-tag--gone { color: var(--ink-secondary); }
 .ink-tag__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ink-tag--removable { padding-right: 4px; cursor: default; }
+.ink-tag--removable:hover { background: var(--ink-fill, var(--surface-raised)); }
+.ink-tag__remove { appearance: none; flex: none; align-self: center; display: inline-grid; place-items: center; width: 14px; height: 14px; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink-tertiary); cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out); }
+.ink-tag__remove:hover { background: var(--line); color: var(--ink); }
 .ink-tag .ink-icon { flex: none; align-self: center; color: var(--ink-tertiary); }
 .ink-tag ink-avatar { flex: none; align-self: center; }
 
