@@ -31,6 +31,7 @@ export { default as Message } from "./components/message.vue";
 export { default as OrgTree } from "./components/org-tree.vue";
 export { default as Popover } from "./components/popover.vue";
 export { default as QuestionCard } from "./components/question-card.vue";
+export { default as QuestionOption } from "./components/question-option.vue";
 export { default as Rail } from "./components/rail.vue";
 export { default as ReviewCard } from "./components/review-card.vue";
 export { default as ReviewQueue } from "./components/review-queue.vue";

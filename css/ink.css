@@ -803,6 +803,11 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-question__text { display: flex; flex-direction: column; min-width: 0; }
 .ink-question__reason { font-size: 13px; line-height: 18px; color: var(--ink-secondary); }
 .ink-question__option--other .ink-question__text { color: var(--ink-tertiary); }
+.ink-question__option[aria-pressed="true"], .ink-question__option--typed[data-picked="true"] { background: var(--line); }
+.ink-question__option:disabled { cursor: default; opacity: 0.6; }
+.ink-question__option:disabled:hover { background: transparent; }
+.ink-question__option--typed { align-items: center; cursor: text; }
+.ink-question__reason-icon { display: inline; margin-right: var(--space-1); vertical-align: -2px; }
 .ink-question__footer { padding: var(--space-2) var(--space-2) 2px; font-size: 12px; line-height: 16px; color: var(--ink-tertiary); }
 
 /* ---------- TeamRow ---------- */
