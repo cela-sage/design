@@ -6,10 +6,13 @@ import { useScrollEdge } from "../utils/scroll-edge";
 
 const {
   autofocus = true,
+  flat = false,
   label,
   rows,
 } = defineProps<{
   autofocus?: boolean;
+  /** It stands in the box it is put in, with no card of its own, as it does inside a Popover. */
+  flat?: boolean;
   label?: string;
   /** How many whole rows show before it scrolls; a half row more shows under them, cut through its text. */
   rows?: number;
@@ -71,6 +74,7 @@ onMounted(() => {
     :data-edge-start="edgeStart"
     :data-rows="rows"
     :style="rows ? { '--ink-menu-rows': rows } : undefined"
+    :class="{ 'ink-menu__list--flat': flat }"
     class="ink-menu__list ink-scroller"
     role="menu"
     tabindex="-1"

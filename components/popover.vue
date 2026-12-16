@@ -23,6 +23,7 @@ const {
   delay = 400,
   gap = 4,
   hover = false,
+  inline = false,
   label,
   side = "bottom",
 } = defineProps<{
@@ -34,6 +35,7 @@ const {
   delay?: number;
   gap?: number;
   hover?: boolean;
+  inline?: boolean;
   label?: string;
   side?: Side;
 }>();
@@ -58,7 +60,8 @@ const unnest = parent?.nest(panels);
 
 const anchorOf = (): Box | undefined => {
   if (at) return { left: at.x, top: at.y, width: 0, height: 0 };
-  const box = (anchor ?? trigger.value)?.getBoundingClientRect();
+  const element = anchor ?? trigger.value;
+  const box = inline ? element?.getClientRects()[0] : element?.getBoundingClientRect();
   return box && { left: box.left, top: box.top, width: box.width, height: box.height };
 };
 
@@ -178,7 +181,7 @@ defineExpose({ close, open: show, toggle });
   <span
     v-if="$slots.trigger"
     ref="trigger"
-    :class="{ 'ink-popover__trigger--block': block }"
+    :class="{ 'ink-popover__trigger--block': block, 'ink-popover__trigger--inline': inline }"
     class="ink-popover__trigger"
     @click.stop="hover ? undefined : toggle()"
     @focusin="hover ? enter() : undefined"
