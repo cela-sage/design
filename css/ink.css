@@ -310,8 +310,8 @@ body {
 .ink-scroll-edge::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 1px; background: var(--line); opacity: 0; pointer-events: none; transition: opacity var(--duration-quick) var(--ease-out); }
 .ink-scroll-edge[data-edge="true"]::before { opacity: 1; }
 /* A box that scrolls itself draws the edge with sticky hairlines: at its fold while rows lie below, and at its top, or under a menu's head, once it has moved. */
-.ink-scroller[data-edge-end="true"]::after { content: ""; position: sticky; bottom: 0; z-index: 1; display: block; flex: none; height: 1px; margin-top: -1px; background: var(--line); pointer-events: none; }
-.ink-scroller[data-edge-start="true"]:not(:has(.ink-menu__head))::before { content: ""; position: sticky; top: 0; z-index: 1; display: block; flex: none; height: 1px; margin-bottom: -1px; background: var(--line); pointer-events: none; }
+.ink-scroller[data-edge-end="true"]::after { content: ""; position: sticky; bottom: calc(-1 * var(--ink-edge-bottom, 0px)); z-index: 1; display: block; flex: none; height: 1px; margin-top: -1px; background: var(--line); pointer-events: none; }
+.ink-scroller[data-edge-start="true"]:not(:has(.ink-menu__head))::before { content: ""; position: sticky; top: calc(-1 * var(--ink-edge-top, 0px)); z-index: 1; display: block; flex: none; height: 1px; margin-bottom: -1px; background: var(--line); pointer-events: none; }
 [data-edge-start="true"] .ink-menu__head { box-shadow: 0 1px 0 var(--line); }
 .ink-label { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-tertiary); }
 .ink-btn--icon { width: var(--control-md); padding: 0; }
