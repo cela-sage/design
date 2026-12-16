@@ -442,7 +442,7 @@ Props: `label*`, `count`, `open` (v-model) · Slots: `#default`, `#end`
 One row of a list that opens what it names, lifted from the tree's row: no fill at rest, the raised fill under the pointer and on the row that is open, Ink's focus ring.
 
 - Use it for a list that is not a menu and whose rows open something: a DM, a page in the reader, a search result, a turn. A row that picks one of several in a popover is a `MenuItem`; the files an agent changed are a `FileList`.
-- The default slot holds what the row shows, laid out by its owner: a face, a name, a line, a time.
+- The default slot holds what the row shows, laid out and coloured by its owner: a face, a name, a line, a time. The row sets its fill, its ring and its height, and no colour of text.
 - One line keeps one height, 30px, and more lines grow it.
 - Mark the row that is open with `current`.
 
