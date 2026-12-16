@@ -314,7 +314,7 @@ body {
 .ink-scroller:not(.ink-popover):not(:last-child)[data-edge-end="true"] { box-shadow: 0 1px 0 var(--line); }
 .ink-scroller:not(.ink-popover):not(:first-child):not(:last-child)[data-edge-start="true"][data-edge-end="true"] { box-shadow: 0 -1px 0 var(--line), 0 1px 0 var(--line); }
 [data-edge-start="true"] .ink-menu__head { box-shadow: 0 1px 0 var(--line); }
-.ink-menu__list[data-rows] { max-height: calc((var(--ink-menu-rows) + 0.5) * var(--control-md) + var(--space-1)); overflow-y: auto; }
+.ink-menu__list[data-rows] { max-height: calc((var(--ink-menu-rows) + 0.5) * var(--control-md) + var(--ink-menu-top, var(--space-1))); overflow-y: auto; }
 .ink-label { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-tertiary); }
 .ink-btn--icon { width: var(--control-md); padding: 0; }
 .ink-btn--icon.ink-btn--sm { width: var(--control-sm); }

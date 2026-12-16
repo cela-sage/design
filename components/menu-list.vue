@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { inject, onMounted, useTemplateRef } from "vue";
+import { inject, nextTick, onBeforeUnmount, onMounted, useTemplateRef } from "vue";
 
 import { PopoverScope } from "../utils/popover";
 import { useScrollEdge } from "../utils/scroll-edge";
@@ -59,11 +59,43 @@ const onPointer = (event: PointerEvent): void => {
   if (list.value.contains(document.activeElement) && row !== document.activeElement) row.focus({ preventScroll: true });
 };
 
-onMounted(() => {
+// rows counts the rows under a pick's head, so the list's height starts where its rows do.
+const measureHead = (): void => {
+  const box = list.value;
+  const head = box?.querySelector<HTMLElement>(".ink-menu__head");
+  if (!box) return;
+  if (!head) {
+    box.style.removeProperty("--ink-menu-top");
+    return;
+  }
+  const top = head.getBoundingClientRect().bottom - box.getBoundingClientRect().top - box.clientTop;
+  box.style.setProperty("--ink-menu-top", `${Math.round(top)}px`);
+};
+
+// A pick opens on its chosen row in the middle of the rows under its head, so a cut row shows at its foot.
+const centreChosen = (): void => {
+  const box = list.value;
+  const row = box?.querySelector<HTMLElement>(`${ROW}[aria-checked="true"]`);
+  const scroller = box && (box.scrollHeight > box.clientHeight ? box : box.closest<HTMLElement>(".ink-popover"));
+  if (!box || !row || !scroller) return;
+  const head = box.querySelector<HTMLElement>(".ink-menu__head")?.offsetHeight ?? 0;
+  const at = row.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+  scroller.scrollTop = at - head - (scroller.clientHeight - head - row.offsetHeight) / 2;
+};
+
+const headWatch = new MutationObserver(measureHead);
+
+onMounted(async () => {
+  if (list.value) headWatch.observe(list.value, { childList: true, subtree: true });
+  measureHead();
+  await nextTick();
+  centreChosen();
   if (!autofocus) return;
   const first = list.value?.querySelector<HTMLElement>(`input, ${ROW}[aria-checked="true"]`) ?? list.value;
   first?.focus({ preventScroll: true });
 });
+
+onBeforeUnmount(() => headWatch.disconnect());
 </script>
 
 <template>
