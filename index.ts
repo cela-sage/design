@@ -58,11 +58,12 @@ export type { OrgAgent } from "./components/org-node.vue";
 export type { OrgDomain } from "./components/org-tree.vue";
 export type { PopoverPoint } from "./components/popover.vue";
 export type { RailItem } from "./components/rail.vue";
-export type { SelectOption } from "./components/select.vue";
+export type { SelectGroup, SelectOption } from "./components/select.vue";
 export type { Tab } from "./components/tabs.vue";
 export type { TimelineItem } from "./components/timeline.vue";
 
 export { Agent } from "./utils/agent";
 export { ICONS } from "./utils/icons";
 export type { Align, Side } from "./utils/place";
+export { useScrollEdge } from "./utils/scroll-edge";
 export type { IconName } from "./utils/icons";

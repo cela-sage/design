@@ -285,7 +285,7 @@ Props: `autofocus`, `error`, `hint`, `icon`, `id`, `label`, `mono`, `size` · Mo
 A choice of one from a short list, with the same label, hint and error as `TextField`.
 
 - Its list is Ink's menu in a `Popover`: the chosen option carries a check, the arrow keys open it from the button and move through it, and Escape or a pick returns the focus to the button.
-- `options` are strings or `{ value, label, disabled }`. Use it for 3 to 12 options; for two, use a `Switch` or two buttons; for more, a searchable list.
+- `options` are strings or `{ value, label, disabled }`, or groups `{ label, options }`, each drawn under a `MenuLabel` after the options outside any group, as a team list under its domain. Use it for 3 to 12 options a group; for two, use a `Switch` or two buttons; for more, a searchable list.
 - `placeholder` shows until something is chosen ("Choose a team"). Options are sentence case and parallel.
 - The button takes the width of the option it shows. `v-model` holds the value, and every other attribute passes to the button (`disabled`, `aria-label`). `size` is `md` or `lg`, and `sm` sits at a toolbar's height beside a small `Button` and a `Chip`.
 
@@ -350,13 +350,13 @@ Props: `align`, `id`, `items*`, `label`, `size`, `variant` · Models: `v-model:o
 
 The menu inside a `Popover`, for one that holds more than `Menu`'s flat list.
 
-- `MenuList` is the list. It takes the focus when it opens, or its `MenuField` when it has one, or else its checked item, the arrow keys, Home and End move between its items, and Tab closes the `Popover` it sits in as the focus moves on. One row is raised at a time, the one the keys reach or the pointer moves onto, and a pointer resting on a row never raises a second. A list that keeps the focus elsewhere, like a composer's, raises its `current` row instead. Name it with `label`.
+- `MenuList` is the list. It takes the focus when it opens, or its `MenuField` when it has one, or else its checked item, the arrow keys, Home and End move between its items, and Tab closes the `Popover` it sits in as the focus moves on. One row is raised at a time, the one the keys reach or the pointer moves onto, and a pointer resting on a row never raises a second. A list that keeps the focus elsewhere, like a composer's, raises its `current` row instead, and `@point` gives it the index of the row the pointer moves onto. A list given a height scrolls itself, else its `Popover` scrolls, and either draws Ink's scroll edge: a hairline at the fold while rows lie below, and at the top, or under a pick's head, once it has moved. Name it with `label`.
 - `MenuItem` is one action: its words in the default slot, `detail` for a second line under them, `kbd` for its key, `icon` only where the icon is the clearest name, `danger` for the destructive one, last. `checked` makes it a check that stays, and `checked` with `radio` one choice of several. `current` marks the view that is open. `#end` holds anything that lines up after the words, such as a command or the value a row picks. `opens` draws an arrow after it, for a row that swaps the list for a pick of its own, and a disabled row draws none, since it opens nothing: say why in a `Tooltip` beside the menu.
 - `MenuBack` heads that pick: a Back row, whatever its slot holds, such as the pick's `MenuField`, and a separator, emitting `@back` to bring the first list back. It stays at the top while only the rows under it scroll. `label` renames it.
 - `MenuLabel` names the group under it in the label style, and `MenuSeparator` divides groups.
 - `MenuField` filters the list. Enter emits `@enter`, the cue to take the first item shown, and the down arrow moves into the list.
 
-Props: `MenuList`: `autofocus`, `label` · `MenuItem`: `checked`, `current`, `danger`, `detail`, `disabled`, `icon`, `kbd`, `opens`, `radio` · `MenuBack`: `label` · `MenuField`: `label*`, `placeholder` · Models: `MenuField` `v-model` · Events: `MenuBack` `@back`
+Props: `MenuList`: `autofocus`, `label` · `MenuItem`: `checked`, `current`, `danger`, `detail`, `disabled`, `icon`, `kbd`, `opens`, `radio` · `MenuBack`: `label` · `MenuField`: `label*`, `placeholder` · Models: `MenuField` `v-model` · Events: `MenuList` `@point`, `MenuBack` `@back`
 
 ### Tooltip
 
