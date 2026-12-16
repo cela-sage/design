@@ -580,8 +580,8 @@ button.ink-tool__head:focus-visible { outline: none; }
 /* ---------- Tabs ---------- */
 .ink-tabs { display: flex; gap: 2px; overflow-x: auto; }
 .ink-tab { appearance: none; flex: none; display: inline-flex; align-items: center; gap: 6px; height: var(--control-sm); padding: 0 10px; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink-secondary); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color var(--duration-quick) var(--ease-out), background-color var(--duration-quick) var(--ease-out); }
-/* Tabs share the row before it scrolls: each gives up width down to 72px, so a long label ends on an ellipsis and no tab is cut by the row's edge. */
-.ink-tabs > .ink-tip { flex: 0 1 auto; min-width: 72px; max-width: 240px; }
+/* Tabs share the row before it scrolls: each gives up width down to 72px, or to its whole width from tabs.vue when that is less, which is unset until measured so a short tab is never stretched to the floor and keeps its size, a long label ends on an ellipsis and no tab is cut by the row's edge. */
+.ink-tabs > .ink-tip { flex: 0 1 auto; min-width: min(72px, var(--ink-tab-whole, 0px)); max-width: 240px; }
 .ink-tabs > .ink-tip > .ink-tab { flex: 1 1 auto; min-width: 0; }
 .ink-tab__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ink-tab:hover { color: var(--ink); }

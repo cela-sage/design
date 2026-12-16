@@ -317,7 +317,7 @@ Views of the same thing, one visible at a time.
 - `v-model` holds the id of the selected tab, the first one when unset. Give the row a `label` for screen readers.
 - Left and Right arrows move between tabs, Home and End jump to the ends.
 - Keep it to four tabs. A view that is rarely opened belongs in a menu.
-- Tabs share the row before it scrolls: each is at most 240 px and gives up width down to 72 px, so a long label ends on Ink's ellipsis and no tab is cut by the row's edge. Only a cut tab shows its whole label in a `Tooltip`. Past four tabs at a narrow width the row scrolls sideways.
+- Tabs share the row before it scrolls: each is at most 240 px and gives up width down to 72 px, or its whole width when that is less, so a short tab keeps its size. A long label ends on Ink's ellipsis and no tab is cut by the row's edge. Only a cut tab shows its whole label in a `Tooltip`. Past four tabs at a narrow width the row scrolls sideways.
 
 Props: `label`, `tabs*` · Models: `v-model`
 
