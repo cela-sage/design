@@ -4,10 +4,10 @@ const hoverCards = new Set<() => void>();
 </script>
 
 <script lang="ts" setup>
-import { nextTick, onBeforeUnmount, provide, ref, useTemplateRef, watch } from "vue";
+import { inject, nextTick, onBeforeUnmount, provide, ref, useTemplateRef, watch } from "vue";
 
 import { place, type Align, type Box, type Side } from "../utils/place";
-import { PopoverClose } from "../utils/popover";
+import { PopoverScope } from "../utils/popover";
 
 export interface PopoverPoint {
   x: number;
@@ -44,6 +44,11 @@ let frame = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let seen = "";
 
+const parent = inject(PopoverScope, undefined);
+const nested = new Set<() => HTMLElement[]>();
+const panels = (): HTMLElement[] => [...(panel.value ? [panel.value] : []), ...[...nested].flatMap((child) => child())];
+const unnest = parent?.nest(panels);
+
 const anchorOf = (): Box | undefined => {
   if (at) return { left: at.x, top: at.y, width: 0, height: 0 };
   const box = trigger.value?.getBoundingClientRect();
@@ -69,6 +74,8 @@ const close = (): void => {
   open.value = false;
 };
 
+const lineage = [...(parent?.lineage ?? []), close];
+
 const show = (): void => {
   open.value = true;
 };
@@ -78,13 +85,14 @@ const toggle = (): void => {
 };
 
 const away = (event: PointerEvent): void => {
-  const path = event.composedPath();
-  if ((trigger.value && path.includes(trigger.value)) || (panel.value && path.includes(panel.value))) return;
+  const held = trigger.value ? [trigger.value, ...panels()] : panels();
+  if (event.composedPath().some((one) => one instanceof HTMLElement && held.includes(one))) return;
   close();
 };
 
 const onScroll = (event: Event): void => {
-  if (event.target instanceof Node && panel.value?.contains(event.target)) return;
+  const { target } = event;
+  if (target instanceof Node && panels().some((one) => one.contains(target))) return;
   close();
 };
 
@@ -121,7 +129,7 @@ watch(
     hoverCards.delete(close);
     if (!isOpen) return;
     if (hover) hoverCards.add(close);
-    else for (const card of hoverCards) card();
+    else for (const card of hoverCards) if (!lineage.includes(card)) card();
     seen = "";
     spot.value = undefined;
     await nextTick();
@@ -141,12 +149,20 @@ watch(
 );
 
 onBeforeUnmount(() => {
+  unnest?.();
   hoverCards.delete(close);
   clearTimeout(timer);
   stopWatching();
 });
 
-provide(PopoverClose, close);
+provide(PopoverScope, {
+  close,
+  lineage,
+  nest: (child) => {
+    nested.add(child);
+    return () => nested.delete(child);
+  },
+});
 
 defineExpose({ close, open: show, toggle });
 </script>
