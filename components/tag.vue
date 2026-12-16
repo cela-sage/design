@@ -27,13 +27,14 @@ const {
   gone?: boolean;
   href?: string;
   kind?: Kind;
-  /** It names a pick that can be taken back, so the tag holds a remove and opens nothing itself. */
+  /** It names a pick that can be taken back: a press still opens it, and its remove takes it off. */
   removable?: boolean;
   removeLabel?: string;
 }>();
 const emit = defineEmits<{ remove: [] }>();
 </script>
 
+<!-- A removable tag is a pill holding two presses, the tag that opens what it names and its remove, since a button cannot hold another. -->
 <template>
   <component
     :is="removable ? 'span' : href ? 'a' : 'button'"
@@ -42,16 +43,23 @@ const emit = defineEmits<{ remove: [] }>();
     :type="removable || href ? undefined : 'button'"
     class="ink-tag"
   >
-    <AgentAvatar
-      v-if="kind === 'agent' && agent"
-      v-bind="Agent.face(agent)"
-      :animated="false"
-      :asleep="gone"
-      :size="14"
-      state="idle"
-    />
-    <Icon v-else-if="kind !== 'agent'" :name="MARK[kind]" :size="12" />
-    <span class="ink-tag__name"><slot /></span>
+    <component
+      :is="removable ? (href ? 'a' : 'button') : 'span'"
+      :href="removable ? href : undefined"
+      :type="removable && !href ? 'button' : undefined"
+      class="ink-tag__body"
+    >
+      <AgentAvatar
+        v-if="kind === 'agent' && agent"
+        v-bind="Agent.face(agent)"
+        :animated="false"
+        :asleep="gone"
+        :size="14"
+        state="idle"
+      />
+      <Icon v-else-if="kind !== 'agent'" :name="MARK[kind]" :size="12" />
+      <span class="ink-tag__name"><slot /></span>
+    </component>
     <button
       v-if="removable"
       :aria-label="removeLabel"
