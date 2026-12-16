@@ -8,7 +8,7 @@ This repository is `cela-sage/design`. Every app installs `github:cela-sage/desi
 
 - [Use it](#use-it)
 - [Principles](#principles), and the rules for voice, colour, type, shape, motion and agents that follow from them
-- [Components](#components), 40 of them, with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
+- [Components](#components), 43 of them, with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
 - [ICONS.md](./ICONS.md): the icon set, how one is drawn on demand, and the name each Lucide icon maps to
 - [Working on the package](#working-on-the-package)
 
@@ -229,6 +229,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 
 **Overlays**. The only layers that take `shadow-float`.
 
+- `Popover`: A panel that floats beside a control or at a point, stays inside the window, and closes on Escape or a click outside.
 - `Menu`: A button that opens a short list of actions.
 - `Tooltip`: A one-line hint that appears when the person hovers or focuses a control.
 - `Toast`: A short confirmation of what just happened, with a way back.
