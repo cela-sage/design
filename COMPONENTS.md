@@ -336,6 +336,7 @@ Views of the same thing, one visible at a time.
 - Tabs share the row before it scrolls: each is at most 240 px and gives up width down to 72 px, or its whole width when that is less, so a short tab keeps its size. A long label ends on Ink's ellipsis and no tab is cut by the row's edge. Only a cut tab shows its whole label in a `Tooltip`. Past four tabs at a narrow width the row scrolls sideways.
 
 - A tab's `state` makes the row a set of steps, lifted from New project's: every tab shows its number in a ring with a line between steps, `done` a check, the open step its number inverted, and a `waiting` step cannot be picked yet. A task's strip and New project's steps are Tabs this way.
+- A tab's `tip` is a word in a `Tooltip` on hover and on focus, such as how a waiting step becomes one that can be picked, and a waiting tab still shows it, since it stays in reach of the pointer and only refuses the press.
 
 Props: `label`, `tabs*` · Models: `v-model`
 

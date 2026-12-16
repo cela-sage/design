@@ -638,8 +638,8 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-tab[aria-selected="true"] .ink-tab__step { border-color: var(--invert); background: var(--invert); color: var(--on-invert); }
 .ink-tab[data-state="done"] { color: var(--ink); }
 .ink-tab[data-state="done"] .ink-tab__step { border-color: var(--ink); color: var(--ink); }
-.ink-tab:disabled { cursor: default; }
-.ink-tab:disabled:hover { color: var(--ink-secondary); }
+.ink-tab[aria-disabled="true"] { cursor: default; }
+.ink-tab[aria-disabled="true"]:hover { color: var(--ink-secondary); }
 .ink-tab__count { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
 .ink-tab__count--needs { display: inline-grid; place-items: center; min-width: 16px; height: 16px; box-sizing: border-box; padding: 0 4px; border-radius: var(--radius-full); background: var(--invert); color: var(--on-invert); }
 
