@@ -636,6 +636,8 @@ button.ink-tool__head:focus-visible { outline: none; }
 
 /* ---------- Tooltip ---------- */
 .ink-tip { position: relative; display: inline-flex; }
+.ink-cut { min-width: 0; max-width: 100%; }
+.ink-cut__line { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ink-tip__bubble { position: fixed; z-index: 60; display: flex; align-items: center; gap: var(--space-2); width: max-content; max-width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 4px var(--space-2); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-float); color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 400; pointer-events: none; }
 
 /* ============ 2.0 ============ */

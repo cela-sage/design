@@ -376,6 +376,16 @@ A one-line hint that appears when the person hovers or focuses a control.
 
 Props: `delay`, `id`, `kbd`, `label*`, `open`, `side`
 
+### CutText
+
+One line of text that ends on Ink's ellipsis when its box is too narrow, such as a commit's subject or a branch's name in a row.
+
+- Only a cut line shows its whole text, in a `Tooltip`, so a line that fits has no hint at all. Never put the whole text in a native `title`.
+- A class given to it lands on its outer box, so a row lays it out like a span, with `flex-1` and `min-w-0`, and the line inside fills it.
+- When the line shows a short form of something longer, such as a path from home, use a `Tooltip` with the long form instead, since that hint adds what the line leaves out.
+
+Props: `text*`
+
 ### Toast
 
 A short confirmation of what just happened, with a way back.
