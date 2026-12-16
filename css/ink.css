@@ -576,7 +576,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-popover__trigger { display: inline-flex; }
 @keyframes ink-pop { from { opacity: 0; } }
 .ink-menu__list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; display: flex; flex-direction: column; min-width: 208px; box-sizing: border-box; padding: var(--space-1); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-float); outline: none; }
-.ink-popover > .ink-menu__list { position: static; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.ink-popover .ink-menu__list { position: static; background: none; border: 0; border-radius: 0; box-shadow: none; }
 .ink-menu__list > .ink-tip { display: flex; }
 .ink-menu__item { appearance: none; display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--control-md); box-sizing: border-box; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink); font: inherit; font-size: 14px; text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .ink-menu__item:hover:not(:disabled), .ink-menu__item[aria-current="true"] { background: var(--line); }
@@ -599,9 +599,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 
 /* ---------- Tooltip ---------- */
 .ink-tip { position: relative; display: inline-flex; }
-.ink-tip__bubble { position: absolute; left: 50%; z-index: 40; transform: translateX(-50%); display: inline-flex; align-items: center; gap: var(--space-2); padding: 4px var(--space-2); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-float); color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 400; white-space: nowrap; pointer-events: none; }
-.ink-tip__bubble--top { bottom: calc(100% + 6px); }
-.ink-tip__bubble--bottom { top: calc(100% + 6px); }
+.ink-tip__bubble { position: fixed; z-index: 60; display: flex; align-items: center; gap: var(--space-2); width: max-content; max-width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 4px var(--space-2); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-float); color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 400; pointer-events: none; }
 
 /* ============ 2.0 ============ */
 /* A raised container sets --ink-fill, so a fill inside it steps down to surface and two raised layers never stack. */
@@ -626,11 +624,12 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-badge { display: inline-flex; align-items: center; flex: none; height: 18px; box-sizing: border-box; padding: 0 7px; border-radius: var(--radius-xs); background: var(--ink-fill, var(--surface-raised)); color: var(--ink-secondary); font-size: 11.5px; line-height: 16px; white-space: nowrap; }
 
 /* ---------- Tag ---------- */
-.ink-tag { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 5px; max-width: 280px; height: 20px; box-sizing: border-box; padding: 0 8px 0 6px; border: 0; border-radius: var(--radius-full); background: var(--ink-fill, var(--surface-raised)); color: var(--ink); font: inherit; font-size: 0.87em; line-height: 1; white-space: nowrap; vertical-align: middle; text-decoration: none; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out); }
+.ink-tag { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: baseline; gap: 5px; max-width: 280px; box-sizing: border-box; padding: 2px 8px 2px 6px; border: 0; border-radius: var(--radius-full); background: var(--ink-fill, var(--surface-raised)); color: var(--ink); font: inherit; line-height: 1.15; white-space: nowrap; vertical-align: baseline; text-decoration: none; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out); }
 .ink-tag:hover { background: var(--line); }
-.ink-tag__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.ink-tag .ink-icon { color: var(--ink-tertiary); }
-.ink-tag ink-avatar { flex: none; }
+.ink-tag--gone { color: var(--ink-secondary); }
+.ink-tag__name { display: -webkit-box; min-width: 0; overflow: hidden; text-align: start; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+.ink-tag .ink-icon { flex: none; align-self: center; color: var(--ink-tertiary); }
+.ink-tag ink-avatar { flex: none; align-self: center; }
 
 /* ---------- StatusLine ---------- */
 .ink-status { display: flex; align-items: center; gap: var(--space-3); width: 100%; font-size: 13px; line-height: 18px; color: var(--ink-secondary); }

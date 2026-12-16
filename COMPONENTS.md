@@ -62,9 +62,11 @@ A named thing inside a sentence. An id never shows on screen: its tag shows the 
 - When an agent writes an id into a message, the app swaps it for a tag before it is shown.
 - `agent` takes the agent's `name`, `rank` and dealt face in `agent`, and draws the same face as everywhere else.
 - Pass `href` or listen to `@click`. A tag that opens nothing should be plain words.
-- Long names cut off with an ellipsis at 280px; give the full name in `title`.
+- `gone` draws a removed agent: its name in `ink-secondary` and its face asleep, since its name still names what it did.
+- It takes the size of the words around it and sits on their baseline, so it reads as part of the sentence.
+- Long names cut at a word with an ellipsis at 280px; give the full name in `title`.
 
-Props: `agent`, `href`, `kind` · Slots: `#default`
+Props: `agent`, `gone`, `href`, `kind` · Slots: `#default`
 
 ## Status
 
@@ -359,7 +361,8 @@ A one-line hint that appears when the person hovers or focuses a control.
 
 - Use it to name an icon button, show a shortcut (`kbd`), or give the detail behind a state ("Waiting on staging keys since 09:31"). It is detail on demand: nothing a person needs in order to act belongs only in a tooltip.
 - It wraps exactly one child and describes it for screen readers. `label` is a few words, sentence case, no full stop.
-- It opens after 400ms on hover (`delay`), at once on focus, and closes on leave, blur or Escape. `side` is `top` or `bottom`. `open` forces it, for tests and tours.
+- It opens after 400ms on hover (`delay`), at once on focus, and closes on leave, blur or Escape. A press closes it until the pointer or the focus leaves, so it never sits over the menu or the page its control opened. `open` forces it, for tests and tours.
+- It draws above every pane, rail and popover, and keeps inside the window: `side` (`top`, `bottom`, `left`, `right`) is where it wants to be, and it flips or slides when that side has no room. A control on a rail takes the side that faces the page, so its hint never covers the next button.
 - Touch screens have no hover, so on the phone the same text must be reachable another way, usually by opening the thing.
 - The default slot is the one control it describes.
 
