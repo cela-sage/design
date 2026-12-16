@@ -41,6 +41,7 @@ export { default as StateMark } from "./components/state-mark.vue";
 export { default as StatePill } from "./components/state-pill.vue";
 export { default as StatusBar } from "./components/status-bar.vue";
 export { default as StatusLine } from "./components/status-line.vue";
+export { default as Steps } from "./components/steps.vue";
 export { default as Switch } from "./components/switch.vue";
 export { default as Table } from "./components/table.vue";
 export { default as Tabs } from "./components/tabs.vue";

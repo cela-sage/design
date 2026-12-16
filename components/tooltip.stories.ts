@@ -6,7 +6,7 @@ import Tooltip from "./tooltip.vue";
 type Story = StoryObj<typeof meta>;
 
 const meta = {
-  args: { label: "Comment on anything", kbd: "⌘K", open: true },
+  args: { label: "Comment on anything", kbd: "⌘⇧K", open: true },
   component: Tooltip,
   render: (args) => ({
     components: { IconButton, Tooltip },

@@ -216,7 +216,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 
 - `TitleBar`: The top edge of the window: where you are, find anything, run, and the one count of what needs you.
 - `Rail`: One side edge of the window, as a column of icon buttons.
-- `StatusBar`: The bottom edge of the window. It holds the usage meter and nothing else by default.
+- `StatusBar`: The bottom edge of the window. It holds the usage meter, and the More menu at its left edge.
 
 **Input**
 
@@ -228,6 +228,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 **Navigation**
 
 - `Tabs`: Views of the same thing, one visible at a time.
+- `Steps`: Where you are in a fixed sequence: a wizard, a running job, or the stages of a ticket.
 
 **Overlays**. The only layers that take `shadow-float`.
 
