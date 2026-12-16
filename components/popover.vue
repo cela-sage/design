@@ -8,6 +8,7 @@ import { inject, nextTick, onBeforeUnmount, provide, ref, useTemplateRef, watch 
 
 import { place, type Align, type Box, type Side } from "../utils/place";
 import { PopoverScope } from "../utils/popover";
+import { useScrollEdge } from "../utils/scroll-edge";
 
 export interface PopoverPoint {
   x: number;
@@ -41,6 +42,7 @@ const LEAVE_MS = 120;
 
 const trigger = useTemplateRef<HTMLSpanElement>("trigger");
 const panel = useTemplateRef<HTMLDivElement>("panel");
+const { end: edgeEnd, start: edgeStart } = useScrollEdge(panel);
 const spot = ref<{ left: number; top: number }>();
 const placed = ref<Side>(side);
 let frame = 0;
@@ -189,10 +191,12 @@ defineExpose({ close, open: show, toggle });
       v-if="open"
       ref="panel"
       :aria-label="label"
+      :data-edge-end="edgeEnd"
+      :data-edge-start="edgeStart"
       :data-side="placed"
       :role="label ? 'dialog' : undefined"
       :style="spot ? { left: `${spot.left}px`, top: `${spot.top}px` } : { opacity: 0, pointerEvents: 'none' }"
-      class="ink-popover"
+      class="ink-popover ink-scroller"
       @contextmenu.prevent
       @keydown="onKey"
       @mouseenter="hover ? enter() : undefined"

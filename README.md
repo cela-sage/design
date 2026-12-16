@@ -80,7 +80,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 **Clarity**
 
 9. **Names, never ids.** Nothing on screen is called by an id, a slug, a hash or a key. A thing is called by its name, and inside a sentence it is a `Tag` that opens it.
-10. **Fills, not outlines.** Depth comes from the grey steps: `canvas`, then `surface`, then `surface-raised`. Controls are filled, never outlined. A `line` hairline is for where two areas of the same grey meet, so a pane's head takes one only while text scrolls under it, through `ink-scroll-edge` on the box around the scroller with `data-edge` set, and only layers that float (menus, popovers) take `shadow-float`.
+10. **Fills, not outlines.** Depth comes from the grey steps: `canvas`, then `surface`, then `surface-raised`. Controls are filled, never outlined. A `line` hairline is for where two areas of the same grey meet, so a pane's head takes one only while text scrolls under it, through `ink-scroll-edge` on the box around the scroller with `data-edge` set, or on a box that scrolls itself through `ink-scroller` with `useScrollEdge`'s `start` and `end` as `data-edge-start` and `data-edge-end`, which a menu and a popover do on their own, and only layers that float (menus, popovers) take `shadow-float`.
 11. **Press a pill, read a rectangle.** Anything you press is a pill or a circle: buttons, chips, tabs, tags, the composer. Anything you only read is a rectangle: badges, state pills, key hints.
 12. **Standard things stay standard.** A board has Backlog, Todo, In progress, Review and Done, in that order. Calm comes from showing less on a familiar shape, never from inventing a new one.
 
