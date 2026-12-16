@@ -11,6 +11,7 @@ const list = useTemplateRef<HTMLDivElement>("list");
 const scope = inject(PopoverScope, undefined);
 
 const rows = (): HTMLElement[] => [...(list.value?.querySelectorAll<HTMLElement>(ROW) ?? [])];
+let pointer = "";
 
 const MOVES: Record<string, (at: number, total: number) => number> = {
   ArrowDown: (at, total) => (at + 1) % total,
@@ -32,6 +33,16 @@ const onKey = (event: KeyboardEvent): void => {
   all[move(at, all.length)]?.focus();
 };
 
+// One row is raised, the focused one, so the pointer takes it only when it really moves, and only while the list holds the focus.
+const onPointer = (event: PointerEvent): void => {
+  const at = `${event.clientX},${event.clientY}`;
+  if (at === pointer) return;
+  pointer = at;
+  if (!list.value?.contains(document.activeElement)) return;
+  const row = event.target instanceof Element ? event.target.closest<HTMLElement>(ROW) : undefined;
+  if (row && row !== document.activeElement) row.focus({ preventScroll: true });
+};
+
 onMounted(() => {
   if (!autofocus) return;
   const first = list.value?.querySelector<HTMLElement>(`input, ${ROW}[aria-checked="true"]`) ?? list.value;
@@ -40,7 +51,15 @@ onMounted(() => {
 </script>
 
 <template>
-  <div ref="list" :aria-label="label" class="ink-menu__list" role="menu" tabindex="-1" @keydown="onKey">
+  <div
+    ref="list"
+    :aria-label="label"
+    class="ink-menu__list"
+    role="menu"
+    tabindex="-1"
+    @keydown="onKey"
+    @pointermove="onPointer"
+  >
     <slot />
   </div>
 </template>
