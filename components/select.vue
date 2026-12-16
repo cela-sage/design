@@ -5,7 +5,6 @@ import Icon from "./icon.vue";
 import MenuItem from "./menu-item.vue";
 import MenuLabel from "./menu-label.vue";
 import MenuList from "./menu-list.vue";
-import MenuSeparator from "./menu-separator.vue";
 import Popover from "./popover.vue";
 
 defineOptions({ inheritAttrs: false });
@@ -102,7 +101,6 @@ const pick = (next: string): void => {
       </template>
       <MenuList :label="name">
         <template v-for="(section, at) in sections" :key="section.label ?? at">
-          <MenuSeparator v-if="at" />
           <MenuLabel v-if="section.label">{{ section.label }}</MenuLabel>
           <MenuItem
             v-for="option in section.options"
