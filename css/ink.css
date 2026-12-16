@@ -164,7 +164,7 @@ body {
 /* The to-do's box: an empty box on the line that meets 3:1, and a check in ink once ticked. */
 .ink-checkbox { appearance: none; box-sizing: border-box; display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-xs); background: var(--surface-raised); color: var(--ink); cursor: pointer; }
 .ink-checkbox[aria-checked="true"] { border-color: var(--ink); background: var(--ink); color: var(--canvas); }
-.ink-checkbox:disabled { cursor: default; }
+.ink-checkbox:disabled { border-color: var(--line); background: transparent; color: var(--ink-disabled); cursor: not-allowed; }
 
 /* ---------- Disclosure ---------- */
 /* The tree's head: a chevron that turns as the group opens, its label and a count, on the row's height and fills. */
@@ -184,15 +184,15 @@ body {
 .ink-disclosure__label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; }
 
 /* ---------- ListRow ---------- */
-/* The tree's row: no fill at rest, the raised fill under the pointer and on the open one, one height for a line and growing for more. */
+/* The tree's row as a press surface: no fill at rest, the raised fill under the pointer and on the open one, one height for a line and growing for more. Its words keep the colours their owner gives them. */
 .ink-listrow {
   appearance: none; display: flex; align-items: center; gap: var(--space-2);
   width: 100%; min-height: 30px; box-sizing: border-box; padding: 5px var(--space-2); border: 0; border-radius: var(--radius-md);
-  background: transparent; color: var(--ink-secondary); font: inherit; text-align: left; cursor: pointer;
-  transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out);
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-out);
 }
-.ink-listrow[aria-current="true"] { background: var(--surface-raised); color: var(--ink); }
-@media (hover: hover) and (pointer: fine) { .ink-listrow:hover { background: var(--surface-raised); color: var(--ink); } }
+.ink-listrow[aria-current="true"] { background: var(--surface-raised); }
+@media (hover: hover) and (pointer: fine) { .ink-listrow:hover { background: var(--surface-raised); } }
 
 /* ---------- RosterRow ---------- */
 .ink-roster { width: var(--sidebar-width); box-sizing: border-box; background: var(--surface); border-right: 1px solid var(--line); padding: var(--space-2); display: flex; flex-direction: column; gap: 2px; }
