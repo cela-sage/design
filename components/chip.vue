@@ -24,8 +24,10 @@ const {
 
 <template>
   <button :aria-pressed="pressed" :class="{ 'ink-chip--mono': mono }" class="ink-chip" type="button">
-    <span v-if="dot" aria-hidden="true" class="ink-chip__dot" />
-    <Icon v-if="icon" :name="icon" :size="14" />
+    <slot name="lead">
+      <span v-if="dot" aria-hidden="true" class="ink-chip__dot" />
+      <Icon v-if="icon" :name="icon" :size="14" />
+    </slot>
     <span v-if="label" class="ink-chip__label">{{ label }}</span>
     <slot>
       <span class="ink-chip__value">{{ value }}</span>
