@@ -14,8 +14,8 @@ const {
   project,
   projectOpen = false,
   run,
-  search = "Search, or run a command",
-  searchKbd = "⌘K",
+  search = "Search agents, channels and threads",
+  searchKbd = "⌘⇧F",
 } = defineProps<{
   backDisabled?: boolean;
   backKbd?: string;

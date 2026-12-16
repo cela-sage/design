@@ -1,6 +1,6 @@
 # Components
 
-How to use each of the 41 components: when it is the right one, what you provide, and the rule that goes with it.
+How to use each of the 42 components: when it is the right one, what you provide, and the rule that goes with it.
 The guidance is Ink's own, from the design system. Storybook has a page for each with every prop documented.
 
 **Reading the API lines.** A prop marked `*` is required. `v-model` and `v-model:open` are two-way. `@name` is an event.
@@ -215,7 +215,7 @@ The top edge of the window: where you are, find anything, run, and the one count
 - Five things, always in this order: Back, the project `Chip`, search, the run chip, the Chief of Staff.
 - `needs` is the only count in the frame. It reads "2 need you" beside the Chief of Staff's face, and the face hops while it is above zero. At zero there is no number.
 - There is no bell and no toast for arrivals. When something new needs the person, this count changes and nothing else moves.
-- Search is also the command palette (`⌘K`). New, theme, forward and every rare action live there, not in the bar.
+- Search finds agents, channels and threads, on `⌘⇧F`. It is not a command palette. `⌘K` belongs to the quick prompt, which sends one line to the Chief of Staff; rare actions live in the More menu at the left of the `StatusBar`.
 - Back carries its tooltip, `backTip` naming where it goes ("Back to Board") and `backKbd` its key, and `backDisabled` when there is nowhere to go back to.
 - `projectOpen` marks the project menu as open. `@project` passes the click, so the menu can open under the chip.
 - `run` shows the project's run command; leave it out and the chip is gone. An app whose run needs more than a chip, such as stop and restart while it runs, puts its own control in the `#run` slot, in the same place.
@@ -230,21 +230,21 @@ Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `
 One side edge of the window, as a column of icon buttons.
 
 - The left rail holds the views: Org and Board on top, Terminal at the bottom. One is `current`.
-- The right rail holds what opens beside the work: Artifacts. Pressing it splits the screen into two windows, the conversation and the artifact.
+- The right rail holds what opens beside the work, and follows the view: Artifacts beside a conversation, the board assistant and Review beside the board. Pressing one splits the screen into two windows.
 - `items` sit at the top and `bottom` at the foot; each is `{ icon, label, id, current, pressed, count }`.
 - `count` is how many the open place has (its artifacts), shown under the icon and only above zero.
-- Three icons on the left and one on the right is the whole set. Review, files and history live in the conversation's "more" menu.
+- Three icons on the left, and at most two on the right for the view that is open, is the whole set. Files and history live in the conversation's "more" menu.
 - `@select` carries the item that was pressed. Give each item an `id` to tell them apart.
 
 Props: `bottom`, `items*`, `label` · Events: `@select`
 
 ### StatusBar
 
-The bottom edge of the window. It holds the usage meter and nothing else by default.
+The bottom edge of the window. It holds the usage meter, and the More menu at its left edge.
 
 - `usage` is a percentage. It shows the word, the bar and the number together ("Weekly usage 13%"), because a number without its word is noise.
 - `usageTip` is the detail behind the number, such as when the window resets, shown on hover.
-- The default slot sits at the left for the rare case of a second item. Leave it empty otherwise.
+- The default slot sits at the left. The app puts one thing there, the More menu: theme, faces, chat detail, update and Stop all agents. Don't add a second.
 - It does not repeat where you are. The sidebar and the header already say that.
 
 Props: `usage`, `usageLabel`, `usageTip` · Slots: `#default`
@@ -313,6 +313,19 @@ Views of the same thing, one visible at a time.
 - Keep it to four tabs. A view that is rarely opened belongs in a menu.
 
 Props: `label`, `tabs*` · Models: `v-model`
+
+### Steps
+
+Where you are in a fixed sequence: a wizard, a running job, or the stages of a ticket.
+
+- Use it when the order is fixed and short: New project (Folders, Face, Domains, Rules, Create), Onboard again, a ticket from Draft to Refined. Views you move between freely are `Tabs`.
+- `steps` are the labels, one or two words each. `current` is the index of the step you are on; set it to `steps.length` when every step is done.
+- A step is read, not pressed, so its number sits in a rectangle. The current step is `ink` with its number on `invert`, a done step is `ink-secondary` with a check, a step to come is `ink-tertiary`.
+- `back` lets the person press a done step to return to it, and `@select` carries its index. The current step and the steps to come are never pressed.
+- It never animates and never shows a percentage. While a step runs, a `StatusLine` under it says what is happening.
+- Keep it to five steps. Give the row a `label` for screen readers; it is "Steps" when unset.
+
+Props: `back`, `current*`, `label`, `steps*` · Events: `@select`
 
 ## Overlays
 
