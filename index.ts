@@ -65,4 +65,5 @@ export type { TimelineItem } from "./components/timeline.vue";
 export { Agent } from "./utils/agent";
 export { ICONS } from "./utils/icons";
 export type { Align, Side } from "./utils/place";
+export { useScrollEdge } from "./utils/scroll-edge";
 export type { IconName } from "./utils/icons";

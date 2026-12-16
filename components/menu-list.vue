@@ -2,6 +2,7 @@
 import { inject, onMounted, useTemplateRef } from "vue";
 
 import { PopoverScope } from "../utils/popover";
+import { useScrollEdge } from "../utils/scroll-edge";
 
 const { autofocus = true, label } = defineProps<{ autofocus?: boolean; label?: string }>();
 
@@ -9,6 +10,7 @@ const ROW = '[role^="menuitem"]:not(:disabled):not([aria-disabled="true"])';
 
 const list = useTemplateRef<HTMLDivElement>("list");
 const scope = inject(PopoverScope, undefined);
+const { end: edgeEnd, start: edgeStart } = useScrollEdge(list);
 
 const rows = (): HTMLElement[] => [...(list.value?.querySelectorAll<HTMLElement>(ROW) ?? [])];
 let pointer = "";
@@ -54,7 +56,9 @@ onMounted(() => {
   <div
     ref="list"
     :aria-label="label"
-    class="ink-menu__list"
+    :data-edge-end="edgeEnd"
+    :data-edge-start="edgeStart"
+    class="ink-menu__list ink-scroller"
     role="menu"
     tabindex="-1"
     @keydown="onKey"
