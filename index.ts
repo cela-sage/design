@@ -13,6 +13,7 @@ export { default as Chip } from "./components/chip.vue";
 export { default as Composer } from "./components/composer.vue";
 export { default as CutText } from "./components/cut-text.vue";
 export { default as DiffBlock } from "./components/diff-block.vue";
+export { default as ErrorLine } from "./components/error-line.vue";
 export { default as Disclosure } from "./components/disclosure.vue";
 export { default as FileList } from "./components/file-list.vue";
 export { default as Icon } from "./components/icon.vue";

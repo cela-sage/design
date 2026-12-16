@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, ref, useAttrs, useId, useTemplateRef } from "vue";
 
+import ErrorLine from "./error-line.vue";
 import Icon from "./icon.vue";
 import MenuItem from "./menu-item.vue";
 import MenuLabel from "./menu-label.vue";
@@ -115,9 +116,7 @@ const pick = (next: string): void => {
         </template>
       </MenuList>
     </Popover>
-    <div v-if="error || hint" :id="`${id}-note`" class="ink-field__note">
-      <Icon v-if="error" :size="12" name="x" />
-      {{ error || hint }}
-    </div>
+    <ErrorLine v-if="error" :id="`${id}-note`" :text="error" />
+    <div v-else-if="hint" :id="`${id}-note`" class="ink-field__note">{{ hint }}</div>
   </div>
 </template>

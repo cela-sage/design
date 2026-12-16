@@ -605,10 +605,8 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-input--select:disabled { cursor: not-allowed; }
 .ink-input--select:disabled .ink-input__el { color: var(--ink-disabled); }
 .ink-input--select:disabled:hover { background: var(--ink-fill, var(--surface-raised)); }
-.ink-field__note { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 16px; color: var(--ink-secondary); }
-.ink-field__note .ink-icon { margin-top: 2px; }
+.ink-field__note { font-size: 12px; line-height: 16px; color: var(--ink-secondary); }
 .ink-field--error .ink-input, .ink-field--error .ink-input:hover { box-shadow: inset 0 0 0 1px var(--danger); }
-.ink-field--error .ink-field__note { color: var(--danger); }
 
 /* ---------- Switch ---------- */
 .ink-switch { display: flex; align-items: flex-start; gap: var(--space-3); }
@@ -788,10 +786,10 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-question__earlier { padding: 0 var(--space-2); margin-bottom: var(--space-2); }
 .ink-ask__open { appearance: none; -webkit-appearance: none; flex: none; padding: 0; border: 0; background: none; color: var(--ink-secondary); font: inherit; font-size: 12.5px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .ink-ask__open:hover { color: var(--ink); }
-/* One failed line for an ask's press and a composer's send, so the two cannot drift apart. */
-.ink-ask__error, .ink-composer__error { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-3); font-size: 13px; line-height: 18px; color: var(--ink-secondary); }
-.ink-ask__error .ink-icon, .ink-composer__error .ink-icon { flex: none; margin-top: 2px; color: var(--danger); }
-.ink-composer__error { margin-bottom: 0; }
+/* ---------- ErrorLine: the one failed line, placed by what holds it ---------- */
+.ink-error-line { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-secondary); }
+.ink-error-line .ink-icon { flex: none; margin-top: 2px; color: var(--danger); }
+.ink-ask .ink-error-line, .ink-composer-field .ink-error-line { margin-top: var(--space-3); }
 .ink-composer-field { display: contents; }
 .ink-question { padding: 14px 10px 10px; }
 .ink-question__kicker { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2); font-size: 12px; line-height: 16px; color: var(--ink-secondary); }
