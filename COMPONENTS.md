@@ -217,13 +217,13 @@ The top edge of the window: where you are, find anything, run, and the one count
 - There is no bell and no toast for arrivals. When something new needs the person, this count changes and nothing else moves.
 - Search is also the command palette (`⌘K`). New, theme, forward and every rare action live there, not in the bar.
 - Back carries its tooltip, `backTip` naming where it goes ("Back to Board") and `backKbd` its key, and `backDisabled` when there is nowhere to go back to.
-- `projectOpen` marks the project menu as open. `@project` passes the click, so the menu can open under the chip.
+- The `#projects` slot is the project menu, a `MenuList` the chip opens in a `Popover` under it, with `close` in the slot and `v-model:projects-open` holding whether it is open. Without the slot the chip only names the project.
 - `run` shows the project's run command; leave it out and the chip is gone. An app whose run needs more than a chip, such as stop and restart while it runs, puts its own control in the `#run` slot, in the same place.
 - `chiefOpen` marks the Chief of Staff panel as open.
 - Don't add a sixth thing. A control earns a place here only if it is used on every screen.
-- It emits `@back`, `@project`, `@search`, `@run` and `@chief`. It draws the frame and opens nothing itself.
+- It emits `@back`, `@search`, `@run` and `@chief`, and opens nothing itself but the project menu.
 
-Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `projectOpen`, `run`, `search`, `searchKbd` · Slots: `#run` · Events: `@back`, `@chief`, `@project`, `@run`, `@search`
+Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `run`, `search`, `searchKbd` · Models: `v-model:projects-open` · Slots: `#projects` with `close`, `#run` · Events: `@back`, `@chief`, `@run`, `@search`
 
 ### Rail
 
@@ -318,6 +318,18 @@ Props: `label`, `tabs*` · Models: `v-model`
 
 The only layers that take `shadow-float`.
 
+### Popover
+
+A panel that floats beside a control, or at a point for a context menu, and keeps every edge inside the window.
+
+- Use it for anything that opens over the page and stays until it is dismissed: a menu, a picker, a short form, a hover card. A one-line hint is a `Tooltip`, never a popover.
+- The `#trigger` slot is the control that opens it, on a press, or on hover with `hover`, which waits `delay` (400ms) and stays open while the pointer is over the trigger or the panel. Without a trigger, `at` opens it at a point, `{ x, y }` in the window, and it closes when the window scrolls, resizes or loses focus.
+- `side` (`bottom`, `top`, `left`, `right`) is where it wants to be and `align` (`start`, `center`, `end`) how it lines up with the trigger along that side. It flips to the opposite side only when that side has more room, then slides inside the window with an 8px margin, and it follows the trigger while it is open.
+- Escape closes it and returns the focus to the trigger. A press outside it closes it. `v-model:open` holds whether it is open, and the default slot gets `close`.
+- `label` names the panel as a dialog for screen readers. A menu leaves it out and names its `MenuList` instead.
+
+Props: `align`, `at`, `delay`, `gap`, `hover`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
+
 ### Menu
 
 A button that opens a short list of actions.
@@ -326,9 +338,20 @@ A button that opens a short list of actions.
 - With `label` the trigger is a button with a chevron; without it, an icon button with three dots, which needs an `aria-label` ("More actions for Nova").
 - `items` are `{ id, label, kbd, danger, disabled }` or `{ separator: true }`. Labels are verbs, with no icon beside them. Put the destructive item last, after a separator, with `danger`.
 - `@select` carries the item's id and the menu closes. `v-model:open` holds whether it is open. Arrow keys move, Enter chooses, Escape closes and returns focus to the trigger; a click outside closes it.
-- It floats (`surface-raised`, `shadow-float`) under the trigger; `align="end"` lines it up with the trigger's right edge. Keep it to seven items.
+- It is a `Popover` holding a `MenuList`, so it floats under the trigger and flips or slides to stay in the window; `align="end"` lines it up with the trigger's right edge. Keep it to seven items.
 
 Props: `align`, `id`, `items*`, `label`, `size`, `variant` · Models: `v-model:open` · Events: `@select`
+
+### MenuList and its parts
+
+The menu inside a `Popover`, for one that holds more than `Menu`'s flat list.
+
+- `MenuList` is the list. It takes the focus when it opens, or its `MenuField` when it has one, and the arrow keys, Home and End move between its items. Name it with `label`.
+- `MenuItem` is one action: its words in the default slot, `detail` for a second line under them, `kbd` for its key, `icon` only where the icon is the clearest name, `danger` for the destructive one, last. `checked` makes it a check that stays, and `checked` with `radio` one choice of several. `current` marks the view that is open. `#end` holds anything that lines up after the words, such as a command.
+- `MenuLabel` names the group under it in the label style, and `MenuSeparator` divides groups.
+- `MenuField` filters the list. Enter emits `@enter`, the cue to take the first item shown, and the down arrow moves into the list.
+
+Props: `MenuList`: `autofocus`, `label` · `MenuItem`: `checked`, `current`, `danger`, `detail`, `disabled`, `icon`, `kbd`, `radio` · `MenuField`: `label*`, `placeholder` · Models: `MenuField` `v-model`
 
 ### Tooltip
 

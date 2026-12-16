@@ -1,0 +1,29 @@
+import type { Meta, StoryObj } from "@storybook/vue3-vite";
+
+import Button from "./button.vue";
+import Popover from "./popover.vue";
+
+type Story = StoryObj<typeof meta>;
+
+const meta = {
+  args: { label: "Hand over", open: true, side: "bottom" },
+  component: Popover,
+  render: (args) => ({
+    components: { Button, Popover },
+    setup: () => ({ args }),
+    template: `
+      <div style="height: 220px">
+        <Popover v-bind="args">
+          <template #trigger><Button>Hand over</Button></template>
+          <div style="padding: 12px; width: 240px">Nova takes the ticket and asks before it pushes.</div>
+        </Popover>
+      </div>`,
+  }),
+  title: "Overlays/Popover",
+} satisfies Meta<typeof Popover>;
+
+export default meta;
+
+export const Playground: Story = {};
+
+export const HoverCard: Story = { args: { hover: true, label: "Nova", open: false } };

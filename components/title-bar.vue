@@ -3,6 +3,7 @@ import AgentAvatar from "./agent-avatar.vue";
 import Chip from "./chip.vue";
 import IconButton from "./icon-button.vue";
 import Icon from "./icon.vue";
+import Popover from "./popover.vue";
 import Tooltip from "./tooltip.vue";
 
 const {
@@ -12,7 +13,6 @@ const {
   chiefOpen = false,
   needs = 0,
   project,
-  projectOpen = false,
   run,
   search = "Search, or run a command",
   searchKbd = "⌘K",
@@ -23,13 +23,14 @@ const {
   chiefOpen?: boolean;
   needs?: number;
   project: string;
-  projectOpen?: boolean;
   run?: string;
   search?: string;
   searchKbd?: string;
 }>();
 
-const emit = defineEmits<{ back: []; chief: []; project: [event: MouseEvent]; run: []; search: [] }>();
+const emit = defineEmits<{ back: []; chief: []; run: []; search: [] }>();
+
+const projectsOpen = defineModel<boolean>("projectsOpen", { default: false });
 </script>
 
 <template>
@@ -37,15 +38,22 @@ const emit = defineEmits<{ back: []; chief: []; project: [event: MouseEvent]; ru
     <Tooltip :kbd="backKbd" :label="backTip" side="bottom">
       <IconButton :disabled="backDisabled" icon="chevronLeft" label="Back" @click="emit('back')" />
     </Tooltip>
-    <Chip
-      :aria-expanded="projectOpen"
-      :aria-label="`Switch project, current project ${project}`"
-      :value="project"
-      aria-haspopup="menu"
-      caret
-      dot
-      @click="emit('project', $event)"
-    />
+    <Popover v-if="$slots.projects" v-model:open="projectsOpen">
+      <template #trigger>
+        <Chip
+          :aria-expanded="projectsOpen"
+          :aria-label="`Switch project, current project ${project}`"
+          :value="project"
+          aria-haspopup="menu"
+          caret
+          dot
+        />
+      </template>
+      <template #default="{ close }">
+        <slot :close="close" name="projects" />
+      </template>
+    </Popover>
+    <Chip v-else :value="project" dot />
     <button class="ink-titlebar__search" type="button" @click="emit('search')">
       <Icon name="search" />
       <span>{{ search }}</span>
