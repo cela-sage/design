@@ -4,37 +4,55 @@ import { computed } from "vue";
 import ErrorLine from "./error-line.vue";
 import IconButton from "./icon-button.vue";
 import Icon from "./icon.vue";
+import Tooltip from "./tooltip.vue";
 
 defineOptions({ inheritAttrs: false });
 
 const {
   attach = false,
   attachLabel = "Attach or mention",
+  busy = false,
+  canSend,
   error,
   hint,
+  hintOpens = false,
   label = "Message",
   placeholder = "Ask or delegate",
+  sendTip = "Send",
 } = defineProps<{
   attach?: boolean;
   attachLabel?: string;
+  busy?: boolean;
+  canSend?: boolean;
   error?: string;
   hint?: string;
+  hintOpens?: boolean;
   label?: string;
   placeholder?: string;
+  sendTip?: string;
 }>();
 
 const emit = defineEmits<{
   attach: [];
+  hint: [anchor: HTMLElement];
   send: [text: string];
+  stop: [];
 }>();
 
+const slots = defineSlots<{ end?: () => unknown; input?: () => unknown }>();
+
 const text = defineModel<string>({ default: "" });
-const ready = computed(() => text.value.trim().length > 0);
+// A composer that brings its own input says when it can send, since its words are not in the textarea.
+const ready = computed(() => (slots.input ? canSend : text.value.trim().length > 0));
+
+const pressHint = ({ currentTarget }: MouseEvent): void => {
+  if (currentTarget instanceof HTMLElement) emit("hint", currentTarget);
+};
 
 const send = (): void => {
   if (!ready.value) return;
   emit("send", text.value);
-  text.value = "";
+  if (!slots.input) text.value = "";
 };
 </script>
 
@@ -42,18 +60,29 @@ const send = (): void => {
   <div class="ink-composer-field">
     <div v-bind="$attrs" class="ink-composer">
       <IconButton v-if="attach" :label="attachLabel" icon="plus" @click="emit('attach')" />
-      <textarea
-        v-model="text"
-        :aria-label="label"
-        :placeholder="placeholder"
-        class="ink-composer__input"
-        rows="1"
-        @keydown.enter.exact.prevent="send"
-      />
-      <span v-if="hint" class="ink-composer__hint">{{ hint }}</span>
-      <button :disabled="!ready" aria-label="Send" class="ink-composer__send" type="button" @click="send">
-        <Icon name="arrowUp" />
-      </button>
+      <slot name="input">
+        <textarea
+          v-model="text"
+          :aria-label="label"
+          :placeholder="placeholder"
+          class="ink-composer__input"
+          rows="1"
+          @keydown.enter.exact.prevent="send"
+        />
+      </slot>
+      <slot name="end" />
+      <button v-if="hint && hintOpens" class="ink-composer__hint" type="button" @click="pressHint">{{ hint }}</button>
+      <span v-else-if="hint" class="ink-composer__hint" role="status">{{ hint }}</span>
+      <Tooltip v-if="busy" kbd="esc" label="Stop">
+        <button aria-label="Stop" class="ink-composer__send" type="button" @click="emit('stop')">
+          <Icon name="stop" />
+        </button>
+      </Tooltip>
+      <Tooltip v-else kbd="↵" :label="sendTip">
+        <button :disabled="!ready" aria-label="Send" class="ink-composer__send" type="button" @click="send">
+          <Icon name="arrowUp" />
+        </button>
+      </Tooltip>
     </div>
     <ErrorLine v-if="error" :text="error" />
   </div>
