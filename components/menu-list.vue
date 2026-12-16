@@ -5,6 +5,7 @@ import { PopoverScope } from "../utils/popover";
 import { useScrollEdge } from "../utils/scroll-edge";
 
 const { autofocus = true, label } = defineProps<{ autofocus?: boolean; label?: string }>();
+const emit = defineEmits<{ point: [at: number] }>();
 
 const ROW = '[role^="menuitem"]:not(:disabled):not([aria-disabled="true"])';
 
@@ -35,14 +36,15 @@ const onKey = (event: KeyboardEvent): void => {
   all[move(at, all.length)]?.focus();
 };
 
-// One row is raised, the focused one, so the pointer takes it only when it really moves, and only while the list holds the focus.
+// One row is raised, so the pointer takes it only when it really moves: the focus follows while the list holds it, and @point tells a list that keeps the focus elsewhere which row to raise.
 const onPointer = (event: PointerEvent): void => {
   const at = `${event.clientX},${event.clientY}`;
   if (at === pointer) return;
   pointer = at;
-  if (!list.value?.contains(document.activeElement)) return;
   const row = event.target instanceof Element ? event.target.closest<HTMLElement>(ROW) : undefined;
-  if (row && row !== document.activeElement) row.focus({ preventScroll: true });
+  if (!row || !list.value) return;
+  emit("point", [...list.value.querySelectorAll('[role^="menuitem"]')].indexOf(row));
+  if (list.value.contains(document.activeElement) && row !== document.activeElement) row.focus({ preventScroll: true });
 };
 
 onMounted(() => {
