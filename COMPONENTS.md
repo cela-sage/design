@@ -270,6 +270,8 @@ The one text box where a person asks, answers or hands work over. Enter sends, S
 - Placeholders are short and verb-first: "Hand something over, or ask", "Message # auth", "Comment, or tell Kai what to change".
 - `@send` carries the text, and the field clears after sending. `v-model` holds the draft when the app needs it. Set `label` when the placeholder alone would not name the box for a screen reader.
 - `error` draws an `ErrorLine` under the box. Set it when a send failed, and put the words back in `v-model` so nothing is lost.
+- `#input` replaces the textarea with an input of the app's own, such as one with mentions and files, and `#end` holds a part between the input and the hint, such as a popover the hint opens. With `#input`, `canSend` says when send is ready and the field is not cleared after `@send`. With neither slot Composer draws its textarea as before.
+- `busy` turns send into Stop, which emits `@stop`, and `sendTip` names send in its tooltip. `hintOpens` makes the hint a button that emits `@hint` with itself as the anchor.
 - Don't add a toolbar, and don't put rules about how the channel works under the box.
 
 Props: `attach`, `attachLabel`, `error`, `hint`, `label`, `placeholder` · Models: `v-model` · Events: `@attach`, `@send`
