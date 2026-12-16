@@ -3,6 +3,7 @@ import { computed, onMounted, useAttrs, useId, useTemplateRef } from "vue";
 
 import type { IconName } from "../utils/icons";
 
+import ErrorLine from "./error-line.vue";
 import Icon from "./icon.vue";
 
 defineOptions({ inheritAttrs: false });
@@ -63,9 +64,7 @@ onMounted(() => {
         <Icon :size="14" name="x" />
       </button>
     </div>
-    <div v-if="error || hint" :id="`${id}-note`" class="ink-field__note">
-      <Icon v-if="error" :size="12" name="x" />
-      {{ error || hint }}
-    </div>
+    <ErrorLine v-if="error" :id="`${id}-note`" :text="error" />
+    <div v-else-if="hint" :id="`${id}-note`" class="ink-field__note">{{ hint }}</div>
   </div>
 </template>

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed } from "vue";
 
+import ErrorLine from "./error-line.vue";
 import IconButton from "./icon-button.vue";
 import Icon from "./icon.vue";
 
@@ -54,9 +55,6 @@ const send = (): void => {
         <Icon name="arrowUp" />
       </button>
     </div>
-    <p v-if="error" class="ink-composer__error" role="alert">
-      <Icon name="x" :size="14" />
-      {{ error }}
-    </p>
+    <ErrorLine v-if="error" :text="error" />
   </div>
 </template>

@@ -183,7 +183,7 @@ The one thing that needs you, with the real verb on the button.
 - `runs` shows the command in plain words, so nothing happens that the person did not read. Never an id.
 - `target` names where the press sends the work, after "To", with its agent's face. Pass `targets`, groups of domains, teams and agents, when the person may change it: the target opens a picker with a search and a check on the current one, and `@target` carries the picked id. With no `targets` the target is fixed, as on a lead's card that can go to one seat only.
 - `rows` puts several things in one card, each `{ id, title, action, badge?, detail?, target?, sent? }` with its own press, which sends `@row`. With `targets` each row carries its own place, a row with none shows Pick a place and its press stays off, and `@row-target` carries the row and the place. The card's press takes the rows that are left and says how many ("Route all 2", "Do the other 2"). A row with `sent` shows a neutral check and that line in place of its press.
-- `state` is `asked` until the press lands. `sent` turns the card into one line with a neutral check, the `sent` text or the `#sent` slot for where it went, `when`, and `open` with `href` or `@open` to follow it. `failed` keeps the card open with `error` on a danger line and the press reading `retry`, "Try again" by default, so nothing is lost. `replaced` is for a card a later card of the same ask has replaced before anyone pressed it: one quiet line on an outlined frame with no press, the `replaced` text, "Replaced by the card below" by default, and `when`. A replaced card with `rows` keeps, under that line, only the rows that have `sent`, each with its sent line, so what was pressed stays on record and the rest goes.
+- `state` is `asked` until the press lands. `sent` turns the card into one line with a neutral check, the `sent` text or the `#sent` slot for where it went, `when`, and `open` with `href` or `@open` to follow it. `failed` keeps the card open with `error` on its `ErrorLine` at the foot and the press reading `retry`, "Try again" by default, so nothing is lost. `replaced` is for a card a later card of the same ask has replaced before anyone pressed it: one quiet line on an outlined frame with no press, the `replaced` text, "Replaced by the card below" by default, and `when`. A replaced card with `rows` keeps, under that line, only the rows that have `sent`, each with its sent line, so what was pressed stays on record and the rest goes.
 - `earlier` is the time an earlier version of this ask was already sent. The card then draws "An earlier version was sent" (`earlierLabel`) and that time above its press, so the person knows a press sends again.
 - The default slot is the evidence: a before and after, a diff, a picture, a handover. Show what changed, not a description of it.
 - `danger` turns the action into the danger button, for a delete.
@@ -267,7 +267,7 @@ The one text box where a person asks, answers or hands work over. Enter sends, S
 - The send button is the `invert` disc and is quiet until there is text.
 - Placeholders are short and verb-first: "Hand something over, or ask", "Message # auth", "Comment, or tell Kai what to change".
 - `@send` carries the text, and the field clears after sending. `v-model` holds the draft when the app needs it. Set `label` when the placeholder alone would not name the box for a screen reader.
-- `error` is one line under the box, Ink's x on `danger` and the words in `ink-secondary`, the same line as AskCard's failed press. Set it when a send failed, saying what happened and what to do next, and put the words back in `v-model` so nothing is lost. The line goes once the next send is under way.
+- `error` draws an `ErrorLine` under the box. Set it when a send failed, and put the words back in `v-model` so nothing is lost.
 - Don't add a toolbar, and don't put rules about how the channel works under the box.
 
 Props: `attach`, `attachLabel`, `error`, `hint`, `label`, `placeholder` · Models: `v-model` · Events: `@attach`, `@send`
@@ -277,7 +277,7 @@ Props: `attach`, `attachLabel`, `error`, `hint`, `label`, `placeholder` · Model
 One line of text with a label above it and one line of help or error below.
 
 - Always give a `label`; a placeholder is an example, not a name. `hint` explains what the value is for.
-- `error` replaces the hint, rings the field in `danger` and adds a cross. Write it as what happened and what to do next: "I can't reach this repository. Check the name or connect GitHub."
+- `error` replaces the hint with an `ErrorLine` and rings the field in `danger`. Write it as what happened and what to do next: "I can't reach this repository. Check the name or connect GitHub."
 - `size` is `md` (32px, desktop) or `lg` (40px, phone and sign-in; 16px text so the phone doesn't zoom). `mono` is for paths, commands and tokens. `icon="search"` puts an icon before the text.
 - `autofocus` takes the focus as the field appears, for the one field a panel opens on, such as a filter or a new title, so typing lands in it.
 - `type="search"` draws Ink's clear button once the field holds text, never the browser's, and a press empties the field and keeps the focus in it.
@@ -296,6 +296,17 @@ A choice of one from a short list, with the same label, hint and error as `TextF
 - The button takes the width of the option it shows. `v-model` holds the value, and every other attribute passes to the button (`disabled`, `aria-label`). `size` is `md` or `lg`, and `sm` sits at a toolbar's height beside a small `Button` and a `Chip`.
 
 Props: `error`, `hint`, `id`, `label`, `options*`, `placeholder`, `size` · Models: `v-model`
+
+### ErrorLine
+
+The one line that says a try failed, on the thing that failed: Ink's x on `danger` and the sentence in `ink-secondary`. Composer, AskCard, TextField and Select draw it for their own `error`, so Ink has one error line.
+
+- `text` says what happened and why, as one sentence. Add a second only when it says something new: a wait ("once the sidecar is back"), another place ("from its menu", "in the terminal") or another way ("open it from Finder"). A bare "again" is left out, since the line already says to try.
+- It has no margin of its own. What holds it places it: under a field or a composer, at the foot inside a card, under a row's text in a list, or beside a pane's title for the pane's own action.
+- It goes when the next try starts, and comes back only if that one fails too.
+- A failure whose thing is not on screen, because its menu closed, is not an ErrorLine. That one is a `Toast`.
+
+Props: `text*`
 
 ### Switch
 
