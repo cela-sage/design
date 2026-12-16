@@ -64,7 +64,7 @@ A named thing inside a sentence. An id never shows on screen: its tag shows the 
 - Pass `href` or listen to `@click`. A tag that opens nothing should be plain words.
 - `gone` draws a removed agent: its name in `ink-secondary` and its face asleep, since its name still names what it did.
 - It takes the size of the words around it and sits on their baseline, so it reads as part of the sentence.
-- Cut a long name at a word with an ellipsis before it reaches the tag, so the tag is as wide as its words. The tag still cuts at 280px as a last resort. Give the full name in `title`.
+- Cut a long name at a word with an ellipsis before it reaches the tag, so the tag is as wide as its words. The tag still cuts at its line's width as a last resort. Give the full name in `title`.
 
 Props: `agent`, `gone`, `href`, `kind` · Slots: `#default`
 
