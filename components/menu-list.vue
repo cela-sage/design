@@ -81,6 +81,12 @@ const centreChosen = (): void => {
   const head = box.querySelector<HTMLElement>(".ink-menu__head")?.offsetHeight ?? 0;
   const at = row.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
   scroller.scrollTop = at - head - (scroller.clientHeight - head - row.offsetHeight) / 2;
+  // Labels are shorter than rows, so the foot moves by under half a row to cut the row there through its text.
+  const foot = scroller.getBoundingClientRect().bottom;
+  const below = [...box.querySelectorAll<HTMLElement>('[role^="menuitem"]')].find(
+    (one) => one.getBoundingClientRect().bottom > foot,
+  );
+  if (below) scroller.scrollTop += below.getBoundingClientRect().top + below.offsetHeight / 2 - foot;
 };
 
 const headWatch = new MutationObserver(measureHead);
