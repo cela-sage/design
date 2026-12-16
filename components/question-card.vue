@@ -2,7 +2,9 @@
 import { Agent } from "../utils/agent";
 
 import AgentAvatar from "./agent-avatar.vue";
+import ErrorLine from "./error-line.vue";
 import Icon from "./icon.vue";
+import QuestionOption from "./question-option.vue";
 
 const LETTERS = "ABCDEFGH";
 
@@ -10,6 +12,7 @@ const {
   agent,
   earlier,
   earlierLabel = "An earlier version was sent",
+  error,
   footer,
   kicker,
   options,
@@ -22,6 +25,7 @@ const {
   agent?: Agent;
   earlier?: string;
   earlierLabel?: string;
+  error?: string;
   footer?: string;
   kicker?: string;
   options: { label: string; reason?: string }[];
@@ -53,28 +57,22 @@ const emit = defineEmits<{ pick: [choice: "other" | number] }>();
       <span class="ink-ask__said">{{ earlierLabel }}</span>
       <span class="ink-ask__when">{{ earlier }}</span>
     </div>
-    <button
+    <QuestionOption
       v-for="(option, index) in options"
       :key="index"
-      class="ink-question__option"
-      type="button"
+      :label="option.label"
+      :letter="LETTERS.charAt(index)"
+      :reason="option.reason"
       @click="emit('pick', index)"
-    >
-      <kbd class="ink-question__letter">{{ LETTERS.charAt(index) }}</kbd>
-      <span class="ink-question__text">
-        <span>{{ option.label }}</span>
-        <span v-if="option.reason" class="ink-question__reason">{{ option.reason }}</span>
-      </span>
-    </button>
-    <button
+    />
+    <QuestionOption
       v-if="other"
-      class="ink-question__option ink-question__option--other"
-      type="button"
+      class="ink-question__option--other"
+      :label="other"
+      :letter="LETTERS.charAt(options.length)"
       @click="emit('pick', 'other')"
-    >
-      <kbd class="ink-question__letter">{{ LETTERS.charAt(options.length) }}</kbd>
-      <span class="ink-question__text">{{ other }}</span>
-    </button>
+    />
+    <ErrorLine v-if="error" :text="error" />
     <div v-if="footer" class="ink-question__footer">{{ footer }}</div>
   </section>
 </template>

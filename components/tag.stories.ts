@@ -19,6 +19,13 @@ export default meta;
 
 export const Playground: Story = {};
 
+export const Removable: Story = {
+  render: () => ({
+    components: { Tag },
+    template: `<Tag kind="agent" :agent="{ name: 'Tess' }" removable remove-label="Remove Tess">Tess</Tag>`,
+  }),
+};
+
 export const InASentence: Story = {
   render: () => ({
     components: { Tag },

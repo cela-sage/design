@@ -47,11 +47,11 @@ A small pill you press to switch or filter: the project, a team, "Needs you".
 
 - `label` says what it sets and `value` says what it is set to: "Team All". The value is `ink`; the label is quieter.
 - `caret` when pressing opens a list. `pressed` (true or false) when it is a filter that turns on and off.
-- `dot` marks the project chip. `icon` with `mono` is for a command to run.
+- `dot` marks the project chip until the project has a face of its own, which goes in `#lead` in the dot's place, the same picture or icon the project shows everywhere else. `icon` with `mono` is for a command to run.
 - A chip never shows a bare number. A count always has its word beside it: "Needs you 4".
 - Use `Badge` for something you only read, and `Tag` for a named thing inside a sentence.
 
-Props: `caret`, `dot`, `icon`, `label`, `mono`, `pressed`, `value` · Slots: `#default`
+Props: `caret`, `dot`, `icon`, `label`, `mono`, `pressed`, `value` · Slots: `#default`, `#lead`
 
 ### Tag
 
@@ -62,9 +62,13 @@ A named thing inside a sentence. An id never shows on screen: its tag shows the 
 - When an agent writes an id into a message, the app swaps it for a tag before it is shown.
 - `agent` takes the agent's `name`, `rank` and dealt face in `agent`, and draws the same face as everywhere else.
 - Pass `href` or listen to `@click`. A tag that opens nothing should be plain words.
-- Long names cut off with an ellipsis at 280px; give the full name in `title`.
+- `gone` draws a removed agent: its name in `ink-secondary` and its face asleep, since its name still names what it did.
+- It takes the size of the words around it and sits on their baseline, so it reads as part of the sentence.
+- Cut a long name at a word with an ellipsis before it reaches the tag, so the tag is as wide as its words. The tag still cuts at its line's width as a last resort. Give the full name in `title`.
 
-Props: `agent`, `href`, `kind` · Slots: `#default`
+- `removable` makes a tag name a pick that can be taken back, such as a file attached to a card's reply: a press still opens what it names, and a remove at its end emits `remove`. `removeLabel` names the remove for a screen reader: "Remove plan.png". Removable tags take a line of their own above an input, never a place inside it.
+
+Props: `agent`, `gone`, `href`, `kind` · Slots: `#default`
 
 ## Status
 
@@ -150,7 +154,7 @@ What an agent is doing right now, in one line that changes in place.
 - Write it as the agent and a verb in the present: "Nova is planning rate limiting". No counts, no ids, no file lists.
 - `agent` is `{ name, role, state }` with its dealt face. The avatar's motion carries the state, so don't add a `StatePill`.
 - `quiet` is for something that happened to an agent, not by it: "Pike went offline". It is grey and still.
-- `time` is "now" while it runs, then a clock time.
+- `time` is how long it has run while it runs, such as 40 s, 6 min or 1 hr 5 min, with no seconds past the first minute so the line does not tick, then a clock time.
 - When the work finishes, the line gives way to one `Trace`.
 
 Props: `agent`, `quiet`, `time` · Slots: `#default`
@@ -179,7 +183,7 @@ The one thing that needs you, with the real verb on the button.
 - `runs` shows the command in plain words, so nothing happens that the person did not read. Never an id.
 - `target` names where the press sends the work, after "To", with its agent's face. Pass `targets`, groups of domains, teams and agents, when the person may change it: the target opens a picker with a search and a check on the current one, and `@target` carries the picked id. With no `targets` the target is fixed, as on a lead's card that can go to one seat only.
 - `rows` puts several things in one card, each `{ id, title, action, badge?, detail?, target?, sent? }` with its own press, which sends `@row`. With `targets` each row carries its own place, a row with none shows Pick a place and its press stays off, and `@row-target` carries the row and the place. The card's press takes the rows that are left and says how many ("Route all 2", "Do the other 2"). A row with `sent` shows a neutral check and that line in place of its press.
-- `state` is `asked` until the press lands. `sent` turns the card into one line with a neutral check, the `sent` text or the `#sent` slot for where it went, `when`, and `open` with `href` or `@open` to follow it. `failed` keeps the card open with `error` on a danger line and the press reading `retry`, "Try again" by default, so nothing is lost. `replaced` is for a card a later card of the same ask has replaced before anyone pressed it: one quiet line on an outlined frame with no press, the `replaced` text, "Replaced by the card below" by default, and `when`. A replaced card with `rows` keeps, under that line, only the rows that have `sent`, each with its sent line, so what was pressed stays on record and the rest goes.
+- `state` is `asked` until the press lands. `sent` turns the card into one line with a neutral check, the `sent` text or the `#sent` slot for where it went, `when`, and `open` with `href` or `@open` to follow it. `failed` keeps the card open with `error` on its `ErrorLine` at the foot and the press reading `retry`, "Try again" by default, so nothing is lost. `replaced` is for a card a later card of the same ask has replaced before anyone pressed it: one quiet line on an outlined frame with no press, the `replaced` text, "Replaced by the card below" by default, and `when`. A replaced card with `rows` keeps, under that line, only the rows that have `sent`, each with its sent line, so what was pressed stays on record and the rest goes.
 - `earlier` is the time an earlier version of this ask was already sent. The card then draws "An earlier version was sent" (`earlierLabel`) and that time above its press, so the person knows a press sends again.
 - The default slot is the evidence: a before and after, a diff, a picture, a handover. Show what changed, not a description of it.
 - `danger` turns the action into the danger button, for a delete.
@@ -202,41 +206,65 @@ An open choice from an agent, as lettered options with a reason each.
 - Answer in place. The card must not send the person somewhere else to reply.
 - `state` is `asked`, or `replaced` once a later card of the same ask replaced it: one quiet line like AskCard's, the `replaced` text and `when`, with no options. `earlier` is the time an earlier version was already answered, drawn above the options with `earlierLabel`, "An earlier version was sent" by default.
 
-Props: `agent`, `earlier`, `earlierLabel`, `footer`, `kicker`, `options*`, `other`, `question*`, `replaced`, `state`, `when` · Events: `@pick`
+- `error` says a pick did not land, as AskCard's does: an `ErrorLine` at the card's foot, and the options stay so nothing is lost.
+
+Props: `agent`, `earlier`, `earlierLabel`, `error`, `footer`, `kicker`, `options*`, `other`, `question*`, `replaced`, `state`, `when` · Events: `@pick`
+
+### QuestionOption
+
+One lettered row of a choice, the row QuestionCard draws its options with: the letter, the label and a line of reason.
+
+- Use it for an option list that lives in a frame of its own, such as several questions under one head or a notice card's choices. A choice that is the whole card is a `QuestionCard`.
+- `pressed` marks a picked row, for a list where any can be picked, and `disabled` holds every row while the answer is on its way. `reasonIcon` puts a small icon before the reason, such as a fingerprint for an option that takes Touch ID.
+- With a default slot the row is a label that holds a typed answer, the input and its Send, in place of the last row; `pressed` then marks the typed answer as the pick.
+
+Props: `disabled`, `label`, `letter*`, `pressed`, `reason`, `reasonIcon` · Slots: `#default`
 
 ## Frame
 
 The window around the work.
+
+### Pane
+
+A lasting area of the window, such as a tree, a conversation, a board, a tool window or a face beside the work.
+
+- It is the class `ink-pane` on the box, never a component, because a pane is whatever box an app lays out. It gives the `surface` fill, the `lg` corners and one `line` hairline round it, so no pane's edge can differ from another's.
+- Every pane draws it. A card inside a pane, such as a face's own sheet, loses its edge and stands in the pane's.
+- A pane never floats. A layer over it, such as a sheet, a menu or a popover, takes the float's `line` border and `shadow-float` instead.
+- The line sits in the box's border, so a box whose width is set from outside, such as a drawer that slides open, carries the class on the box inside it.
 
 ### TitleBar
 
 The top edge of the window: where you are, find anything, run, and the one count of what needs you.
 
 - Five things, always in this order: Back, the project `Chip`, search, the run chip, the Chief of Staff.
+- Search sits on the window's centre, and both ends keep the rails' 8 pt margin, so Back lines up with the left rail and the Chief of Staff with the right one. The run chip and the Chief of Staff's button are one control height. `--ink-titlebar-inset` keeps room at the start for the window's own controls, such as macOS's traffic lights.
 - `needs` is the only count in the frame. It reads "2 need you" beside the Chief of Staff's face, and the face hops while it is above zero. At zero there is no number.
 - There is no bell and no toast for arrivals. When something new needs the person, this count changes and nothing else moves.
 - Search finds agents, channels and threads, on `⌘⇧F`. It is not a command palette. `⌘K` belongs to the quick prompt, which sends one line to the Chief of Staff; rare actions live in the More menu at the left of the `StatusBar`.
 - Back carries its tooltip, `backTip` naming where it goes ("Back to Board") and `backKbd` its key, and `backDisabled` when there is nowhere to go back to.
-- `projectOpen` marks the project menu as open. `@project` passes the click, so the menu can open under the chip.
+- The `#face` slot draws the project's own face in the project chip, the picture or icon the person picked for it, where the chip otherwise shows a dot.
+- The `#projects` slot is the project menu, a `MenuList` the chip opens in a `Popover` under it, with `close` in the slot and `v-model:projects-open` holding whether it is open. Without the slot the chip only names the project.
 - `run` shows the project's run command; leave it out and the chip is gone. An app whose run needs more than a chip, such as stop and restart while it runs, puts its own control in the `#run` slot, in the same place.
 - `chiefOpen` marks the Chief of Staff panel as open.
 - Don't add a sixth thing. A control earns a place here only if it is used on every screen.
-- It emits `@back`, `@project`, `@search`, `@run` and `@chief`. It draws the frame and opens nothing itself.
+- It emits `@back`, `@search`, `@run` and `@chief`, and opens nothing itself but the project menu.
 
-Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `projectOpen`, `run`, `search`, `searchKbd` · Slots: `#run` · Events: `@back`, `@chief`, `@project`, `@run`, `@search`
+Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `run`, `search`, `searchKbd` · Models: `v-model:projects-open` · Slots: `#face`, `#projects` with `close`, `#run` · Events: `@back`, `@chief`, `@run`, `@search`
 
 ### Rail
 
 One side edge of the window, as a column of icon buttons.
 
-- The left rail holds the views: Org and Board on top, Terminal at the bottom. One is `current`.
-- The right rail holds what opens beside the work, and follows the view: Artifacts beside a conversation, the board assistant and Review beside the board. Pressing one splits the screen into two windows.
-- `items` sit at the top and `bottom` at the foot; each is `{ icon, label, id, current, pressed, count }`.
-- `count` is how many the open place has (its artifacts), shown under the icon and only above zero.
-- Three icons on the left, and at most two on the right for the view that is open, is the whole set. Files and history live in the conversation's "more" menu.
+- The left rail holds the views: Org and Board on top, Terminal at the bottom, and the app's More at its foot. One is `current`.
+- `#foot` holds a control of its own under the bottom items, such as a menu's trigger: an `IconButton` at the rail's size in a `Tooltip` toward the page.
+- The right rail holds the faces that open beside the work: Artifacts, Review, Files and History. The open one is `current`, and pressing it again closes it.
+- `items` sit at the top and `bottom` at the foot; each is `{ icon, label, id, kbd, current, pressed, count }`.
+- Every button is named by a `Tooltip` with its `label` and its `kbd`, opening toward the page: `side` is the window edge the rail sits on, `left` or `right`.
+- `count` is how many the face holds, as a `Badge` under its button, shown only above zero.
 - `@select` carries the item that was pressed. Give each item an `id` to tell them apart.
 
-Props: `bottom`, `items*`, `label` · Events: `@select`
+Props: `bottom`, `items*`, `label`, `side` · Slots: `#foot` · Events: `@select`
 
 ### StatusBar
 
@@ -261,32 +289,48 @@ The one text box where a person asks, answers or hands work over. Enter sends, S
 - The send button is the `invert` disc and is quiet until there is text.
 - Placeholders are short and verb-first: "Hand something over, or ask", "Message # auth", "Comment, or tell Kai what to change".
 - `@send` carries the text, and the field clears after sending. `v-model` holds the draft when the app needs it. Set `label` when the placeholder alone would not name the box for a screen reader.
+- `error` draws an `ErrorLine` under the box. Set it when a send failed, and put the words back in `v-model` so nothing is lost.
+- `#input` replaces the textarea with an input of the app's own, such as one with mentions and files, and `#end` holds a part between the input and the hint, such as a popover the hint opens. With `#input`, `canSend` says when send is ready and the field is not cleared after `@send`. With neither slot Composer draws its textarea as before.
+- `busy` turns send into Stop, which emits `@stop`, and `sendTip` names send in its tooltip. `hintOpens` makes the hint a button that emits `@hint` with itself as the anchor, and `hintTip` says on hover what the hint means.
 - Don't add a toolbar, and don't put rules about how the channel works under the box.
 
-Props: `attach`, `attachLabel`, `hint`, `label`, `placeholder` · Models: `v-model` · Events: `@attach`, `@send`
+Props: `attach`, `attachLabel`, `error`, `hint`, `label`, `placeholder` · Models: `v-model` · Events: `@attach`, `@send`
 
 ### TextField
 
 One line of text with a label above it and one line of help or error below.
 
 - Always give a `label`; a placeholder is an example, not a name. `hint` explains what the value is for.
-- `error` replaces the hint, rings the field in `danger` and adds a cross. Write it as what happened and what to do next: "I can't reach this repository. Check the name or connect GitHub."
+- `error` replaces the hint with an `ErrorLine` and rings the field in `danger`. Write it as what happened and what to do next: "I can't reach this repository. Check the name or connect GitHub."
 - `size` is `md` (32px, desktop) or `lg` (40px, phone and sign-in; 16px text so the phone doesn't zoom). `mono` is for paths, commands and tokens. `icon="search"` puts an icon before the text.
+- `autofocus` takes the focus as the field appears, for the one field a panel opens on, such as a filter or a new title, so typing lands in it.
+- `type="search"` draws Ink's clear button once the field holds text, never the browser's, and a press empties the field and keeps the focus in it.
 - `v-model` holds the text, and every other `<input>` attribute passes through (`type`, `placeholder`, `disabled`).
 - For a message to an agent use `Composer`, not this.
 
-Props: `error`, `hint`, `icon`, `id`, `label`, `mono`, `size` · Models: `v-model`
+Props: `autofocus`, `error`, `hint`, `icon`, `id`, `label`, `mono`, `size` · Models: `v-model`
 
 ### Select
 
 A choice of one from a short list, with the same label, hint and error as `TextField`.
 
-- It is the platform's own select, so the list opens the way people expect on their device, including the phone's picker.
-- `options` are strings or `{ value, label, disabled }`. Use it for 3 to 12 options; for two, use a `Switch` or two buttons; for more, a searchable list.
+- Its list is Ink's menu in a `Popover`: the chosen option carries a check, the arrow keys open it from the button and move through it, and Escape or a pick returns the focus to the button.
+- `options` are strings or `{ value, label, disabled }`, or groups `{ label, options }`, each drawn under a `MenuLabel` after the options outside any group, with no separator, as a team list under its domain. Use it for 3 to 12 options a group; for two, use a `Switch` or two buttons; for more, a searchable list.
 - `placeholder` shows until something is chosen ("Choose a team"). Options are sentence case and parallel.
-- `v-model` holds the value, and every other `<select>` attribute passes through (`disabled`, `name`). `size` is `md` or `lg`.
+- The button takes the width of the option it shows. `v-model` holds the value, and every other attribute passes to the button (`disabled`, `aria-label`). `size` is `md` or `lg`, and `sm` sits at a toolbar's height beside a small `Button` and a `Chip`.
 
 Props: `error`, `hint`, `id`, `label`, `options*`, `placeholder`, `size` · Models: `v-model`
+
+### ErrorLine
+
+The one line that says a try failed, on the thing that failed: Ink's x on `danger` and the sentence in `ink-secondary`. Composer, AskCard, TextField and Select draw it for their own `error`, so Ink has one error line.
+
+- `text` says what happened and why, as one sentence. Add a second only when it says something new: a wait ("once the sidecar is back"), another place ("from its menu", "in the terminal") or another way ("open it from Finder"). A bare "again" is left out, since the line already says to try.
+- It has no margin of its own. What holds it places it: under a field or a composer, at the foot inside a card, under a row's text in a list, or beside a pane's title for the pane's own action.
+- It goes when the next try starts, and comes back only if that one fails too.
+- A failure whose thing is not on screen, because its menu closed, is not an ErrorLine. That one is a `Toast`.
+
+Props: `text*`
 
 ### Switch
 
@@ -311,6 +355,10 @@ Views of the same thing, one visible at a time.
 - `v-model` holds the id of the selected tab, the first one when unset. Give the row a `label` for screen readers.
 - Left and Right arrows move between tabs, Home and End jump to the ends.
 - Keep it to four tabs. A view that is rarely opened belongs in a menu.
+- Tabs share the row before it scrolls: each is at most 240 px and gives up width down to 72 px, or its whole width when that is less, so a short tab keeps its size. A long label ends on Ink's ellipsis and no tab is cut by the row's edge. Only a cut tab shows its whole label in a `Tooltip`. Past four tabs at a narrow width the row scrolls sideways.
+
+- A tab's `state` makes the row a set of steps, lifted from New project's: every tab shows its number in a ring with a line between steps, `done` a check, the open step its number inverted, and a `waiting` step cannot be picked yet. A task's strip and New project's steps are Tabs this way.
+- A tab's `tip` is a word in a `Tooltip` on hover and on focus, such as how a waiting step becomes one that can be picked, and a waiting tab still shows it, since it stays in reach of the pointer and only refuses the press.
 
 Props: `label`, `tabs*` · Models: `v-model`
 
@@ -331,6 +379,19 @@ Props: `back`, `current*`, `label`, `steps*` · Events: `@select`
 
 The only layers that take `shadow-float`.
 
+### Popover
+
+A panel that floats beside a control, or at a point for a context menu, and keeps every edge inside the window.
+
+- Use it for anything that opens over the page and stays until it is dismissed: a menu, a picker, a short form, a hover card. A one-line hint is a `Tooltip`, never a popover.
+- The `#trigger` slot is the control that opens it, on a press, or on hover with `hover`, which waits `delay` (400ms) and stays open while the pointer is over the trigger or the panel, until a press on a button or a link inside it closes it. Without a trigger, `at` opens it at a point, `{ x, y }` in the window, and it closes when the window scrolls, resizes or loses focus, while `anchor` opens it beside another element and follows it, such as the row a list's keys reach.
+- `side` (`bottom`, `top`, `left`, `right`) is where it wants to be and `align` (`start`, `center`, `end`) how it lines up with the trigger along that side. It flips to the opposite side only when that side has more room, then slides inside the window with an 8px margin, and it follows the trigger while it is open.
+- Escape closes it and returns the focus to the trigger. A press outside it closes it, and a press in a popover opened from inside it counts as inside, so a picker in a form keeps the form open. `v-model:open` holds whether it is open, and the default slot gets `close`.
+- `block` lets the trigger span its row, a full-width box that its words truncate in, for a hover card on a whole row such as a team in a tree. `inline` keeps it inline in a sentence, so a link's words may wrap, and places the panel from the first line the words fill.
+- `label` names the panel as a dialog for screen readers. A menu leaves it out and names its `MenuList` instead.
+
+Props: `align`, `anchor`, `at`, `block`, `delay`, `gap`, `hover`, `inline`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
+
 ### Menu
 
 A button that opens a short list of actions.
@@ -339,9 +400,22 @@ A button that opens a short list of actions.
 - With `label` the trigger is a button with a chevron; without it, an icon button with three dots, which needs an `aria-label` ("More actions for Nova").
 - `items` are `{ id, label, kbd, danger, disabled }` or `{ separator: true }`. Labels are verbs, with no icon beside them. Put the destructive item last, after a separator, with `danger`.
 - `@select` carries the item's id and the menu closes. `v-model:open` holds whether it is open. Arrow keys move, Enter chooses, Escape closes and returns focus to the trigger; a click outside closes it.
-- It floats (`surface-raised`, `shadow-float`) under the trigger; `align="end"` lines it up with the trigger's right edge. Keep it to seven items.
+- It is a `Popover` holding a `MenuList`, so it floats under the trigger and flips or slides to stay in the window; `align="end"` lines it up with the trigger's right edge. Keep it to seven items.
 
 Props: `align`, `id`, `items*`, `label`, `size`, `variant` · Models: `v-model:open` · Events: `@select`
+
+### MenuList and its parts
+
+The menu inside a `Popover`, for one that holds more than `Menu`'s flat list.
+
+- `MenuList` is the list. It takes the focus when it opens, or its `MenuField` when it has one, or else its checked item, the arrow keys, Home and End move between its items, and Tab closes the `Popover` it sits in as the focus moves on. One row is raised at a time, the one the keys reach or the pointer moves onto, and a pointer resting on a row never raises a second. A list that keeps the focus elsewhere, like a composer's, raises its `current` row instead, and `@point` gives it the index of the row the pointer moves onto. A pick opens with its checked row in the middle. `rows` gives a list that scrolls its height: that many whole rows and a half under its head, so the last row in view is cut through its text, which is the mark that more lies below, and at its end it stops on a whole row. A hairline marks only a seam with a fixed part in the same box, a pick's head the rows pass under or a part before or after the list, and never the box's own border. Name it with `label`. `flat` stands it in the box it is put in, with no card of its own, as it stands inside a `Popover`, for a list that takes a panel's body in place of floating over it.
+- `MenuItem` is one action: its words in the default slot, `detail` for a second line under them, `kbd` for its key, `icon` only where the icon is the clearest name, `danger` for the destructive one, last. `checked` makes it a check that stays, and `checked` with `radio` one choice of several. `current` marks the view that is open. `#lead` replaces the icon with a mark that is not an icon, such as an agent's state, and `#end` holds anything that lines up after the words, such as a command or the value a row picks. `opens` draws an arrow after it, for a row that swaps the list for a pick of its own, and a disabled row draws none, since it opens nothing: say why in a `Tooltip` beside the menu.
+- `MenuBack` heads that pick: a Back row, whatever its slot holds, such as the pick's `MenuField`, and a separator, emitting `@back` to bring the first list back. It stays at the top while only the rows under it scroll. `label` renames it.
+- `MenuHead` is that fixed head without the Back row, for a pick that opens on its own, such as an icon pick beside a field: whatever its slot holds, then a separator.
+- `MenuLabel` names the group under it in the label style, and `MenuSeparator` divides groups.
+- `MenuField` filters the list. Enter emits `@enter`, the cue to take the first item shown, and the down arrow moves into the list.
+
+Props: `MenuList`: `autofocus`, `flat`, `label`, `rows` · `MenuItem`: `checked`, `current`, `danger`, `detail`, `disabled`, `icon`, `kbd`, `opens`, `radio`, `#lead`, `#end` · `MenuBack`: `label` · `MenuHead`: `#default` · `MenuField`: `label*`, `placeholder` · Models: `MenuField` `v-model` · Events: `MenuList` `@point`, `MenuBack` `@back`
 
 ### Tooltip
 
@@ -349,11 +423,22 @@ A one-line hint that appears when the person hovers or focuses a control.
 
 - Use it to name an icon button, show a shortcut (`kbd`), or give the detail behind a state ("Waiting on staging keys since 09:31"). It is detail on demand: nothing a person needs in order to act belongs only in a tooltip.
 - It wraps exactly one child and describes it for screen readers. `label` is a few words, sentence case, no full stop.
-- It opens after 400ms on hover (`delay`), at once on focus, and closes on leave, blur or Escape. `side` is `top` or `bottom`. `open` forces it, for tests and tours.
+- It opens after 400ms on hover (`delay`), at once on focus, and closes on leave, blur or Escape. A press closes it until the pointer or the focus leaves, so it never sits over the menu or the page its control opened. `open` forces it, for tests and tours.
+- It draws above every pane, rail and popover, and keeps inside the window: `side` (`top`, `bottom`, `left`, `right`) is where it wants to be, and it flips or slides when that side has no room. A control on a rail takes the side that faces the page, so its hint never covers the next button.
 - Touch screens have no hover, so on the phone the same text must be reachable another way, usually by opening the thing.
 - The default slot is the one control it describes.
 
 Props: `delay`, `id`, `kbd`, `label*`, `open`, `side`
+
+### CutText
+
+One line of text that ends on Ink's ellipsis when its box is too narrow, such as a commit's subject or a branch's name in a row.
+
+- Only a cut line shows its whole text, in a `Tooltip`, so a line that fits has no hint at all. Never put the whole text in a native `title`.
+- A class given to it lands on its outer box, so a row lays it out like a span, with `flex-1` and `min-w-0`, and the line inside fills it.
+- When the line shows a short form of something longer, such as a path from home, use a `Tooltip` with the long form instead, since that hint adds what the line leaves out.
+
+Props: `text*`
 
 ### Toast
 
@@ -363,7 +448,7 @@ A short confirmation of what just happened, with a way back.
 - `actionLabel` adds one action, which emits `@action`; for anything that can be reversed it is "Undo". Never put a second decision in a toast.
 - `duration` (milliseconds) emits `@close`, the app's cue to remove it, and draws a one-pixel line that drains. Hovering or focusing it pauses the countdown. Give an undoable action at least 8 seconds.
 - It floats (`surface-raised`, `shadow-float`) at the bottom centre on the phone and the bottom left on the desktop, one at a time.
-- Failures are not toasts. An error stays on the thing that failed, says what happened and what to do next.
+- Failures are not toasts. An error stays on the thing that failed, says what happened and what to do next. The one failure a toast carries is one whose thing is no longer on screen, such as an action from a menu that closed, and that toast says where to go next: "Could not rename Notes. Try again from its menu."
 - `dismissible` shows the close button, which also emits `@close`.
 
 Props: `actionLabel`, `dismissible`, `duration` · Events: `@action`, `@close` · Slots: `#default`
@@ -454,6 +539,36 @@ A team in the sidebar: its name and its lead's face. A second line appears only 
 - `@open` is the row and `@note` is the second line.
 
 Props: `current`, `lead`, `name*`, `note` · Events: `@note`, `@open`
+
+### Checkbox
+
+A box that is ticked or not, lifted from the editor's to-do: empty on the line that meets 3:1, a check in ink once ticked.
+
+- Use it for a to-do, a task list and a tester's list. A setting that turns on or off at once is a `Switch`.
+- `v-model:checked` holds whether it is ticked. `label` names it for a screen reader, and says what a press does: "Mark as done".
+
+Props: `label*`, `checked` (v-model)
+
+### Disclosure
+
+A group that folds in place, lifted from the tree's head: its chevron turns as it opens, its label and a count as a `Badge`, on the row's height and fills.
+
+- Use it for a list or a block that folds under its own head: a review's group of changes, a folded team, an older section of a list.
+- `v-model:open` holds whether it is open, and it starts open. The default slot is what folds; `#end` holds a part that sits at the head's end, such as a `Chip`.
+- A turn's head that sums finished work in one line is a `Trace`, not a disclosure.
+
+Props: `label*`, `count`, `open` (v-model) · Slots: `#default`, `#end`
+
+### ListRow
+
+One row of a list that opens what it names, lifted from the tree's row: no fill at rest, the raised fill under the pointer and on the row that is open, Ink's focus ring.
+
+- Use it for a list that is not a menu and whose rows open something: a DM, a page in the reader, a search result, a turn. A row that picks one of several in a popover is a `MenuItem`; the files an agent changed are a `FileList`.
+- The default slot holds what the row shows, laid out and coloured by its owner: a face, a name, a line, a time. The row sets its fill, its ring and its height, and no colour of text.
+- One line keeps one height, 30px, and more lines grow it.
+- Mark the row that is open with `current`.
+
+Props: `current` · Slots: `#default`
 
 ### RosterRow
 
@@ -600,10 +715,10 @@ Props: `file*`, `lines*`
 Several things compared on the same points: an agent's comparison in a chat answer, or a page that sets two ways of working side by side.
 
 - The default slot is plain table markup, `thead` and `tbody` with `tr`, `th` and `td`, so a cell holds a link, code or a `Tag` and stays a real table cell.
-- The first column is the label column, in weight 500. With room, every column is as wide as its longest line, so a short label stays on one line. With less room, every cell wraps between words, the label column too, because an agent writes whole sentences there.
+- The first column is the label column, in weight 500. With room, every column is as wide as its longest line, so a short label stays on one line. No column is wider than 20em, where it wraps between words, the label column too, because an agent writes whole sentences there. With less room the columns share the row: a long one gives up width down to 9em, about five words a line, a short one keeps its own width, and only when those floors do not fit does the table scroll sideways.
 - Rows are split by a `line` hairline. There is no outer border and no line between columns.
 - The table takes its container's text size, `body-lg` on a page and `body` in a chat.
-- A word never breaks between letters. When the longest words of its columns don't fit, the table scrolls sideways inside its own box.
+- A word never breaks between letters. When its columns don't fit, the table scrolls sideways inside its own box, and a `line` hairline stands on the side that has more, through `ink-scroll-edge-x`.
 - `dim` takes a column number from 2 to 5 and sets that column in `ink-secondary`, for the side a comparison argues against.
 - `stack` lays each row out as a block when the table is narrower than 640px: the column names hide, and each cell starts with its own name, from the `data-label` the caller sets on it. Use it on a page read on a phone. A chat table leaves it off and scrolls sideways.
 - To fix column widths, put a `colgroup` in the slot. No sorting, sticky head, row hover or clickable rows: a row that opens something is a list, not a table.

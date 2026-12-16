@@ -20,3 +20,17 @@ const meta = {
 export default meta;
 
 export const Playground: Story = {};
+
+export const Steps: Story = {
+  args: {
+    label: "Steps",
+    modelValue: "domains",
+    tabs: [
+      { id: "folders", label: "Folders", state: "done" },
+      { id: "face", label: "Face", state: "done" },
+      { id: "domains", label: "Domains" },
+      { id: "rules", label: "Rules", state: "waiting" },
+      { id: "create", label: "Create", state: "waiting" },
+    ],
+  },
+};

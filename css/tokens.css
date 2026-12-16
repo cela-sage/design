@@ -28,6 +28,13 @@
   --agent-iris: #8e96ff;
   --agent-violet: #c08bff;
   --agent-pink: #ff86c0;
+  --code-keyword: #c08bff;
+  --code-function: #5ab4f5;
+  --code-string: #b4e04a;
+  --code-number: #f5b638;
+  --code-type: #36cfc9;
+  --code-error: #f87171;
+  --code-comment: #808080;
   --shadow-float: 0 0 0 1px #262626, 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
@@ -58,6 +65,13 @@
   --agent-iris: #5560e8;
   --agent-violet: #8a4fe0;
   --agent-pink: #cf2f88;
+  --code-keyword: #874adf;
+  --code-function: #166fbb;
+  --code-string: #527800;
+  --code-number: #9e5e00;
+  --code-type: #007a74;
+  --code-error: #b91c1c;
+  --code-comment: #6b6b6b;
   --shadow-float: 0 0 0 1px #e6e6e6, 0 16px 40px rgba(0, 0, 0, 0.12);
 }
 
@@ -104,6 +118,9 @@
 .ink-text-body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
 .ink-text-body-strong { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
 .ink-text-small { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 400; }
+.ink-text-small-strong { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
 .ink-text-caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.ink-text-caption-strong { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
 .ink-text-code { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
 .ink-text-meta { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 400; }
+.ink-text-meta-strong { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; }

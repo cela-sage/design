@@ -27,6 +27,13 @@ public enum Palette {
   public static let agentIris = Color.cela(light: 0x5560E8FF, dark: 0x8E96FFFF)
   public static let agentViolet = Color.cela(light: 0x8A4FE0FF, dark: 0xC08BFFFF)
   public static let agentPink = Color.cela(light: 0xCF2F88FF, dark: 0xFF86C0FF)
+  public static let codeKeyword = Color.cela(light: 0x874ADFFF, dark: 0xC08BFFFF)
+  public static let codeFunction = Color.cela(light: 0x166FBBFF, dark: 0x5AB4F5FF)
+  public static let codeString = Color.cela(light: 0x527800FF, dark: 0xB4E04AFF)
+  public static let codeNumber = Color.cela(light: 0x9E5E00FF, dark: 0xF5B638FF)
+  public static let codeType = Color.cela(light: 0x007A74FF, dark: 0x36CFC9FF)
+  public static let codeError = Color.cela(light: 0xB91C1CFF, dark: 0xF87171FF)
+  public static let codeComment = Color.cela(light: 0x6B6B6BFF, dark: 0x808080FF)
 }
 
 public enum Space {
@@ -79,8 +86,11 @@ public enum Typo {
   public static let body = Font.custom("Geist", size: 14).weight(.regular)
   public static let bodyStrong = Font.custom("Geist", size: 14).weight(.medium)
   public static let small = Font.custom("Geist", size: 13).weight(.regular)
+  public static let smallStrong = Font.custom("Geist", size: 13).weight(.medium)
   public static let caption = Font.custom("Geist", size: 12).weight(.regular)
+  public static let captionStrong = Font.custom("Geist", size: 12).weight(.medium)
   public static let label = Font.custom("Geist Mono", size: 11).weight(.medium)
   public static let code = Font.custom("Geist Mono", size: 13).weight(.regular)
   public static let meta = Font.custom("Geist Mono", size: 12).weight(.regular)
+  public static let metaStrong = Font.custom("Geist Mono", size: 12).weight(.medium)
 }

@@ -23,3 +23,23 @@ const meta = {
 export default meta;
 
 export const Playground: Story = {};
+
+export const Small: Story = { args: { hint: undefined, label: undefined, size: "sm" } };
+
+export const Grouped: Story = {
+  args: {
+    hint: undefined,
+    options: [
+      { label: "All teams", value: "" },
+      { label: "Engineering", options: [{ label: "# cli", value: "cli" }] },
+      {
+        label: "Product",
+        options: [
+          { label: "# board", value: "board" },
+          { label: "# conversation", value: "conversation" },
+        ],
+      },
+    ],
+    placeholder: undefined,
+  },
+};

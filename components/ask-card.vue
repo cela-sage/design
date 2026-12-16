@@ -7,6 +7,7 @@ import AgentAvatar from "./agent-avatar.vue";
 import AskTargetRow, { type AskTarget, type AskTargetGroup } from "./ask-target.vue";
 import Badge from "./badge.vue";
 import Button from "./button.vue";
+import ErrorLine from "./error-line.vue";
 import Icon from "./icon.vue";
 
 export interface AskRow {
@@ -162,10 +163,7 @@ const press = computed(() => {
         <Button v-else :disabled="!isReady(row)" size="sm" @click="emit('row', row.id)">{{ row.action }}</Button>
       </div>
     </div>
-    <div v-if="state === 'failed' && error" class="ink-ask__error" role="alert">
-      <Icon :size="14" name="x" />
-      <span>{{ error }}</span>
-    </div>
+    <ErrorLine v-if="state === 'failed' && error" :text="error" />
     <div v-if="earlier" class="ink-ask__done ink-ask__earlier">
       <Icon :size="14" name="check" />
       <span class="ink-ask__said">{{ earlierLabel }}</span>
