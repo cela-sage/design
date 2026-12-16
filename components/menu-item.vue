@@ -44,7 +44,7 @@ const role = computed(() => {
     tabindex="-1"
     type="button"
   >
-    <Icon v-if="icon" :name="icon" />
+    <slot name="lead"><Icon v-if="icon" :name="icon" /></slot>
     <span class="ink-menu__label">
       <slot />
       <span v-if="detail" class="ink-menu__detail">{{ detail }}</span>
