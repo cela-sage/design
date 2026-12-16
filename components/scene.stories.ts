@@ -12,7 +12,7 @@ import Scene from "./scene.vue";
 
 type Story = StoryObj<typeof meta>;
 
-/** The first run of the sidecar: folders come in, melt into one drop, the drop divides into an organization, and all of it flows back into the Chief of Staff. */
+/** The first run of Sidecar: folders come in, melt into one drop, the drop divides into an organization, and all of it flows back into the Chief of Staff. */
 const ROOT: [number, number] = [500, 150];
 const FOLDERS = [
   { name: "Cela", x: 215, y: 300 },

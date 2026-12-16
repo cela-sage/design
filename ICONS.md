@@ -21,7 +21,7 @@ The `ink-icons` skill in [.claude/skills/ink-icons](./.claude/skills/ink-icons/S
 
 ## Coming from Lucide
 
-Each Lucide icon the sidecar imported is listed here with its Ink icon, and six have none on purpose. Swap `<Check />` for `<Icon name="check" />`, or pass the name to the component's `icon` prop.
+Each Lucide icon Sidecar imported is listed here with its Ink icon, and six have none on purpose. Swap `<Check />` for `<Icon name="check" />`, or pass the name to the component's `icon` prop.
 
 | Lucide | Ink |
 |---|---|

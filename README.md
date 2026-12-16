@@ -207,7 +207,7 @@ Outside Vue the same scene is classes and custom properties: `ink-scene`, `ink-c
 - **The glyph people already know.** A magnifier is search and a chevron is a direction. Invent a shape only for a thing that is Ink's own.
 - **Quiet and still.** One colour, the text's. No dot or badge on an icon: a count is a number beside it. An icon never moves and never looks alive, and it is never an emoji.
 - Storybook shows the whole set under Foundations, Icons, each under the name that `Icon` and every `icon` prop take.
-- [ICONS.md](./ICONS.md) says how to add one, and gives the Ink name for each Lucide icon the sidecar used. The `ink-icons` skill in `.claude/skills` walks an agent through drawing and checking one.
+- [ICONS.md](./ICONS.md) says how to add one, and gives the Ink name for each Lucide icon Sidecar used. The `ink-icons` skill in `.claude/skills` walks an agent through drawing and checking one.
 
 ## Identity
 
