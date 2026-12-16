@@ -1,11 +1,14 @@
 <script lang="ts" setup>
-import { onMounted, useTemplateRef } from "vue";
+import { inject, onMounted, useTemplateRef } from "vue";
+
+import { PopoverScope } from "../utils/popover";
 
 const { autofocus = true, label } = defineProps<{ autofocus?: boolean; label?: string }>();
 
 const ROW = '[role^="menuitem"]:not(:disabled):not([aria-disabled="true"])';
 
 const list = useTemplateRef<HTMLDivElement>("list");
+const scope = inject(PopoverScope, undefined);
 
 const rows = (): HTMLElement[] => [...(list.value?.querySelectorAll<HTMLElement>(ROW) ?? [])];
 
@@ -17,6 +20,7 @@ const MOVES: Record<string, (at: number, total: number) => number> = {
 };
 
 const onKey = (event: KeyboardEvent): void => {
+  if (event.key === "Tab") return scope?.close();
   const move = MOVES[event.key];
   const all = rows();
   if (!move || !all.length) return;
@@ -29,7 +33,9 @@ const onKey = (event: KeyboardEvent): void => {
 };
 
 onMounted(() => {
-  if (autofocus) (list.value?.querySelector("input") ?? list.value)?.focus({ preventScroll: true });
+  if (!autofocus) return;
+  const first = list.value?.querySelector<HTMLElement>(`input, ${ROW}[aria-checked="true"]`) ?? list.value;
+  first?.focus({ preventScroll: true });
 });
 </script>
 

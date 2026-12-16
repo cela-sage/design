@@ -16,7 +16,7 @@ const meta = {
   render: (args) => ({
     components: { Rail },
     setup: () => ({ args }),
-    template: `<div style="height: 320px; display: flex; gap: 48px"><Rail v-bind="args" /><Rail label="Beside" :items="[{ icon: 'layers', label: 'Artifacts', count: 4 }]" /></div>`,
+    template: `<div style="height: 320px; display: flex; gap: 48px"><Rail v-bind="args" /><Rail label="Beside" side="right" :items="[{ icon: 'layers', label: 'Artifacts', count: 4, current: true }, { icon: 'fileDiff', label: 'Review', count: 2 }, { icon: 'folder', label: 'Files' }, { icon: 'history', label: 'History' }]" /></div>`,
   }),
   title: "Frame/Rail",
 } satisfies Meta<typeof Rail>;

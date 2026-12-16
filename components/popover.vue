@@ -4,9 +4,10 @@ const hoverCards = new Set<() => void>();
 </script>
 
 <script lang="ts" setup>
-import { nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from "vue";
+import { inject, nextTick, onBeforeUnmount, provide, ref, useTemplateRef, watch } from "vue";
 
 import { place, type Align, type Box, type Side } from "../utils/place";
+import { PopoverScope } from "../utils/popover";
 
 export interface PopoverPoint {
   x: number;
@@ -15,6 +16,7 @@ export interface PopoverPoint {
 
 const {
   align = "start",
+  anchor,
   at,
   delay = 400,
   gap = 4,
@@ -23,6 +25,8 @@ const {
   side = "bottom",
 } = defineProps<{
   align?: Align;
+  /** An element it opens beside and follows in place of its trigger, such as the row a list's keys reach. */
+  anchor?: HTMLElement;
   at?: PopoverPoint;
   delay?: number;
   gap?: number;
@@ -43,9 +47,14 @@ let frame = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let seen = "";
 
+const parent = inject(PopoverScope, undefined);
+const nested = new Set<() => HTMLElement[]>();
+const panels = (): HTMLElement[] => [...(panel.value ? [panel.value] : []), ...[...nested].flatMap((child) => child())];
+const unnest = parent?.nest(panels);
+
 const anchorOf = (): Box | undefined => {
   if (at) return { left: at.x, top: at.y, width: 0, height: 0 };
-  const box = trigger.value?.getBoundingClientRect();
+  const box = (anchor ?? trigger.value)?.getBoundingClientRect();
   return box && { left: box.left, top: box.top, width: box.width, height: box.height };
 };
 
@@ -68,6 +77,8 @@ const close = (): void => {
   open.value = false;
 };
 
+const lineage = [...(parent?.lineage ?? []), close];
+
 const show = (): void => {
   open.value = true;
 };
@@ -77,13 +88,14 @@ const toggle = (): void => {
 };
 
 const away = (event: PointerEvent): void => {
-  const path = event.composedPath();
-  if ((trigger.value && path.includes(trigger.value)) || (panel.value && path.includes(panel.value))) return;
+  const held = [trigger.value, anchor, ...panels()].filter((one) => one instanceof HTMLElement);
+  if (event.composedPath().some((one) => one instanceof HTMLElement && held.includes(one))) return;
   close();
 };
 
 const onScroll = (event: Event): void => {
-  if (event.target instanceof Node && panel.value?.contains(event.target)) return;
+  const { target } = event;
+  if (target instanceof Node && panels().some((one) => one.contains(target))) return;
   close();
 };
 
@@ -120,7 +132,7 @@ watch(
     hoverCards.delete(close);
     if (!isOpen) return;
     if (hover) hoverCards.add(close);
-    else for (const card of hoverCards) card();
+    else for (const card of hoverCards) if (!lineage.includes(card)) card();
     seen = "";
     spot.value = undefined;
     await nextTick();
@@ -135,14 +147,24 @@ watch(
 );
 
 watch(
-  () => at,
+  () => [at, anchor],
   () => (seen = ""),
 );
 
 onBeforeUnmount(() => {
+  unnest?.();
   hoverCards.delete(close);
   clearTimeout(timer);
   stopWatching();
+});
+
+provide(PopoverScope, {
+  close,
+  lineage,
+  nest: (child) => {
+    nested.add(child);
+    return () => nested.delete(child);
+  },
 });
 
 defineExpose({ close, open: show, toggle });

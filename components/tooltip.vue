@@ -100,9 +100,10 @@ onBeforeUnmount(() => {
   window.removeEventListener("scroll", onScroll, true);
 });
 
-const Control = (): VNode | undefined => {
+// Called from the template, so the control renders again with the tooltip and reads its slot fresh, where a component of its own would keep its first marks.
+const control = (): VNode | undefined => {
   const [node] = slots.default?.() ?? [];
-  return node ? cloneVNode(node, { "aria-describedby": shown.value ? id : undefined }) : undefined;
+  return node && cloneVNode(node, { "aria-describedby": shown.value ? id : undefined });
 };
 </script>
 
@@ -117,7 +118,7 @@ const Control = (): VNode | undefined => {
     @mouseleave="leave"
     @pointerdown="press"
   >
-    <Control />
+    <component :is="control()" />
     <Teleport to="body">
       <span
         v-if="shown"

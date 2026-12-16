@@ -232,13 +232,13 @@ Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `
 One side edge of the window, as a column of icon buttons.
 
 - The left rail holds the views: Org and Board on top, Terminal at the bottom. One is `current`.
-- The right rail holds what opens beside the work: Artifacts. Pressing it splits the screen into two windows, the conversation and the artifact.
-- `items` sit at the top and `bottom` at the foot; each is `{ icon, label, id, current, pressed, count }`.
-- `count` is how many the open place has (its artifacts), shown under the icon and only above zero.
-- Three icons on the left and one on the right is the whole set. Review, files and history live in the conversation's "more" menu.
+- The right rail holds the faces that open beside the work: Artifacts, Review, Files and History. The open one is `current`, and pressing it again closes it.
+- `items` sit at the top and `bottom` at the foot; each is `{ icon, label, id, kbd, current, pressed, count }`.
+- Every button is named by a `Tooltip` with its `label` and its `kbd`, opening toward the page: `side` is the window edge the rail sits on, `left` or `right`.
+- `count` is how many the face holds, as a `Badge` under its button, shown only above zero.
 - `@select` carries the item that was pressed. Give each item an `id` to tell them apart.
 
-Props: `bottom`, `items*`, `label` · Events: `@select`
+Props: `bottom`, `items*`, `label`, `side` · Events: `@select`
 
 ### StatusBar
 
@@ -284,10 +284,10 @@ Props: `autofocus`, `error`, `hint`, `icon`, `id`, `label`, `mono`, `size` · Mo
 
 A choice of one from a short list, with the same label, hint and error as `TextField`.
 
-- It is the platform's own select, so the list opens the way people expect on their device, including the phone's picker.
+- Its list is Ink's menu in a `Popover`: the chosen option carries a check, the arrow keys open it from the button and move through it, and Escape or a pick returns the focus to the button.
 - `options` are strings or `{ value, label, disabled }`. Use it for 3 to 12 options; for two, use a `Switch` or two buttons; for more, a searchable list.
 - `placeholder` shows until something is chosen ("Choose a team"). Options are sentence case and parallel.
-- `v-model` holds the value, and every other `<select>` attribute passes through (`disabled`, `name`). `size` is `md` or `lg`, and `sm` sits at a toolbar's height beside a small `Button` and a `Chip`.
+- The button takes the width of the option it shows. `v-model` holds the value, and every other attribute passes to the button (`disabled`, `aria-label`). `size` is `md` or `lg`, and `sm` sits at a toolbar's height beside a small `Button` and a `Chip`.
 
 Props: `error`, `hint`, `id`, `label`, `options*`, `placeholder`, `size` · Models: `v-model`
 
@@ -326,12 +326,12 @@ The only layers that take `shadow-float`.
 A panel that floats beside a control, or at a point for a context menu, and keeps every edge inside the window.
 
 - Use it for anything that opens over the page and stays until it is dismissed: a menu, a picker, a short form, a hover card. A one-line hint is a `Tooltip`, never a popover.
-- The `#trigger` slot is the control that opens it, on a press, or on hover with `hover`, which waits `delay` (400ms) and stays open while the pointer is over the trigger or the panel. Without a trigger, `at` opens it at a point, `{ x, y }` in the window, and it closes when the window scrolls, resizes or loses focus.
+- The `#trigger` slot is the control that opens it, on a press, or on hover with `hover`, which waits `delay` (400ms) and stays open while the pointer is over the trigger or the panel. Without a trigger, `at` opens it at a point, `{ x, y }` in the window, and it closes when the window scrolls, resizes or loses focus, while `anchor` opens it beside another element and follows it, such as the row a list's keys reach.
 - `side` (`bottom`, `top`, `left`, `right`) is where it wants to be and `align` (`start`, `center`, `end`) how it lines up with the trigger along that side. It flips to the opposite side only when that side has more room, then slides inside the window with an 8px margin, and it follows the trigger while it is open.
-- Escape closes it and returns the focus to the trigger. A press outside it closes it. `v-model:open` holds whether it is open, and the default slot gets `close`.
+- Escape closes it and returns the focus to the trigger. A press outside it closes it, and a press in a popover opened from inside it counts as inside, so a picker in a form keeps the form open. `v-model:open` holds whether it is open, and the default slot gets `close`.
 - `label` names the panel as a dialog for screen readers. A menu leaves it out and names its `MenuList` instead.
 
-Props: `align`, `at`, `delay`, `gap`, `hover`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
+Props: `align`, `anchor`, `at`, `delay`, `gap`, `hover`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
 
 ### Menu
 
@@ -349,7 +349,7 @@ Props: `align`, `id`, `items*`, `label`, `size`, `variant` · Models: `v-model:o
 
 The menu inside a `Popover`, for one that holds more than `Menu`'s flat list.
 
-- `MenuList` is the list. It takes the focus when it opens, or its `MenuField` when it has one, and the arrow keys, Home and End move between its items. Name it with `label`.
+- `MenuList` is the list. It takes the focus when it opens, or its `MenuField` when it has one, or else its checked item, the arrow keys, Home and End move between its items, and Tab closes the `Popover` it sits in as the focus moves on. Name it with `label`.
 - `MenuItem` is one action: its words in the default slot, `detail` for a second line under them, `kbd` for its key, `icon` only where the icon is the clearest name, `danger` for the destructive one, last. `checked` makes it a check that stays, and `checked` with `radio` one choice of several. `current` marks the view that is open. `#end` holds anything that lines up after the words, such as a command.
 - `MenuLabel` names the group under it in the label style, and `MenuSeparator` divides groups.
 - `MenuField` filters the list. Enter emits `@enter`, the cue to take the first item shown, and the down arrow moves into the list.
