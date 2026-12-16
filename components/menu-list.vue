@@ -33,7 +33,9 @@ const onKey = (event: KeyboardEvent): void => {
 };
 
 onMounted(() => {
-  if (autofocus) (list.value?.querySelector("input") ?? list.value)?.focus({ preventScroll: true });
+  if (!autofocus) return;
+  const first = list.value?.querySelector<HTMLElement>(`input, ${ROW}[aria-checked="true"]`) ?? list.value;
+  first?.focus({ preventScroll: true });
 });
 </script>
 
