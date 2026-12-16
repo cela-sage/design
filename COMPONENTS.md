@@ -224,6 +224,15 @@ Props: `disabled`, `label`, `letter*`, `pressed`, `reason`, `reasonIcon` · Slot
 
 The window around the work.
 
+### Pane
+
+A lasting area of the window, such as a tree, a conversation, a board, a tool window or a face beside the work.
+
+- It is the class `ink-pane` on the box, never a component, because a pane is whatever box an app lays out. It gives the `surface` fill, the `lg` corners and one `line` hairline round it, so no pane's edge can differ from another's.
+- Every pane draws it. A card inside a pane, such as a face's own sheet, loses its edge and stands in the pane's.
+- A pane never floats. A layer over it, such as a sheet, a menu or a popover, takes the float's `line` border and `shadow-float` instead.
+- The line sits in the box's border, so a box whose width is set from outside, such as a drawer that slides open, carries the class on the box inside it.
+
 ### TitleBar
 
 The top edge of the window: where you are, find anything, run, and the one count of what needs you.
