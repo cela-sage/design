@@ -594,7 +594,6 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-menu__item:disabled .ink-menu__detail { color: var(--ink-disabled); }
 .ink-menu__item .ink-menu__check { color: var(--ink); }
 .ink-menu__opens { flex: none; color: var(--ink-secondary); }
-.ink-menu__item:disabled .ink-menu__opens { color: var(--ink-disabled); }
 .ink-menu__item--detail .ink-menu__opens { margin-top: 3px; }
 .ink-menu__sep { flex: none; height: 1px; margin: var(--space-1) calc(var(--space-1) * -1); background: var(--line); }
 .ink-menu__group { padding: var(--space-2) var(--space-2) var(--space-1); }
