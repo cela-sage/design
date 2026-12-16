@@ -348,7 +348,7 @@ Props: `align`, `id`, `items*`, `label`, `size`, `variant` · Models: `v-model:o
 
 The menu inside a `Popover`, for one that holds more than `Menu`'s flat list.
 
-- `MenuList` is the list. It takes the focus when it opens, or its `MenuField` when it has one, and the arrow keys, Home and End move between its items. Name it with `label`.
+- `MenuList` is the list. It takes the focus when it opens, or its `MenuField` when it has one, the arrow keys, Home and End move between its items, and Tab closes the `Popover` it sits in as the focus moves on. Name it with `label`.
 - `MenuItem` is one action: its words in the default slot, `detail` for a second line under them, `kbd` for its key, `icon` only where the icon is the clearest name, `danger` for the destructive one, last. `checked` makes it a check that stays, and `checked` with `radio` one choice of several. `current` marks the view that is open. `#end` holds anything that lines up after the words, such as a command.
 - `MenuLabel` names the group under it in the label style, and `MenuSeparator` divides groups.
 - `MenuField` filters the list. Enter emits `@enter`, the cue to take the first item shown, and the down arrow moves into the list.

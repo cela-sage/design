@@ -4,9 +4,10 @@ const hoverCards = new Set<() => void>();
 </script>
 
 <script lang="ts" setup>
-import { nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from "vue";
+import { nextTick, onBeforeUnmount, provide, ref, useTemplateRef, watch } from "vue";
 
 import { place, type Align, type Box, type Side } from "../utils/place";
+import { PopoverClose } from "../utils/popover";
 
 export interface PopoverPoint {
   x: number;
@@ -144,6 +145,8 @@ onBeforeUnmount(() => {
   clearTimeout(timer);
   stopWatching();
 });
+
+provide(PopoverClose, close);
 
 defineExpose({ close, open: show, toggle });
 </script>

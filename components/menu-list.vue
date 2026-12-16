@@ -1,11 +1,14 @@
 <script lang="ts" setup>
-import { onMounted, useTemplateRef } from "vue";
+import { inject, onMounted, useTemplateRef } from "vue";
+
+import { PopoverClose } from "../utils/popover";
 
 const { autofocus = true, label } = defineProps<{ autofocus?: boolean; label?: string }>();
 
 const ROW = '[role^="menuitem"]:not(:disabled):not([aria-disabled="true"])';
 
 const list = useTemplateRef<HTMLDivElement>("list");
+const close = inject(PopoverClose, undefined);
 
 const rows = (): HTMLElement[] => [...(list.value?.querySelectorAll<HTMLElement>(ROW) ?? [])];
 
@@ -17,6 +20,7 @@ const MOVES: Record<string, (at: number, total: number) => number> = {
 };
 
 const onKey = (event: KeyboardEvent): void => {
+  if (event.key === "Tab") return close?.();
   const move = MOVES[event.key];
   const all = rows();
   if (!move || !all.length) return;
