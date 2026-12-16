@@ -4,7 +4,16 @@ import { inject, onMounted, useTemplateRef } from "vue";
 import { PopoverScope } from "../utils/popover";
 import { useScrollEdge } from "../utils/scroll-edge";
 
-const { autofocus = true, label } = defineProps<{ autofocus?: boolean; label?: string }>();
+const {
+  autofocus = true,
+  label,
+  rows,
+} = defineProps<{
+  autofocus?: boolean;
+  label?: string;
+  /** How many whole rows show before it scrolls; a half row more shows under them, cut through its text. */
+  rows?: number;
+}>();
 const emit = defineEmits<{ point: [at: number] }>();
 
 const ROW = '[role^="menuitem"]:not(:disabled):not([aria-disabled="true"])';
@@ -13,7 +22,7 @@ const list = useTemplateRef<HTMLDivElement>("list");
 const scope = inject(PopoverScope, undefined);
 const { end: edgeEnd, start: edgeStart } = useScrollEdge(list);
 
-const rows = (): HTMLElement[] => [...(list.value?.querySelectorAll<HTMLElement>(ROW) ?? [])];
+const reachable = (): HTMLElement[] => [...(list.value?.querySelectorAll<HTMLElement>(ROW) ?? [])];
 let pointer = "";
 
 const MOVES: Record<string, (at: number, total: number) => number> = {
@@ -26,7 +35,7 @@ const MOVES: Record<string, (at: number, total: number) => number> = {
 const onKey = (event: KeyboardEvent): void => {
   if (event.key === "Tab") return scope?.close();
   const move = MOVES[event.key];
-  const all = rows();
+  const all = reachable();
   if (!move || !all.length) return;
   const isField = event.target instanceof HTMLInputElement;
   if (isField && (event.key === "Home" || event.key === "End")) return;
@@ -60,6 +69,8 @@ onMounted(() => {
     :aria-label="label"
     :data-edge-end="edgeEnd"
     :data-edge-start="edgeStart"
+    :data-rows="rows"
+    :style="rows ? { '--ink-menu-rows': rows } : undefined"
     class="ink-menu__list ink-scroller"
     role="menu"
     tabindex="-1"
