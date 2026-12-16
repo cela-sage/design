@@ -3,7 +3,9 @@ import { computed, ref, useAttrs, useId, useTemplateRef } from "vue";
 
 import Icon from "./icon.vue";
 import MenuItem from "./menu-item.vue";
+import MenuLabel from "./menu-label.vue";
 import MenuList from "./menu-list.vue";
+import MenuSeparator from "./menu-separator.vue";
 import Popover from "./popover.vue";
 
 defineOptions({ inheritAttrs: false });
@@ -12,6 +14,16 @@ export interface SelectOption {
   disabled?: boolean;
   label: string;
   value: string;
+}
+
+export interface SelectGroup {
+  label: string;
+  options: (SelectOption | string)[];
+}
+
+interface Section {
+  label?: string;
+  options: SelectOption[];
 }
 
 const {
@@ -27,7 +39,7 @@ const {
   hint?: string;
   id?: string;
   label?: string;
-  options: (SelectOption | string)[];
+  options: (SelectGroup | SelectOption | string)[];
   placeholder?: string;
   size?: "lg" | "md" | "sm";
 }>();
@@ -37,10 +49,22 @@ const attrs = useAttrs();
 const id = given ?? useId();
 const isOpen = ref(false);
 const button = useTemplateRef<HTMLButtonElement>("button");
-const list = computed(() =>
-  options.map((option) => (typeof option === "string" ? { label: option, value: option } : option)),
+const optionOf = (option: SelectOption | string): SelectOption =>
+  typeof option === "string" ? { label: option, value: option } : option;
+
+// Options outside a group gather into one unnamed section, so each group draws under its label after them.
+const sections = computed(() =>
+  options.reduce<Section[]>((all, one) => {
+    if (typeof one !== "string" && "options" in one)
+      return [...all, { label: one.label, options: one.options.map(optionOf) }];
+    const last = all.at(-1);
+    if (last && !last.label) return [...all.slice(0, -1), { options: [...last.options, optionOf(one)] }];
+    return [...all, { options: [optionOf(one)] }];
+  }, []),
 );
-const chosen = computed(() => list.value.find((option) => option.value === value.value));
+const chosen = computed(() =>
+  sections.value.flatMap((section) => section.options).find((option) => option.value === value.value),
+);
 const name = computed(() => label ?? (typeof attrs["aria-label"] === "string" ? attrs["aria-label"] : undefined));
 
 const pick = (next: string): void => {
@@ -77,16 +101,20 @@ const pick = (next: string): void => {
         </button>
       </template>
       <MenuList :label="name">
-        <MenuItem
-          v-for="option in list"
-          :key="option.value"
-          :checked="option.value === value"
-          :disabled="option.disabled"
-          radio
-          @click="pick(option.value)"
-        >
-          {{ option.label }}
-        </MenuItem>
+        <template v-for="(section, at) in sections" :key="section.label ?? at">
+          <MenuSeparator v-if="at" />
+          <MenuLabel v-if="section.label">{{ section.label }}</MenuLabel>
+          <MenuItem
+            v-for="option in section.options"
+            :key="option.value"
+            :checked="option.value === value"
+            :disabled="option.disabled"
+            radio
+            @click="pick(option.value)"
+          >
+            {{ option.label }}
+          </MenuItem>
+        </template>
       </MenuList>
     </Popover>
     <div v-if="error || hint" :id="`${id}-note`" class="ink-field__note">

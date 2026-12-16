@@ -58,7 +58,7 @@ export type { OrgAgent } from "./components/org-node.vue";
 export type { OrgDomain } from "./components/org-tree.vue";
 export type { PopoverPoint } from "./components/popover.vue";
 export type { RailItem } from "./components/rail.vue";
-export type { SelectOption } from "./components/select.vue";
+export type { SelectGroup, SelectOption } from "./components/select.vue";
 export type { Tab } from "./components/tabs.vue";
 export type { TimelineItem } from "./components/timeline.vue";
 
