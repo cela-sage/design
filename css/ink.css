@@ -541,7 +541,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-input__el:focus-visible { outline: none; }
 .ink-input__el::placeholder { color: var(--ink-tertiary); }
 .ink-input__el::-webkit-search-cancel-button { display: none; }
-.ink-input__clear { display: grid; flex: none; place-items: center; width: 20px; height: 20px; margin-right: calc(-1 * var(--space-1)); padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--ink-tertiary); cursor: pointer; }
+.ink-input__clear { display: grid; flex: none; place-items: center; width: 20px; height: 20px; margin-right: calc(-1 * var(--space-1)); padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink-tertiary); cursor: pointer; }
 .ink-input__clear:hover { background: var(--line); color: var(--ink); }
 .ink-input__clear:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 .ink-input__el--mono { font-family: var(--font-mono); font-size: 13px; }
