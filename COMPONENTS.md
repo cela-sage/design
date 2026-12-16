@@ -232,13 +232,13 @@ Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `
 One side edge of the window, as a column of icon buttons.
 
 - The left rail holds the views: Org and Board on top, Terminal at the bottom. One is `current`.
-- The right rail holds what opens beside the work: Artifacts. Pressing it splits the screen into two windows, the conversation and the artifact.
-- `items` sit at the top and `bottom` at the foot; each is `{ icon, label, id, current, pressed, count }`.
-- `count` is how many the open place has (its artifacts), shown under the icon and only above zero.
-- Three icons on the left and one on the right is the whole set. Review, files and history live in the conversation's "more" menu.
+- The right rail holds the faces that open beside the work: Artifacts, Review, Files and History. The open one is `current`, and pressing it again closes it.
+- `items` sit at the top and `bottom` at the foot; each is `{ icon, label, id, kbd, current, pressed, count }`.
+- Every button is named by a `Tooltip` with its `label` and its `kbd`, opening toward the page: `side` is the window edge the rail sits on, `left` or `right`.
+- `count` is how many the face holds, as a `Badge` under its button, shown only above zero.
 - `@select` carries the item that was pressed. Give each item an `id` to tell them apart.
 
-Props: `bottom`, `items*`, `label` · Events: `@select`
+Props: `bottom`, `items*`, `label`, `side` · Events: `@select`
 
 ### StatusBar
 

@@ -734,7 +734,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-titlebar__chief:hover, .ink-titlebar__chief[aria-current="page"] { background: var(--surface-raised); }
 .ink-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; width: var(--control-md); height: 100%; box-sizing: border-box; padding: var(--space-2) 0; }
 .ink-rail__item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.ink-rail__count { font-size: 11px; line-height: 14px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.ink-rail__count { padding: 0 4px; font-variant-numeric: tabular-nums; }
 .ink-rail__gap, .ink-statusbar__gap { flex: 1; }
 .ink-statusbar { display: flex; align-items: center; gap: var(--space-2); width: 100%; height: 30px; box-sizing: border-box; padding: 0 var(--space-4); font-size: 12px; line-height: 16px; color: var(--ink-tertiary); }
 .ink-statusbar__usage { display: inline-flex; align-items: center; gap: var(--space-2); }
