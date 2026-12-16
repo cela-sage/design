@@ -16,6 +16,7 @@ export interface PopoverPoint {
 
 const {
   align = "start",
+  anchor,
   at,
   delay = 400,
   gap = 4,
@@ -24,6 +25,8 @@ const {
   side = "bottom",
 } = defineProps<{
   align?: Align;
+  /** An element it opens beside and follows in place of its trigger, such as the row a list's keys reach. */
+  anchor?: HTMLElement;
   at?: PopoverPoint;
   delay?: number;
   gap?: number;
@@ -51,7 +54,7 @@ const unnest = parent?.nest(panels);
 
 const anchorOf = (): Box | undefined => {
   if (at) return { left: at.x, top: at.y, width: 0, height: 0 };
-  const box = trigger.value?.getBoundingClientRect();
+  const box = (anchor ?? trigger.value)?.getBoundingClientRect();
   return box && { left: box.left, top: box.top, width: box.width, height: box.height };
 };
 
@@ -85,7 +88,7 @@ const toggle = (): void => {
 };
 
 const away = (event: PointerEvent): void => {
-  const held = trigger.value ? [trigger.value, ...panels()] : panels();
+  const held = [trigger.value, anchor, ...panels()].filter((one) => one instanceof HTMLElement);
   if (event.composedPath().some((one) => one instanceof HTMLElement && held.includes(one))) return;
   close();
 };
@@ -144,7 +147,7 @@ watch(
 );
 
 watch(
-  () => at,
+  () => [at, anchor],
   () => (seen = ""),
 );
 

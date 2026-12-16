@@ -325,12 +325,12 @@ The only layers that take `shadow-float`.
 A panel that floats beside a control, or at a point for a context menu, and keeps every edge inside the window.
 
 - Use it for anything that opens over the page and stays until it is dismissed: a menu, a picker, a short form, a hover card. A one-line hint is a `Tooltip`, never a popover.
-- The `#trigger` slot is the control that opens it, on a press, or on hover with `hover`, which waits `delay` (400ms) and stays open while the pointer is over the trigger or the panel. Without a trigger, `at` opens it at a point, `{ x, y }` in the window, and it closes when the window scrolls, resizes or loses focus.
+- The `#trigger` slot is the control that opens it, on a press, or on hover with `hover`, which waits `delay` (400ms) and stays open while the pointer is over the trigger or the panel. Without a trigger, `at` opens it at a point, `{ x, y }` in the window, and it closes when the window scrolls, resizes or loses focus, while `anchor` opens it beside another element and follows it, such as the row a list's keys reach.
 - `side` (`bottom`, `top`, `left`, `right`) is where it wants to be and `align` (`start`, `center`, `end`) how it lines up with the trigger along that side. It flips to the opposite side only when that side has more room, then slides inside the window with an 8px margin, and it follows the trigger while it is open.
 - Escape closes it and returns the focus to the trigger. A press outside it closes it, and a press in a popover opened from inside it counts as inside, so a picker in a form keeps the form open. `v-model:open` holds whether it is open, and the default slot gets `close`.
 - `label` names the panel as a dialog for screen readers. A menu leaves it out and names its `MenuList` instead.
 
-Props: `align`, `at`, `delay`, `gap`, `hover`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
+Props: `align`, `anchor`, `at`, `delay`, `gap`, `hover`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
 
 ### Menu
 
