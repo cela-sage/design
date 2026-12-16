@@ -490,7 +490,8 @@ button.ink-tool__head:focus-visible { outline: none; }
 
 /* ---------- Table ---------- */
 .ink-table { max-width: 100%; }
-.ink-table__scroll { overflow-x: auto; }
+/* Contained inline, so a table wider than its box scrolls inside it and never widens the boxes that hold it. */
+.ink-table__scroll { overflow-x: auto; contain: inline-size; }
 /* A column is as wide as its longest line up to 20em, where it wraps, so six columns scroll sideways in place of squeezing three words onto a line. */
 .ink-table__grid { width: max-content; min-width: 100%; border-collapse: collapse; font: inherit; color: var(--ink); }
 .ink-table__grid th, .ink-table__grid td { max-width: 20em; padding: var(--space-4) var(--space-4) var(--space-4) 0; font-weight: 400; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
