@@ -66,6 +66,8 @@ A named thing inside a sentence. An id never shows on screen: its tag shows the 
 - It takes the size of the words around it and sits on their baseline, so it reads as part of the sentence.
 - Cut a long name at a word with an ellipsis before it reaches the tag, so the tag is as wide as its words. The tag still cuts at its line's width as a last resort. Give the full name in `title`.
 
+- `removable` makes a tag name a pick that can be taken back, such as a file attached to a card's reply: a press still opens what it names, and a remove at its end emits `remove`. `removeLabel` names the remove for a screen reader: "Remove plan.png". Removable tags take a line of their own above an input, never a place inside it.
+
 Props: `agent`, `gone`, `href`, `kind` · Slots: `#default`
 
 ## Status
@@ -319,6 +321,8 @@ Views of the same thing, one visible at a time.
 - Keep it to four tabs. A view that is rarely opened belongs in a menu.
 - Tabs share the row before it scrolls: each is at most 240 px and gives up width down to 72 px, or its whole width when that is less, so a short tab keeps its size. A long label ends on Ink's ellipsis and no tab is cut by the row's edge. Only a cut tab shows its whole label in a `Tooltip`. Past four tabs at a narrow width the row scrolls sideways.
 
+- A tab's `state` makes the row a set of steps, lifted from New project's: every tab shows its number in a ring with a line between steps, `done` a check, the open step its number inverted, and a `waiting` step cannot be picked yet. A task's strip and New project's steps are Tabs this way.
+
 Props: `label`, `tabs*` · Models: `v-model`
 
 ## Overlays
@@ -413,6 +417,36 @@ A team in the sidebar: its name and its lead's face. A second line appears only 
 - `@open` is the row and `@note` is the second line.
 
 Props: `current`, `lead`, `name*`, `note` · Events: `@note`, `@open`
+
+### Checkbox
+
+A box that is ticked or not, lifted from the editor's to-do: empty on the line that meets 3:1, a check in ink once ticked.
+
+- Use it for a to-do, a task list and a tester's list. A setting that turns on or off at once is a `Switch`.
+- `v-model:checked` holds whether it is ticked. `label` names it for a screen reader, and says what a press does: "Mark as done".
+
+Props: `label*`, `checked` (v-model)
+
+### Disclosure
+
+A group that folds in place, lifted from the tree's head: its chevron turns as it opens, its label and a count as a `Badge`, on the row's height and fills.
+
+- Use it for a list or a block that folds under its own head: a review's group of changes, a folded team, an older section of a list.
+- `v-model:open` holds whether it is open, and it starts open. The default slot is what folds; `#end` holds a part that sits at the head's end, such as a `Chip`.
+- A turn's head that sums finished work in one line is a `Trace`, not a disclosure.
+
+Props: `label*`, `count`, `open` (v-model) · Slots: `#default`, `#end`
+
+### ListRow
+
+One row of a list that opens what it names, lifted from the tree's row: no fill at rest, the raised fill under the pointer and on the row that is open, Ink's focus ring.
+
+- Use it for a list that is not a menu and whose rows open something: a DM, a page in the reader, a search result, a turn. A row that picks one of several in a popover is a `MenuItem`; the files an agent changed are a `FileList`.
+- The default slot holds what the row shows, laid out by its owner: a face, a name, a line, a time.
+- One line keeps one height, 30px, and more lines grow it.
+- Mark the row that is open with `current`.
+
+Props: `current` · Slots: `#default`
 
 ### RosterRow
 

@@ -160,6 +160,40 @@ body {
 .ink-composer__send:active:not(:disabled) { transform: scale(0.94); }
 .ink-composer__send:disabled { background: var(--surface); color: var(--ink-tertiary); cursor: not-allowed; }
 
+/* ---------- Checkbox ---------- */
+/* The to-do's box: an empty box on the line that meets 3:1, and a check in ink once ticked. */
+.ink-checkbox { appearance: none; box-sizing: border-box; display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-xs); background: var(--surface-raised); color: var(--ink); cursor: pointer; }
+.ink-checkbox[aria-checked="true"] { border-color: var(--ink); background: var(--ink); color: var(--canvas); }
+.ink-checkbox:disabled { cursor: default; }
+
+/* ---------- Disclosure ---------- */
+/* The tree's head: a chevron that turns as the group opens, its label and a count, on the row's height and fills. */
+.ink-disclosure__bar {
+  display: flex; align-items: center; gap: var(--space-2); min-height: 30px; padding-right: var(--space-2);
+  border-radius: var(--radius-md); color: var(--ink-secondary);
+  transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .ink-disclosure__bar:hover { background: var(--surface-raised); color: var(--ink); } }
+.ink-disclosure__head {
+  appearance: none; display: flex; flex: 1; align-items: center; gap: var(--space-2); min-width: 0; min-height: 30px;
+  box-sizing: border-box; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-md);
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.ink-disclosure__chevron { flex: none; transition: transform var(--duration-quick) var(--ease-out); }
+.ink-disclosure__head[aria-expanded="true"] .ink-disclosure__chevron { transform: rotate(90deg); }
+.ink-disclosure__label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; }
+
+/* ---------- ListRow ---------- */
+/* The tree's row: no fill at rest, the raised fill under the pointer and on the open one, one height for a line and growing for more. */
+.ink-listrow {
+  appearance: none; display: flex; align-items: center; gap: var(--space-2);
+  width: 100%; min-height: 30px; box-sizing: border-box; padding: 5px var(--space-2); border: 0; border-radius: var(--radius-md);
+  background: transparent; color: var(--ink-secondary); font: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out);
+}
+.ink-listrow[aria-current="true"] { background: var(--surface-raised); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .ink-listrow:hover { background: var(--surface-raised); color: var(--ink); } }
+
 /* ---------- RosterRow ---------- */
 .ink-roster { width: var(--sidebar-width); box-sizing: border-box; background: var(--surface); border-right: 1px solid var(--line); padding: var(--space-2); display: flex; flex-direction: column; gap: 2px; }
 .ink-roster__label { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-tertiary); padding: var(--space-3) var(--space-2) var(--space-1); }
@@ -600,6 +634,14 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-tab:hover { color: var(--ink); }
 .ink-tab:focus-visible { outline-offset: -2px; }
 .ink-tab[aria-selected="true"] { color: var(--ink); background: var(--ink-fill, var(--surface-raised)); }
+.ink-tabs__sep { flex: none; align-self: center; width: 14px; height: 1px; background: var(--line-strong); }
+/* New project's step mark: its number in a ring, a check once done, inverted on the step that is open. */
+.ink-tab__step { box-sizing: border-box; display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-full); font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-secondary); }
+.ink-tab[aria-selected="true"] .ink-tab__step { border-color: var(--invert); background: var(--invert); color: var(--on-invert); }
+.ink-tab[data-state="done"] { color: var(--ink); }
+.ink-tab[data-state="done"] .ink-tab__step { border-color: var(--ink); color: var(--ink); }
+.ink-tab:disabled { cursor: default; }
+.ink-tab:disabled:hover { color: var(--ink-secondary); }
 .ink-tab__count { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
 .ink-tab__count--needs { display: inline-grid; place-items: center; min-width: 16px; height: 16px; box-sizing: border-box; padding: 0 4px; border-radius: var(--radius-full); background: var(--invert); color: var(--on-invert); }
 
@@ -667,6 +709,12 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-tag:hover { background: var(--line); }
 .ink-tag--gone { color: var(--ink-secondary); }
 .ink-tag__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ink-tag__body { display: contents; }
+.ink-tag--removable { align-items: center; padding-right: 4px; cursor: default; }
+.ink-tag--removable .ink-tag__body { appearance: none; display: inline-flex; align-items: baseline; gap: 5px; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.ink-tag--removable:hover { background: var(--ink-fill, var(--surface-raised)); }
+.ink-tag__remove { appearance: none; flex: none; align-self: center; display: inline-grid; place-items: center; width: 14px; height: 14px; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink-tertiary); cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out); }
+.ink-tag__remove:hover { background: var(--line); color: var(--ink); }
 .ink-tag .ink-icon { flex: none; align-self: center; color: var(--ink-tertiary); }
 .ink-tag ink-avatar { flex: none; align-self: center; }
 
