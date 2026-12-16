@@ -210,6 +210,16 @@ An open choice from an agent, as lettered options with a reason each.
 
 Props: `agent`, `earlier`, `earlierLabel`, `error`, `footer`, `kicker`, `options*`, `other`, `question*`, `replaced`, `state`, `when` · Events: `@pick`
 
+### QuestionOption
+
+One lettered row of a choice, the row QuestionCard draws its options with: the letter, the label and a line of reason.
+
+- Use it for an option list that lives in a frame of its own, such as several questions under one head or a notice card's choices. A choice that is the whole card is a `QuestionCard`.
+- `pressed` marks a picked row, for a list where any can be picked, and `disabled` holds every row while the answer is on its way. `reasonIcon` puts a small icon before the reason, such as a fingerprint for an option that takes Touch ID.
+- With a default slot the row is a label that holds a typed answer, the input and its Send, in place of the last row; `pressed` then marks the typed answer as the pick.
+
+Props: `disabled`, `label`, `letter*`, `pressed`, `reason`, `reasonIcon` · Slots: `#default`
+
 ## Frame
 
 The window around the work.
