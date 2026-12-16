@@ -181,7 +181,7 @@ body {
 }
 .ink-disclosure__chevron { flex: none; transition: transform var(--duration-quick) var(--ease-out); }
 .ink-disclosure__head[aria-expanded="true"] .ink-disclosure__chevron { transform: rotate(90deg); }
-.ink-disclosure__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; }
+.ink-disclosure__label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; }
 
 /* ---------- ListRow ---------- */
 /* The tree's row: no fill at rest, the raised fill under the pointer and on the open one, one height for a line and growing for more. */
