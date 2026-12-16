@@ -530,11 +530,13 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-input:hover { background: var(--line); }
 .ink-input:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ink-input--lg { height: var(--control-lg); }
+.ink-input--sm { height: var(--control-sm); }
 .ink-input__el { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: 14px; }
 .ink-input__el:focus-visible { outline: none; }
 .ink-input__el::placeholder { color: var(--ink-tertiary); }
 .ink-input__el--mono { font-family: var(--font-mono); font-size: 13px; }
 .ink-input--lg .ink-input__el { font-size: 16px; }
+.ink-input--sm .ink-input__el { font-size: 13px; }
 .ink-input__el:disabled { color: var(--ink-disabled); cursor: not-allowed; }
 .ink-input:has(.ink-input__el:disabled), .ink-input:has(.ink-input__el:disabled):hover { background: var(--ink-fill, var(--surface-raised)); }
 .ink-field > .ink-popover__trigger { align-self: flex-start; max-width: 100%; }
@@ -626,10 +628,10 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-badge { display: inline-flex; align-items: center; flex: none; height: 18px; box-sizing: border-box; padding: 0 7px; border-radius: var(--radius-xs); background: var(--ink-fill, var(--surface-raised)); color: var(--ink-secondary); font-size: 11.5px; line-height: 16px; white-space: nowrap; }
 
 /* ---------- Tag ---------- */
-.ink-tag { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: baseline; gap: 5px; max-width: 280px; box-sizing: border-box; padding: 2px 8px 2px 6px; border: 0; border-radius: var(--radius-full); background: var(--ink-fill, var(--surface-raised)); color: var(--ink); font: inherit; line-height: 1.15; white-space: nowrap; vertical-align: baseline; text-decoration: none; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out); }
+.ink-tag { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%; box-sizing: border-box; padding: 2px 8px 2px 6px; border: 0; border-radius: var(--radius-full); background: var(--ink-fill, var(--surface-raised)); color: var(--ink); font: inherit; line-height: 1.15; white-space: nowrap; vertical-align: baseline; text-decoration: none; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out); }
 .ink-tag:hover { background: var(--line); }
 .ink-tag--gone { color: var(--ink-secondary); }
-.ink-tag__name { display: -webkit-box; min-width: 0; overflow: hidden; text-align: start; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+.ink-tag__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ink-tag .ink-icon { flex: none; align-self: center; color: var(--ink-tertiary); }
 .ink-tag ink-avatar { flex: none; align-self: center; }
 

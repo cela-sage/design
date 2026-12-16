@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useId } from "vue";
+import { onMounted, useId, useTemplateRef } from "vue";
 
 import type { IconName } from "../utils/icons";
 
@@ -8,6 +8,7 @@ import Icon from "./icon.vue";
 defineOptions({ inheritAttrs: false });
 
 const {
+  autofocus = false,
   error,
   hint,
   icon,
@@ -16,6 +17,7 @@ const {
   mono = false,
   size = "md",
 } = defineProps<{
+  autofocus?: boolean;
   error?: string;
   hint?: string;
   icon?: IconName;
@@ -27,6 +29,11 @@ const {
 
 const value = defineModel<string>({ default: "" });
 const id = given ?? useId();
+const field = useTemplateRef<HTMLInputElement>("field");
+
+onMounted(() => {
+  if (autofocus) field.value?.focus({ preventScroll: true });
+});
 </script>
 
 <template>
@@ -35,6 +42,7 @@ const id = given ?? useId();
     <div :class="`ink-input--${size}`" class="ink-input">
       <Icon v-if="icon" :name="icon" />
       <input
+        ref="field"
         type="text"
         v-bind="{ ...$attrs, class: undefined }"
         :id="id"
