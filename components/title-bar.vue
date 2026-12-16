@@ -48,13 +48,17 @@ const projectsOpen = defineModel<boolean>("projectsOpen", { default: false });
             aria-haspopup="menu"
             caret
             dot
-          />
+          >
+            <template v-if="$slots.face" #lead><slot name="face" /></template>
+          </Chip>
         </template>
         <template #default="{ close }">
           <slot :close="close" name="projects" />
         </template>
       </Popover>
-      <Chip v-else :value="project" dot />
+      <Chip v-else dot :value="project">
+        <template v-if="$slots.face" #lead><slot name="face" /></template>
+      </Chip>
     </div>
     <button class="ink-titlebar__search" type="button" @click="emit('search')">
       <Icon name="search" />

@@ -47,11 +47,11 @@ A small pill you press to switch or filter: the project, a team, "Needs you".
 
 - `label` says what it sets and `value` says what it is set to: "Team All". The value is `ink`; the label is quieter.
 - `caret` when pressing opens a list. `pressed` (true or false) when it is a filter that turns on and off.
-- `dot` marks the project chip. `icon` with `mono` is for a command to run.
+- `dot` marks the project chip until the project has a face of its own, which goes in `#lead` in the dot's place, the same picture or icon the project shows everywhere else. `icon` with `mono` is for a command to run.
 - A chip never shows a bare number. A count always has its word beside it: "Needs you 4".
 - Use `Badge` for something you only read, and `Tag` for a named thing inside a sentence.
 
-Props: `caret`, `dot`, `icon`, `label`, `mono`, `pressed`, `value` · Slots: `#default`
+Props: `caret`, `dot`, `icon`, `label`, `mono`, `pressed`, `value` · Slots: `#default`, `#lead`
 
 ### Tag
 
@@ -234,13 +234,14 @@ The top edge of the window: where you are, find anything, run, and the one count
 - There is no bell and no toast for arrivals. When something new needs the person, this count changes and nothing else moves.
 - Search finds agents, channels and threads, on `⌘⇧F`. It is not a command palette. `⌘K` belongs to the quick prompt, which sends one line to the Chief of Staff; rare actions live in the More menu at the left of the `StatusBar`.
 - Back carries its tooltip, `backTip` naming where it goes ("Back to Board") and `backKbd` its key, and `backDisabled` when there is nowhere to go back to.
+- The `#face` slot draws the project's own face in the project chip, the picture or icon the person picked for it, where the chip otherwise shows a dot.
 - The `#projects` slot is the project menu, a `MenuList` the chip opens in a `Popover` under it, with `close` in the slot and `v-model:projects-open` holding whether it is open. Without the slot the chip only names the project.
 - `run` shows the project's run command; leave it out and the chip is gone. An app whose run needs more than a chip, such as stop and restart while it runs, puts its own control in the `#run` slot, in the same place.
 - `chiefOpen` marks the Chief of Staff panel as open.
 - Don't add a sixth thing. A control earns a place here only if it is used on every screen.
 - It emits `@back`, `@search`, `@run` and `@chief`, and opens nothing itself but the project menu.
 
-Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `run`, `search`, `searchKbd` · Models: `v-model:projects-open` · Slots: `#projects` with `close`, `#run` · Events: `@back`, `@chief`, `@run`, `@search`
+Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `run`, `search`, `searchKbd` · Models: `v-model:projects-open` · Slots: `#face`, `#projects` with `close`, `#run` · Events: `@back`, `@chief`, `@run`, `@search`
 
 ### Rail
 
