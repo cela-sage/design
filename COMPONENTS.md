@@ -267,9 +267,10 @@ The one text box where a person asks, answers or hands work over. Enter sends, S
 - The send button is the `invert` disc and is quiet until there is text.
 - Placeholders are short and verb-first: "Hand something over, or ask", "Message # auth", "Comment, or tell Kai what to change".
 - `@send` carries the text, and the field clears after sending. `v-model` holds the draft when the app needs it. Set `label` when the placeholder alone would not name the box for a screen reader.
+- `error` is one line under the box, Ink's x on `danger` and the words in `ink-secondary`, the same line as AskCard's failed press. Set it when a send failed, saying what happened and what to do next, and put the words back in `v-model` so nothing is lost. The line goes once the next send is under way.
 - Don't add a toolbar, and don't put rules about how the channel works under the box.
 
-Props: `attach`, `attachLabel`, `hint`, `label`, `placeholder` · Models: `v-model` · Events: `@attach`, `@send`
+Props: `attach`, `attachLabel`, `error`, `hint`, `label`, `placeholder` · Models: `v-model` · Events: `@attach`, `@send`
 
 ### TextField
 
