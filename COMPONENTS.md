@@ -549,7 +549,7 @@ Props: `file*`, `lines*`
 Several things compared on the same points: an agent's comparison in a chat answer, or a page that sets two ways of working side by side.
 
 - The default slot is plain table markup, `thead` and `tbody` with `tr`, `th` and `td`, so a cell holds a link, code or a `Tag` and stays a real table cell.
-- The first column is the label column, in weight 500. With room, every column is as wide as its longest line, so a short label stays on one line. With less room, every cell wraps between words, the label column too, because an agent writes whole sentences there.
+- The first column is the label column, in weight 500. With room, every column is as wide as its longest line, so a short label stays on one line. With less room, a column keeps its longest line up to 20em and wraps there between words, the label column too, because an agent writes whole sentences there, so a sentence stays readable and the table scrolls sideways in place of squeezing.
 - Rows are split by a `line` hairline. There is no outer border and no line between columns.
 - The table takes its container's text size, `body-lg` on a page and `body` in a chat.
 - A word never breaks between letters. When its columns don't fit, the table scrolls sideways inside its own box, and a `line` hairline stands on the side that has more, through `ink-scroll-edge-x`.
