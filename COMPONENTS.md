@@ -215,6 +215,7 @@ The window around the work.
 The top edge of the window: where you are, find anything, run, and the one count of what needs you.
 
 - Five things, always in this order: Back, the project `Chip`, search, the run chip, the Chief of Staff.
+- Search sits on the window's centre, and both ends keep the rails' 8 pt margin, so Back lines up with the left rail and the Chief of Staff with the right one. The run chip and the Chief of Staff's button are one control height. `--ink-titlebar-inset` keeps room at the start for the window's own controls, such as macOS's traffic lights.
 - `needs` is the only count in the frame. It reads "2 need you" beside the Chief of Staff's face, and the face hops while it is above zero. At zero there is no number.
 - There is no bell and no toast for arrivals. When something new needs the person, this count changes and nothing else moves.
 - Search is also the command palette (`⌘K`). New, theme, forward and every rare action live there, not in the bar.

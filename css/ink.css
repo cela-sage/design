@@ -737,12 +737,16 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-team__note .ink-icon { color: var(--ink-tertiary); }
 
 /* ---------- Frame: TitleBar, Rail, StatusBar ---------- */
-.ink-titlebar { display: flex; align-items: center; gap: var(--space-2); width: 100%; height: 46px; box-sizing: border-box; padding: 0 var(--space-3); --ink-fill: var(--surface); }
-.ink-titlebar__search { appearance: none; -webkit-appearance: none; flex: 0 1 440px; min-width: 0; margin: 0 auto; display: flex; align-items: center; gap: var(--space-2); height: 30px; box-sizing: border-box; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-full); background: var(--surface); color: var(--ink-tertiary); font: inherit; font-size: 13px; line-height: 18px; text-align: left; cursor: pointer; }
+/* Three columns of equal sides, so the search sits on the window's centre, and the rails' margin on both ends; --ink-titlebar-inset keeps room for the window's own controls. */
+.ink-titlebar { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 440px) minmax(max-content, 1fr); align-items: center; column-gap: var(--space-2); width: 100%; height: 46px; box-sizing: border-box; padding: 0 var(--space-2); --ink-fill: var(--surface); }
+.ink-titlebar__start, .ink-titlebar__end { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.ink-titlebar__start { justify-self: start; padding-left: var(--ink-titlebar-inset, 0px); }
+.ink-titlebar__end { justify-self: end; }
+.ink-titlebar__search { appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; display: flex; align-items: center; gap: var(--space-2); height: 30px; box-sizing: border-box; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-full); background: var(--surface); color: var(--ink-tertiary); font: inherit; font-size: 13px; line-height: 18px; text-align: left; cursor: pointer; }
 .ink-titlebar__search:hover { background: var(--surface-raised); }
 .ink-titlebar__search span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ink-titlebar__key { font-family: var(--font-mono); font-size: 11.5px; }
-.ink-titlebar__chief { appearance: none; -webkit-appearance: none; flex: none; display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-md); padding: 0 var(--space-3) 0 5px; border: 0; border-radius: var(--radius-full); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out); }
+.ink-titlebar__chief { appearance: none; -webkit-appearance: none; flex: none; display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-sm); padding: 0 var(--space-3) 0 3px; border: 0; border-radius: var(--radius-full); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out); }
 .ink-titlebar__chief:hover, .ink-titlebar__chief[aria-current="page"] { background: var(--surface-raised); }
 .ink-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; width: var(--control-md); height: 100%; box-sizing: border-box; padding: var(--space-2) 0; }
 .ink-rail__item { display: flex; flex-direction: column; align-items: center; gap: 2px; }

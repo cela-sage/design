@@ -35,42 +35,46 @@ const projectsOpen = defineModel<boolean>("projectsOpen", { default: false });
 
 <template>
   <header class="ink-titlebar">
-    <Tooltip :kbd="backKbd" :label="backTip" side="bottom">
-      <IconButton :disabled="backDisabled" icon="chevronLeft" label="Back" @click="emit('back')" />
-    </Tooltip>
-    <Popover v-if="$slots.projects" v-model:open="projectsOpen">
-      <template #trigger>
-        <Chip
-          :aria-expanded="projectsOpen"
-          :aria-label="`Switch project, current project ${project}`"
-          :value="project"
-          aria-haspopup="menu"
-          caret
-          dot
-        />
-      </template>
-      <template #default="{ close }">
-        <slot :close="close" name="projects" />
-      </template>
-    </Popover>
-    <Chip v-else :value="project" dot />
+    <div class="ink-titlebar__start">
+      <Tooltip :kbd="backKbd" :label="backTip" side="bottom">
+        <IconButton :disabled="backDisabled" icon="chevronLeft" label="Back" @click="emit('back')" />
+      </Tooltip>
+      <Popover v-if="$slots.projects" v-model:open="projectsOpen">
+        <template #trigger>
+          <Chip
+            :aria-expanded="projectsOpen"
+            :aria-label="`Switch project, current project ${project}`"
+            :value="project"
+            aria-haspopup="menu"
+            caret
+            dot
+          />
+        </template>
+        <template #default="{ close }">
+          <slot :close="close" name="projects" />
+        </template>
+      </Popover>
+      <Chip v-else :value="project" dot />
+    </div>
     <button class="ink-titlebar__search" type="button" @click="emit('search')">
       <Icon name="search" />
       <span>{{ search }}</span>
       <kbd class="ink-titlebar__key">{{ searchKbd }}</kbd>
     </button>
-    <slot name="run">
-      <Chip v-if="run" :aria-label="`Run ${run}`" :value="run" caret icon="play" mono @click="emit('run')" />
-    </slot>
-    <button
-      :aria-current="chiefOpen ? 'page' : undefined"
-      aria-label="Chief of Staff"
-      class="ink-titlebar__chief"
-      type="button"
-      @click="emit('chief')"
-    >
-      <AgentAvatar :size="22" :state="needs ? 'needs' : 'idle'" name="Chief of Staff" rank="chief" />
-      <span v-if="needs">{{ needs === 1 ? "1 needs you" : `${needs} need you` }}</span>
-    </button>
+    <div class="ink-titlebar__end">
+      <slot name="run">
+        <Chip v-if="run" :aria-label="`Run ${run}`" :value="run" caret icon="play" mono @click="emit('run')" />
+      </slot>
+      <button
+        :aria-current="chiefOpen ? 'page' : undefined"
+        aria-label="Chief of Staff"
+        class="ink-titlebar__chief"
+        type="button"
+        @click="emit('chief')"
+      >
+        <AgentAvatar :size="22" :state="needs ? 'needs' : 'idle'" name="Chief of Staff" rank="chief" />
+        <span v-if="needs">{{ needs === 1 ? "1 needs you" : `${needs} need you` }}</span>
+      </button>
+    </div>
   </header>
 </template>
