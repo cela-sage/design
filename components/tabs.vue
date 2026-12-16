@@ -19,12 +19,19 @@ const model = defineModel<string>();
 const value = computed(() => model.value ?? tabs[0]?.id);
 const list = useTemplateRef<HTMLDivElement>("list");
 const cut = ref<string[]>([]);
+const wholes = ref<Record<string, number>>({});
 let sized: ResizeObserver | undefined;
 
-// A label past a tab's width ends on an ellipsis, and only a cut one shows its whole label in a Tooltip.
+// A label past a tab's width ends on an ellipsis, and only a cut one shows its whole label in a Tooltip. A tab's whole width, padding and count included, goes to the CSS, which floors the tab at the smaller of 72px and it.
 const measure = (): void => {
   const labels = [...(list.value?.querySelectorAll<HTMLElement>(".ink-tab__label") ?? [])];
   cut.value = labels.filter((one) => one.scrollWidth > one.clientWidth).map((one) => one.dataset.id ?? "");
+  wholes.value = Object.fromEntries(
+    labels.map((one) => [
+      one.dataset.id ?? "",
+      Math.ceil((one.parentElement?.offsetWidth ?? 0) - one.clientWidth + one.scrollWidth),
+    ]),
+  );
 };
 
 watch(
@@ -39,7 +46,7 @@ watch(
   { flush: "post" },
 );
 watch(
-  () => tabs.map((tab) => tab.label).join("\n"),
+  () => tabs.map((tab) => `${tab.label} ${tab.count ?? ""}`).join("\n"),
   () => void nextTick(measure),
 );
 onBeforeUnmount(() => sized?.disconnect());
@@ -68,6 +75,7 @@ const onKey = (event: KeyboardEvent, index: number): void => {
       :key="tab.id"
       :label="tab.label"
       :open="cut.includes(tab.id) ? undefined : false"
+      :style="{ '--ink-tab-whole': wholes[tab.id] ? `${wholes[tab.id]}px` : undefined }"
     >
       <button
         :aria-selected="tab.id === value"
