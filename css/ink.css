@@ -789,7 +789,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 /* ---------- ErrorLine: the one failed line, placed by what holds it ---------- */
 .ink-error-line { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-secondary); }
 .ink-error-line .ink-icon { flex: none; margin-top: 2px; color: var(--danger); }
-.ink-ask .ink-error-line, .ink-composer-field .ink-error-line { margin-top: var(--space-3); }
+.ink-ask .ink-error-line, .ink-question .ink-error-line, .ink-composer-field .ink-error-line { margin-top: var(--space-3); }
 .ink-composer-field { display: contents; }
 .ink-question { padding: 14px 10px 10px; }
 .ink-question__kicker { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2); font-size: 12px; line-height: 16px; color: var(--ink-secondary); }

@@ -2,6 +2,7 @@
 import { Agent } from "../utils/agent";
 
 import AgentAvatar from "./agent-avatar.vue";
+import ErrorLine from "./error-line.vue";
 import Icon from "./icon.vue";
 
 const LETTERS = "ABCDEFGH";
@@ -10,6 +11,7 @@ const {
   agent,
   earlier,
   earlierLabel = "An earlier version was sent",
+  error,
   footer,
   kicker,
   options,
@@ -22,6 +24,7 @@ const {
   agent?: Agent;
   earlier?: string;
   earlierLabel?: string;
+  error?: string;
   footer?: string;
   kicker?: string;
   options: { label: string; reason?: string }[];
@@ -75,6 +78,7 @@ const emit = defineEmits<{ pick: [choice: "other" | number] }>();
       <kbd class="ink-question__letter">{{ LETTERS.charAt(options.length) }}</kbd>
       <span class="ink-question__text">{{ other }}</span>
     </button>
+    <ErrorLine v-if="error" :text="error" />
     <div v-if="footer" class="ink-question__footer">{{ footer }}</div>
   </section>
 </template>

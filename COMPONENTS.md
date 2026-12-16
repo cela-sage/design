@@ -206,7 +206,9 @@ An open choice from an agent, as lettered options with a reason each.
 - Answer in place. The card must not send the person somewhere else to reply.
 - `state` is `asked`, or `replaced` once a later card of the same ask replaced it: one quiet line like AskCard's, the `replaced` text and `when`, with no options. `earlier` is the time an earlier version was already answered, drawn above the options with `earlierLabel`, "An earlier version was sent" by default.
 
-Props: `agent`, `earlier`, `earlierLabel`, `footer`, `kicker`, `options*`, `other`, `question*`, `replaced`, `state`, `when` · Events: `@pick`
+- `error` says a pick did not land, as AskCard's does: an `ErrorLine` at the card's foot, and the options stay so nothing is lost.
+
+Props: `agent`, `earlier`, `earlierLabel`, `error`, `footer`, `kicker`, `options*`, `other`, `question*`, `replaced`, `state`, `when` · Events: `@pick`
 
 ## Frame
 
