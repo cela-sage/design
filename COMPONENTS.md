@@ -62,10 +62,11 @@ A named thing inside a sentence. An id never shows on screen: its tag shows the 
 - When an agent writes an id into a message, the app swaps it for a tag before it is shown.
 - `agent` takes the agent's `name`, `rank` and dealt face in `agent`, and draws the same face as everywhere else.
 - Pass `href` or listen to `@click`. A tag that opens nothing should be plain words.
+- `gone` draws a removed agent: its name in `ink-secondary` and its face asleep, since its name still names what it did.
 - It takes the size of the words around it and sits on their baseline, so it reads as part of the sentence.
 - Long names cut at a word with an ellipsis at 280px; give the full name in `title`.
 
-Props: `agent`, `href`, `kind` · Slots: `#default`
+Props: `agent`, `gone`, `href`, `kind` · Slots: `#default`
 
 ## Status
 

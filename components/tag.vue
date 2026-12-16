@@ -17,10 +17,12 @@ const MARK: Record<Exclude<Kind, "agent">, IconName> = {
 
 const {
   agent,
+  gone = false,
   href,
   kind = "ticket",
 } = defineProps<{
   agent?: Agent;
+  gone?: boolean;
   href?: string;
   kind?: Kind;
 }>();
@@ -29,7 +31,7 @@ const {
 <template>
   <component
     :is="href ? 'a' : 'button'"
-    :class="`ink-tag--${kind}`"
+    :class="[`ink-tag--${kind}`, { 'ink-tag--gone': gone }]"
     :href="href"
     :type="href ? undefined : 'button'"
     class="ink-tag"
@@ -38,6 +40,7 @@ const {
       v-if="kind === 'agent' && agent"
       v-bind="Agent.face(agent)"
       :animated="false"
+      :asleep="gone"
       :size="14"
       state="idle"
     />
