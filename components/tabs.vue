@@ -55,17 +55,19 @@ watch(
 );
 onBeforeUnmount(() => sized?.disconnect());
 
+// The arrows, Home and End move among the tabs that can be picked, so a waiting step is passed over.
 const onKey = (event: KeyboardEvent, index: number): void => {
-  const last = tabs.length - 1;
-  const moves: Record<string, number> = {
-    ArrowLeft: (index + last) % tabs.length,
-    ArrowRight: (index + 1) % tabs.length,
-    End: last,
-    Home: 0,
+  const open = tabs.flatMap((tab, at) => (tab.state === "waiting" ? [] : [at]));
+  const here = open.indexOf(index);
+  const moves: Record<string, number | undefined> = {
+    ArrowLeft: open[(here + open.length - 1) % open.length],
+    ArrowRight: open[(here + 1) % open.length],
+    End: open.at(-1),
+    Home: open[0],
   };
-  const next = moves[event.key] ?? -1;
-  const tab = tabs[next];
-  if (!tab) return;
+  const next = moves[event.key];
+  const tab = next === undefined ? undefined : tabs[next];
+  if (next === undefined || !tab) return;
   event.preventDefault();
   model.value = tab.id;
   list.value?.querySelectorAll<HTMLButtonElement>(".ink-tab")[next]?.focus();
@@ -74,37 +76,38 @@ const onKey = (event: KeyboardEvent, index: number): void => {
 
 <template>
   <div ref="list" :aria-label="label" class="ink-tabs" role="tablist">
-    <Tooltip
-      v-for="(tab, index) in tabs"
-      :key="tab.id"
-      :label="tab.label"
-      :open="cut.includes(tab.id) ? undefined : false"
-      :style="{ '--ink-tab-whole': wholes[tab.id] ? `${wholes[tab.id]}px` : undefined }"
-    >
-      <button
-        :aria-selected="tab.id === value"
-        :data-state="tab.state"
-        :disabled="tab.state === 'waiting'"
-        :tabindex="tab.id === value ? 0 : -1"
-        class="ink-tab"
-        role="tab"
-        type="button"
-        @click="model = tab.id"
-        @keydown="onKey($event, index)"
+    <template v-for="(tab, index) in tabs" :key="tab.id">
+      <span v-if="isSteps && index" aria-hidden="true" class="ink-tabs__sep" />
+      <Tooltip
+        :label="tab.label"
+        :open="cut.includes(tab.id) ? undefined : false"
+        :style="{ '--ink-tab-whole': wholes[tab.id] ? `${wholes[tab.id]}px` : undefined }"
       >
-        <span v-if="isSteps" aria-hidden="true" class="ink-tab__step">
-          <Icon v-if="tab.state === 'done'" name="check" :size="12" />
-          <template v-else>{{ index + 1 }}</template>
-        </span>
-        <span :data-id="tab.id" class="ink-tab__label">{{ tab.label }}</span>
-        <span
-          v-if="typeof tab.count === 'number'"
-          :class="{ 'ink-tab__count--needs': tab.attention }"
-          class="ink-tab__count"
+        <button
+          :aria-selected="tab.id === value"
+          :data-state="tab.state"
+          :disabled="tab.state === 'waiting'"
+          :tabindex="tab.id === value ? 0 : -1"
+          class="ink-tab"
+          role="tab"
+          type="button"
+          @click="model = tab.id"
+          @keydown="onKey($event, index)"
         >
-          {{ tab.count }}
-        </span>
-      </button>
-    </Tooltip>
+          <span v-if="isSteps" aria-hidden="true" class="ink-tab__step">
+            <Icon v-if="tab.state === 'done'" name="check" :size="12" />
+            <template v-else>{{ index + 1 }}</template>
+          </span>
+          <span :data-id="tab.id" class="ink-tab__label">{{ tab.label }}</span>
+          <span
+            v-if="typeof tab.count === 'number'"
+            :class="{ 'ink-tab__count--needs': tab.attention }"
+            class="ink-tab__count"
+          >
+            {{ tab.count }}
+          </span>
+        </button>
+      </Tooltip>
+    </template>
   </div>
 </template>

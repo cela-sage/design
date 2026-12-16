@@ -634,6 +634,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-tab:hover { color: var(--ink); }
 .ink-tab:focus-visible { outline-offset: -2px; }
 .ink-tab[aria-selected="true"] { color: var(--ink); background: var(--ink-fill, var(--surface-raised)); }
+.ink-tabs__sep { flex: none; align-self: center; width: 14px; height: 1px; background: var(--line-strong); }
 /* New project's step mark: its number in a ring, a check once done, inverted on the step that is open. */
 .ink-tab__step { box-sizing: border-box; display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-full); font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-secondary); }
 .ink-tab[aria-selected="true"] .ink-tab__step { border-color: var(--invert); background: var(--invert); color: var(--on-invert); }
