@@ -88,6 +88,11 @@ const close = (): void => {
   open.value = false;
 };
 
+// A hover card is read, so a press on a button or a link in it means the reader is done with it.
+const pressedIn = (event: MouseEvent): void => {
+  if (event.target instanceof Element && event.target.closest("button, a")) close();
+};
+
 const lineage = [...(parent?.lineage ?? []), close];
 
 const show = (): void => {
@@ -207,6 +212,7 @@ defineExpose({ close, open: show, toggle });
       :role="label ? 'dialog' : undefined"
       :style="spot ? { left: `${spot.left}px`, top: `${spot.top}px` } : { opacity: 0, pointerEvents: 'none' }"
       class="ink-popover ink-scroller"
+      @click="hover ? pressedIn($event) : undefined"
       @contextmenu.prevent
       @keydown="onKey"
       @mouseenter="hover ? enter() : undefined"
