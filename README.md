@@ -118,6 +118,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 
 - Set everything in Geist; set code, commands, paths, timestamps and micro labels in Geist Mono.
 - Two weights only: 400 and 500. Display styles (`display-xl`, `display`, `title`) are 400 with tight negative tracking; never bold a headline.
+- Emphasis inside a style takes its strong twin at 500, never a weight class beside it: `body-strong`, `small-strong`, `caption-strong` and `meta-strong` keep their base's size and line, so a word turns strong with no pixel of its line moving.
 - Desktop body is `body` (14/20); phone body is `body-lg` (16/24).
 - `heading` is the decision line of a review card. `label` is the uppercase mono kicker for pills, column names and brief sections.
 - Use tabular numbers (`font-variant-numeric: tabular-nums`) anywhere numbers line up: times in the brief, counts, line numbers.
