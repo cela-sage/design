@@ -1,5 +1,18 @@
 <script lang="ts" setup>
-import { cloneVNode, computed, onBeforeUnmount, ref, useId, useSlots, type VNode } from "vue";
+import {
+  cloneVNode,
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  ref,
+  useId,
+  useSlots,
+  useTemplateRef,
+  watch,
+  type VNode,
+} from "vue";
+
+import { place, type Side } from "../utils/place";
 
 const {
   delay = 400,
@@ -14,13 +27,19 @@ const {
   kbd?: string;
   label: string;
   open?: boolean;
-  side?: "bottom" | "top";
+  side?: Side;
 }>();
+
+const GAP = 6;
 
 const slots = useSlots();
 const id = given ?? useId();
+const wrap = useTemplateRef<HTMLSpanElement>("wrap");
+const bubble = useTemplateRef<HTMLSpanElement>("bubble");
 const hovered = ref(false);
-const shown = computed(() => open ?? hovered.value);
+const pressed = ref(false);
+const spot = ref<{ left: number; top: number; side: Side }>();
+const shown = computed(() => open ?? (hovered.value && !pressed.value));
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 const show = (now: boolean): void => {
@@ -34,7 +53,52 @@ const hide = (): void => {
   hovered.value = false;
 };
 
-onBeforeUnmount(() => clearTimeout(timer));
+const leave = (): void => {
+  hide();
+  pressed.value = false;
+};
+
+// A press hands the control to whatever it opens, so the hint stays away until the pointer or the focus leaves.
+const press = (): void => {
+  hide();
+  pressed.value = true;
+};
+
+const onKey = (event: KeyboardEvent): void => {
+  if (event.key === "Escape") hide();
+  if (event.key === "Enter" || event.key === " ") press();
+};
+
+const onScroll = (event: Event): void => {
+  if (event.target instanceof Node && wrap.value && event.target.contains(wrap.value)) hide();
+};
+
+const measure = (): void => {
+  const anchor = wrap.value?.getBoundingClientRect();
+  const card = bubble.value;
+  if (!anchor || !card) return;
+  spot.value = place({
+    anchor,
+    panel: { width: card.offsetWidth, height: card.offsetHeight },
+    side,
+    align: "center",
+    gap: GAP,
+  });
+};
+
+watch(shown, async (isShown) => {
+  spot.value = undefined;
+  window.removeEventListener("scroll", onScroll, true);
+  if (!isShown) return;
+  await nextTick();
+  measure();
+  window.addEventListener("scroll", onScroll, true);
+});
+
+onBeforeUnmount(() => {
+  clearTimeout(timer);
+  window.removeEventListener("scroll", onScroll, true);
+});
 
 const Control = (): VNode | undefined => {
   const [node] = slots.default?.() ?? [];
@@ -44,17 +108,29 @@ const Control = (): VNode | undefined => {
 
 <template>
   <span
+    ref="wrap"
     class="ink-tip"
-    @blur.capture="hide"
+    @blur.capture="leave"
     @focus.capture="show(true)"
-    @keydown.escape="hide"
+    @keydown="onKey"
     @mouseenter="show(false)"
-    @mouseleave="hide"
+    @mouseleave="leave"
+    @pointerdown="press"
   >
     <Control />
-    <span v-if="shown" :id="id" :class="`ink-tip__bubble--${side}`" class="ink-tip__bubble" role="tooltip">
-      {{ label }}
-      <kbd v-if="kbd" class="ink-kbd">{{ kbd }}</kbd>
-    </span>
+    <Teleport to="body">
+      <span
+        v-if="shown"
+        :id="id"
+        ref="bubble"
+        :data-side="spot?.side ?? side"
+        :style="spot ? { left: `${spot.left}px`, top: `${spot.top}px` } : { opacity: 0 }"
+        class="ink-tip__bubble"
+        role="tooltip"
+      >
+        {{ label }}
+        <kbd v-if="kbd" class="ink-kbd">{{ kbd }}</kbd>
+      </span>
+    </Teleport>
   </span>
 </template>
