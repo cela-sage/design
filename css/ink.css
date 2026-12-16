@@ -622,11 +622,12 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-badge { display: inline-flex; align-items: center; flex: none; height: 18px; box-sizing: border-box; padding: 0 7px; border-radius: var(--radius-xs); background: var(--ink-fill, var(--surface-raised)); color: var(--ink-secondary); font-size: 11.5px; line-height: 16px; white-space: nowrap; }
 
 /* ---------- Tag ---------- */
-.ink-tag { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 5px; max-width: 280px; height: 20px; box-sizing: border-box; padding: 0 8px 0 6px; border: 0; border-radius: var(--radius-full); background: var(--ink-fill, var(--surface-raised)); color: var(--ink); font: inherit; font-size: 0.87em; line-height: 1; white-space: nowrap; vertical-align: middle; text-decoration: none; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out); }
+.ink-tag { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: baseline; gap: 5px; max-width: 280px; box-sizing: border-box; padding: 2px 8px 2px 6px; border: 0; border-radius: var(--radius-full); background: var(--ink-fill, var(--surface-raised)); color: var(--ink); font: inherit; line-height: 1.15; white-space: nowrap; vertical-align: baseline; text-decoration: none; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out); }
 .ink-tag:hover { background: var(--line); }
-.ink-tag__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.ink-tag .ink-icon { color: var(--ink-tertiary); }
-.ink-tag ink-avatar { flex: none; }
+.ink-tag--gone { color: var(--ink-secondary); }
+.ink-tag__name { display: -webkit-box; min-width: 0; overflow: hidden; text-align: start; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+.ink-tag .ink-icon { flex: none; align-self: center; color: var(--ink-tertiary); }
+.ink-tag ink-avatar { flex: none; align-self: center; }
 
 /* ---------- StatusLine ---------- */
 .ink-status { display: flex; align-items: center; gap: var(--space-3); width: 100%; font-size: 13px; line-height: 18px; color: var(--ink-secondary); }
