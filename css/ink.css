@@ -492,7 +492,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-table { max-width: 100%; }
 /* Contained inline, so a table wider than its box scrolls inside it and never widens the boxes that hold it. */
 .ink-table__scroll { overflow-x: auto; contain: inline-size; }
-/* Columns share the row: each is as wide as its longest line up to 20em and gives up width down to the floor Table.vue writes in its strut row, 12em or its whole width when that is less, and the table scrolls sideways only when the floors do not fit. */
+/* Columns share the row: each is as wide as its longest line up to 20em and gives up width down to the floor Table.vue writes in its strut row, 9em or its whole width when that is less, and the table scrolls sideways only when the floors do not fit. */
 .ink-table__grid { width: 100%; border-collapse: collapse; font: inherit; color: var(--ink); }
 .ink-table__grid th, .ink-table__grid td { max-width: 20em; padding: var(--space-4) var(--space-4) var(--space-4) 0; font-weight: 400; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
 .ink-table__grid :is(th, td):last-child { padding-right: 0; }

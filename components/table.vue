@@ -5,7 +5,7 @@ import { useScrollEdge } from "../utils/scroll-edge";
 
 const { dim, stack = false } = defineProps<{ dim?: 2 | 3 | 4 | 5; stack?: boolean }>();
 
-const FLOOR_EM = 12;
+const FLOOR_EM = 9;
 
 const scroller = useTemplateRef<HTMLDivElement>("scroller");
 const grid = useTemplateRef<HTMLTableElement>("grid");
@@ -14,7 +14,7 @@ const { end, start } = useScrollEdge(scroller, "x");
 const floors = ref<number[]>([]);
 let changed: MutationObserver | undefined;
 
-// A column gives up width down to 12em of the table's text, never of a head cell's small mono type, or its own whole width when that is less, read once per change of the cells with the grid at its whole width for one synchronous read.
+// A column gives up width down to 9em of the table's text, never of a head cell's small mono type, or its own whole width when that is less, read once per change of the cells with the grid at its whole width for one synchronous read.
 const measure = (): void => {
   const table = grid.value;
   if (!table) return;
