@@ -16,6 +16,7 @@ const {
   error,
   hint,
   hintOpens = false,
+  hintTip,
   label = "Message",
   placeholder = "Ask or delegate",
   sendTip = "Send",
@@ -27,6 +28,7 @@ const {
   error?: string;
   hint?: string;
   hintOpens?: boolean;
+  hintTip?: string;
   label?: string;
   placeholder?: string;
   sendTip?: string;
@@ -72,6 +74,9 @@ const send = (): void => {
       </slot>
       <slot name="end" />
       <button v-if="hint && hintOpens" class="ink-composer__hint" type="button" @click="pressHint">{{ hint }}</button>
+      <Tooltip v-else-if="hint && hintTip" :label="hintTip">
+        <span class="ink-composer__hint" role="status">{{ hint }}</span>
+      </Tooltip>
       <span v-else-if="hint" class="ink-composer__hint" role="status">{{ hint }}</span>
       <Tooltip v-if="busy" kbd="esc" label="Stop">
         <button aria-label="Stop" class="ink-composer__send" type="button" @click="emit('stop')">
@@ -79,7 +84,7 @@ const send = (): void => {
         </button>
       </Tooltip>
       <Tooltip v-else kbd="↵" :label="sendTip">
-        <button :disabled="!ready" aria-label="Send" class="ink-composer__send" type="button" @click="send">
+        <button :aria-label="sendTip" :disabled="!ready" class="ink-composer__send" type="button" @click="send">
           <Icon name="arrowUp" />
         </button>
       </Tooltip>
