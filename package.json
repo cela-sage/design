@@ -18,6 +18,7 @@
     "./css": "./css/index.css",
     "./css/tokens": "./css/tokens.css",
     "./css/ink": "./css/ink.css",
+    "./css/motion": "./css/motion.css",
     "./css/tailwind": "./css/tailwind.css",
     "./tokens.json": "./tokens.json",
     "./components/*": "./components/*",

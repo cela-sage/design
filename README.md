@@ -8,7 +8,7 @@ This repository is `cela-sage/design`. Every app installs `github:cela-sage/desi
 
 - [Use it](#use-it)
 - [Principles](#principles), and the rules for voice, colour, type, shape, motion and agents that follow from them
-- [Components](#components), 40 of them, with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
+- [Components](#components), 48 of them, with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
 - [ICONS.md](./ICONS.md): the icon set, how one is drawn on demand, and the name each Lucide icon maps to
 - [Working on the package](#working-on-the-package)
 
@@ -89,6 +89,10 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 13. **It must survive one bit.** Every layout is legible in pure black on white, so it works on the phone, the desk display and a thermal printer. Colour never carries meaning alone: every live mark has a shape and a word, so avatars print in `ink` (`mono`) and marks lose nothing.
 14. **Flat interface, living agents.** Panels, cards and controls are flat, still and black and white. Agents, and the live marks that stand for them, are the only things with colour, and agents the only things with depth. The depth comes from how they move, never from gradients, highlights or shadows.
 
+**Moving**
+
+15. **A moment is a motion graphic.** Ink moves three ways: type that rises through a mask, ink that flows like liquid and joins where it touches, and lines and numbers that draw themselves. A first run, an arrival, a hero and the film are scenes made of those three, in one ink, and each one ends as the screen the person then uses. The working interface stays still: a scene plays where the person arrives or waits, never over their work.
+
 ## Voice
 
 - Sentence case everywhere, including buttons and titles: "Approve and send", not "Approve And Send".
@@ -141,9 +145,34 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - Default easing is `ease-out`. Agent avatars are the exception: they act pose to pose, with short moves and long holds, and a change of state is a turn of the head, never a cut.
 - An avatar's moves have weight. A hop gathers first (squash), rises while slowing, falls while speeding up, then lands and settles. A step across comes with a small tap of the body. Nothing moves at one flat speed.
 - The interface has two loops, both every 2s. Thinking, and anything else running, pulses: it fades to 0.2 and back on `ease-in-out`, and a live dot also shrinks to 0.7 as it fades (`ink-breathe-dot`); a line of text only fades (`ink-breathe`). Working pulses the same way and ripples too: on every beat a ring of its colour fades in as it leaves the dot and fades out as it grows, on `ease-out` (`ink-ripple`). The dot and the ring are separate layers, so the pulse never dims the ring. Working and Thinking are the only states that move; every other mark is still.
-- The interface never flashes, bounces or spins. Avatars may: a spin when one finishes and a head shake when one fails happen once; the hop of an agent that needs you repeats every few seconds until it is answered, and it is the only repeating jump on a screen.
+- The working interface never flashes, bounces or spins. Avatars may: a spin when one finishes and a head shake when one fails happen once; the hop of an agent that needs you repeats every few seconds until it is answered, and it is the only repeating jump on a screen.
 - A review card that resolves collapses to one line over `duration-base`.
-- Respect `prefers-reduced-motion`: loops stop and each avatar holds the still pose of its state.
+- Respect `prefers-reduced-motion`: loops stop, each avatar holds the still pose of its state, and a scene holds one still frame.
+
+### Scenes
+
+A moment that is a motion graphic (principle 15) is a `Scene`: a first run, an arrival, an empty workspace coming to life, a hero, the film.
+
+- **Kinetic type.** Words rise through their own mask, one after another, and leave the same way, upward (`Kinetic`). A line is replaced in place: the old one leaves as the new one arrives. Set it large, in Geist 400, and let small mono labels and a `Count` do the commentary.
+- **Liquid.** Things melt into drops, drops flow, join where they touch and divide again (`Liquid`, `Drop`). A wave of ink rises to wipe between two scenes (`ink-wave`). Liquid is one ink on `canvas` and never a colour: colour stays with agents.
+- **Lines and numbers.** A line draws itself from where it starts (`enter="draw"`), and a number counts up in tabular mono (`Count`).
+- **A scene is a clock, and a cue is one move on it.** Every cue says when it comes in and when it leaves, in seconds (`at`, `for`, `out`, `outFor`). Nothing is timed against anything else, so one move can change without the rest drifting.
+- **Three clocks.** `once`: the browser plays it and it holds its last frame; this is how a first run ships. `loop`: it plays again and again, for a hero or a canvas. `frame`: the host says what time it is, so the same scene is a still, a scrubber, or a film: a Remotion composition sets `--ink-now` to `frame / fps` on the scene (`Clock.frame`) and renders it frame by frame.
+- **It ends as the interface.** The last frame of a scene is the real screen: the first run ends as the Chief of Staff over its one button. The person never waits for a scene to finish before they can act; the button is pressable the moment it is drawn.
+- **One scene at a time**, at most a few seconds before the first thing the person can press, and never over work in progress.
+- With `prefers-reduced-motion` a scene holds its `still` frame, or its last.
+
+```vue
+<Scene clock="once" :length="8" :still="8">
+  <Kinetic text="Folders in," :at="0.4" :out="3" />
+  <Liquid>
+    <Drop v-for="(folder, index) in folders" :key="folder.name" :from="[folder.x, folder.y]" :x="500" :y="150" :at="2.5 + 0.06 * index" />
+  </Liquid>
+  <Cue :at="7"><AgentAvatar name="Chief of Staff" rank="chief" :size="64" /></Cue>
+</Scene>
+```
+
+Outside Vue the same scene is classes and custom properties: `ink-scene`, `ink-cue` with `--at` and `--out`, `ink-rise`, `ink-liquid`, `ink-drop`, `ink-flow`, `ink-draw`, `ink-count`. They live in `css/motion.css`, which `@cela/design/css` already includes.
 
 ## Agents and people
 
@@ -234,6 +263,15 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `Tooltip`: A one-line hint that appears when the person hovers or focuses a control.
 - `Toast`: A short confirmation of what just happened, with a way back.
 
+**Motion**. Scenes for the moments that are motion graphics. The working interface does not use them.
+
+- `Scene`: One motion graphic with its own clock: played once, looped, or set frame by frame.
+- `Cue`: One thing that comes in at a time on the scene's clock and leaves at another.
+- `Kinetic`: Type whose words, or lines, rise through a mask and leave upward.
+- `Liquid`: The surface on which drops join where they touch and pull apart.
+- `Drop`: One drop of ink that wells up, flows to a place and flows back.
+- `Count`: A number that counts up in tabular mono.
+
 **Sidecar, the team**
 
 - `TeamRow`: A team in the sidebar: its name and its lead's face. A second line appears only when something is off.
@@ -268,7 +306,7 @@ How they fit:
 - **To name a thing:** in a sentence, a `Tag`. On a card or a row, its title. Never its id.
 - **To show where a ticket stands:** a `Badge` for a word about the ticket, a `StatePill` or an avatar for an agent's state, and the verb on a `BoardCard` when it waits on the person.
 
-Also exported: `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName` and each component's item types.
+Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName` and each component's item types.
 
 ## Working on the package
 
@@ -284,7 +322,7 @@ Also exported: `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type
 Three rules keep the package and the design system the same thing:
 
 1. **Values come from `tokens.json`.** Edit it and run `pnpm gen`. Never edit a generated file.
-2. **Looks come from `css/ink.css`**, which is the Ink design system's own stylesheet, copied whole. Change a look in Ink, then copy the file here. A component has no styles of its own.
+2. **Looks come from `css/ink.css`**, which is the Ink design system's own stylesheet, copied whole. Change a look in Ink, then copy the file here. Motion scenes are the one addition: `css/motion.css` holds their classes. A component has no styles of its own.
 3. **A component is markup and behaviour.** It stamps Ink's class names and nothing else, so a change in Ink reaches every component at once. `utils/ink-avatar.js` is Ink's avatar runtime, copied the same way.
 
 A new component earns its place by a principle. If it adds an outline, a second accent, a count of its own or an id on screen, it is the wrong component.
