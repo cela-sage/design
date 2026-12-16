@@ -404,6 +404,27 @@ A team in the sidebar: its name and its lead's face. A second line appears only 
 
 Props: `current`, `lead`, `name*`, `note` · Events: `@note`, `@open`
 
+### Disclosure
+
+A group that folds in place, lifted from the tree's head: its chevron turns as it opens, its label and a count as a `Badge`, on the row's height and fills.
+
+- Use it for a list or a block that folds under its own head: a review's group of changes, a folded team, an older section of a list.
+- `v-model:open` holds whether it is open, and it starts open. The default slot is what folds; `#end` holds a part that sits at the head's end, such as a `Chip`.
+- A turn's head that sums finished work in one line is a `Trace`, not a disclosure.
+
+Props: `label*`, `count`, `open` (v-model) · Slots: `#default`, `#end`
+
+### ListRow
+
+One row of a list that opens what it names, lifted from the tree's row: no fill at rest, the raised fill under the pointer and on the row that is open, Ink's focus ring.
+
+- Use it for a list that is not a menu and whose rows open something: a DM, a page in the reader, a search result, a turn. A row that picks one of several in a popover is a `MenuItem`; the files an agent changed are a `FileList`.
+- The default slot holds what the row shows, laid out by its owner: a face, a name, a line, a time.
+- One line keeps one height, 30px, and more lines grow it.
+- Mark the row that is open with `current`.
+
+Props: `current` · Slots: `#default`
+
 ### RosterRow
 
 One agent in the sidebar roster: avatar, name, one line of activity, and an inverted count when items wait on the person.
