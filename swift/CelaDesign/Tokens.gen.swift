@@ -86,8 +86,11 @@ public enum Typo {
   public static let body = Font.custom("Geist", size: 14).weight(.regular)
   public static let bodyStrong = Font.custom("Geist", size: 14).weight(.medium)
   public static let small = Font.custom("Geist", size: 13).weight(.regular)
+  public static let smallStrong = Font.custom("Geist", size: 13).weight(.medium)
   public static let caption = Font.custom("Geist", size: 12).weight(.regular)
+  public static let captionStrong = Font.custom("Geist", size: 12).weight(.medium)
   public static let label = Font.custom("Geist Mono", size: 11).weight(.medium)
   public static let code = Font.custom("Geist Mono", size: 13).weight(.regular)
   public static let meta = Font.custom("Geist Mono", size: 12).weight(.regular)
+  public static let metaStrong = Font.custom("Geist Mono", size: 12).weight(.medium)
 }
