@@ -232,14 +232,15 @@ Props: `backDisabled`, `backKbd`, `backTip`, `chiefOpen`, `needs`, `project*`, `
 
 One side edge of the window, as a column of icon buttons.
 
-- The left rail holds the views: Org and Board on top, Terminal at the bottom. One is `current`.
+- The left rail holds the views: Org and Board on top, Terminal at the bottom, and the app's More at its foot. One is `current`.
+- `#foot` holds a control of its own under the bottom items, such as a menu's trigger: an `IconButton` at the rail's size in a `Tooltip` toward the page.
 - The right rail holds the faces that open beside the work: Artifacts, Review, Files and History. The open one is `current`, and pressing it again closes it.
 - `items` sit at the top and `bottom` at the foot; each is `{ icon, label, id, kbd, current, pressed, count }`.
 - Every button is named by a `Tooltip` with its `label` and its `kbd`, opening toward the page: `side` is the window edge the rail sits on, `left` or `right`.
 - `count` is how many the face holds, as a `Badge` under its button, shown only above zero.
 - `@select` carries the item that was pressed. Give each item an `id` to tell them apart.
 
-Props: `bottom`, `items*`, `label`, `side` · Events: `@select`
+Props: `bottom`, `items*`, `label`, `side` · Slots: `#foot` · Events: `@select`
 
 ### StatusBar
 

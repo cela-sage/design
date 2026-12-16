@@ -47,5 +47,6 @@ const emit = defineEmits<{ select: [item: RailItem] }>();
         <Badge v-if="item.count" class="ink-rail__count">{{ item.count }}</Badge>
       </span>
     </template>
+    <span v-if="$slots.foot" class="ink-rail__item"><slot name="foot" /></span>
   </nav>
 </template>
