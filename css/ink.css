@@ -539,10 +539,14 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-input--sm .ink-input__el { font-size: 13px; }
 .ink-input__el:disabled { color: var(--ink-disabled); cursor: not-allowed; }
 .ink-input:has(.ink-input__el:disabled), .ink-input:has(.ink-input__el:disabled):hover { background: var(--ink-fill, var(--surface-raised)); }
-.ink-input--select { padding: 0; }
-.ink-input--select .ink-input__el { appearance: none; -webkit-appearance: none; width: 100%; padding: 0 var(--space-8) 0 var(--space-3); cursor: pointer; }
-.ink-input--select .ink-input__el option { background: var(--surface-raised); color: var(--ink); }
-.ink-input--select .ink-icon { position: absolute; right: var(--space-3); pointer-events: none; }
+.ink-field > .ink-popover__trigger { align-self: flex-start; max-width: 100%; }
+.ink-input--select { max-width: 100%; font: inherit; text-align: start; cursor: pointer; }
+.ink-input--select:focus-within:not(:focus-visible) { outline: none; }
+.ink-input--select .ink-input__el { display: flex; align-items: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ink-input--select .ink-input__el[data-placeholder] { color: var(--ink-tertiary); }
+.ink-input--select:disabled { cursor: not-allowed; }
+.ink-input--select:disabled .ink-input__el { color: var(--ink-disabled); }
+.ink-input--select:disabled:hover { background: var(--ink-fill, var(--surface-raised)); }
 .ink-field__note { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 16px; color: var(--ink-secondary); }
 .ink-field__note .ink-icon { margin-top: 2px; }
 .ink-field--error .ink-input, .ink-field--error .ink-input:hover { box-shadow: inset 0 0 0 1px var(--danger); }
@@ -739,7 +743,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-titlebar__chief:hover, .ink-titlebar__chief[aria-current="page"] { background: var(--surface-raised); }
 .ink-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; width: var(--control-md); height: 100%; box-sizing: border-box; padding: var(--space-2) 0; }
 .ink-rail__item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.ink-rail__count { font-size: 11px; line-height: 14px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.ink-rail__count { padding: 0 4px; font-variant-numeric: tabular-nums; }
 .ink-rail__gap, .ink-statusbar__gap { flex: 1; }
 .ink-statusbar { display: flex; align-items: center; gap: var(--space-2); width: 100%; height: 30px; box-sizing: border-box; padding: 0 var(--space-4); font-size: 12px; line-height: 16px; color: var(--ink-tertiary); }
 .ink-statusbar__usage { display: inline-flex; align-items: center; gap: var(--space-2); }
