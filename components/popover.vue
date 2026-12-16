@@ -65,10 +65,14 @@ const anchorOf = (): Box | undefined => {
   return box && { left: box.left, top: box.top, width: box.width, height: box.height };
 };
 
+// A popover open from its first render may have no panel yet after one tick, so it looks again next frame.
 const reposition = (): void => {
   const anchor = anchorOf();
   const card = panel.value;
-  if (!anchor || !card) return;
+  if (!anchor || !card) {
+    frame = requestAnimationFrame(reposition);
+    return;
+  }
   const size = { width: card.offsetWidth, height: card.offsetHeight };
   const key = [anchor.left, anchor.top, anchor.width, anchor.height, size.width, size.height].join("|");
   if (key !== seen) {
