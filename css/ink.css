@@ -530,11 +530,13 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-input:hover { background: var(--line); }
 .ink-input:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ink-input--lg { height: var(--control-lg); }
+.ink-input--sm { height: var(--control-sm); }
 .ink-input__el { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: 14px; }
 .ink-input__el:focus-visible { outline: none; }
 .ink-input__el::placeholder { color: var(--ink-tertiary); }
 .ink-input__el--mono { font-family: var(--font-mono); font-size: 13px; }
 .ink-input--lg .ink-input__el { font-size: 16px; }
+.ink-input--sm .ink-input__el { font-size: 13px; }
 .ink-input__el:disabled { color: var(--ink-disabled); cursor: not-allowed; }
 .ink-input:has(.ink-input__el:disabled), .ink-input:has(.ink-input__el:disabled):hover { background: var(--ink-fill, var(--surface-raised)); }
 .ink-input--select { padding: 0; }

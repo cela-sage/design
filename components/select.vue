@@ -26,7 +26,7 @@ const {
   label?: string;
   options: (SelectOption | string)[];
   placeholder?: string;
-  size?: "lg" | "md";
+  size?: "lg" | "md" | "sm";
 }>();
 
 const value = defineModel<string>({ default: "" });
