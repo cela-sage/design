@@ -285,7 +285,7 @@ Props: `autofocus`, `error`, `hint`, `icon`, `id`, `label`, `mono`, `size` · Mo
 A choice of one from a short list, with the same label, hint and error as `TextField`.
 
 - Its list is Ink's menu in a `Popover`: the chosen option carries a check, the arrow keys open it from the button and move through it, and Escape or a pick returns the focus to the button.
-- `options` are strings or `{ value, label, disabled }`. Use it for 3 to 12 options; for two, use a `Switch` or two buttons; for more, a searchable list.
+- `options` are strings or `{ value, label, disabled }`, or groups `{ label, options }`, each drawn under a `MenuLabel` after the options outside any group, as a team list under its domain. Use it for 3 to 12 options a group; for two, use a `Switch` or two buttons; for more, a searchable list.
 - `placeholder` shows until something is chosen ("Choose a team"). Options are sentence case and parallel.
 - The button takes the width of the option it shows. `v-model` holds the value, and every other attribute passes to the button (`disabled`, `aria-label`). `size` is `md` or `lg`, and `sm` sits at a toolbar's height beside a small `Button` and a `Chip`.
 
