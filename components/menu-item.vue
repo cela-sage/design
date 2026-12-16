@@ -13,6 +13,7 @@ const {
   disabled = false,
   icon,
   kbd,
+  opens = false,
   radio = false,
 } = defineProps<{
   checked?: boolean;
@@ -22,6 +23,7 @@ const {
   disabled?: boolean;
   icon?: IconName;
   kbd?: string;
+  opens?: boolean;
   radio?: boolean;
 }>();
 
@@ -48,6 +50,7 @@ const role = computed(() => {
       <span v-if="detail" class="ink-menu__detail">{{ detail }}</span>
     </span>
     <slot name="end" />
+    <Icon v-if="opens" :size="14" class="ink-menu__opens" name="chevronRight" />
     <kbd v-if="kbd" class="ink-kbd">{{ kbd }}</kbd>
     <Icon v-if="checked" class="ink-menu__check" name="check" />
   </button>

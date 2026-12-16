@@ -23,6 +23,7 @@ const meta = {
           <MenuList v-bind="args">
             <MenuField label="Filter the actions" />
             <MenuItem kbd="⌘T">Light theme</MenuItem>
+            <MenuItem opens>Model<template #end><span>Opus</span></template></MenuItem>
             <MenuSeparator />
             <MenuLabel>Chat detail</MenuLabel>
             <MenuItem :checked="false" radio detail="Your messages and Claude's answers">Answers</MenuItem>
