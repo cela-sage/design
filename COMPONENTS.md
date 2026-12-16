@@ -152,7 +152,7 @@ What an agent is doing right now, in one line that changes in place.
 - Write it as the agent and a verb in the present: "Nova is planning rate limiting". No counts, no ids, no file lists.
 - `agent` is `{ name, role, state }` with its dealt face. The avatar's motion carries the state, so don't add a `StatePill`.
 - `quiet` is for something that happened to an agent, not by it: "Pike went offline". It is grey and still.
-- `time` is "now" while it runs, then a clock time.
+- `time` is how long it has run while it runs, such as 40 s, 6 min or 1 hr 5 min, with no seconds past the first minute so the line does not tick, then a clock time.
 - When the work finishes, the line gives way to one `Trace`.
 
 Props: `agent`, `quiet`, `time` · Slots: `#default`
