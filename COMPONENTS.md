@@ -284,7 +284,7 @@ A choice of one from a short list, with the same label, hint and error as `TextF
 - It is the platform's own select, so the list opens the way people expect on their device, including the phone's picker.
 - `options` are strings or `{ value, label, disabled }`. Use it for 3 to 12 options; for two, use a `Switch` or two buttons; for more, a searchable list.
 - `placeholder` shows until something is chosen ("Choose a team"). Options are sentence case and parallel.
-- `v-model` holds the value, and every other `<select>` attribute passes through (`disabled`, `name`). `size` is `md` or `lg`.
+- `v-model` holds the value, and every other `<select>` attribute passes through (`disabled`, `name`). `size` is `md` or `lg`, and `sm` sits at a toolbar's height beside a small `Button` and a `Chip`.
 
 Props: `error`, `hint`, `id`, `label`, `options*`, `placeholder`, `size` · Models: `v-model`
 
