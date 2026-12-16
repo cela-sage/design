@@ -32,6 +32,13 @@
   --color-agent-iris: var(--agent-iris);
   --color-agent-violet: var(--agent-violet);
   --color-agent-pink: var(--agent-pink);
+  --color-code-keyword: var(--code-keyword);
+  --color-code-function: var(--code-function);
+  --color-code-string: var(--code-string);
+  --color-code-number: var(--code-number);
+  --color-code-type: var(--code-type);
+  --color-code-error: var(--code-error);
+  --color-code-comment: var(--code-comment);
 }
 
 @theme {
