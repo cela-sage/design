@@ -15,6 +15,7 @@ export { default as FileList } from "./components/file-list.vue";
 export { default as Icon } from "./components/icon.vue";
 export { default as IconButton } from "./components/icon-button.vue";
 export { default as Menu } from "./components/menu.vue";
+export { default as MenuBack } from "./components/menu-back.vue";
 export { default as MenuField } from "./components/menu-field.vue";
 export { default as MenuItem } from "./components/menu-item.vue";
 export { default as MenuLabel } from "./components/menu-label.vue";
