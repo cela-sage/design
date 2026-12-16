@@ -47,3 +47,95 @@ const {
     </div>
   </article>
 </template>
+
+<style scoped>
+.ink-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 264px;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  background: var(--surface-raised);
+  --ink-fill: var(--surface);
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-out);
+}
+.ink-card:hover {
+  background: var(--line);
+}
+.ink-card__needs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+}
+.ink-card__verb {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-sm);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.ink-card :deep(.ink-status) {
+  font-size: 12.5px;
+  line-height: 16px;
+  gap: var(--space-2);
+}
+.ink-card :deep(.ink-status__face) {
+  width: 16px;
+}
+.ink-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.ink-card__team-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ink-card__id {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ink-card__title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.ink-card__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ink-card__team {
+  display: flex;
+  gap: 4px;
+}
+.ink-card__meta {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+</style>

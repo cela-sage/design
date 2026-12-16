@@ -135,3 +135,30 @@ const control = (): VNode | undefined => {
     </Teleport>
   </span>
 </template>
+
+<style scoped>
+.ink-tip {
+  position: relative;
+  display: inline-flex;
+}
+.ink-tip__bubble {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  box-sizing: border-box;
+  padding: 4px var(--space-2);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-float);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  pointer-events: none;
+}
+</style>

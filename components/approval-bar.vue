@@ -35,3 +35,43 @@ const emit = defineEmits<{ approve: []; edit: []; reject: [] }>();
     </div>
   </div>
 </template>
+
+<style scoped>
+.ink-approve {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  width: 100%;
+  max-width: var(--column-width);
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-float);
+}
+.ink-approve__text {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.ink-approve__title {
+  font-weight: 500;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ink-approve__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-tertiary);
+}
+.ink-approve__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex: none;
+  margin-left: auto;
+}
+</style>

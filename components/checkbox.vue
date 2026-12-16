@@ -17,3 +17,32 @@ const checked = defineModel<boolean>("checked", { default: false });
     <Icon v-if="checked" name="check" :size="12" />
   </button>
 </template>
+
+<style scoped>
+.ink-checkbox {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface-raised);
+  color: var(--ink);
+  cursor: pointer;
+}
+.ink-checkbox[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--canvas);
+}
+.ink-checkbox:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink-disabled);
+  cursor: not-allowed;
+}
+</style>

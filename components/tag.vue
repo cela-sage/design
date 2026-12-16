@@ -71,3 +71,94 @@ const emit = defineEmits<{ remove: [] }>();
     </button>
   </component>
 </template>
+
+<style scoped>
+.ink-tag {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 2px 8px 2px 6px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--ink-fill, var(--surface-raised));
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.15;
+  white-space: nowrap;
+  vertical-align: baseline;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-out);
+}
+.ink-tag:hover {
+  background: var(--line);
+}
+.ink-tag--gone {
+  color: var(--ink-secondary);
+}
+.ink-tag__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ink-tag__body {
+  display: contents;
+}
+.ink-tag--removable {
+  align-items: center;
+  padding-right: 4px;
+  cursor: default;
+}
+.ink-tag--removable .ink-tag__body {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ink-tag--removable:hover {
+  background: var(--ink-fill, var(--surface-raised));
+}
+.ink-tag__remove {
+  appearance: none;
+  flex: none;
+  align-self: center;
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink-tertiary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-out),
+    color var(--duration-quick) var(--ease-out);
+}
+.ink-tag__remove:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+.ink-tag :deep(.ink-icon) {
+  flex: none;
+  align-self: center;
+  color: var(--ink-tertiary);
+}
+.ink-tag :deep(ink-avatar) {
+  flex: none;
+  align-self: center;
+}
+</style>

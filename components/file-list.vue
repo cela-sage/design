@@ -85,3 +85,99 @@ const deletions = computed(() => total("deletions"));
     </ul>
   </div>
 </template>
+
+<style scoped>
+.ink-files {
+  width: 100%;
+  max-width: 360px;
+  box-sizing: border-box;
+}
+.ink-files__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2);
+}
+.ink-files__stats,
+.ink-file__stats {
+  flex: none;
+  display: flex;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.ink-files__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ink-file {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: var(--control-sm);
+  box-sizing: border-box;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-out);
+}
+.ink-file:hover,
+.ink-file[aria-current="true"] {
+  background: var(--ink-fill, var(--surface-raised));
+}
+.ink-file__sign {
+  flex: none;
+  width: 10px;
+  text-align: center;
+  font-weight: 500;
+  color: var(--ink-tertiary);
+}
+.ink-file--added .ink-file__sign {
+  color: var(--success);
+}
+.ink-file--deleted .ink-file__sign {
+  color: var(--danger);
+}
+.ink-file--deleted .ink-file__name {
+  text-decoration: line-through;
+  color: var(--ink-secondary);
+}
+.ink-file__path {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.ink-file__dir {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--ink-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ink-file__name {
+  flex: none;
+  white-space: nowrap;
+}
+.ink-file__seen {
+  flex: none;
+  display: inline-flex;
+  color: var(--ink-tertiary);
+}
+</style>

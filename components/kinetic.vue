@@ -30,7 +30,7 @@ interface Piece {
 
 const lines = computed<Piece[][]>(() => {
   const rows = text.split("\n").map((line) => (by === "line" ? [line] : line.split(" ").filter(Boolean)));
-  const cues = Cues.stagger({ at, for: takes, out, outFor }, rows.flat().length, stagger);
+  const cues = Cues.stagger({ count: rows.flat().length, gap: stagger, timing: { at, for: takes, out, outFor } });
   let index = 0;
   return rows.map((row) => row.map((word) => ({ style: Cues.style(cues[index++] ?? {}), word })));
 });

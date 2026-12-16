@@ -58,3 +58,84 @@ const release = (): void => {
     />
   </div>
 </template>
+
+<style scoped>
+.ink-toast {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: min(440px, 100%);
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+}
+.ink-toast__text {
+  flex: 1;
+  min-width: 0;
+  margin-right: var(--space-2);
+}
+.ink-toast__action {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--control-sm);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--line);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ink-toast__close {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-tertiary);
+  cursor: pointer;
+}
+.ink-toast__action:hover,
+.ink-toast__close:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+.ink-toast__timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ink-tertiary);
+  transform-origin: left center;
+  animation: ink-drain linear forwards;
+}
+@keyframes ink-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-toast__timer {
+    display: none;
+  }
+}
+</style>

@@ -49,3 +49,80 @@ const {
     <div v-if="$slots.default" class="ink-agent__actions"><slot /></div>
   </article>
 </template>
+
+<style scoped>
+.ink-agent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 320px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.ink-agent__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.ink-agent__id {
+  flex: 1;
+  min-width: 0;
+}
+.ink-agent__name {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ink-agent__title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-tertiary);
+}
+.ink-agent__now {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.ink-agent__activity {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+.ink-agent__facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+.ink-agent__fact :deep(dt) {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+}
+.ink-agent__fact :deep(dd) {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.ink-agent__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+</style>

@@ -33,3 +33,16 @@ watch(
     <span ref="line" class="ink-cut__line">{{ text }}</span>
   </Tooltip>
 </template>
+
+<style scoped>
+.ink-cut {
+  min-width: 0;
+  max-width: 100%;
+}
+.ink-cut__line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+</style>

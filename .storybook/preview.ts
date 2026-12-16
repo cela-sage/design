@@ -3,6 +3,7 @@ import type { Preview } from "@storybook/vue3-vite";
 import { themes } from "storybook/theming";
 
 import "../css/index.css";
+import "./stage.css";
 
 export default {
   decorators: [

@@ -8,6 +8,6 @@ export default {
     name: "@storybook/vue3-vite",
     options: { docgen: { plugin: "vue-component-meta", tsconfig: "tsconfig.json" } },
   },
-  stories: ["./foundations/*.stories.ts", "../components/**/*.stories.ts"],
+  stories: ["./foundations/*.stories.ts", "../components/**/*.stories.ts", "../editor/**/*.stories.ts"],
   viteFinal: (config) => ({ ...config, plugins: [vue(), ...(config.plugins ?? [])] }),
 } satisfies StorybookConfig;

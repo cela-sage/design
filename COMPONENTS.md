@@ -793,3 +793,35 @@ The waiting screen while the person finishes something only they can do, such as
 - It emits `@reopen`, `@copy` and `@cancel`.
 
 Props: `agentName`, `follow`, `note`, `state`, `text`, `title` · Events: `@cancel`, `@copy`, `@reopen`
+
+## Editor
+
+Monaco in Ink, from its own path, `@cela/design/editor`, so a page that shows no code never loads it. The app depends on `monaco-editor` (an optional peer, 0.57) and builds with Vite, which bundles Monaco's workers. Monaco loads on the first editor that mounts, takes Ink's `code-*` colours and follows `data-theme` on `<html>`.
+
+```ts
+import { CodeEditor, DiffEditor } from "@cela/design/editor";
+```
+
+### CodeEditor
+
+Text a person edits as text: a rule, a config file, a prompt, any file shown to be changed.
+
+- `v-model` is the text and `label` is its spoken name. `path` names the file so Monaco picks the language; `language` sets one outright.
+- It is as tall as its lines, up to `maxLines` (24), then scrolls. `fill` takes the parent's height instead.
+- Ink's mono at 13/20, line numbers, no minimap, no ruler, and long lines wrap.
+- The `editor` it exposes is Monaco's own, for an app that adds more (comments, blame, its own keys).
+- Don't use it to show code that nobody edits: that is `DiffBlock` or a code block in a message.
+
+Props: `fill`, `label*`, `language`, `maxLines`, `path`, `readonly` · v-model: the text
+
+### DiffEditor
+
+A change you decide on, line by line: what an agent wrote into a file, or what an ask rewrote in a rule.
+
+- `original` is the text before; `v-model` is the text after, and the new side is the one you can type in.
+- Each change carries a pill with Accept (check) and Reject (x). Accept takes the new lines, Reject puts the old ones back; either way the change leaves the diff and `@hunk` says which. The `#hunk` slot replaces the pill.
+- Two panes where there is room, about 720px. Narrower, or with `inline`, it is one column, the old lines above the new. A sheet or a card is usually inline.
+- `compact` folds the lines no change touches, keeping three around each change. `readonly` drops typing and the pills.
+- The colours are `diff-add-bg` and `diff-remove-bg`, the same as `DiffBlock`.
+
+Props: `compact`, `fill`, `inline`, `label*`, `language`, `maxLines`, `original*`, `path`, `readonly` · v-model: the text after · Slots: `#hunk` · Events: `@hunk`

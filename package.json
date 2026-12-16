@@ -22,17 +22,25 @@
     "./css/tailwind": "./css/tailwind.css",
     "./tokens.json": "./tokens.json",
     "./components/*": "./components/*",
+    "./editor": "./editor/index.ts",
     "./utils/ink-avatar": "./utils/ink-avatar.js",
     "./package.json": "./package.json"
   },
   "peerDependencies": {
-    "vue": "^3.5.34"
+    "vue": "^3.5.34",
+    "monaco-editor": "^0.57.0"
+  },
+  "peerDependenciesMeta": {
+    "monaco-editor": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@storybook/addon-docs": "^10.6.3",
     "@storybook/vue3-vite": "^10.6.3",
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.0.10",
+    "monaco-editor": "^0.57.0",
     "prettier": "^3.10.1",
     "storybook": "^10.6.3",
     "typescript": "^6.0.3",

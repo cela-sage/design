@@ -92,3 +92,9 @@ const send = (): void => {
     <ErrorLine v-if="error" :text="error" />
   </div>
 </template>
+
+<style scoped>
+.ink-composer-field {
+  display: contents;
+}
+</style>

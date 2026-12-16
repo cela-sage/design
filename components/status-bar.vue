@@ -37,3 +37,43 @@ const percent = computed(() => Math.max(0, Math.min(100, Math.round(usage ?? 0))
     </Tooltip>
   </footer>
 </template>
+
+<style scoped>
+.ink-statusbar__gap {
+  flex: 1;
+}
+.ink-statusbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 var(--space-4);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-tertiary);
+}
+.ink-statusbar__usage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ink-statusbar__bar {
+  width: 56px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+.ink-statusbar__bar :deep(span) {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ink-secondary);
+}
+.ink-statusbar__value {
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+</style>

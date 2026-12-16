@@ -14,5 +14,13 @@
     "types": ["node", "vite/client"],
     "resolveJsonModule": true
   },
-  "include": ["index.ts", "types.ts", "components/**/*", "utils/**/*.ts", "scripts/**/*.ts", ".storybook/**/*"]
+  "include": [
+    "index.ts",
+    "types.ts",
+    "components/**/*",
+    "editor/**/*",
+    "utils/**/*.ts",
+    "scripts/**/*.ts",
+    ".storybook/**/*"
+  ]
 }

@@ -33,7 +33,7 @@ const failed = computed(() => exited.value && exitCode !== 0);
       <span aria-hidden="true" class="ink-term__prompt">$</span>
       <code class="ink-term__cmd">{{ command }}</code>
       <span v-if="running" class="ink-term__status">
-        <span aria-hidden="true" class="ink-tool__dot" />
+        <span aria-hidden="true" class="ink-tool__dot ink-live" />
         running
       </span>
       <span v-else-if="exited" class="ink-term__status">
@@ -50,3 +50,86 @@ const failed = computed(() => exited.value && exitCode !== 0);
     </div>
   </figure>
 </template>
+
+<style scoped>
+.ink-term {
+  margin: 0;
+  width: 100%;
+  max-width: var(--column-width);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+}
+.ink-term__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-3);
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-tertiary);
+}
+.ink-term__head:last-child {
+  border-bottom: 0;
+}
+.ink-term__prompt {
+  flex: none;
+  user-select: none;
+}
+.ink-term__cmd {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ink-term__status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ink-term--failed .ink-term__status {
+  color: var(--danger);
+}
+.ink-term__time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.ink-term__more {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 6px var(--space-3);
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ink-term__more:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+.ink-term__more:focus-visible,
+.ink-term__out:focus-visible {
+  outline-offset: -2px;
+}
+.ink-term__out {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--ink-secondary);
+  white-space: pre;
+  overflow-x: auto;
+}
+</style>

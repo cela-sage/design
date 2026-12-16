@@ -35,3 +35,52 @@ const {
     <Icon v-if="caret" :size="14" name="chevronDown" />
   </button>
 </template>
+
+<style scoped>
+.ink-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--control-sm);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--ink-fill, var(--surface-raised));
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-out);
+}
+.ink-chip:hover {
+  background: var(--line);
+}
+.ink-chip__value {
+  color: var(--ink);
+  font-weight: 500;
+}
+.ink-chip__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.ink-chip :deep(.ink-icon) {
+  color: var(--ink-tertiary);
+}
+.ink-chip--mono .ink-chip__value {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.ink-chip[aria-pressed="true"] {
+  background: var(--line-strong);
+  color: var(--ink);
+}
+</style>

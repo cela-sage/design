@@ -48,7 +48,7 @@ defineExpose({ replay });
   <div
     ref="root"
     :key="take"
-    :data-clock="clock === 'once' ? undefined : 'frame'"
+    :data-clock="clock"
     :style="{ '--ink-length': length, '--ink-still': still }"
     class="ink-scene"
     @animationend="onAnimationEnd"

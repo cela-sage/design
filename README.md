@@ -14,7 +14,7 @@ This repository is `cela-sage/design`. Every app installs `github:cela-sage/desi
 
 ## Use it
 
-Import the stylesheet once. It holds the tokens and every component's styles:
+Import the stylesheet once. It holds the tokens and the classes several components, or your own markup, share; a component used on its own brings its styles with it:
 
 ```ts
 // nuxt.config.ts
@@ -46,6 +46,8 @@ import { AskCard, StatusLine } from "@cela/design";
 ```
 
 A Nuxt app can register `node_modules/@cela/design/components` as a components directory instead, with `extensions: ["vue"]` so the stories beside them are left out.
+
+**The editor.** `CodeEditor` and `DiffEditor` are Monaco in Ink, from `@cela/design/editor`, so the few megabytes of Monaco stay out of every page that shows no code. The app adds `monaco-editor` itself. See [COMPONENTS.md](./COMPONENTS.md#editor).
 
 **Themes.** Dark is the default. Put `data-theme="light"` on `<html>`, or on any element to draw that subtree light, and `data-theme="dark"` to force a subtree dark.
 
@@ -326,8 +328,8 @@ Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `
 Three rules keep the package and the design system the same thing:
 
 1. **Values come from `tokens.json`.** Edit it and run `pnpm gen`. Never edit a generated file.
-2. **Looks come from `css/ink.css`**, which is the Ink design system's own stylesheet, copied whole. Change a look in Ink, then copy the file here. Motion scenes are the one addition: `css/motion.css` holds their classes. A component has no styles of its own.
-3. **A component is markup and behaviour.** It stamps Ink's class names and nothing else, so a change in Ink reaches every component at once. `utils/ink-avatar.js` is Ink's avatar runtime, copied the same way.
+2. **A look lives where it is used.** A class only one component uses sits in that component's scoped style. A class several components share, or that an app puts on its own markup (Sidecar does with `ink-menu__*`, `ink-composer`, `ink-pane` and others), stays in `css/ink.css`. Motion scenes keep their classes in `css/motion.css`. Change a look in Ink first, then carry it to whichever of the two holds it here.
+3. **A component stamps Ink's class names.** It never draws a look of its own beside them. `utils/ink-avatar.js` is Ink's avatar runtime, copied from Ink.
 
 A new component earns its place by a principle. If it adds an outline, a second accent, a count of its own or an id on screen, it is the wrong component.
 

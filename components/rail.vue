@@ -50,3 +50,29 @@ const emit = defineEmits<{ select: [item: RailItem] }>();
     <span v-if="$slots.foot" class="ink-rail__item"><slot name="foot" /></span>
   </nav>
 </template>
+
+<style scoped>
+.ink-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: var(--control-md);
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2) 0;
+}
+.ink-rail__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.ink-rail__count {
+  padding: 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.ink-rail__gap {
+  flex: 1;
+}
+</style>

@@ -82,3 +82,92 @@ const projectsOpen = defineModel<boolean>("projectsOpen", { default: false });
     </div>
   </header>
 </template>
+
+<style scoped>
+/* Equal side columns keep the search on the window's centre; --ink-titlebar-inset leaves room for the window's own controls. */
+.ink-titlebar {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 440px) minmax(max-content, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+  width: 100%;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0 var(--space-2);
+  --ink-fill: var(--surface);
+}
+.ink-titlebar__start,
+.ink-titlebar__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.ink-titlebar__start {
+  justify-self: start;
+  padding-left: var(--ink-titlebar-inset, 0px);
+}
+.ink-titlebar__end {
+  justify-self: end;
+}
+.ink-titlebar__search {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink-tertiary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+.ink-titlebar__search:hover {
+  background: var(--surface-raised);
+}
+.ink-titlebar__search :deep(span) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ink-titlebar__key {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.ink-titlebar__chief {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-sm);
+  padding: 0 var(--space-3) 0 3px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-out);
+}
+.ink-titlebar__chief:hover,
+.ink-titlebar__chief[aria-current="page"] {
+  background: var(--surface-raised);
+}
+</style>

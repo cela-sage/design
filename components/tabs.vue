@@ -122,3 +122,115 @@ const onKey = (event: KeyboardEvent, index: number): void => {
     </template>
   </div>
 </template>
+
+<style scoped>
+.ink-tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+}
+.ink-tab {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--control-sm);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--duration-quick) var(--ease-out),
+    background-color var(--duration-quick) var(--ease-out);
+}
+.ink-tabs > :deep(.ink-tip) {
+  flex: 0 1 auto;
+  min-width: min(72px, var(--ink-tab-whole, 0px));
+  max-width: 240px;
+}
+.ink-tabs > .ink-tip > .ink-tab {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ink-tab__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ink-tab:hover {
+  color: var(--ink);
+}
+.ink-tab:focus-visible {
+  outline-offset: -2px;
+}
+.ink-tab[aria-selected="true"] {
+  color: var(--ink);
+  background: var(--ink-fill, var(--surface-raised));
+}
+.ink-tabs__sep {
+  flex: none;
+  align-self: center;
+  width: 14px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.ink-tab__step {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+.ink-tab[aria-selected="true"] .ink-tab__step {
+  border-color: var(--invert);
+  background: var(--invert);
+  color: var(--on-invert);
+}
+.ink-tab[data-state="done"] {
+  color: var(--ink);
+}
+.ink-tab[data-state="done"] .ink-tab__step {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.ink-tab[aria-disabled="true"] {
+  cursor: default;
+}
+.ink-tab[aria-disabled="true"]:hover {
+  color: var(--ink-secondary);
+}
+.ink-tab__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--ink-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.ink-tab__count--needs {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  background: var(--invert);
+  color: var(--on-invert);
+}
+</style>

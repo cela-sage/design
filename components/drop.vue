@@ -25,13 +25,6 @@ const {
   y: number;
 }>();
 
-const classes = computed(() => [
-  "ink-drop",
-  "ink-cue",
-  from ? "ink-flow" : "ink-swell",
-  leave === "back" ? undefined : `ink-leave-${leave}`,
-]);
-
 const style = computed(() => ({
   ...Cues.style({ at, for: takes, out, outFor }),
   "--drop": `${size}px`,
@@ -43,5 +36,8 @@ const style = computed(() => ({
 </script>
 
 <template>
-  <i :class="classes" :style="style" />
+  <i
+    :class="['ink-drop', 'ink-cue', { 'ink-flow': from, 'ink-swell': !from, [`ink-leave-${leave}`]: leave !== 'back' }]"
+    :style="style"
+  />
 </template>
