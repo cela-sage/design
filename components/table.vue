@@ -14,7 +14,7 @@ const { end, start } = useScrollEdge(scroller, "x");
 const floors = ref<number[]>([]);
 let changed: MutationObserver | undefined;
 
-// A column gives up width down to 12em or its own whole width when that is less, read once per change of the cells with the grid at its whole width for one synchronous read.
+// A column gives up width down to 12em of the table's text, never of a head cell's small mono type, or its own whole width when that is less, read once per change of the cells with the grid at its whole width for one synchronous read.
 const measure = (): void => {
   const table = grid.value;
   if (!table) return;
@@ -25,10 +25,11 @@ const measure = (): void => {
   );
   if (!widest) return;
   table.dataset.measuring = "";
+  const floor = FLOOR_EM * parseFloat(getComputedStyle(table).fontSize);
   const cells = [...widest.cells].map((cell) => {
     const style = getComputedStyle(cell);
     const pad = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
-    return Math.min(cell.getBoundingClientRect().width, FLOOR_EM * parseFloat(style.fontSize) + pad);
+    return Math.min(cell.getBoundingClientRect().width, floor + pad);
   });
   delete table.dataset.measuring;
   floors.value = cells.map((width) => Math.ceil(width));
