@@ -361,7 +361,8 @@ A one-line hint that appears when the person hovers or focuses a control.
 
 - Use it to name an icon button, show a shortcut (`kbd`), or give the detail behind a state ("Waiting on staging keys since 09:31"). It is detail on demand: nothing a person needs in order to act belongs only in a tooltip.
 - It wraps exactly one child and describes it for screen readers. `label` is a few words, sentence case, no full stop.
-- It opens after 400ms on hover (`delay`), at once on focus, and closes on leave, blur or Escape. `side` is `top` or `bottom`. `open` forces it, for tests and tours.
+- It opens after 400ms on hover (`delay`), at once on focus, and closes on leave, blur or Escape. A press closes it until the pointer or the focus leaves, so it never sits over the menu or the page its control opened. `open` forces it, for tests and tours.
+- It draws above every pane, rail and popover, and keeps inside the window: `side` (`top`, `bottom`, `left`, `right`) is where it wants to be, and it flips or slides when that side has no room. A control on a rail takes the side that faces the page, so its hint never covers the next button.
 - Touch screens have no hover, so on the phone the same text must be reachable another way, usually by opening the thing.
 - The default slot is the one control it describes.
 
