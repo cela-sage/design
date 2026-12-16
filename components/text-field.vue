@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, useId, useTemplateRef } from "vue";
+import { computed, onMounted, useAttrs, useId, useTemplateRef } from "vue";
 
 import type { IconName } from "../utils/icons";
 
@@ -30,6 +30,13 @@ const {
 const value = defineModel<string>({ default: "" });
 const id = given ?? useId();
 const field = useTemplateRef<HTMLInputElement>("field");
+const attrs = useAttrs();
+const canClear = computed(() => attrs.type === "search" && !!value.value);
+
+const clear = (): void => {
+  value.value = "";
+  field.value?.focus();
+};
 
 onMounted(() => {
   if (autofocus) field.value?.focus({ preventScroll: true });
@@ -52,6 +59,9 @@ onMounted(() => {
         :class="{ 'ink-input__el--mono': mono }"
         class="ink-input__el"
       />
+      <button v-if="canClear" aria-label="Clear" class="ink-input__clear" type="button" @click="clear">
+        <Icon :size="14" name="x" />
+      </button>
     </div>
     <div v-if="error || hint" :id="`${id}-note`" class="ink-field__note">
       <Icon v-if="error" :size="12" name="x" />

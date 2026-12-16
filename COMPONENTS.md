@@ -277,6 +277,7 @@ One line of text with a label above it and one line of help or error below.
 - `error` replaces the hint, rings the field in `danger` and adds a cross. Write it as what happened and what to do next: "I can't reach this repository. Check the name or connect GitHub."
 - `size` is `md` (32px, desktop) or `lg` (40px, phone and sign-in; 16px text so the phone doesn't zoom). `mono` is for paths, commands and tokens. `icon="search"` puts an icon before the text.
 - `autofocus` takes the focus as the field appears, for the one field a panel opens on, such as a filter or a new title, so typing lands in it.
+- `type="search"` draws Ink's clear button once the field holds text, never the browser's, and a press empties the field and keeps the focus in it.
 - `v-model` holds the text, and every other `<input>` attribute passes through (`type`, `placeholder`, `disabled`).
 - For a message to an agent use `Composer`, not this.
 
