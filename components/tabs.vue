@@ -11,6 +11,8 @@ export interface Tab {
   label: string;
   /** A step's state: done shows a check, and waiting cannot be picked yet. */
   state?: "done" | "waiting";
+  /** A word on the tab in a Tooltip, such as how a waiting step becomes one that can be picked. */
+  tip?: string;
 }
 
 const { label, tabs } = defineProps<{
@@ -55,6 +57,15 @@ watch(
 );
 onBeforeUnmount(() => sized?.disconnect());
 
+const tipOf = (tab: Tab): string => {
+  if (!tab.tip) return tab.label;
+  return cut.value.includes(tab.id) ? `${tab.label}. ${tab.tip}` : tab.tip;
+};
+
+const pick = (tab: Tab): void => {
+  if (tab.state !== "waiting") model.value = tab.id;
+};
+
 // The arrows, Home and End move among the tabs that can be picked, so a waiting step is passed over.
 const onKey = (event: KeyboardEvent, index: number): void => {
   const open = tabs.flatMap((tab, at) => (tab.state === "waiting" ? [] : [at]));
@@ -79,19 +90,19 @@ const onKey = (event: KeyboardEvent, index: number): void => {
     <template v-for="(tab, index) in tabs" :key="tab.id">
       <span v-if="isSteps && index" aria-hidden="true" class="ink-tabs__sep" />
       <Tooltip
-        :label="tab.label"
-        :open="cut.includes(tab.id) ? undefined : false"
+        :label="tipOf(tab)"
+        :open="tab.tip || cut.includes(tab.id) ? undefined : false"
         :style="{ '--ink-tab-whole': wholes[tab.id] ? `${wholes[tab.id]}px` : undefined }"
       >
         <button
+          :aria-disabled="tab.state === 'waiting' || undefined"
           :aria-selected="tab.id === value"
           :data-state="tab.state"
-          :disabled="tab.state === 'waiting'"
           :tabindex="tab.id === value ? 0 : -1"
           class="ink-tab"
           role="tab"
           type="button"
-          @click="model = tab.id"
+          @click="pick(tab)"
           @keydown="onKey($event, index)"
         >
           <span v-if="isSteps" aria-hidden="true" class="ink-tab__step">
