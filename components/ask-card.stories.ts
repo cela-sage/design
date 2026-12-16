@@ -43,7 +43,7 @@ const route = {
   action: "Route it",
   agent: chief,
   kicker: "Chief of Staff routes",
-  reason: "The editor is product direction for the sidecar, so its Domain Lead decides it.",
+  reason: "The editor is product direction for Sidecar, so its Domain Lead decides it.",
   runs: "a handover to Jude in #cela-product",
   target: product,
   targets: places,
@@ -112,7 +112,7 @@ export const Failed: Story = {
   render: () => ({
     components: { AskCard },
     setup: () => ({ route }),
-    template: `<div style="width: 600px"><AskCard v-bind="route" state="failed" error="Not sent. The sidecar lost #cela-product before it relayed, so nothing reached Jude.">${handover}</AskCard></div>`,
+    template: `<div style="width: 600px"><AskCard v-bind="route" state="failed" error="Not sent. Sidecar lost #cela-product before it relayed, so nothing reached Jude.">${handover}</AskCard></div>`,
   }),
 };
 

@@ -41,6 +41,7 @@ export default {
           "Input",
           "Navigation",
           "Overlays",
+          "Motion",
           "Sidecar",
           "Assistant",
         ],

@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Ink motion: scenes for the moments that are motion graphics.
+   A scene is a clock, and a cue is one move at a time on that clock.
+   The working interface stays still (see Motion in the README); a scene is for
+   a first run, a hero, a film.
+
+   A cue reads four numbers, in seconds:
+     --at       when it comes in                     --for      how long that takes
+     --out      when it leaves (never, when unset)   --out-for  how long that takes
+
+   Who moves the clock:
+     the browser, by default: the scene plays once from the moment it is drawn
+     the host, with `data-clock="frame"`: it sets --ink-now, in seconds, and the
+     scene shows that moment. `Clock.run` does it every frame to loop or replay,
+     a film sets it from its frame number, and a still sets it once.
+   ========================================================================== */
+
+/* A cue's numbers belong to that cue alone: none of them passes down to a cue inside it. */
+@property --at {
+  syntax: "*";
+  inherits: false;
+}
+@property --for {
+  syntax: "*";
+  inherits: false;
+}
+@property --out {
+  syntax: "*";
+  inherits: false;
+}
+@property --out-for {
+  syntax: "*";
+  inherits: false;
+}
+@property --dx {
+  syntax: "*";
+  inherits: false;
+}
+@property --dy {
+  syntax: "*";
+  inherits: false;
+}
+@property --s0 {
+  syntax: "*";
+  inherits: false;
+}
+@property --x0 {
+  syntax: "*";
+  inherits: false;
+}
+@property --y0 {
+  syntax: "*";
+  inherits: false;
+}
+@property --x1 {
+  syntax: "*";
+  inherits: false;
+}
+@property --y1 {
+  syntax: "*";
+  inherits: false;
+}
+@property --from {
+  syntax: "*";
+  inherits: false;
+}
+@property --to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --ink-now {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.ink-scene {
+  position: relative;
+}
+/* A scene the browser plays runs one empty animation as long as itself, so its end can be heard. */
+.ink-scene:not([data-clock]) {
+  animation: ink-scene calc(var(--ink-length, 8) * 1s) linear both;
+}
+@keyframes ink-scene {
+  to {
+    --ink-done: 1;
+  }
+}
+
+.ink-cue {
+  --ink-enter: none;
+  --ink-leave: ink-out;
+  --ink-ease: var(--ease-out);
+  animation-name: var(--ink-enter), var(--ink-leave);
+  animation-duration: calc(var(--for, 0.6) * 1s), calc(var(--out-for, 0.4) * 1s);
+  animation-delay: calc(var(--at, 0) * 1s), calc(var(--out, 86400) * 1s);
+  animation-fill-mode: both, forwards;
+  animation-timing-function: var(--ink-ease), var(--ease-in-out);
+}
+.ink-scene[data-clock="frame"] .ink-cue {
+  animation-play-state: paused;
+  animation-delay: calc((var(--at, 0) - var(--ink-now)) * 1s), calc((var(--out, 86400) - var(--ink-now)) * 1s);
+}
+
+/* ---------- Ways in ---------- */
+/* The plain cue: it fades in as it rises --dy (8px), from --s0 of its size. */
+.ink-in {
+  --ink-enter: ink-in;
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx, 0), var(--dy, 8px)) scale(var(--s0, 1));
+  }
+}
+
+/* It settles: large and elsewhere until --at, then it takes its own place and size. */
+.ink-settle {
+  --ink-enter: ink-settle;
+  --ink-ease: var(--ease-in-out);
+  transform-origin: var(--origin, center);
+}
+@keyframes ink-settle {
+  from {
+    transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--s0, 2));
+  }
+}
+
+/* ---------- Ways out ---------- */
+/* A cue fades where it stands unless it says otherwise. */
+@keyframes ink-out {
+  to {
+    opacity: 0;
+  }
+}
+.ink-cue.ink-leave-fade {
+  --ink-leave: ink-out;
+}
+/* It melts: what a thing does as it turns to liquid. */
+.ink-cue.ink-leave-melt {
+  --ink-leave: ink-melt;
+}
+@keyframes ink-melt {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    scale: 0.4;
+  }
+}
+/* It shrinks to nothing in place. */
+.ink-cue.ink-leave-shrink {
+  --ink-leave: ink-shrink;
+}
+@keyframes ink-shrink {
+  to {
+    scale: 0;
+  }
+}
+
+/* ---------- Kinetic type ---------- */
+/* Each word, or each whole line, rises through its own mask and leaves the same way, upward. */
+.ink-kinetic__line {
+  display: block;
+}
+.ink-kinetic__mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.ink-rise {
+  --ink-enter: ink-rise;
+  --ink-leave: ink-rise-out;
+  display: inline-block;
+}
+@keyframes ink-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+@keyframes ink-rise-out {
+  to {
+    transform: translateY(-115%);
+  }
+}
+
+/* ---------- Liquid ---------- */
+/* Drops inside `ink-liquid` join where they touch and pull apart in strings. One ink, no colour:
+   the blur and the contrast only hold on black and white. */
+.ink-liquid {
+  position: absolute;
+  inset: 0;
+  background: var(--canvas);
+  filter: blur(var(--ink-goo, 8px)) contrast(30);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+[data-theme="light"] .ink-liquid {
+  mix-blend-mode: darken;
+}
+.ink-drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--drop, 32px);
+  height: var(--drop, 32px);
+  margin: calc(var(--drop, 32px) / -2) 0 0 calc(var(--drop, 32px) / -2);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  /* Its place is `translate` and its size is `scale`, two properties, so a drop grows and shrinks where it is. */
+  translate: var(--x1, 0) var(--y1, 0);
+}
+/* A drop wells up at --x0 --y0, flows to --x1 --y1, and flows back the way it came. */
+.ink-flow {
+  --ink-enter: ink-flow;
+  --ink-leave: ink-flow-back;
+  --ink-ease: var(--ease-in-out);
+}
+@keyframes ink-flow {
+  0% {
+    translate: var(--x0, 0) var(--y0, 0);
+    scale: 0;
+  }
+  28% {
+    translate: var(--x0, 0) var(--y0, 0);
+    scale: 1;
+    animation-timing-function: var(--ease-in-out);
+  }
+}
+@keyframes ink-flow-back {
+  to {
+    translate: var(--x0, 0) var(--y0, 0);
+    scale: 0;
+  }
+}
+/* A drop swells where it is, with one soft overshoot as the others land in it. */
+.ink-swell {
+  --ink-enter: ink-swell;
+  --ink-ease: var(--ease-in-out);
+}
+@keyframes ink-swell {
+  0% {
+    scale: 0;
+  }
+  70% {
+    scale: 1.14 1.06;
+  }
+  85% {
+    scale: 0.96 1.03;
+  }
+}
+/* A wave of ink rises and covers the scene: the wipe between two scenes, or into the inverse theme. */
+.ink-wave {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ink-wave::before,
+.ink-wave::after {
+  content: "";
+  position: absolute;
+  left: -25%;
+  top: 100%;
+  width: 150%;
+  height: 130%;
+  background: var(--ink);
+  border-radius: 46% 54% 0 0 / 9% 7% 0 0;
+  animation: inherit;
+  animation-name: ink-wave;
+}
+.ink-wave::before {
+  opacity: 0.45;
+  border-radius: 55% 45% 0 0 / 6% 11% 0 0;
+  translate: 4% -5%;
+}
+@keyframes ink-wave {
+  to {
+    transform: translate(-6%, -100%);
+  }
+}
+
+/* ---------- Lines and numbers ---------- */
+/* A line draws itself. Give the path `pathLength="1"`. */
+.ink-draw {
+  --ink-enter: ink-draw;
+  stroke-dasharray: 1;
+}
+@keyframes ink-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* A number counts from --from to --to in tabular mono. */
+@property --ink-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.ink-count {
+  --ink-n: var(--to, 0);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  --ink-enter: ink-count;
+  --ink-ease: linear;
+  counter-reset: ink-n var(--ink-n);
+}
+.ink-count::after {
+  content: counter(ink-n);
+}
+@keyframes ink-count {
+  from {
+    --ink-n: var(--from, 0);
+  }
+}
+
+/* Reduced motion: no clock runs, and a scene holds one frame: --ink-still, or its last. */
+@media (prefers-reduced-motion: reduce) {
+  .ink-scene {
+    --ink-now: var(--ink-still, var(--ink-length, 8)) !important;
+  }
+  .ink-scene .ink-cue {
+    animation-play-state: paused;
+    animation-delay: calc((var(--at, 0) - var(--ink-now)) * 1s), calc((var(--out, 86400) - var(--ink-now)) * 1s);
+  }
+}

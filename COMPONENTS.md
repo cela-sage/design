@@ -1,6 +1,6 @@
 # Components
 
-How to use each of the 42 components: when it is the right one, what you provide, and the rule that goes with it.
+How to use each of the 48 components: when it is the right one, what you provide, and the rule that goes with it.
 The guidance is Ink's own, from the design system. Storybook has a page for each with every prop documented.
 
 **Reading the API lines.** A prop marked `*` is required. `v-model` and `v-model:open` are two-way. `@name` is an event.
@@ -452,6 +452,78 @@ A short confirmation of what just happened, with a way back.
 - `dismissible` shows the close button, which also emits `@close`.
 
 Props: `actionLabel`, `dismissible`, `duration` · Events: `@action`, `@close` · Slots: `#default`
+
+## Motion
+
+Scenes for the moments that are motion graphics: a first run, an arrival, a hero, the film. The working interface stays still and never uses them.
+
+### Scene
+
+One motion graphic with its own clock.
+
+- Use it where the person arrives or waits and there is no work on screen yet: the first run, an empty workspace coming to life, a landing hero. Never over a conversation, a board or a review.
+- Everything inside is placed on the scene's clock in seconds, with `Cue`, `Kinetic`, `Drop` and `Count`. Give the scene a size; it is the box its drops and lines are measured in.
+- `clock="once"` (the default) lets the browser play it, and it holds its last frame; `@end` fires after `length` seconds. `clock="loop"` plays it again and again and needs `length`. `clock="frame"` shows the moment `now`, for a still, a scrubber or a film.
+- Make the last frame the real screen, and let cues that belong to it stay (no `out`). When it loops, give everything an `out` shortly before `length` so the scene empties before it starts again.
+- `still` is the moment shown to a person who asked for less motion; the last frame when unset. `replay()` is exposed and starts it again.
+- One scene on a screen. Keep the time before the first pressable thing short, and keep that thing pressable from the moment it is drawn.
+
+Props: `clock`, `length`, `now`, `still` · Events: `@end` · Slots: `#default`
+
+### Cue
+
+One thing that comes in at a time on the scene's clock, and leaves at another.
+
+- `at` is when it comes in and `for` how long that takes (0.6 s); `out` is when it leaves, never when unset, and `outFor` how long that takes (0.4 s).
+- `enter` is the way in: `in` fades as it rises 8px, `settle` comes from large to its own place and size, `draw` draws a path that has `pathLength="1"`, `none` is there from the start. `leave` is the way out: `fade`, `melt` (it blurs and shrinks, as a thing does when it turns to liquid) or `shrink`.
+- `tag` is the element it draws, a `div` when unset; inside an `svg` make it the `path`.
+- Tune a move with `--dx`, `--dy` and `--s0` in its style: where it rises from and at what scale.
+- Outside Vue it is the class `ink-cue` with `--at`, `--for`, `--out` and `--out-for`; `Cues.style` and `Cues.classes` give the same from script, and `Cues.stagger` spreads one timing over a list.
+
+Props: `at`, `enter`, `for`, `leave`, `out`, `outFor`, `tag` · Slots: `#default`
+
+### Kinetic
+
+Type whose words rise through a mask, one after another, and leave upward.
+
+- Use it for the one sentence a scene says, set large. It is never body text and never a label.
+- `text` is the sentence; a line break in it starts a new line. `by="line"` raises each line as one piece instead of word by word.
+- `at` is when the first word rises and `stagger` the gap to the next (0.09 s). `out` is when the first one leaves; the rest follow at half the gap.
+- To replace a line, put two in the same place and give the second an `at` just after the first one's `out`.
+- `tag` is the element, a `p` when unset; make the sentence that stays on the final screen its `h1`. A screen reader hears the whole sentence once.
+
+Props: `at`, `by`, `for`, `out`, `outFor`, `stagger`, `tag`, `text*`
+
+### Liquid
+
+The surface on which drops join where they touch and pull apart in strings.
+
+- Put every `Drop` of a scene inside one `Liquid`; it covers the scene and takes no presses.
+- It is one ink on `canvas`, in both themes, and never a colour: the effect only holds in black and white, and colour belongs to agents.
+- Nothing but drops goes inside. Text and faces sit above it, as cues of their own.
+- `goo` is how far drops reach for each other, in pixels: 8 when unset, 6 for drops smaller than 24px.
+
+Props: `goo` · Slots: `#default`
+
+### Drop
+
+One drop of ink.
+
+- `x` and `y` are where it rests, in pixels from the scene's top left, and `size` its width.
+- With `from` it wells up there and flows to `x`, `y`, and at `out` it flows back the way it came. Without `from` it swells in place, with one soft overshoot as others land in it.
+- `leave` changes the way out: `shrink` for a drop that has joined a larger one, `fade` for the one a face replaces.
+- A thing becomes liquid in two moves: the thing leaves with `leave="melt"` as a drop of its size wells up in the same place.
+
+Props: `at`, `for`, `from`, `leave`, `out`, `outFor`, `size`, `x*`, `y*`
+
+### Count
+
+A number that counts up in tabular mono.
+
+- Use it for the small commentary of a scene: "7 folders read", "11 teams proposed". The number always has its word beside it.
+- It counts from `from` (0) to `to` over `for` seconds (1.2), starting at `at`. A screen reader hears the final number.
+
+Props: `at`, `for`, `from`, `to*`
 
 ## Sidecar, the team
 
