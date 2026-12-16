@@ -32,7 +32,8 @@ const slots = defineSlots<{ default?: () => unknown }>();
     <span class="ink-question__text">
       <span>{{ label }}</span>
       <span v-if="reason || reasonIcon" class="ink-question__reason">
-        <Icon v-if="reasonIcon" class="ink-question__reason-icon" :name="reasonIcon" :size="12" />{{ reason }}
+        <Icon v-if="reasonIcon" class="ink-question__reason-icon" :name="reasonIcon" :size="12" />
+        {{ reason }}
       </span>
     </span>
   </button>
