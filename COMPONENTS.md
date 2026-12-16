@@ -331,9 +331,10 @@ A panel that floats beside a control, or at a point for a context menu, and keep
 - The `#trigger` slot is the control that opens it, on a press, or on hover with `hover`, which waits `delay` (400ms) and stays open while the pointer is over the trigger or the panel. Without a trigger, `at` opens it at a point, `{ x, y }` in the window, and it closes when the window scrolls, resizes or loses focus, while `anchor` opens it beside another element and follows it, such as the row a list's keys reach.
 - `side` (`bottom`, `top`, `left`, `right`) is where it wants to be and `align` (`start`, `center`, `end`) how it lines up with the trigger along that side. It flips to the opposite side only when that side has more room, then slides inside the window with an 8px margin, and it follows the trigger while it is open.
 - Escape closes it and returns the focus to the trigger. A press outside it closes it, and a press in a popover opened from inside it counts as inside, so a picker in a form keeps the form open. `v-model:open` holds whether it is open, and the default slot gets `close`.
+- `block` lets the trigger span its row, a full-width box that its words truncate in, for a hover card on a whole row such as a team in a tree.
 - `label` names the panel as a dialog for screen readers. A menu leaves it out and names its `MenuList` instead.
 
-Props: `align`, `anchor`, `at`, `delay`, `gap`, `hover`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
+Props: `align`, `anchor`, `at`, `block`, `delay`, `gap`, `hover`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
 
 ### Menu
 
@@ -353,7 +354,7 @@ The menu inside a `Popover`, for one that holds more than `Menu`'s flat list.
 
 - `MenuList` is the list. It takes the focus when it opens, or its `MenuField` when it has one, or else its checked item, the arrow keys, Home and End move between its items, and Tab closes the `Popover` it sits in as the focus moves on. One row is raised at a time, the one the keys reach or the pointer moves onto, and a pointer resting on a row never raises a second. A list that keeps the focus elsewhere, like a composer's, raises its `current` row instead, and `@point` gives it the index of the row the pointer moves onto. `rows` gives a list that scrolls its height: that many whole rows and a half, so the last row in view is cut through its text, which is the mark that more lies below, and at its end it stops on a whole row. A hairline marks only a seam with a fixed part in the same box, a pick's head the rows pass under or a part before or after the list, and never the box's own border. Name it with `label`.
 - `MenuItem` is one action: its words in the default slot, `detail` for a second line under them, `kbd` for its key, `icon` only where the icon is the clearest name, `danger` for the destructive one, last. `checked` makes it a check that stays, and `checked` with `radio` one choice of several. `current` marks the view that is open. `#end` holds anything that lines up after the words, such as a command or the value a row picks. `opens` draws an arrow after it, for a row that swaps the list for a pick of its own, and a disabled row draws none, since it opens nothing: say why in a `Tooltip` beside the menu.
-- `MenuBack` heads that pick: a Back row and a separator, emitting `@back` to bring the first list back. `label` renames it.
+- `MenuBack` heads that pick: a Back row, whatever its slot holds, such as the pick's `MenuField`, and a separator, emitting `@back` to bring the first list back. It stays at the top while only the rows under it scroll. `label` renames it.
 - `MenuLabel` names the group under it in the label style, and `MenuSeparator` divides groups.
 - `MenuField` filters the list. Enter emits `@enter`, the cue to take the first item shown, and the down arrow moves into the list.
 

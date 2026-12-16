@@ -19,6 +19,7 @@ const {
   align = "start",
   anchor,
   at,
+  block = false,
   delay = 400,
   gap = 4,
   hover = false,
@@ -29,6 +30,7 @@ const {
   /** An element it opens beside and follows in place of its trigger, such as the row a list's keys reach. */
   anchor?: HTMLElement;
   at?: PopoverPoint;
+  block?: boolean;
   delay?: number;
   gap?: number;
   hover?: boolean;
@@ -176,6 +178,7 @@ defineExpose({ close, open: show, toggle });
   <span
     v-if="$slots.trigger"
     ref="trigger"
+    :class="{ 'ink-popover__trigger--block': block }"
     class="ink-popover__trigger"
     @click.stop="hover ? undefined : toggle()"
     @focusin="hover ? enter() : undefined"

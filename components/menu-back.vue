@@ -7,6 +7,9 @@ const emit = defineEmits<{ back: [] }>();
 </script>
 
 <template>
-  <MenuItem icon="chevronLeft" @click="emit('back')">{{ label }}</MenuItem>
-  <MenuSeparator />
+  <div class="ink-menu__head">
+    <MenuItem icon="chevronLeft" @click="emit('back')">{{ label }}</MenuItem>
+    <slot />
+    <MenuSeparator />
+  </div>
 </template>
