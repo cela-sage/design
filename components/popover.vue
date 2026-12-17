@@ -103,6 +103,13 @@ const toggle = (): void => {
   open.value = !open.value;
 };
 
+// A hover card lets a press through to what it wraps, and a press popover keeps its press from the row around it.
+const onPress = (event: MouseEvent): void => {
+  if (hover) return;
+  event.stopPropagation();
+  toggle();
+};
+
 const away = (event: PointerEvent): void => {
   const held = [trigger.value, anchor, ...panels()].filter((one) => one instanceof HTMLElement);
   if (event.composedPath().some((one) => one instanceof HTMLElement && held.includes(one))) return;
@@ -192,7 +199,7 @@ defineExpose({ close, open: show, toggle });
     ref="trigger"
     :class="{ 'ink-popover__trigger--block': block, 'ink-popover__trigger--inline': inline }"
     class="ink-popover__trigger"
-    @click.stop="hover ? undefined : toggle()"
+    @click="onPress"
     @focusin="hover ? enter() : undefined"
     @focusout="hover ? leave() : undefined"
     @keydown="onKey"
