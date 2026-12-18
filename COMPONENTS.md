@@ -445,7 +445,7 @@ Props: `text*`
 
 A short confirmation of what just happened, with a way back.
 
-- Show one after every decision the person makes: approved, rejected, edited. The sentence states the result in the past tense: "Reply sent to Luca."
+- Only for a result whose thing has left the screen, such as a thread archived out of its list. Anything still on screen shows its result on itself (principle 16). The sentence states the result in the past tense: "Notes archived."
 - `actionLabel` adds one action, which emits `@action`; for anything that can be reversed it is "Undo". Never put a second decision in a toast.
 - `duration` (milliseconds) emits `@close`, the app's cue to remove it, and draws a one-pixel line that drains. Hovering or focusing it pauses the countdown. Give an undoable action at least 8 seconds.
 - It floats (`surface-raised`, `shadow-float`) at the bottom centre on the phone and the bottom left on the desktop, one at a time.

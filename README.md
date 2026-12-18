@@ -94,6 +94,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 **Moving**
 
 15. **A moment is a motion graphic.** Ink moves three ways: type that rises through a mask, ink that flows like liquid and joins where it touches, and lines and numbers that draw themselves. A first run, an arrival, a hero and the film are scenes made of those three, in one ink, and each one ends as the screen the person then uses. The working interface stays still: a scene plays where the person arrives or waits, never over their work.
+16. **One space, not a stack of pages.** Sidecar is one place the person moves through. They zoom into a thing and back out; things grow, fold and move, but never vanish and get replaced. Whatever opens grows out of what was pressed, keeps the work around it in view, and closes the way it came. Only a real interruption, such as confirming a delete, stops the person with a modal.
 
 ## Voice
 
@@ -177,6 +178,27 @@ A moment that is a motion graphic (principle 15) is a `Scene`: a first run, an a
 ```
 
 Outside Vue the same scene is classes and custom properties: `ink-scene`, `ink-cue` with `--at` and `--out`, `ink-rise`, `ink-liquid`, `ink-drop`, `ink-flow`, `ink-draw`, `ink-count`. They live in `css/motion.css`, which `@cela/design/css` already includes.
+
+## Continuity
+
+Sidecar is one space (principle 16): the person never loses their place, because everything on screen came from something they saw and goes back into it.
+
+- **Origin.** What opens grows out of what was pressed: a card opens into its editor, a row into its thread. Nothing appears in the middle of the window.
+- **Context stays.** What the person was looking at stays in view and readable. It may fold or move aside, but it never dims or hides behind a scrim.
+- **One of each.** Opening something never adds a second copy of a control: one prompt to the Chief of Staff, one main button, one way back.
+- **The way back is the way in.** Closing plays the opening backwards and lands the person where they started, with focus on what they pressed.
+- **Where it ends.** A real interruption may be a modal, because stopping the person is the point: confirming the delete of a domain and its teams. The test is whether the person is going deeper into something or being stopped.
+
+What breaks it, and what Ink does instead:
+
+| Breaks it | Ink |
+| --- | --- |
+| A modal over the work | What was pressed opens into it, in place |
+| A new page for a detail | The detail opens in place or beside the work, and folds back |
+| A toast far from its cause | The result shows on the thing it changed |
+| A spinner or a blank pane | Content fills in where it will live |
+| A hard cut between steps | What carries across moves across, as the first run's drops become the organization |
+| A settings window | A rule is edited where it applies |
 
 ## Agents and people
 
