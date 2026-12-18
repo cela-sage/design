@@ -32,7 +32,7 @@ const {
   other?: string;
   question: string;
   replaced?: string;
-  state?: "asked" | "replaced";
+  state?: "asked" | "replaced" | "returned";
   when?: string;
 }>();
 
@@ -40,9 +40,10 @@ const emit = defineEmits<{ pick: [choice: "other" | number] }>();
 </script>
 
 <template>
-  <section v-if="state === 'replaced'" aria-label="Question" class="ink-ask ink-ask--sent ink-ask--replaced">
-    <div class="ink-ask__done">
-      <span class="ink-ask__said">{{ replaced }}</span>
+  <section v-if="state !== 'asked'" aria-label="Question" :class="`ink-ask ink-ask--sent ink-ask--${state}`">
+    <div :class="['ink-ask__done', state === 'returned' && 'ink-ask__returned']">
+      <Icon v-if="state === 'returned'" :size="14" name="x" />
+      <span class="ink-ask__said">{{ state === "returned" ? error : replaced }}</span>
       <span v-if="when" class="ink-ask__when">{{ when }}</span>
     </div>
   </section>

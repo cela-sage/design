@@ -127,6 +127,17 @@ export const Replaced: Story = {
   }),
 };
 
+export const Returned: Story = {
+  render: () => ({
+    components: { AskCard },
+    setup: () => ({ route }),
+    template: `<div style="display: flex; flex-direction: column; gap: 12px; width: 600px">
+      <AskCard v-bind="route" state="returned" error="Not done, and Chief of Staff is fixing it" when="14:02" />
+      <AskCard v-bind="route">${handover}</AskCard>
+    </div>`,
+  }),
+};
+
 export const Earlier: Story = {
   render: () => ({
     components: { AskCard },
@@ -214,6 +225,18 @@ export const Actions: Story = {
     components: { AskCard },
     setup: () => ({ actions, jude }),
     template: `<div style="width: 600px"><AskCard :agent="jude" kicker="Jude proposes, in Product" title="Take these 3 actions?" action="Do the other" runs="each action as its row says" :rows="actions" /></div>`,
+  }),
+};
+
+const returned: AskRow[] = actions.map((row) =>
+  row.id === "close" ? { ...row, returned: "Not done, and Jude is fixing it" } : row,
+);
+
+export const ReturnedRows: Story = {
+  render: () => ({
+    components: { AskCard },
+    setup: () => ({ jude, returned }),
+    template: `<div style="width: 600px"><AskCard :agent="jude" kicker="Jude proposes, in Product" title="Take these 3 actions?" action="Do the other" runs="each action as its row says" :rows="returned" /></div>`,
   }),
 };
 

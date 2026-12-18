@@ -42,3 +42,7 @@ export const Replaced: Story = {
 export const Earlier: Story = {
   args: { earlier: "14:02" },
 };
+
+export const Returned: Story = {
+  args: { error: "Not done, and Auth is fixing it", state: "returned", when: "14:02" },
+};
