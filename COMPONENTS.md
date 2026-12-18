@@ -764,7 +764,7 @@ The decision for whatever is open, docked at the bottom of the view: what will h
 - `title` repeats the decision as the card asked it. `meta` is short context in mono: size of the change and the position in the queue.
 - The three actions are fixed and in this order: Reject (ghost, R), Edit (secondary, E), Approve (primary, Enter). Rename them with `rejectLabel`, `editLabel` and `approveLabel` so the verb says what happens: "Approve and merge".
 - It is the one inverted action of the view. It floats, so it takes `surface-raised` and `shadow-float`.
-- `busy` disables all three while the action runs. Confirm the result with a `Toast` that offers Undo.
+- `busy` disables all three while the action runs. When the answer moves the person on and the work leaves the screen, confirm the result with a `Toast` that offers Undo. When the work stays open, its result shows on the work itself.
 - It emits `@approve`, `@edit` and `@reject`. `busy` turns the three buttons off while the answer is carried out.
 
 Props: `approveLabel`, `busy`, `editLabel`, `label`, `meta`, `rejectLabel`, `title*` · Events: `@approve`, `@edit`, `@reject`
