@@ -282,6 +282,27 @@
   }
 }
 
+/* A row folds shut in place, so the rows below close up instead of jumping; the same classes serve <TransitionGroup name="ink-fold">. */
+.ink-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--duration-base) var(--ease-in-out);
+}
+.ink-fold__body {
+  min-height: 0;
+  overflow: hidden;
+  transition:
+    opacity var(--duration-quick) var(--ease-out),
+    translate var(--duration-base) var(--ease-out);
+}
+.ink-fold:is([data-open="false"], .ink-fold-enter-from, .ink-fold-leave-to) {
+  grid-template-rows: 0fr;
+}
+.ink-fold:is([data-open="false"], .ink-fold-enter-from, .ink-fold-leave-to) > .ink-fold__body {
+  opacity: 0;
+  translate: 0 -8px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ink-scene {
     --ink-now: var(--ink-still, var(--ink-length, 8)) !important;
@@ -289,5 +310,9 @@
   .ink-scene .ink-cue {
     animation-play-state: paused;
     animation-delay: calc((var(--at, 0) - var(--ink-now)) * 1s), calc((var(--out, 86400) - var(--ink-now)) * 1s);
+  }
+  .ink-fold,
+  .ink-fold__body {
+    transition: none;
   }
 }

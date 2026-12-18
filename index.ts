@@ -19,6 +19,7 @@ export { default as Disclosure } from "./components/disclosure.vue";
 export { default as Drop } from "./components/drop.vue";
 export { default as ErrorLine } from "./components/error-line.vue";
 export { default as FileList } from "./components/file-list.vue";
+export { default as Fold } from "./components/fold.vue";
 export { default as Icon } from "./components/icon.vue";
 export { default as IconButton } from "./components/icon-button.vue";
 export { default as Kinetic } from "./components/kinetic.vue";

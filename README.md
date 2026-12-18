@@ -152,6 +152,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - The interface has two loops, both every 2s. Thinking, and anything else running, pulses: it fades to 0.2 and back on `ease-in-out`, and a live dot also shrinks to 0.7 as it fades (`ink-breathe-dot`); a line of text only fades (`ink-breathe`). Working pulses the same way and ripples too: on every beat a ring of its colour fades in as it leaves the dot and fades out as it grows, on `ease-out` (`ink-ripple`). The dot and the ring are separate layers, so the pulse never dims the ring. Working and Thinking are the only states that move; every other mark is still.
 - The working interface never flashes, bounces or spins. Avatars may: a spin when one finishes and a head shake when one fails happen once; the hop of an agent that needs you repeats every few seconds until it is answered, and it is the only repeating jump on a screen.
 - A review card that resolves collapses to one line over `duration-base`.
+- A list changes in place. A row that leaves folds shut over `duration-base` and the rows below close up; a row that comes back opens where it was (`Fold`). Never cut a row out or drop one in.
 - Respect `prefers-reduced-motion`: loops stop, each avatar holds the still pose of its state, and a scene holds one still frame.
 
 ### Scenes
@@ -160,6 +161,7 @@ A moment that is a motion graphic (principle 15) is a `Scene`: a first run, an a
 
 - **Kinetic type.** Words rise through their own mask, one after another, and leave the same way, upward (`Kinetic`). A line is replaced in place: the old one leaves as the new one arrives. Set it large, in Geist 400, and let small mono labels and a `Count` do the commentary.
 - **Liquid.** Things melt into drops, drops flow, join where they touch and divide again (`Liquid`, `Drop`). A wave of ink rises to wipe between two scenes (`ink-wave`). Liquid is one ink on `canvas` and never a colour: colour stays with agents.
+- **Lists.** A list that arrives with a step comes row by row, 0.08 s apart: each row's mark swells (`enter="swell"`), its name rises through its mask (`Kinetic`), the rest fades in, and the add row comes last.
 - **Lines and numbers.** A line draws itself from where it starts (`enter="draw"`), and a number counts up in tabular mono (`Count`).
 - **A scene is a clock, and a cue is one move on it.** Every cue says when it comes in and when it leaves, in seconds (`at`, `for`, `out`, `outFor`). Nothing is timed against anything else, so one move can change without the rest drifting.
 - **Three clocks.** `once`: the browser plays it and it holds its last frame; this is how a first run ships. `loop`: it plays again and again, for a hero or a canvas. `frame`: the host says what time it is, so the same scene is a still, a scrubber, or a film: a Remotion composition sets `--ink-now` to `frame / fps` on the scene (`Clock.frame`) and renders it frame by frame.
@@ -291,8 +293,9 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `Tooltip`: A one-line hint that appears when the person hovers or focuses a control.
 - `Toast`: A short confirmation of what just happened, with a way back.
 
-**Motion**. Scenes for the moments that are motion graphics. The working interface does not use them.
+**Motion**. `Fold` belongs to the working interface; the rest are scenes, for the moments that are motion graphics.
 
+- `Fold`: A row that folds shut in place and opens again, so a list changes without a jump.
 - `Scene`: One motion graphic with its own clock: played once, looped, or set frame by frame.
 - `Cue`: One thing that comes in at a time on the scene's clock and leaves at another.
 - `Kinetic`: Type whose words, or lines, rise through a mask and leave upward.

@@ -456,7 +456,18 @@ Props: `actionLabel`, `dismissible`, `duration` · Events: `@action`, `@close` �
 
 ## Motion
 
-Scenes for the moments that are motion graphics: a first run, an arrival, a hero, the film. The working interface stays still and never uses them.
+Scenes for the moments that are motion graphics: a first run, an arrival, a hero, the film. The working interface never uses them; its one move here is `Fold`.
+
+### Fold
+
+A row that folds shut in place and opens again.
+
+- Use it for a row that leaves or comes back in a list: a removed folder, a dismissed card, an undone delete. The rows below close up as it folds, so nothing jumps.
+- `open` folds it shut when false; a closed fold takes no presses and no focus. For a list driven by its data, put each row's `Fold` in `<TransitionGroup name="ink-fold">` instead: a row removed from the data folds shut and an added one opens where it belongs.
+- It folds over `duration-base`, its contents fading up as it goes. Keep the space between rows inside each row, since a list's `gap` stays behind a closed fold.
+- Outside Vue it is `ink-fold` with an `ink-fold__body` inside, closed by `data-open="false"`.
+
+Props: `open`, `tag` · Slots: `#default`
 
 ### Scene
 
@@ -476,7 +487,7 @@ Props: `clock`, `length`, `now`, `still` · Events: `@end` · Slots: `#default`
 One thing that comes in at a time on the scene's clock, and leaves at another.
 
 - `at` is when it comes in and `for` how long that takes (0.6 s); `out` is when it leaves, never when unset, and `outFor` how long that takes (0.4 s).
-- `enter` is the way in: `in` fades as it rises 8px, `settle` comes from large to its own place and size, `draw` draws a path that has `pathLength="1"`, `none` is there from the start. `leave` is the way out: `fade`, `melt` (it blurs and shrinks, as a thing does when it turns to liquid) or `shrink`.
+- `enter` is the way in: `in` fades as it rises 8px, `settle` comes from large to its own place and size, `draw` draws a path that has `pathLength="1"`, `swell` grows from nothing with one soft overshoot, for a row's mark as a list arrives, `none` is there from the start. `leave` is the way out: `fade`, `melt` (it blurs and shrinks, as a thing does when it turns to liquid) or `shrink`.
 - `tag` is the element it draws, a `div` when unset; inside an `svg` make it the `path`.
 - Tune a move with `--dx`, `--dy` and `--s0` in its style: where it rises from and at what scale.
 - Outside Vue it is the class `ink-cue` with `--at`, `--for`, `--out` and `--out-for`; `Cues.style` and `Cues.classes` give the same from script, and `Cues.stagger` spreads one timing over a list.
