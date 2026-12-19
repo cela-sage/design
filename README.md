@@ -366,23 +366,25 @@ A new component earns its place by a principle. If it adds an outline, a second 
 
 ## The private Storybook
 
-`.github/workflows/storybook.yml` publishes Storybook to Cloudflare as the Worker named in `wrangler.json`, and only its owner can open it. A push to `main` goes to `https://cela-design-storybook.<subdomain>.workers.dev`. A pull request gets its own Preview at `https://pr-<number>-cela-design-storybook.<subdomain>.workers.dev`, with the link in one comment that follows every push, and closing the pull request deletes the Preview.
+`.github/workflows/storybook.yml` publishes Storybook to Cloudflare as the Worker named in `wrangler.json`, and only its owner can open it. A push to `main` goes to `https://design.madong.me`, the custom domain in `wrangler.json`, and to `https://cela-design-storybook.<subdomain>.workers.dev`. A pull request gets its own Preview at `https://pr-<number>-cela-design-storybook.<subdomain>.workers.dev`, with the link in one comment that follows every push, and closing the pull request deletes the Preview.
 
-`scripts/storybook.ts` uploads only while Cloudflare Access answers for the Worker. Before every upload it opens the production URL the way a stranger would:
+`scripts/storybook.ts` uploads only while Cloudflare Access answers for the Worker. Before every upload it opens each production URL the way a stranger would:
 
 | What answers | What the script does |
 |---|---|
 | Cloudflare Access, asking for a sign-in | Publishes |
-| Nothing, because the Worker does not exist yet | Puts up the lock page, then stops |
+| Nothing, because the Worker or its custom domain does not exist yet | Puts up the lock page, then stops |
 | The lock page | Stops |
 | The Storybook itself, so anyone could read it | Replaces it with the lock page, then stops |
 | Anything else | Stops and uploads nothing |
 
-A new Preview is checked the same way, and one that answers without a sign-in is deleted at once.
+A new Preview is checked the same way, and one that answers without a sign-in is deleted at once. A Preview stays on `workers.dev`, because the custom domain does not set `previews_enabled`.
+
+A new custom domain takes one extra run: the first puts up the lock page, which attaches the domain, and the next finds Access on it and publishes. The Worker's **All traffic** policy covers every domain the Worker has, so the domain needs no Access application of its own.
 
 To set it up on a new account:
 
-1. Create a Cloudflare API token with the permission *Account, Workers Scripts, Edit*, and add it and the account id as the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+1. Create a Cloudflare API token with the permissions *Account, Workers Scripts, Edit* and *Zone, Workers Routes, Edit* on the custom domain's zone, which must be in the same account, and add it and the account id as the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 2. Run the *Storybook* workflow. It puts up the lock page and stops.
 3. In the Cloudflare dashboard open the Worker's **Access** tab, protect it, choose **All traffic** and the policy **Cloudflare account**. *Previews only* leaves production open, and the script refuses to publish while it is.
 4. Run the workflow again.
