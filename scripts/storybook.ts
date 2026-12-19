@@ -11,6 +11,7 @@ const Env = z.object({
   GITHUB_API_URL: z.url(),
   GITHUB_REPOSITORY: z.string(),
   GITHUB_TOKEN: z.string(),
+  STORYBOOK_BEFORE: z.string().default(""),
   STORYBOOK_COMMIT: z.string().min(7),
 });
 
@@ -26,7 +27,7 @@ interface Site {
 }
 
 interface Review extends Site {
-  name: string;
+  previous: string;
   pullRequest: PullRequest;
 }
 
@@ -34,17 +35,21 @@ const WHOLE: { [C in z.infer<typeof Whole>]: (site: Site) => Promise<void> } = {
   production: ({ commit, host }) => host.deploy(commit),
 };
 
+const unpreview = (host: Host, name: string): Promise<void> =>
+  host.unpreview(name).catch((error: unknown) => console.log(`No Preview named ${name} was deleted.`, error));
+
 const SCOPED: { [C in z.infer<typeof Scoped>]: (review: Review) => Promise<void> } = {
-  preview: async ({ commit, host, name, pullRequest }) => {
-    const url = await host.preview({ message: commit, name });
+  preview: async ({ commit, host, previous, pullRequest }) => {
+    const url = await host.preview({ message: commit, name: commit });
     await pullRequest.comment(
       `**Storybook for this pull request**\n\n${url}\n\n` +
-        `Built from \`${commit}\`. The link stays the same and follows every push.`,
+        `Built from \`${commit}\`. Each push replaces it with the new commit's Preview.`,
     );
     console.log(`Storybook Preview published at ${url}`);
+    if (previous) await unpreview(host, previous);
   },
-  remove: async ({ host, name, pullRequest }) => {
-    await host.unpreview(name).catch((error: unknown) => console.log(`No Preview named ${name} was deleted.`, error));
+  remove: async ({ commit, host, pullRequest }) => {
+    await unpreview(host, commit);
     await pullRequest.amend(
       "**Storybook for this pull request**\n\nThe Preview was deleted when the pull request closed.",
     );
@@ -64,7 +69,7 @@ const main = async (): Promise<void> => {
     repository: env.GITHUB_REPOSITORY,
     token: env.GITHUB_TOKEN,
   });
-  return SCOPED[command]({ ...site, name: `pr-${number}`, pullRequest });
+  return SCOPED[command]({ ...site, previous: env.STORYBOOK_BEFORE.slice(0, 7), pullRequest });
 };
 
 const reasonOf = (error: unknown): string => {

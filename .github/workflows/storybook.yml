@@ -19,6 +19,7 @@ env:
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   GITHUB_TOKEN: ${{ github.token }}
+  STORYBOOK_BEFORE: ${{ github.event.before }}
   STORYBOOK_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
 
 jobs:
