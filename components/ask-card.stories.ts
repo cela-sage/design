@@ -116,6 +116,22 @@ export const Failed: Story = {
   }),
 };
 
+export const Pressing: Story = {
+  render: () => ({
+    components: { AskCard },
+    setup: () => ({ route }),
+    template: `<div style="width: 600px"><AskCard v-bind="route" state="pressing">${handover}</AskCard></div>`,
+  }),
+};
+
+export const PressingAgain: Story = {
+  render: () => ({
+    components: { AskCard },
+    setup: () => ({ route }),
+    template: `<div style="width: 600px"><AskCard v-bind="route" state="pressing" error="Not sent. Sidecar lost #cela-product before it relayed, so nothing reached Jude.">${handover}</AskCard></div>`,
+  }),
+};
+
 export const Replaced: Story = {
   render: () => ({
     components: { AskCard },
@@ -246,5 +262,15 @@ export const Created: Story = {
     template: `<div style="width: 600px"><AskCard title="Create this ticket in Product's backlog?" action="Create ticket" state="sent" when="15:40" open="Open">
       <template #sent><code style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-tertiary)">CELA-151</code> Each agent gets a page, in Product's backlog</template>
     </AskCard></div>`,
+  }),
+};
+
+const pressing: AskRow[] = actions.map((row) => (row.id === "create" ? { ...row, pressing: true } : row));
+
+export const PressingRows: Story = {
+  render: () => ({
+    components: { AskCard },
+    setup: () => ({ jude, pressing }),
+    template: `<div style="width: 600px"><AskCard :agent="jude" kicker="Jude proposes, in Product" title="Take these 3 actions?" action="Do the other" runs="each action as its row says" :rows="pressing" /></div>`,
   }),
 };

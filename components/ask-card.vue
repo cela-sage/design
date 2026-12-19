@@ -15,6 +15,7 @@ export interface AskRow {
   badge?: string;
   detail?: string;
   id: string;
+  pressing?: boolean;
   returned?: string;
   sent?: string;
   target?: AskTarget;
@@ -33,6 +34,7 @@ const {
   kbd = "↵",
   kicker,
   open,
+  pressed = "action",
   reason,
   replaced = "Replaced by the card below",
   retry = "Try again",
@@ -57,6 +59,7 @@ const {
   kbd?: string;
   kicker?: string;
   open?: string;
+  pressed?: "action" | "dismiss";
   reason?: string;
   replaced?: string;
   retry?: string;
@@ -64,7 +67,7 @@ const {
   rows?: AskRow[];
   runs?: string;
   sent?: string;
-  state?: "asked" | "failed" | "replaced" | "returned" | "sent";
+  state?: "asked" | "failed" | "pressing" | "replaced" | "returned" | "sent";
   target?: AskTarget;
   targets?: AskTargetGroup[];
   title: string;
@@ -86,8 +89,11 @@ const settled = (row: AskRow): boolean => !!(row.sent || row.returned);
 const isReady = (row: AskRow): boolean => !settled(row) && (!targets || !!row.target);
 const left = computed(() => rows?.filter(isReady).length ?? 0);
 const shown = computed(() => (closed.value ? rows?.filter(settled) : rows) ?? []);
+const held = computed(() => (state === "pressing" ? pressed : undefined));
+const locked = computed(() => !!held.value || !!rows?.some((row) => row.pressing));
+const retrying = computed(() => state === "failed" || (state === "pressing" && !!error));
 const press = computed(() => {
-  if (state === "failed") return retry;
+  if (retrying.value) return retry;
   return rows ? `${action} ${left.value}` : action;
 });
 </script>
@@ -126,7 +132,13 @@ const press = computed(() => {
       </div>
       <h3 class="ink-ask__title">{{ title }}</h3>
       <p v-if="reason" class="ink-ask__reason">{{ reason }}</p>
-      <AskTargetRow v-if="target && !rows" :groups="targets" :target="target" @pick="emit('target', $event)" />
+      <AskTargetRow
+        v-if="target && !rows"
+        :disabled="locked"
+        :groups="targets"
+        :target="target"
+        @pick="emit('target', $event)"
+      />
       <div v-if="$slots.default" class="ink-ask__visual"><slot /></div>
     </template>
     <div v-if="shown.length" class="ink-ask__rows">
@@ -139,6 +151,7 @@ const press = computed(() => {
           <span v-if="row.detail" class="ink-ask__detail">{{ row.detail }}</span>
           <AskTargetRow
             v-if="targets && !settled(row)"
+            :disabled="locked"
             :groups="targets"
             :target="row.target"
             to=""
@@ -153,21 +166,46 @@ const press = computed(() => {
           <Icon :size="14" name="x" />
           <span>{{ row.returned }}</span>
         </span>
-        <Button v-else :disabled="!isReady(row)" size="sm" @click="emit('row', row.id)">{{ row.action }}</Button>
+        <Button
+          v-else
+          :aria-busy="row.pressing"
+          :aria-disabled="row.pressing"
+          :disabled="!isReady(row) || (locked && !row.pressing)"
+          size="sm"
+          @click="!locked && emit('row', row.id)"
+        >
+          {{ row.action }}
+        </Button>
       </div>
     </div>
     <template v-if="!closed">
-      <ErrorLine v-if="state === 'failed' && error" :text="error" />
+      <ErrorLine v-if="retrying && error" :text="error" />
       <div v-if="earlier" class="ink-ask__done ink-ask__earlier">
         <Icon :size="14" name="check" />
         <span class="ink-ask__said">{{ earlierLabel }}</span>
         <span class="ink-ask__when">{{ earlier }}</span>
       </div>
       <div class="ink-ask__actions">
-        <Button :disabled="!!rows && !left" :kbd="kbd" :variant="danger ? 'danger' : 'primary'" @click="emit('action')">
+        <Button
+          :aria-busy="held === 'action'"
+          :aria-disabled="held === 'action'"
+          :disabled="(!!rows && !left) || (locked && held !== 'action')"
+          :kbd="kbd"
+          :variant="danger ? 'danger' : 'primary'"
+          @click="!locked && emit('action')"
+        >
           {{ press }}
         </Button>
-        <Button v-if="dismiss" variant="ghost" @click="emit('dismiss')">{{ dismiss }}</Button>
+        <Button
+          v-if="dismiss"
+          :aria-busy="held === 'dismiss'"
+          :aria-disabled="held === 'dismiss'"
+          :disabled="locked && held !== 'dismiss'"
+          variant="ghost"
+          @click="!locked && emit('dismiss')"
+        >
+          {{ dismiss }}
+        </Button>
         <span v-if="runs" class="ink-ask__runs">
           <span>Runs</span>
           <code class="ink-ask__code">{{ runs }}</code>

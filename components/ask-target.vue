@@ -19,12 +19,14 @@ export interface AskTargetGroup {
 }
 
 const {
+  disabled = false,
   find = "Find an agent, team or domain",
   groups,
   pick = "Pick a place",
   target,
   to = "To",
 } = defineProps<{
+  disabled?: boolean;
   find?: string;
   groups?: AskTargetGroup[];
   pick?: string;
@@ -110,6 +112,7 @@ const onKey = (event: KeyboardEvent): void => {
         :aria-controls="open ? id : undefined"
         :aria-expanded="open"
         :data-empty="!target"
+        :disabled="disabled"
         aria-haspopup="listbox"
         class="ink-ask__to"
         type="button"

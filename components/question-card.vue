@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { computed } from "vue";
+
 import { Agent } from "../utils/agent";
 
 import AgentAvatar from "./agent-avatar.vue";
@@ -17,6 +19,7 @@ const {
   kicker,
   options,
   other = "Something else",
+  pressed,
   question,
   replaced = "Replaced by the card below",
   state = "asked",
@@ -30,17 +33,24 @@ const {
   kicker?: string;
   options: { label: string; reason?: string }[];
   other?: string;
+  pressed?: number | "other";
   question: string;
   replaced?: string;
-  state?: "asked" | "replaced" | "returned";
+  state?: "asked" | "pressing" | "replaced" | "returned";
   when?: string;
 }>();
 
 const emit = defineEmits<{ pick: [choice: "other" | number] }>();
+
+const held = computed(() => (state === "pressing" ? pressed : undefined));
+const closed = computed(() => state === "replaced" || state === "returned");
+const choose = (choice: "other" | number): void => {
+  if (state !== "pressing") emit("pick", choice);
+};
 </script>
 
 <template>
-  <section v-if="state !== 'asked'" aria-label="Question" :class="`ink-ask ink-ask--sent ink-ask--${state}`">
+  <section v-if="closed" aria-label="Question" :class="`ink-ask ink-ask--sent ink-ask--${state}`">
     <div :class="['ink-ask__done', state === 'returned' && 'ink-ask__returned']">
       <Icon v-if="state === 'returned'" :size="14" name="x" />
       <span class="ink-ask__said">{{ state === "returned" ? error : replaced }}</span>
@@ -63,15 +73,23 @@ const emit = defineEmits<{ pick: [choice: "other" | number] }>();
       :key="index"
       :label="option.label"
       :letter="LETTERS.charAt(index)"
+      :aria-busy="held === index"
+      :aria-disabled="held === index"
+      :disabled="state === 'pressing' && held !== index"
+      :pressed="held === index"
       :reason="option.reason"
-      @click="emit('pick', index)"
+      @click="choose(index)"
     />
     <QuestionOption
       v-if="other"
       class="ink-question__option--other"
       :label="other"
+      :aria-busy="held === 'other'"
+      :aria-disabled="held === 'other'"
+      :disabled="state === 'pressing' && held !== 'other'"
       :letter="LETTERS.charAt(options.length)"
-      @click="emit('pick', 'other')"
+      :pressed="held === 'other'"
+      @click="choose('other')"
     />
     <ErrorLine v-if="error" :text="error" />
     <div v-if="footer" class="ink-question__footer">{{ footer }}</div>

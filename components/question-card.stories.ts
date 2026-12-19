@@ -46,3 +46,7 @@ export const Earlier: Story = {
 export const Returned: Story = {
   args: { error: "Not done, and Auth is fixing it", state: "returned", when: "14:02" },
 };
+
+export const Pressing: Story = {
+  args: { pressed: 0, state: "pressing" },
+};

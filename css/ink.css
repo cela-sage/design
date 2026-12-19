@@ -38,6 +38,7 @@ body {
 .ink-btn--lg { height: var(--control-lg); padding: 0 var(--space-4); font-size: 15px; }
 .ink-btn:disabled { cursor: not-allowed; color: var(--ink-disabled); }
 .ink-btn--primary:disabled { background: var(--surface-raised); color: var(--ink-disabled); }
+.ink-btn[aria-busy="true"], .ink-question__option[aria-busy="true"] { pointer-events: none; animation: ink-breathe 2s var(--ease-in-out) infinite; }
 .ink-kbd {
   font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500;
   padding: 0 4px; min-width: 8px; text-align: center;
@@ -71,6 +72,8 @@ body {
 @keyframes ink-breathe-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.2; transform: scale(0.7); } }
 @media (prefers-reduced-motion: reduce) {
   .ink-live::before, .ink-live::after { animation: none !important; }
+  .ink-btn[aria-busy="true"], .ink-question__option[aria-busy="true"] { animation: none; }
+  .ink-btn[aria-busy="true"] { opacity: 0.6; }
 }
 
 /* ---------- Composer ---------- */
@@ -365,7 +368,8 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-ask__place { position: relative; }
 .ink-ask__to { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 6px 0 4px; border: 0; border-radius: var(--radius-full); background: none; color: var(--ink); font: inherit; font-size: 12.5px; cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out); }
 .ink-ask__row .ink-ask__to { background: var(--surface-raised); }
-.ink-ask__to:hover, .ink-ask__to[aria-expanded="true"] { background: var(--line); }
+.ink-ask__to:hover:enabled, .ink-ask__to[aria-expanded="true"] { background: var(--line); }
+.ink-ask__to:disabled { cursor: not-allowed; color: var(--ink-disabled); }
 .ink-ask__to[data-empty="true"] { padding-left: var(--space-2); color: var(--ink-tertiary); }
 .ink-ask__to .ink-icon { color: var(--ink-tertiary); }
 .ink-ask__fixed { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); }
