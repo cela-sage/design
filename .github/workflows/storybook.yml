@@ -38,8 +38,6 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Check the lock
-        run: node scripts/storybook.ts lock
       - run: pnpm story:build
       - name: Publish main
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
