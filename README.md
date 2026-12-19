@@ -366,7 +366,7 @@ A new component earns its place by a principle. If it adds an outline, a second 
 
 ## Storybook
 
-`.github/workflows/storybook.yml` publishes Storybook to Cloudflare as the Worker named in `wrangler.json`, open to anyone. A push to `main` goes to `https://design.madong.me`, the custom domain in `wrangler.json`, and to `https://cela-design-storybook.<subdomain>.workers.dev`. A pull request gets its own Preview at `https://pr-<number>-cela-design-storybook.<subdomain>.workers.dev`, with the link in one comment that follows every push, and closing the pull request deletes the Preview. A Preview stays on `workers.dev`, because the custom domain does not set `previews_enabled`.
+`.github/workflows/storybook.yml` publishes Storybook to Cloudflare as the Worker named in `wrangler.json`, open to anyone. A push to `main` goes to `https://design.madong.me`, the custom domain in `wrangler.json`, and to `https://cela-design-storybook.<subdomain>.workers.dev`. A pull request gets its own Preview at `https://pr-<number>.design.madong.me`, with the link in one comment that follows every push, and closing the pull request deletes the Preview. The custom domain sets `previews_enabled`, so a Preview answers at a subdomain of it, and `preview_urls: false` keeps Previews off `workers.dev`.
 
 To set it up on a new account, create a Cloudflare API token with the permissions *Account, Workers Scripts, Edit* and *Zone, Workers Routes, Edit* on the custom domain's zone, which must be in the same account. Add it and the account id as the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run the *Storybook* workflow on `main`.
 

@@ -4,6 +4,7 @@
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./storybook-static" },
   "workers_dev": true,
-  "routes": [{ "pattern": "design.madong.me", "custom_domain": true }],
+  "preview_urls": false,
+  "routes": [{ "pattern": "design.madong.me", "custom_domain": true, "previews_enabled": true }],
   "previews": {}
 }
