@@ -8,7 +8,8 @@ import { call } from "./api.ts";
 
 const ROOT = new URL("../../", import.meta.url);
 
-const Config = z.object({ name: z.string() });
+const Route = z.object({ custom_domain: z.boolean().optional(), pattern: z.string() });
+const Config = z.object({ name: z.string(), routes: z.array(Route).default([]) });
 const Subdomain = z.object({ result: z.object({ subdomain: z.string() }) });
 const Published = z.object({ preview: z.object({ urls: z.tuple([z.url()], z.url()) }) });
 
@@ -32,7 +33,7 @@ export interface Host {
   deploy: (deploy: Deploy) => Promise<void>;
   preview: (preview: Preview) => Promise<string>;
   unpreview: (name: string) => Promise<void>;
-  url: () => Promise<string>;
+  urls: () => Promise<string[]>;
 }
 
 const run = promisify(execFile);
@@ -46,7 +47,7 @@ const wrangler = async (args: string[]): Promise<string> => {
 const jsonIn = (output: string): unknown => JSON.parse(/^\{$.*^\}$/ms.exec(output)?.[0] ?? output);
 
 export const createHost = ({ api, id, token }: Account): Host => {
-  const { name: worker } = Config.parse(JSON.parse(readFileSync(new URL("wrangler.json", ROOT), "utf8")));
+  const { name: worker, routes } = Config.parse(JSON.parse(readFileSync(new URL("wrangler.json", ROOT), "utf8")));
 
   return {
     deploy: async ({ assets, message }) => {
@@ -60,9 +61,10 @@ export const createHost = ({ api, id, token }: Account): Host => {
     unpreview: async (name) => {
       console.log(await wrangler(["preview", "delete", "--name", name, "--skip-confirmation"]));
     },
-    url: async () => {
+    urls: async () => {
       const { result } = Subdomain.parse(await call({ token, url: `${api}/accounts/${id}/workers/subdomain` }));
-      return `https://${worker}.${result.subdomain}.workers.dev`;
+      const domains = routes.filter((route) => route.custom_domain).map((route) => `https://${route.pattern}`);
+      return [`https://${worker}.${result.subdomain}.workers.dev`, ...domains];
     },
   };
 };

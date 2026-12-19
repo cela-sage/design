@@ -39,7 +39,7 @@ const WHOLE: { [C in z.infer<typeof Whole>]: (site: Site) => Promise<void> } = {
   production: async ({ commit, host, lock }) => {
     await lock.ensure();
     await host.deploy({ message: commit });
-    console.log(`Storybook published at ${await host.url()}`);
+    console.log(`Storybook published at ${(await host.urls()).join(" and ")}`);
   },
 };
 
