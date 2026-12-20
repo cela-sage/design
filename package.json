@@ -37,6 +37,7 @@
     }
   },
   "devDependencies": {
+    "@cela/hub": "https://github.com/cela-sage/hub/releases/download/v0.3.0/cela-hub-0.3.0.tgz",
     "@storybook/addon-docs": "^10.6.3",
     "@storybook/vue3-vite": "^10.6.3",
     "@types/node": "^26.6.11",
