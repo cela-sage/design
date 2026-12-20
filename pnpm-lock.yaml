@@ -170,6 +170,9 @@ importers:
         specifier: ^3.5.34
         version: 3.5.43(typescript@6.0.3)
     devDependencies:
+      '@cela/hub':
+        specifier: https://github.com/cela-sage/hub/releases/download/v0.3.0/cela-hub-0.3.0.tgz
+        version: https://github.com/cela-sage/hub/releases/download/v0.3.0/cela-hub-0.3.0.tgz(wrangler@4.170.0(@cloudflare/workers-types@5.20261217.1)(@types/node@26.6.11))
       '@storybook/addon-docs':
         specifier: ^10.6.3
         version: 10.6.3(@types/react@19.3.0)(storybook@10.6.3(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.1))
@@ -202,7 +205,7 @@ importers:
         version: 3.3.14(typescript@6.0.3)
       wrangler:
         specifier: 4.170.0
-        version: 4.170.0(@types/node@26.6.11)
+        version: 4.170.0(@cloudflare/workers-types@5.20261217.1)(@types/node@26.6.11)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -236,6 +239,22 @@ packages:
   '@babel/types@7.29.8':
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
+
+  '@cela/hub@https://github.com/cela-sage/hub/releases/download/v0.3.0/cela-hub-0.3.0.tgz':
+    resolution: {integrity: sha512-9XoJ6bCUHKfT25Nm8xDcj8rI6xBdDI5UHPPbitZ9e4QE1hT/p05CEuDgbVGDf0JzK/Eu8ZkE68myUXwdCu/4Ig==, tarball: https://github.com/cela-sage/hub/releases/download/v0.3.0/cela-hub-0.3.0.tgz}
+    version: 0.3.0
+    hasBin: true
+    peerDependencies:
+      drizzle-orm: '>=1.0.0-rc.5'
+      nuxt: '>=4'
+      wrangler: '>=4'
+    peerDependenciesMeta:
+      drizzle-orm:
+        optional: true
+      nuxt:
+        optional: true
+      wrangler:
+        optional: true
 
   '@cloudflare/kv-asset-handler@0.5.1':
     resolution: {integrity: sha512-48OysfSW3MkQY1XjkhkpPkgrEkOvgfoyHzA2eyX5wpzFpijC02uWigv3hkNdJdT3C7ybW/U17yYHXeR68pLeww==}
@@ -279,6 +298,9 @@ packages:
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
+
+  '@cloudflare/workers-types@5.20261217.1':
+    resolution: {integrity: sha512-0Mav2trcrOoKasQhMZ23WjvmwMMRGfM2obbKsn24dWEq6i/75pZHy/4qNLkqrPQZjNG1N02o3zZokwbw74Zdqg==}
 
   '@cloudflare/workers-utils@0.60.0':
     resolution: {integrity: sha512-E7AmXbkvFNjFiqc/6JctU/Y8pacsAEnc/AzMMWrJfYJz61SGgzp9Q0sk06KGJFrWxifIL5afA0hRnN+1RSNB0Q==}
@@ -2107,6 +2129,13 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
+  '@cela/hub@https://github.com/cela-sage/hub/releases/download/v0.3.0/cela-hub-0.3.0.tgz(wrangler@4.170.0(@cloudflare/workers-types@5.20261217.1)(@types/node@26.6.11))':
+    dependencies:
+      '@cloudflare/workers-types': 5.20261217.1
+      zod: 4.6.7
+    optionalDependencies:
+      wrangler: 4.170.0(@cloudflare/workers-types@5.20261217.1)(@types/node@26.6.11)
+
   '@cloudflare/kv-asset-handler@0.5.1': {}
 
   '@cloudflare/unenv-preset@2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261129.1)':
@@ -2129,6 +2158,8 @@ snapshots:
 
   '@cloudflare/workerd-windows-64@1.20261129.1':
     optional: true
+
+  '@cloudflare/workers-types@5.20261217.1': {}
 
   '@cloudflare/workers-utils@0.60.0':
     dependencies:
@@ -3707,7 +3738,7 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20261129.1
       '@cloudflare/workerd-windows-64': 1.20261129.1
 
-  wrangler@4.170.0(@types/node@26.6.11):
+  wrangler@4.170.0(@cloudflare/workers-types@5.20261217.1)(@types/node@26.6.11):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261129.1)
@@ -3723,6 +3754,7 @@ snapshots:
       unenv: 2.0.0-rc.24
       workerd: 1.20261129.1
     optionalDependencies:
+      '@cloudflare/workers-types': 5.20261217.1
       fsevents: 2.3.3
     transitivePeerDependencies:
       - '@types/node'
