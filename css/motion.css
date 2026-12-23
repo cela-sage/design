@@ -91,17 +91,6 @@
   }
 }
 
-.ink-settle {
-  --ink-enter: ink-settle;
-  --ink-ease: var(--ease-in-out);
-  transform-origin: var(--origin, center);
-}
-@keyframes ink-settle {
-  from {
-    transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--s0, 2));
-  }
-}
-
 @keyframes ink-out {
   to {
     opacity: 0;

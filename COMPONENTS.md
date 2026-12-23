@@ -545,7 +545,7 @@ Props: `clock`, `hold`, `make*`, `now`, `still` · Events: `@end` · Slots: `#de
 One thing that comes in at a time on the scene's clock, and leaves at another.
 
 - `at` is when it comes in and `for` how long that takes (0.6 s); `out` is when it leaves, never when unset, and `outFor` how long that takes (0.4 s).
-- `enter` is the way in: `in` fades as it rises 8px, `settle` comes from large to its own place and size, `draw` draws a path that has `pathLength="1"`, `swell` grows from nothing with one soft overshoot, for a row's mark as a list arrives, `open` unclips from a small part of itself, the middle of its top edge unless `--clip` gives another `inset()`, for a card that opens where a drop lands, `none` is there from the start. `leave` is the way out: `fade`, `melt` (it blurs and shrinks, as a thing does when it turns to liquid) or `shrink`.
+- `enter` is the way in: `in` fades as it rises 8px, `draw` draws a path that has `pathLength="1"`, `swell` grows from nothing with one soft overshoot, for a row's mark as a list arrives, `open` unclips from a small part of itself, the middle of its top edge unless `--clip` gives another `inset()`, for a card that opens where a drop lands, `none` is there from the start. `leave` is the way out: `fade`, `melt` (it blurs and shrinks, as a thing does when it turns to liquid) or `shrink`.
 - `tag` is the element it draws, a `div` when unset; inside an `svg` make it the `path`.
 - Tune a move with `--dx`, `--dy` and `--s0` in its style: where it rises from and at what scale.
 - Outside Vue it is the class `ink-cue` with `--at`, `--for`, `--out` and `--out-for`; `Cues.style` and `Cues.classes` give the same from script, and `Cues.stagger` spreads one timing over a list.
