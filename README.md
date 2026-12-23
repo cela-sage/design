@@ -207,14 +207,36 @@ Sidecar is one space (principle 16): the person never loses their place, because
 - **Context stays.** What the person was looking at stays in view and readable. It may fold or move aside, but it never dims or hides behind a scrim.
 - **One of each.** Opening something never adds a second copy of a control: one prompt to the Chief of Staff, one main button, one way back.
 - **The way back is the way in.** Closing plays the opening backwards and lands the person where they started, with focus on what they pressed.
+- **Three depths.** Every project, one project, one thing in it: a ticket, a page, a thread. Each opens out of the one before, and Esc steps back out the same way, one depth at a time.
+- **One prompt.** It stays at the foot of the window at every depth, and only who hears it changes: its face and its words turn to whoever the person is looking at, and ⌘K turns them to the Chief of Staff. What it needs, such as commands, an ask or a file, rises out of its top edge as a tray and folds back into it (`Composer` with `#start` and `#tray`).
 - **Where it ends.** A real interruption may be a modal, because stopping the person is the point: confirming the delete of a domain and its teams. The test is whether the person is going deeper into something or being stopped.
+
+There are three ways to get from one screen to the next, and `Space` draws the first two:
+
+| Move | What it is for | How |
+| --- | --- | --- |
+| Grow and fold | A thing opens into its detail: a project into its board, a card into its ticket | Its box travels to its new place and size, corners and fill with it. What was inside leaves, and the detail arrives in the room it made. |
+| Carry | Whatever is on both screens: a title, an agent, a tag | It travels whole. It is never faded out in one place and in at another. |
+| Pour | Work turning into agents, in a scene | Ink ([Scenes](#scenes)). |
+
+```vue
+<BoardCard v-if="!ticket" :title="title" space="ticket:7" @click="open" />
+<article v-else data-space="ticket:7">
+  <h1><span data-space="ticket:7:title" data-space-move="carry">{{ title }}</span></h1>
+</article>
+```
+
+```ts
+const open = (): Promise<void> => Space.move(() => { ticket.value = "7"; });
+```
 
 What breaks it, and what Ink does instead:
 
 | Breaks it | Ink |
 | --- | --- |
 | A modal over the work | What was pressed opens into it, in place |
-| A new page for a detail | The detail opens in place or beside the work, and folds back |
+| A new page for a detail | The card grows into the detail in the same window, and folds back into the card |
+| A second prompt, such as a palette or a quick ask | The one prompt turns to the Chief of Staff and opens its tray |
 | A toast far from its cause | The result shows on the thing it changed |
 | A spinner or a blank pane | Content fills in where it will live |
 | A hard cut between steps | What carries across moves across, as the first run's drops become the organization |
@@ -239,7 +261,7 @@ What breaks it, and what Ink does instead:
 ## Surfaces
 
 - **Sidecar (desktop):** a window frame of ten things around the work. `TitleBar` on top (Back, project, search, run, the Chief of Staff with the one count). A `Rail` on the left for the views (Org, Board, Terminal) and one on the right for Artifacts. `StatusBar` below with usage. Inside it: the org as `TeamRow`s on `surface`, and the conversation or channel beside it.
-- **Two windows:** pressing Artifacts puts the conversation and its artifact side by side. A ticket, a thread and the Chief of Staff open as a panel beside the work, so the person never loses their place.
+- **One window:** projects, one project, one thing in it, with one prompt at the foot ([Continuity](#continuity)). A ticket or a thread grows out of its card and folds back into it. Pressing Artifacts puts the conversation and its artifact side by side.
 - **Assistant (phone and desktop):** the Chief of Staff is the one agent the person talks to. What needs them is a short queue of ask and question cards, the first one open, the rest folded to a row; answering one opens the next.
 - **Desk display:** the brief and the count of what needs you at `display` size on `canvas`, nothing else. Dark theme by default.
 - **Thermal printer:** the brief's print variant is forced to the light theme, pure `ink` on `canvas`, 384px wide (58mm paper), dashed `ink` rules between sections, no greys.
@@ -311,7 +333,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `Tooltip`: A one-line hint that appears when the person hovers or focuses a control.
 - `Toast`: A short confirmation of what just happened, with a way back.
 
-**Motion**. `Fold` belongs to the working interface; the rest are scenes, for the moments that are motion graphics.
+**Motion**. `Fold` belongs to the working interface, and so does `Space`, the function that moves it from one screen to the next; the rest are scenes, for the moments that are motion graphics.
 
 - `Fold`: A row that folds shut in place and opens again, so a list changes without a jump.
 - `Scene`: One motion graphic with its own clock: played once, looped, or set frame by frame.
@@ -357,7 +379,7 @@ How they fit:
 - **To name a thing:** in a sentence, a `Tag`. On a card or a row, its title. Never its id.
 - **To show where a ticket stands:** a `Badge` for a word about the ticket, a `StatePill` or an avatar for an agent's state, and the verb on a `BoardCard` when it waits on the person.
 
-Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName` and each component's item types.
+Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Space` (`Space.move`, which takes the window from one state to the next), `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName` and each component's item types.
 
 ## Working on the package
 

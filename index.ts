@@ -85,4 +85,5 @@ export { Cues } from "./utils/cues";
 export { ICONS } from "./utils/icons";
 export type { Align, Side } from "./utils/place";
 export { useScrollEdge } from "./utils/scroll-edge";
+export { Space } from "./utils/space";
 export type { IconName } from "./utils/icons";

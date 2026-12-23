@@ -241,7 +241,7 @@ The top edge of the window: where you are, find anything, run, and the one count
 - Search sits on the window's centre, and both ends keep the rails' 8 pt margin, so Back lines up with the left rail and the Chief of Staff with the right one. The run chip and the Chief of Staff's button are one control height. `--ink-titlebar-inset` keeps room at the start for the window's own controls, such as macOS's traffic lights.
 - `needs` is the only count in the frame. It reads "2 need you" beside the Chief of Staff's face, and the face hops while it is above zero. At zero there is no number.
 - There is no bell and no toast for arrivals. When something new needs the person, this count changes and nothing else moves.
-- Search finds agents, channels and threads, on `⌘⇧F`. It is not a command palette. `⌘K` belongs to the quick prompt, which sends one line to the Chief of Staff; rare actions live in the More menu at the left of the `StatusBar`.
+- Search finds agents, channels and threads, on `⌘⇧F`. It is not a command palette. `⌘K` turns the prompt at the foot of the window to the Chief of Staff; rare actions live in the More menu at the left of the `StatusBar`.
 - Back carries its tooltip, `backTip` naming where it goes ("Back to Board") and `backKbd` its key, and `backDisabled` when there is nowhere to go back to.
 - The `#face` slot draws the project's own face in the project chip, the picture or icon the person picked for it, where the chip otherwise shows a dot.
 - The `#projects` slot is the project menu, a `MenuList` the chip opens in a `Popover` under it, with `close` in the slot and `v-model:projects-open` holding whether it is open. Without the slot the chip only names the project.
@@ -291,10 +291,12 @@ The one text box where a person asks, answers or hands work over. Enter sends, S
 - `@send` carries the text, and the field clears after sending. `v-model` holds the draft when the app needs it. Set `label` when the placeholder alone would not name the box for a screen reader.
 - `error` draws an `ErrorLine` under the box. Set it when a send failed, and put the words back in `v-model` so nothing is lost.
 - `#input` replaces the textarea with an input of the app's own, such as one with mentions and files, and `#end` holds a part between the input and the hint, such as a popover the hint opens. With `#input`, `canSend` says when send is ready and the field is not cleared after `@send`. With neither slot Composer draws its textarea as before.
+- `#start` holds the face of who hears it, before the words. Change it together with `placeholder` when the prompt turns to someone else.
+- `#tray` holds what the prompt needs for a moment: commands, an ask, files. It rises out of the top edge and folds back into it with `trayOpen`, over `duration-slow`. Keep the focus in the box when it closes.
 - `busy` turns send into Stop, which emits `@stop`, and `sendTip` names send in its tooltip. `hintOpens` makes the hint a button that emits `@hint` with itself as the anchor, and `hintTip` says on hover what the hint means.
 - Don't add a toolbar, and don't put rules about how the channel works under the box.
 
-Props: `attach`, `attachLabel`, `error`, `hint`, `label`, `placeholder` · Models: `v-model` · Events: `@attach`, `@send`
+Props: `attach`, `attachLabel`, `busy`, `canSend`, `error`, `hint`, `hintOpens`, `hintTip`, `label`, `placeholder`, `sendTip`, `trayOpen` · Models: `v-model` · Events: `@attach`, `@hint`, `@send`, `@stop` · Slots: `#start`, `#input`, `#end`, `#tray`
 
 ### TextField
 
@@ -456,7 +458,24 @@ Props: `actionLabel`, `dismissible`, `duration` · Events: `@action`, `@close` �
 
 ## Motion
 
-Scenes for the moments that are motion graphics: a first run, an arrival, a hero, the film. The working interface never uses them; its one move here is `Fold`.
+Scenes for the moments that are motion graphics: a first run, an arrival, a hero, the film. The working interface never uses them; its moves are `Space`, from one screen to the next, and `Fold`, inside one.
+
+### Space
+
+`Space.move(change)` takes the window from one state to the next as one place. A function, not a component.
+
+- Give a thing the same `data-space` key on both screens and it is one thing: a project's card and its board, a ticket's card and its page. Its box grows from one to the other and folds back, with its corners and its fill.
+- `data-space-move="carry"` is for what looks the same on both, such as a title, a face or a tag. It travels whole.
+- `data-space-from` names what a new thing opens out of when it has no counterpart of its own, and it folds back into the same.
+- Make the change inside `move`: it reads the screen before and after. What has no counterpart leaves where it stands, and what is new with a key arrives once there is room, one piece after another.
+- What stays where it is stays live, so it can be pressed while the rest moves. A second `move` takes the screen to where the first was going and starts from there.
+- The focus follows the thing it was in: a ticket that opens takes it, and the card it folds back into gets it again.
+- Keys are unique on a screen. Put `carry` on something that fits its text, such as a `span`, so it is not stretched on the way.
+- With `prefers-reduced-motion` the change is made at once.
+
+```ts
+const open = (id: string): Promise<void> => Space.move(() => { ticketId.value = id; });
+```
 
 ### Fold
 
@@ -704,9 +723,10 @@ A ticket on the board: its title, its team, and the one line that says where it 
 - `badge` is one read-only word about the ticket: "Draft", "To refine", "Refined", "QA passed".
 - `agents` stacks small avatars of who is on it. `meta` is a short count such as "3/5 checks".
 - Titles are outcomes, not activities: "Rate limiting on login", not "Working on login".
-- The whole card is the click target; it opens the ticket in a panel beside the board. The verb on a card is a label, not a second button.
+- The whole card is the click target; it grows into the ticket. The verb on a card is a label, not a second button.
+- `space` is the key the card travels under in a `Space` move, such as `ticket:7`. Its title is `ticket:7:title` and each face `ticket:7:` and the agent's name, so the ticket's page carries them with the same keys.
 
-Props: `agents`, `badge`, `doing`, `id`, `meta`, `needs`, `state`, `team`, `title*`
+Props: `agents`, `badge`, `doing`, `id`, `meta`, `needs`, `space`, `state`, `team`, `title*`
 
 ## Sidecar, the work
 
