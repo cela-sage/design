@@ -67,8 +67,8 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 
 **Calm**
 
-1. **Black, white, and one inversion.** Screens are built from `canvas`, `surface`, `ink` and the grey `ink-*` steps. The only fill that shouts is `invert` with `on-invert` on it, and it always means the same thing: this is what you do now.
-2. **Colour means alive.** At rest everything is black and white. Anything running may carry colour in its live mark: a working agent's dot pulses and ripples in its own colour and a thinking one only pulses in it, an unread thread shows its last writer's colour. An agent that is not running has no colour at all: a grey face with its eyes shut. Colour says who, motion says now, the word says what.
+1. **Charcoal, off-white, and one inversion.** Screens are built from `canvas`, `surface`, `ink` and the grey `ink-*` steps. Dark holds no pure black and no pure white: at full screen the one is a hole and the other glares. The only fill that shouts is `invert` with `on-invert` on it, and it always means the same thing: this is what you do now.
+2. **Colour means alive.** At rest nothing has a colour. Anything running may carry colour in its live mark: a working agent's dot pulses and ripples in its own colour and a thinking one only pulses in it, an unread thread shows its last writer's colour. An agent that is not running has no colour at all: a grey face with its eyes shut. Colour says who, motion says now, the word says what.
 3. **Loud only when you're needed.** Working and Thinking are colour and motion, never a fill. Only Needs you inverts, and only Failed is red. Never invert anything for decoration.
 4. **Nothing shows until it has something to say.** A count appears above zero, a second line appears when something is off, a control appears when it can be used. An empty row is the calm state, not a gap to fill. The window frame holds ten things and no more.
 
@@ -89,7 +89,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 **Durable**
 
 13. **It must survive one bit.** Every layout is legible in pure black on white, so it works on the phone, the desk display and a thermal printer. Colour never carries meaning alone: every live mark has a shape and a word, so avatars print in `ink` (`mono`) and marks lose nothing.
-14. **Flat interface, living agents.** Panels, cards and controls are flat, still and black and white. Agents, and the live marks that stand for them, are the only things with colour, and agents the only things with depth. The depth comes from how they move, never from gradients, highlights or shadows.
+14. **Flat interface, living agents.** Panels, cards and controls are flat, still and without colour. Agents, and the live marks that stand for them, are the only things with colour, and agents the only things with depth. The depth comes from how they move, never from gradients, highlights or shadows.
 
 **Moving**
 
@@ -115,11 +115,12 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - Page background is `canvas`; panels and cards are `surface`; the composer, hovered and selected rows are `surface-raised`. Never stack two raised layers: inside a raised card, a fill steps down to `surface` (the stylesheet does this through `--ink-fill`).
 - Text is `ink`, then `ink-secondary` for descriptions and previews, then `ink-tertiary` for timestamps, counts and placeholders. `ink-disabled` is for disabled labels only.
 - Controls are filled, not outlined: a secondary button, an input, a chip and a tag sit on `surface-raised`. Separate two areas of the same grey with `line` (1px). `line-strong` is kept for the composer's focus ring, a pressed chip and the connectors of the org chart.
-- `invert` is used once per view for the primary action, and for anything that waits on the person (the Needs you state, an attention count on a tab). Text on it is `on-invert`. Needs you stays black and white: it is the loudest thing on screen without a colour.
+- `invert` is used once per view for the primary action, and for anything that waits on the person (the Needs you state, an attention count on a tab). Text on it is `on-invert`. Needs you takes no colour: `invert` alone makes it the loudest thing on screen.
 - `success`, `danger` and `caution` appear only where meaning requires it. `success` is a passed check, an added line and a Done not yet seen, which turns grey once seen. `danger` is a failure, a removed line, the words of a button that cannot be undone, and Failed, which means the connection was lost. `caution` is the hollow dot of Blocked and nothing else. Never fill a control with any of them. Each always comes with a glyph or a word (check and +, x and -, a hollow dot and Blocked), so meaning never rests on hue alone. Diff rows use `diff-add-bg` and `diff-remove-bg` behind `ink` text.
 - The `code-*` colours colour code and nothing else, in a chat's code block, a diff's rows and the editor: `code-keyword` violet, `code-function` sky, `code-string` lime, `code-number` amber, `code-type` teal, `code-error` the values of `danger` and `code-comment` the values of `ink-tertiary`. Their dark values are the agent hues, and their light values are a step darker on the same hues, so each clears 4.5:1 on canvas, surface and surface-raised in both themes. An app's editor reads them from `tokens.json` and keeps no colour of its own.
 - The `agent-*` colours (amber, lime, teal, sky, iris, violet, pink) are the bodies of agent avatars and that agent's live marks: its Working and Thinking dots, with a tint of the colour behind the word (18% in dark, 12% in light), and the Unread dot of a thread it last wrote in. Never set text, a control, a background or a chart in them. There is no red, orange or green among them, so an agent is never mistaken for `danger`, `caution` or `success`. The Chief of Staff takes no colour: it is `ink`.
-- Dark is the first theme and the default. Light is a full theme, not an afterthought: every pair above holds 4.5:1 or better in both.
+- Dark is the first theme and the default. Its greys are neutral, and each step up is light enough that a panel stands off the `canvas` by its own shade, not only by its hairline.
+- Light is a full theme, not an afterthought: every pair above holds 4.5:1 or better in both.
 
 ## Type
 

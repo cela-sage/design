@@ -819,7 +819,7 @@
 
   var CSS =
     ':host{display:inline-block;flex:none;vertical-align:middle;line-height:0;' +
-      '--_ink:var(--ink,#fff);--_canvas:var(--canvas,#000);--_danger:var(--danger,#f87171);--_asleep:var(--line-strong,#666)}' +
+      '--_ink:var(--ink,#ededed);--_canvas:var(--canvas,#161616);--_danger:var(--danger,#f87171);--_asleep:var(--line-strong,#787878)}' +
     ':host([theme="light"]){--_ink:var(--ink,#000);--_canvas:var(--canvas,#fff);--_danger:var(--danger,#b91c1c);--_asleep:var(--line-strong,#8a8a8a)}' +
     ':host([hidden]){display:none}' +
     'svg{display:block;width:100%;height:100%;overflow:visible}' +

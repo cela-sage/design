@@ -91,7 +91,7 @@ Do not trust the path by reading it. Render it. Save the page below, put the new
 <style>
   body { margin: 0; font: 12px/1.4 ui-monospace, Menlo, monospace; }
   .theme { padding: 20px; display: flex; flex-wrap: wrap; gap: 14px 18px; }
-  .dark { background: #000; color: #a3a3a3; --ink: #fff; --line: #1f1f1f; }
+  .dark { background: #161616; color: #b0b0b0; --ink: #ededed; --line: #343434; }
   .light { background: #fff; color: #525252; --ink: #000; --line: #e6e6e6; }
   figure { margin: 0; width: 92px; display: flex; flex-direction: column; gap: 6px; }
   figure.bad figcaption { color: #f87171; }
@@ -144,14 +144,14 @@ for (const id of ["dark", "light"]) {
 </script>
 ```
 
-The sheet shows each icon enlarged on the grid with the live area dashed, then at 16px and 24px, on black and on white. A red caption names a fault: a thin margin, a point off the half pixel, a bezier curve, too many strokes, or a glyph that sits off centre.
+The sheet shows each icon enlarged on the grid with the live area dashed, then at 16px and 24px, in dark and in light. A red caption names a fault: a thin margin, a point off the half pixel, a bezier curve, too many strokes, or a glyph that sits off centre.
 
 A clean caption is not a pass. Look at the 16px row yourself and ask:
 
 - Can I name it without the caption?
 - Does it weigh the same as its neighbours, neither heavier nor lighter?
 - Do any two lines touch or fill in at 16px? If so, remove detail. Do not shrink it.
-- Does it still read on white?
+- Does it still read in light?
 
 A few glyphs are allowed a fault for a reason, such as an arrow whose head makes it sit off centre. Keep one only when fixing it would make the icon read worse, and say so.
 

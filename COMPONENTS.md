@@ -80,7 +80,7 @@ The fixed vocabulary of agent state as a small uppercase mono label: Needs you, 
 
 - It is something you read, so it is a rectangle with a quiet fill, not a pill and not an outline.
 - `needs` is the only inverted one. It is how the person finds what is waiting on them, so never use it for anything else.
-- Colour means alive. Working and Thinking are the live states: pass the agent's `color` and the dot takes that colour, with a tint of it behind the word. Working's dot pulses and ripples, because a tool is running; Thinking's only pulses, because it is reading, reasoning or writing with no tool open. Every other pill is black and white with one coloured mark: Blocked a hollow `caution` dot, Done a `success` check that turns grey once `seen`, Failed an x in `danger`.
+- Colour means alive. Working and Thinking are the live states: pass the agent's `color` and the dot takes that colour, with a tint of it behind the word. Working's dot pulses and ripples, because a tool is running; Thinking's only pulses, because it is reading, reasoning or writing with no tool open. Every other pill is plain, with one coloured mark: Blocked a hollow `caution` dot, Done a `success` check that turns grey once `seen`, Failed an x in `danger`.
 - Failed means the connection was lost: a technical error, never a judgement on the work.
 - Fill the default slot only to show a past result in the same style, such as "Approved" or "Rejected". Don't invent new states.
 - Where an `AgentAvatar` is on screen, its motion already says the state. Add the pill only where the state decides something and no face is near.
