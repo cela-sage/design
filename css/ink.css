@@ -50,6 +50,11 @@ body {
 :root, [data-theme="dark"] { --ink-tint: 18%; }
 [data-theme="light"] { --ink-tint: 12%; }
 
+/* ---------- Chip ---------- */
+/* In dark, ink on a full line-strong fill is 3.8:1, so a pressed chip steps it down until its words hold 4.5:1. */
+:root, [data-theme="dark"] { --ink-pressed: 84%; }
+[data-theme="light"] { --ink-pressed: 100%; }
+
 /* ---------- PersonAvatar ---------- */
 .ink-person {
   display: inline-grid; place-items: center; flex: none;

@@ -80,7 +80,7 @@ const {
   font-weight: 400;
 }
 .ink-chip[aria-pressed="true"] {
-  background: var(--line-strong);
+  background: color-mix(in srgb, var(--line-strong) var(--ink-pressed), var(--canvas));
   color: var(--ink);
 }
 </style>
