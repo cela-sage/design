@@ -12,6 +12,7 @@ const {
   id,
   meta,
   needs,
+  space,
   state = "idle",
   team,
   title,
@@ -22,6 +23,8 @@ const {
   id?: string;
   meta?: string;
   needs?: { note?: string; verb: string };
+  /** The key it travels under in a `Space` move, which its title and its faces extend. */
+  space?: string;
   state?: Agent.State;
   team?: string;
   title: string;
@@ -29,15 +32,24 @@ const {
 </script>
 
 <template>
-  <article :class="{ 'ink-card--needs': needs || state === 'needs' }" class="ink-card" tabindex="0">
+  <article :class="{ 'ink-card--needs': needs || state === 'needs' }" class="ink-card" :data-space="space" tabindex="0">
     <span v-if="id" class="ink-label ink-card__id">{{ id }}</span>
-    <p class="ink-card__title">{{ title }}</p>
+    <p class="ink-card__title">
+      <span :data-space="space && `${space}:title`" data-space-move="carry">{{ title }}</span>
+    </p>
     <div class="ink-card__foot">
       <span class="ink-card__team-name">{{ team }}</span>
       <Badge v-if="badge">{{ badge }}</Badge>
       <span v-if="meta" class="ink-card__meta">{{ meta }}</span>
       <span class="ink-card__team">
-        <AgentAvatar v-for="agent in agents" :key="agent.name" v-bind="Agent.face(agent)" :size="16" />
+        <AgentAvatar
+          v-for="agent in agents"
+          :key="agent.name"
+          v-bind="Agent.face(agent)"
+          :data-space="space && `${space}:${agent.name}`"
+          :size="16"
+          data-space-move="carry"
+        />
       </span>
     </div>
     <StatusLine v-if="doing" :agent="doing.agent">{{ doing.text }}</StatusLine>

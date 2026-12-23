@@ -241,7 +241,7 @@ The top edge of the window: where you are, find anything, run, and the one count
 - Search sits on the window's centre, and both ends keep the rails' 8 pt margin, so Back lines up with the left rail and the Chief of Staff with the right one. The run chip and the Chief of Staff's button are one control height. `--ink-titlebar-inset` keeps room at the start for the window's own controls, such as macOS's traffic lights.
 - `needs` is the only count in the frame. It reads "2 need you" beside the Chief of Staff's face, and the face hops while it is above zero. At zero there is no number.
 - There is no bell and no toast for arrivals. When something new needs the person, this count changes and nothing else moves.
-- Search finds agents, channels and threads, on `⌘⇧F`. It is not a command palette. `⌘K` belongs to the quick prompt, which sends one line to the Chief of Staff; rare actions live in the More menu at the left of the `StatusBar`.
+- Search finds agents, channels and threads, on `⌘⇧F`. It is not a command palette. `⌘K` turns the prompt at the foot of the window to the Chief of Staff; rare actions live in the More menu at the left of the `StatusBar`.
 - Back carries its tooltip, `backTip` naming where it goes ("Back to Board") and `backKbd` its key, and `backDisabled` when there is nowhere to go back to.
 - The `#face` slot draws the project's own face in the project chip, the picture or icon the person picked for it, where the chip otherwise shows a dot.
 - The `#projects` slot is the project menu, a `MenuList` the chip opens in a `Popover` under it, with `close` in the slot and `v-model:projects-open` holding whether it is open. Without the slot the chip only names the project.
@@ -291,10 +291,12 @@ The one text box where a person asks, answers or hands work over. Enter sends, S
 - `@send` carries the text, and the field clears after sending. `v-model` holds the draft when the app needs it. Set `label` when the placeholder alone would not name the box for a screen reader.
 - `error` draws an `ErrorLine` under the box. Set it when a send failed, and put the words back in `v-model` so nothing is lost.
 - `#input` replaces the textarea with an input of the app's own, such as one with mentions and files, and `#end` holds a part between the input and the hint, such as a popover the hint opens. With `#input`, `canSend` says when send is ready and the field is not cleared after `@send`. With neither slot Composer draws its textarea as before.
+- `#start` holds the face of who hears it, before the words. Change it together with `placeholder` when the prompt turns to someone else.
+- `#tray` holds what the prompt needs for a moment: commands, an ask, files. It rises out of the top edge and folds back into it with `trayOpen`, over `duration-slow`. Keep the focus in the box when it closes.
 - `busy` turns send into Stop, which emits `@stop`, and `sendTip` names send in its tooltip. `hintOpens` makes the hint a button that emits `@hint` with itself as the anchor, and `hintTip` says on hover what the hint means.
 - Don't add a toolbar, and don't put rules about how the channel works under the box.
 
-Props: `attach`, `attachLabel`, `error`, `hint`, `label`, `placeholder` · Models: `v-model` · Events: `@attach`, `@send`
+Props: `attach`, `attachLabel`, `busy`, `canSend`, `error`, `hint`, `hintOpens`, `hintTip`, `label`, `placeholder`, `sendTip`, `trayOpen` · Models: `v-model` · Events: `@attach`, `@hint`, `@send`, `@stop` · Slots: `#start`, `#input`, `#end`, `#tray`
 
 ### TextField
 
@@ -456,7 +458,24 @@ Props: `actionLabel`, `dismissible`, `duration` · Events: `@action`, `@close` �
 
 ## Motion
 
-Scenes for the moments that are motion graphics: a first run, an arrival, a hero, the film. The working interface never uses them; its one move here is `Fold`.
+Scenes for the moments that are motion graphics: a first run, an arrival, a hero, the film. The working interface never uses them; its moves are `Space`, from one screen to the next, and `Fold`, inside one.
+
+### Space
+
+`Space.move(change)` takes the window from one state to the next as one place. A function, not a component.
+
+- Give a thing the same `data-space` key on both screens and it is one thing: a project's card and its board, a ticket's card and its page. Its box grows from one to the other and folds back, with its corners and its fill.
+- `data-space-move="carry"` is for what looks the same on both, such as a title, a face or a tag. It travels whole.
+- `data-space-from` names what a new thing opens out of when it has no counterpart of its own, and it folds back into the same.
+- Make the change inside `move`: it reads the screen before and after. What has no counterpart leaves where it stands, and what is new with a key arrives once there is room, one piece after another.
+- What stays where it is stays live, so it can be pressed while the rest moves. A second `move` takes the screen to where the first was going and starts from there.
+- The focus follows the thing it was in: a ticket that opens takes it, and the card it folds back into gets it again.
+- Keys are unique on a screen. Put `carry` on something that fits its text, such as a `span`, so it is not stretched on the way.
+- With `prefers-reduced-motion` the change is made at once.
+
+```ts
+const open = (id: string): Promise<void> => Space.move(() => { ticketId.value = id; });
+```
 
 ### Fold
 
@@ -474,20 +493,59 @@ Props: `open`, `tag` · Slots: `#default`
 One motion graphic with its own clock.
 
 - Use it where the person arrives or waits and there is no work on screen yet: the first run, an empty workspace coming to life, a landing hero. Never over a conversation, a board or a review.
-- Everything inside is placed on the scene's clock in seconds, with `Cue`, `Kinetic`, `Drop` and `Count`. Give the scene a size; it is the box its drops and lines are measured in.
+- Everything inside is placed on the scene's clock in seconds, with `Cue`, `Kinetic`, `Drop`, `Pour` and `Count`. Give the scene a size; it is the box its drops and lines are measured in.
 - `clock="once"` (the default) lets the browser play it, and it holds its last frame; `@end` fires after `length` seconds. `clock="loop"` plays it again and again and needs `length`. `clock="frame"` shows the moment `now`, for a still, a scrubber or a film.
 - Make the last frame the real screen, and let cues that belong to it stay (no `out`). When it loops, give everything an `out` shortly before `length` so the scene empties before it starts again.
-- `still` is the moment shown to a person who asked for less motion; the last frame when unset. `replay()` is exposed and starts it again.
+- `still` is the moment shown to a person who asked for less motion; the last frame when unset. `replay()` starts it again and `finish()` goes to its last frame; both are exposed.
+- A click or a key never changes its pace. `wait` holds the scene at its first moment, with nothing shown, until what it needs has loaded.
 - One scene on a screen. Keep the time before the first pressable thing short, and keep that thing pressable from the moment it is drawn.
 
-Props: `clock`, `length`, `now`, `still` · Events: `@end` · Slots: `#default`
+Props: `clock`, `length`, `now`, `still`, `wait` · Events: `@end` · Slots: `#default`
+
+### Film
+
+A scene drawn by hand, over the screen it ends as.
+
+- Use it when shapes turn into other shapes, which cues cannot do. When things only come and go, a `Scene` with cues is enough.
+- The slot is the finished screen. The film plays over it and leaves, and it is all that shows with `prefers-reduced-motion`, unless `still` names a moment to hold.
+- `make` is given the film's root element and returns `{ length, render }`, where `render(now)` draws the moment `now` in seconds. A film is a picture of any moment and remembers nothing between frames, so it can be hurried, scrubbed, drawn again at a new size and rendered for a video.
+- It is a `Scene`, so `Cue` and `Kinetic` in the slot share its clock, and `clock`, `now`, `still`, `@end`, `replay()` and `finish()` work as they do there. `hold` keeps the finished screen for that many seconds before a loop starts over. It waits up to a second for the fonts, because it measures type.
+- `make` is read once, when the film starts. Give the film a `key` to start another.
+
+```vue
+<script lang="ts" setup>
+import { AgentAvatar, Button, Film } from "@cela/design";
+import { firstRun } from "@cela/design/film";
+</script>
+
+<template>
+  <Film :make="(root) => firstRun(root, { domains, folders })">
+    <div data-film="face"><AgentAvatar name="Chief of Staff" rank="chief" :size="160" /></div>
+    <div data-film="name">Sidecar</div>
+    <h1 data-film="title">Folders in, an organization out.</h1>
+    <p data-film="lead">Pick the folders of one project.</p>
+    <div data-film="go"><Button variant="primary">Choose folders</Button></div>
+  </Film>
+</template>
+```
+
+To draw one of your own, open a sheet and add ink to it. `@cela/design/film` holds everything the first run is made of:
+
+- `openStage(root)` is the sheet, with layers from back to front (`back`, the ink, `cast`, `front`). Call `stage.pool(inks)` once a frame with everything that is liquid, and it joins what touches into one outline.
+- `circle`, `fromPath`, `blend`, `scaled` and `rippled` make shapes: anything drawn as a path can blend into anything else, and a drop rings where it was hit.
+- `drop`, `pour` and `leap` are how ink moves: it wells up and flows, runs along a `route`, or jumps with a tail behind it.
+- `actor` is an agent as a puppet, the same face `AgentAvatar` draws, posed with `glance`, `hop`, `blink` and `waking`. `standIn` keeps the real one out of sight, marked `data-film="<name>"`, until the film hands over to it.
+- `folder` is a folder that fills with ink, `setLine` sets type one glyph at a time, and `readLine` finds where the page set its own, so a drawn line can land on a real one.
+- `share`, `mix`, `Ease`, `spring` and `ring` are time. `Ease` holds the same curves as the tokens.
+
+Props: `clock`, `hold`, `make*`, `now`, `still` · Events: `@end` · Slots: `#default`
 
 ### Cue
 
 One thing that comes in at a time on the scene's clock, and leaves at another.
 
 - `at` is when it comes in and `for` how long that takes (0.6 s); `out` is when it leaves, never when unset, and `outFor` how long that takes (0.4 s).
-- `enter` is the way in: `in` fades as it rises 8px, `settle` comes from large to its own place and size, `draw` draws a path that has `pathLength="1"`, `swell` grows from nothing with one soft overshoot, for a row's mark as a list arrives, `none` is there from the start. `leave` is the way out: `fade`, `melt` (it blurs and shrinks, as a thing does when it turns to liquid) or `shrink`.
+- `enter` is the way in: `in` fades as it rises 8px, `draw` draws a path that has `pathLength="1"`, `swell` grows from nothing with one soft overshoot, for a row's mark as a list arrives, `open` unclips from a small part of itself, the middle of its top edge unless `--clip` gives another `inset()`, for a card that opens where a drop lands, `none` is there from the start. `leave` is the way out: `fade`, `melt` (it blurs and shrinks, as a thing does when it turns to liquid) or `shrink`.
 - `tag` is the element it draws, a `div` when unset; inside an `svg` make it the `path`.
 - Tune a move with `--dx`, `--dy` and `--s0` in its style: where it rises from and at what scale.
 - Outside Vue it is the class `ink-cue` with `--at`, `--for`, `--out` and `--out-for`; `Cues.style` and `Cues.classes` give the same from script, and `Cues.stagger` spreads one timing over a list.
@@ -510,10 +568,10 @@ Props: `at`, `by`, `for`, `out`, `outFor`, `stagger`, `tag`, `text*`
 
 The surface on which drops join where they touch and pull apart in strings.
 
-- Put every `Drop` of a scene inside one `Liquid`; it covers the scene and takes no presses.
-- It is one ink on `canvas`, in both themes, and never a colour: the effect only holds in black and white, and colour belongs to agents.
-- Nothing but drops goes inside. Text and faces sit above it, as cues of their own.
-- `goo` is how far drops reach for each other, in pixels: 8 when unset, 6 for drops smaller than 24px.
+- Put every `Drop` and `Pour` of a scene inside one `Liquid`; it covers the scene and takes no presses.
+- It draws one outline in `ink`, in both themes and over any background, and never in a colour: colour belongs to agents.
+- Nothing but drops and pours goes inside. Text and faces sit above it, as cues of their own.
+- `goo` is how far drops reach for each other, in pixels: 20 when unset, less for drops smaller than 24px. A `Drop` can set its own.
 
 Props: `goo` · Slots: `#default`
 
@@ -522,11 +580,21 @@ Props: `goo` · Slots: `#default`
 One drop of ink.
 
 - `x` and `y` are where it rests, in pixels from the scene's top left, and `size` its width.
-- With `from` it wells up there and flows to `x`, `y`, and at `out` it flows back the way it came. Without `from` it swells in place, with one soft overshoot as others land in it.
-- `leave` changes the way out: `shrink` for a drop that has joined a larger one, `fade` for the one a face replaces.
+- With `from` it wells up there and flows to `x`, `y`, and at `out` it flows back the way it came, stretching as it speeds up. Without `from` it swells in place, with one soft overshoot as others land in it.
+- `leave="shrink"` makes it vanish where it is, for a drop that has joined a larger one or that a face covers.
 - A thing becomes liquid in two moves: the thing leaves with `leave="melt"` as a drop of its size wells up in the same place.
 
-Props: `at`, `for`, `from`, `leave`, `out`, `outFor`, `size`, `x*`, `y*`
+Props: `at`, `for`, `from`, `goo`, `leave`, `out`, `outFor`, `size`, `x*`, `y*`
+
+### Pour
+
+Ink that runs along a line and lands as a drop.
+
+- Use it where one thing gives rise to another along a line the person can see: a lead under the Chief of Staff, a team under its lead.
+- `path` is the points it runs through, in pixels from the scene's top left, and `bend` how round its corners are. It leaves at `at` and lands `for` seconds later, as a drop `size` wide, with a stream `thick` pixels wide behind it.
+- The pour dries once it has landed. Put a `Drop` where it lands, coming in just before, to keep the ink there.
+
+Props: `at`, `bend`, `for`, `path*`, `size`, `thick`
 
 ### Count
 
@@ -655,9 +723,10 @@ A ticket on the board: its title, its team, and the one line that says where it 
 - `badge` is one read-only word about the ticket: "Draft", "To refine", "Refined", "QA passed".
 - `agents` stacks small avatars of who is on it. `meta` is a short count such as "3/5 checks".
 - Titles are outcomes, not activities: "Rate limiting on login", not "Working on login".
-- The whole card is the click target; it opens the ticket in a panel beside the board. The verb on a card is a label, not a second button.
+- The whole card is the click target; it grows into the ticket. The verb on a card is a label, not a second button.
+- `space` is the key the card travels under in a `Space` move, such as `ticket:7`. Its title is `ticket:7:title` and each face `ticket:7:` and the agent's name, so the ticket's page carries them with the same keys.
 
-Props: `agents`, `badge`, `doing`, `id`, `meta`, `needs`, `state`, `team`, `title*`
+Props: `agents`, `badge`, `doing`, `id`, `meta`, `needs`, `space`, `state`, `team`, `title*`
 
 ## Sidecar, the work
 

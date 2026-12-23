@@ -3,7 +3,7 @@ const classes = (enter: Cues.Enter = "in", leave: Cues.Leave = "fade"): string[]
     draw: "ink-draw",
     in: "ink-in",
     none: "",
-    settle: "ink-settle",
+    open: "ink-open",
     swell: "ink-swell",
   };
   return ["ink-cue", enters[enter], `ink-leave-${leave}`].filter(Boolean);
@@ -40,6 +40,6 @@ export namespace Cues {
     timing: Timing;
   }
 
-  export type Enter = "draw" | "in" | "none" | "settle" | "swell";
+  export type Enter = "draw" | "in" | "none" | "open" | "swell";
   export type Leave = "fade" | "melt" | "shrink";
 }

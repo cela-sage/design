@@ -2,6 +2,7 @@
 import { computed } from "vue";
 
 import ErrorLine from "./error-line.vue";
+import Fold from "./fold.vue";
 import IconButton from "./icon-button.vue";
 import Icon from "./icon.vue";
 import Tooltip from "./tooltip.vue";
@@ -20,6 +21,7 @@ const {
   label = "Message",
   placeholder = "Ask or delegate",
   sendTip = "Send",
+  trayOpen = true,
 } = defineProps<{
   attach?: boolean;
   attachLabel?: string;
@@ -32,6 +34,7 @@ const {
   label?: string;
   placeholder?: string;
   sendTip?: string;
+  trayOpen?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -41,7 +44,12 @@ const emit = defineEmits<{
   stop: [];
 }>();
 
-const slots = defineSlots<{ end?: () => unknown; input?: () => unknown }>();
+const slots = defineSlots<{
+  end?: () => unknown;
+  input?: () => unknown;
+  start?: () => unknown;
+  tray?: () => unknown;
+}>();
 
 const text = defineModel<string>({ default: "" });
 // A composer that brings its own input says when it can send, since its words are not in the textarea.
@@ -61,6 +69,8 @@ const send = (): void => {
 <template>
   <div class="ink-composer-field">
     <div v-bind="$attrs" class="ink-composer">
+      <Fold v-if="slots.tray" :open="trayOpen" class="ink-composer__tray"><slot name="tray" /></Fold>
+      <span v-if="slots.start" class="ink-composer__start"><slot name="start" /></span>
       <IconButton v-if="attach" :label="attachLabel" icon="plus" @click="emit('attach')" />
       <slot name="input">
         <textarea
@@ -96,5 +106,27 @@ const send = (): void => {
 <style scoped>
 .ink-composer-field {
   display: contents;
+}
+.ink-composer:has(> .ink-composer__tray) {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.ink-composer:has(> .ink-composer__start) {
+  padding-left: var(--space-2);
+}
+.ink-composer__start {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-md);
+  height: var(--control-md);
+}
+.ink-composer__tray {
+  flex: 0 0 100%;
+  min-width: 0;
+  transition-duration: var(--duration-slow);
+}
+.ink-composer__tray > :deep(.ink-fold__body) {
+  transition-duration: var(--duration-slow);
 }
 </style>

@@ -8,7 +8,7 @@ This repository is `cela-sage/design`. Every app installs `github:cela-sage/desi
 
 - [Use it](#use-it)
 - [Principles](#principles), and the rules for voice, colour, type, shape, motion and agents that follow from them
-- [Components](#components), 48 of them, with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
+- [Components](#components), 50 of them, with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
 - [ICONS.md](./ICONS.md): the icon set, how one is drawn on demand, and the name each Lucide icon maps to
 - [Working on the package](#working-on-the-package)
 
@@ -124,7 +124,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 ## Type
 
 - Set everything in Geist; set code, commands, paths, timestamps and micro labels in Geist Mono.
-- Two weights only: 400 and 500. Display styles (`display-xl`, `display`, `title`) are 400 with tight negative tracking; never bold a headline.
+- Two weights only: 400 and 500. Display styles (`display-xl`, `display`, `title`) are 400 with tight negative tracking; never bold a headline, except the one line a scene is built on, which is 500.
 - Emphasis inside a style takes its strong twin at 500, never a weight class beside it: `body-strong`, `small-strong`, `caption-strong` and `meta-strong` keep their base's size and line, so a word turns strong with no pixel of its line moving.
 - Desktop body is `body` (14/20); phone body is `body-lg` (16/24).
 - `heading` is the decision line of a review card. `label` is the uppercase mono kicker for pills, column names and brief sections.
@@ -147,7 +147,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 
 - Respond on press, not on release: buttons scale to 0.97 over `duration-instant`.
 - Only the thing that changed moves. Never slide or reflow a parent container because a child updated.
-- Default easing is `ease-out`. Agent avatars are the exception: they act pose to pose, with short moves and long holds, and a change of state is a turn of the head, never a cut.
+- Default easing is `ease-out`, and what travels takes `ease-in-out` ([Timing](#timing)). Agent avatars are the exception: they act pose to pose, with short moves and long holds, and a change of state is a turn of the head, never a cut.
 - An avatar's moves have weight. A hop gathers first (squash), rises while slowing, falls while speeding up, then lands and settles. A step across comes with a small tap of the body. Nothing moves at one flat speed.
 - The interface has two loops, both every 2s. Thinking, and anything else running, pulses: it fades to 0.2 and back on `ease-in-out`, and a live dot also shrinks to 0.7 as it fades (`ink-breathe-dot`); a line of text only fades (`ink-breathe`). Working pulses the same way and ripples too: on every beat a ring of its colour fades in as it leaves the dot and fades out as it grows, on `ease-out` (`ink-ripple`). The dot and the ring are separate layers, so the pulse never dims the ring. Working and Thinking are the only states that move; every other mark is still.
 - The working interface never flashes, bounces or spins. Avatars may: a spin when one finishes and a head shake when one fails happen once; the hop of an agent that needs you repeats every few seconds until it is answered, and it is the only repeating jump on a screen.
@@ -155,17 +155,35 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - A list changes in place. A row that leaves folds shut over `duration-base` and the rows below close up; a row that comes back opens where it was (`Fold`). Never cut a row out or drop one in.
 - Respect `prefers-reduced-motion`: loops stop, each avatar holds the still pose of its state, and a scene holds one still frame.
 
+### Timing
+
+Every screen changes in the same order: what leaves goes first, what stays travels to its new place, and what is new arrives once there is room for it.
+
+| Move | Time | Ease | How |
+| --- | --- | --- | --- |
+| Leave | `duration-base`, 200 ms | `ease-out` | It fades where it stands. It never travels, unless it folds back into the thing it came from. |
+| Travel | `duration-travel`, 600 ms | `ease-in-out` | One thing goes from its old place and size to its new ones: a card growing into its page, an agent on its way to a ticket. |
+| Arrive | `duration-arrive`, 500 ms | `ease-out` | It fades in over an 8px rise, starting 220 ms after the change, with 45 ms between one piece and the next. |
+| Open on the spot | `duration-slow`, 320 ms | `ease-in-out` | A panel, a sheet or a tray that opens where it is and goes nowhere. |
+| Answer the hand | `duration-instant` and `duration-quick` | `ease-out` | Press, hover and selection. |
+
+- Only agents and ink overshoot. A card, a panel and a line of text stop exactly where they are going.
+- Nothing waits for a move to end. A press during one takes the screen to where it was going, and the next change starts from there.
+- `ease-in` is for what falls into ink, and only in a scene.
+
 ### Scenes
 
 A moment that is a motion graphic (principle 15) is a `Scene`: a first run, an arrival, an empty workspace coming to life, a hero, the film.
 
-- **Kinetic type.** Words rise through their own mask, one after another, and leave the same way, upward (`Kinetic`). A line is replaced in place: the old one leaves as the new one arrives. Set it large, in Geist 400, and let small mono labels and a `Count` do the commentary.
-- **Liquid.** Things melt into drops, drops flow, join where they touch and divide again (`Liquid`, `Drop`). A wave of ink rises to wipe between two scenes (`ink-wave`). Liquid is one ink on `canvas` and never a colour: colour stays with agents.
+- **Kinetic type.** Words rise through their own mask, one after another, and leave the same way, upward (`Kinetic`). A line is replaced in place: the old one leaves as the new one arrives. Set it large, in Geist 500, the one place a headline is bold, and let small mono labels and a `Count` do the commentary.
+- **Liquid.** Things melt into drops, drops flow, stretch as they speed up, join where they touch and divide again (`Liquid`, `Drop`). Ink pours along a line, a drop running ahead of the thread it leaves (`Pour`). A wave of ink rises to wipe between two scenes (`ink-wave`). Liquid is one ink and never a colour: a drop takes a colour only as it becomes an agent.
+- **A film is drawn by hand.** When shapes turn into other shapes, a folder into a drop, a drop into someone, the scene is a `Film`: one function that draws any moment of it with the engine in `@cela/design/film`. The first run is one, `firstRun`.
+- **Ink has weight.** A drop gathers before it leaps, rings where it is hit and settles. It grows by what falls into it, so nothing that goes in is lost.
 - **Lists.** A list that arrives with a step comes row by row, 0.08 s apart: each row's mark swells (`enter="swell"`), its name rises through its mask (`Kinetic`), the rest fades in, and the add row comes last.
 - **Lines and numbers.** A line draws itself from where it starts (`enter="draw"`), and a number counts up in tabular mono (`Count`).
 - **A scene is a clock, and a cue is one move on it.** Every cue says when it comes in and when it leaves, in seconds (`at`, `for`, `out`, `outFor`). Nothing is timed against anything else, so one move can change without the rest drifting.
 - **Three clocks.** `once`: the browser plays it and it holds its last frame; this is how a first run ships. `loop`: it plays again and again, for a hero or a canvas. `frame`: the host says what time it is, so the same scene is a still, a scrubber, or a film: a Remotion composition sets `--ink-now` to `frame / fps` on the scene (`Clock.frame`) and renders it frame by frame.
-- **It ends as the interface.** The last frame of a scene is the real screen: the first run ends as the Chief of Staff over its one button. The person never waits for a scene to finish before they can act; the button is pressable the moment it is drawn.
+- **It ends as the interface.** The last frame of a scene is the real screen: the first run ends as the Chief of Staff over its one button. The next scene starts from the shape this one ended on. The button is pressable the moment it is drawn, and until then a scene keeps its own pace: a click or a key never speeds it up.
 - **One scene at a time**, at most a few seconds before the first thing the person can press, and never over work in progress.
 - With `prefers-reduced-motion` a scene holds its `still` frame, or its last.
 
@@ -179,7 +197,7 @@ A moment that is a motion graphic (principle 15) is a `Scene`: a first run, an a
 </Scene>
 ```
 
-Outside Vue the same scene is classes and custom properties: `ink-scene`, `ink-cue` with `--at` and `--out`, `ink-rise`, `ink-liquid`, `ink-drop`, `ink-flow`, `ink-draw`, `ink-count`. They live in `css/motion.css`, which `@cela/design/css` already includes.
+Outside Vue the same scene is classes and custom properties: `ink-scene`, `ink-cue` with `--at` and `--out`, `ink-rise`, `ink-open`, `ink-draw`, `ink-count`. They live in `css/motion.css`, which `@cela/design/css` already includes. The ink is drawn by `@cela/design/film`, which needs no Vue either.
 
 ## Continuity
 
@@ -189,14 +207,36 @@ Sidecar is one space (principle 16): the person never loses their place, because
 - **Context stays.** What the person was looking at stays in view and readable. It may fold or move aside, but it never dims or hides behind a scrim.
 - **One of each.** Opening something never adds a second copy of a control: one prompt to the Chief of Staff, one main button, one way back.
 - **The way back is the way in.** Closing plays the opening backwards and lands the person where they started, with focus on what they pressed.
+- **Three depths.** Every project, one project, one thing in it: a ticket, a page, a thread. Each opens out of the one before, and Esc steps back out the same way, one depth at a time.
+- **One prompt.** It stays at the foot of the window at every depth, and only who hears it changes: its face and its words turn to whoever the person is looking at, and ⌘K turns them to the Chief of Staff. What it needs, such as commands, an ask or a file, rises out of its top edge as a tray and folds back into it (`Composer` with `#start` and `#tray`).
 - **Where it ends.** A real interruption may be a modal, because stopping the person is the point: confirming the delete of a domain and its teams. The test is whether the person is going deeper into something or being stopped.
+
+There are three ways to get from one screen to the next, and `Space` draws the first two:
+
+| Move | What it is for | How |
+| --- | --- | --- |
+| Grow and fold | A thing opens into its detail: a project into its board, a card into its ticket | Its box travels to its new place and size, corners and fill with it. What was inside leaves, and the detail arrives in the room it made. |
+| Carry | Whatever is on both screens: a title, an agent, a tag | It travels whole. It is never faded out in one place and in at another. |
+| Pour | Work turning into agents, in a scene | Ink ([Scenes](#scenes)). |
+
+```vue
+<BoardCard v-if="!ticket" :title="title" space="ticket:7" @click="open" />
+<article v-else data-space="ticket:7">
+  <h1><span data-space="ticket:7:title" data-space-move="carry">{{ title }}</span></h1>
+</article>
+```
+
+```ts
+const open = (): Promise<void> => Space.move(() => { ticket.value = "7"; });
+```
 
 What breaks it, and what Ink does instead:
 
 | Breaks it | Ink |
 | --- | --- |
 | A modal over the work | What was pressed opens into it, in place |
-| A new page for a detail | The detail opens in place or beside the work, and folds back |
+| A new page for a detail | The card grows into the detail in the same window, and folds back into the card |
+| A second prompt, such as a palette or a quick ask | The one prompt turns to the Chief of Staff and opens its tray |
 | A toast far from its cause | The result shows on the thing it changed |
 | A spinner or a blank pane | Content fills in where it will live |
 | A hard cut between steps | What carries across moves across, as the first run's drops become the organization |
@@ -221,7 +261,7 @@ What breaks it, and what Ink does instead:
 ## Surfaces
 
 - **Sidecar (desktop):** a window frame of ten things around the work. `TitleBar` on top (Back, project, search, run, the Chief of Staff with the one count). A `Rail` on the left for the views (Org, Board, Terminal) and one on the right for Artifacts. `StatusBar` below with usage. Inside it: the org as `TeamRow`s on `surface`, and the conversation or channel beside it.
-- **Two windows:** pressing Artifacts puts the conversation and its artifact side by side. A ticket, a thread and the Chief of Staff open as a panel beside the work, so the person never loses their place.
+- **One window:** projects, one project, one thing in it, with one prompt at the foot ([Continuity](#continuity)). A ticket or a thread grows out of its card and folds back into it. Pressing Artifacts puts the conversation and its artifact side by side.
 - **Assistant (phone and desktop):** the Chief of Staff is the one agent the person talks to. What needs them is a short queue of ask and question cards, the first one open, the rest folded to a row; answering one opens the next.
 - **Desk display:** the brief and the count of what needs you at `display` size on `canvas`, nothing else. Dark theme by default.
 - **Thermal printer:** the brief's print variant is forced to the light theme, pure `ink` on `canvas`, 384px wide (58mm paper), dashed `ink` rules between sections, no greys.
@@ -293,14 +333,16 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `Tooltip`: A one-line hint that appears when the person hovers or focuses a control.
 - `Toast`: A short confirmation of what just happened, with a way back.
 
-**Motion**. `Fold` belongs to the working interface; the rest are scenes, for the moments that are motion graphics.
+**Motion**. `Fold` belongs to the working interface, and so does `Space`, the function that moves it from one screen to the next; the rest are scenes, for the moments that are motion graphics.
 
 - `Fold`: A row that folds shut in place and opens again, so a list changes without a jump.
 - `Scene`: One motion graphic with its own clock: played once, looped, or set frame by frame.
+- `Film`: A scene drawn by hand, where one shape turns into another, over the screen it ends as.
 - `Cue`: One thing that comes in at a time on the scene's clock and leaves at another.
 - `Kinetic`: Type whose words, or lines, rise through a mask and leave upward.
 - `Liquid`: The surface on which drops join where they touch and pull apart.
 - `Drop`: One drop of ink that wells up, flows to a place and flows back.
+- `Pour`: Ink that runs along a line and lands as a drop.
 - `Count`: A number that counts up in tabular mono.
 
 **Sidecar, the team**
@@ -337,7 +379,7 @@ How they fit:
 - **To name a thing:** in a sentence, a `Tag`. On a card or a row, its title. Never its id.
 - **To show where a ticket stands:** a `Badge` for a word about the ticket, a `StatePill` or an avatar for an agent's state, and the verb on a `BoardCard` when it waits on the person.
 
-Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName` and each component's item types.
+Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Space` (`Space.move`, which takes the window from one state to the next), `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName` and each component's item types.
 
 ## Working on the package
 

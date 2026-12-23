@@ -1,0 +1,178 @@
+import "../utils/ink-avatar.js";
+
+import type { InkAvatarSpec } from "../utils/ink-avatar";
+import type { Agent } from "../utils/agent";
+
+import { trace } from "./liquid";
+import { blend, circle, fromPath, type Shape } from "./shape";
+import { draw, place, show, type Placement } from "./svg";
+import { Ease, share, spring } from "./time";
+
+export type Who = Pick<Agent, "color" | "name" | "rank">;
+export const CHIEF: Who = { name: "Chief of Staff", rank: "chief" };
+
+export interface Pose {
+  lid: number;
+  lift: number;
+  pitch: number;
+  squash: number;
+  yaw: number;
+}
+/** Where the head points from a moment on, held until the next key. */
+export type Glance = [at: number, yaw: number, pitch: number];
+
+export interface Act {
+  /** 0 is white ink, 1 is the agent's own colour, grown from the middle out. */
+  color?: number;
+  /** 0 is a round drop as wide as the avatar, 1 is its silhouette. */
+  form?: number;
+  /** 0 is a blank drop, 1 has both eyes open. */
+  open?: number;
+  opacity?: number;
+  pose?: Partial<Pose>;
+  /** Stands in for the silhouette while the ink still moves, in the avatar's 32 units. */
+  shape?: Shape;
+  size: number;
+  x: number;
+  y: number;
+}
+export interface Actor {
+  act: (act: Act) => void;
+  node: SVGGElement;
+  silhouette: Shape;
+}
+
+const DEGREE = Math.PI / 180;
+
+export const glance = (keys: Glance[], now: number, rate = 14): { pitch: number; yaw: number } => {
+  let [yaw, pitch] = [keys[0]?.[1] ?? 0, keys[0]?.[2] ?? 0];
+  for (const [index, [at, toYaw, toPitch]] of keys.entries()) {
+    if (now <= at) break;
+    const left = Math.exp(-rate * (Math.min(now, keys[index + 1]?.[0] ?? now) - at));
+    yaw = toYaw + (yaw - toYaw) * left;
+    pitch = toPitch + (pitch - toPitch) * left;
+  }
+  return { pitch, yaw };
+};
+
+export const hop = (elapsed: number, height: number): Pick<Pose, "lift" | "squash"> => {
+  if (elapsed < 0 || elapsed > 1) return { lift: 0, squash: 0 };
+  if (elapsed < 0.1) return { lift: 0, squash: -1.4 * elapsed };
+  if (elapsed < 0.34) {
+    const rise = (elapsed - 0.1) / 0.24;
+    return { lift: height * Math.sin((rise * Math.PI) / 2), squash: 0.12 * (1 - rise) };
+  }
+  if (elapsed < 0.48) {
+    const fall = (elapsed - 0.34) / 0.14;
+    return { lift: height * (1 - fall ** 2), squash: 0.08 * fall };
+  }
+  const landed = elapsed - 0.48;
+  return { lift: 0, squash: -0.16 * Math.exp(-9 * landed) * Math.cos(22 * landed) };
+};
+
+export const blink = (now: number, at: number): number => (now > at && now < at + 0.12 ? 0.08 : 1);
+
+interface Spot {
+  pitch: number;
+  yaw: number;
+}
+interface Feature {
+  face: [rx: number, ry: number];
+  lift: number;
+  offset: number;
+}
+
+const project = ({ pitch, yaw }: Spot, { face: [rx, ry], lift, offset }: Feature): Required<Placement> => {
+  const [restYaw, restPitch] = [Math.asin(offset / rx), Math.asin(lift / ry)];
+  const [a, b] = [yaw * DEGREE + restYaw, pitch * DEGREE + restPitch];
+  return {
+    angle: -(a / DEGREE) * Math.sin(b),
+    scale: Math.max(0.04, Math.cos(a) / Math.cos(restYaw)),
+    scaleY: Math.max(0.04, Math.cos(b) / Math.cos(restPitch)),
+    x: 16 + rx * Math.sin(a) * Math.cos(b),
+    y: 16 - ry * Math.sin(b),
+  };
+};
+
+const partsOf = (who: Who) => {
+  const { eyes, rig, silhouettes } = window.InkAvatar.spec;
+  const look = window.InkAvatar.look(who.name, who.rank);
+  const [body, eye] = [silhouettes[look.shape], eyes[look.eyes]];
+  if (!body || !eye) throw new Error(`Ink has no ${look.shape} silhouette with ${look.eyes} eyes`);
+  return { body, color: who.color ?? look.color, eye, rig };
+};
+
+const drawWhite = (parent: Element, { circle: r, path: d, rect }: InkAvatarSpec["eyes"][string]["white"]): void => {
+  if (r) draw(parent, "circle", { r });
+  if (d) draw(parent, "path", { d });
+  if (!rect) return;
+  const [width, height, rx] = rect;
+  draw(parent, "rect", { height, rx, width, x: -width / 2, y: -height / 2 });
+};
+
+/** Ink's own avatar as a puppet, posed by hand frame by frame, since the real one only acts out its states. */
+export const actor = (parent: Element, who: Who): Actor => {
+  const { body, color: hue, eye, rig } = partsOf(who);
+  const silhouette = fromPath(body.path, { cx: 16, cy: 16, unit: 1 });
+  const round = circle(15);
+
+  const node = draw(parent, "g");
+  const figure = draw(node, "g");
+  const skin = draw(figure, "path", { fill: "var(--ink)" });
+  const tint = draw(figure, "path", { fill: hue === "ink" ? "var(--ink)" : `var(--agent-${hue})` });
+  const whites = (eye.joined ? [0] : [-eye.offset, eye.offset]).map((offset) => {
+    const group = draw(figure, "g", { fill: "var(--canvas)" });
+    drawWhite(group, eye.white);
+    return { group, offset };
+  });
+  const pupils = [-eye.offset, eye.offset].map((offset) => {
+    const group = draw(figure, "g", { fill: "var(--ink)" });
+    draw(group, "circle", { cy: eye.pupilY ?? 0, r: eye.pupil });
+    return { group, offset };
+  });
+
+  const act = ({ color = 1, form = 1, open = 1, opacity = 1, pose = {}, shape, size, x, y }: Act): void => {
+    show(node, opacity);
+    if (opacity <= 0) return;
+    const { lid = 1, lift = 0, pitch = 0, squash = 0, yaw = 0 } = pose;
+    place(node, { scale: size / 32, x: x - size / 2, y: y - size / 2 });
+    const lean = rig.lean * Math.sin(yaw * DEGREE);
+    figure.setAttribute(
+      "transform",
+      `translate(0 ${-lift}) rotate(${lean} 16 ${body.base}) translate(16 ${body.base}) scale(${1 - squash * rig.squashWidth} ${1 + squash}) translate(-16 ${-body.base})`,
+    );
+    const whole = form >= 1 && !shape;
+    const d = whole ? body.path : trace(shape ?? blend(round, silhouette, form));
+    const at = whole ? "" : "translate(16 16)";
+    skin.setAttribute("d", d);
+    skin.setAttribute("transform", at);
+    show(tint, color > 0 ? 1 : 0);
+    if (color > 0) {
+      tint.setAttribute("d", d);
+      tint.setAttribute(
+        "transform",
+        color >= 1 ? at : `translate(16 16) scale(${color})${whole ? " translate(-16 -16)" : ""}`,
+      );
+    }
+    show(skin, color >= 1 ? 0 : 1);
+    const feature = { face: body.face, lift: rig.eyeLift };
+    for (const { group, offset } of whites) {
+      show(group, open > 0 ? 1 : 0);
+      const spot = project({ pitch, yaw }, { ...feature, offset });
+      const width = 0.55 + 0.45 * open;
+      place(group, { ...spot, scale: spot.scale * width, scaleY: spot.scaleY * Math.max(0.05, lid * open) });
+    }
+    const lead = (turn: number): number => turn + rig.pupilLead * Math.sin(turn * DEGREE);
+    for (const { group, offset } of pupils) {
+      show(group, open * lid > 0.5 ? 1 : 0);
+      place(group, project({ pitch: lead(pitch), yaw: lead(yaw) }, { ...feature, offset }));
+    }
+  };
+  return { act, node, silhouette };
+};
+
+export const waking = (elapsed: number): Required<Pick<Act, "color" | "form" | "open">> => ({
+  color: Ease.out(share(elapsed, 0.06, 0.34)),
+  form: spring(elapsed, { damping: 0.5, hz: 2.4 }),
+  open: elapsed > 0.12 ? spring(elapsed - 0.12, { damping: 0.55, hz: 3.4 }) : 0,
+});

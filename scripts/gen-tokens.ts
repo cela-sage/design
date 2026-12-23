@@ -132,6 +132,19 @@ const rgba = (color: string): string => {
   return `0x${byte(red)}${byte(green)}${byte(blue)}${byte(alpha * 255)}`;
 };
 
+const curveOf = (token: Token): string => {
+  const curve = /cubic-bezier\(([^)]+)\)/.exec(String(token.value))?.[1];
+  if (!curve) throw new Error(`gen-tokens: ${token.name} is not a cubic-bezier`);
+  return curve;
+};
+
+const curves = (): string => {
+  const rows = tokens.easing.tokens.map(
+    (token) => `  ${camel(token.name.replace("ease-", ""))}: [${curveOf(token)}],\n`,
+  );
+  return `// ${NOTE}\nexport const CURVES = {\n${rows.join("")}} as const;\n`;
+};
+
 const swift = (): string => {
   const out = [`// ${NOTE}`, "import SwiftUI", ""];
   out.push("public enum Palette {");
@@ -156,11 +169,9 @@ const swift = (): string => {
     out.push(`  public static let ${camel(token.name.replace("duration-", ""))}: Double = ${px(token.value) / 1000}`);
   }
   for (const token of tokens.easing.tokens) {
-    const curve = /cubic-bezier\(([^)]+)\)/.exec(String(token.value))?.[1];
-    if (!curve) throw new Error(`gen-tokens: ${token.name} is not a cubic-bezier`);
     const name = camel(token.name);
     out.push(
-      `  public static func ${name}(_ duration: Double) -> Animation { .timingCurve(${curve}, duration: duration) }`,
+      `  public static func ${name}(_ duration: Double) -> Animation { .timingCurve(${curveOf(token)}, duration: duration) }`,
     );
   }
   out.push("}", "", "public enum Typo {");
@@ -179,6 +190,7 @@ const swift = (): string => {
 const files: [URL, string][] = [
   [new URL("css/tokens.css", root), css()],
   [new URL("css/tailwind.css", root), tailwind()],
+  [new URL("film/curves.ts", root), curves()],
   [new URL("swift/CelaDesign/Tokens.gen.swift", root), swift()],
 ];
 

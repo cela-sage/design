@@ -27,19 +27,7 @@
   syntax: "*";
   inherits: false;
 }
-@property --x0 {
-  syntax: "*";
-  inherits: false;
-}
-@property --y0 {
-  syntax: "*";
-  inherits: false;
-}
-@property --x1 {
-  syntax: "*";
-  inherits: false;
-}
-@property --y1 {
+@property --clip {
   syntax: "*";
   inherits: false;
 }
@@ -64,6 +52,13 @@
 /* A scene the browser plays runs one empty animation as long as itself, so its end can be heard. */
 .ink-scene:is(:not([data-clock]), [data-clock="once"]) {
   animation: ink-scene calc(var(--ink-length, 8) * 1s) linear both;
+}
+.ink-scene[data-wait="true"],
+.ink-scene[data-wait="true"] .ink-cue {
+  animation-play-state: paused;
+}
+.ink-scene[data-wait="true"] > * {
+  visibility: hidden;
 }
 @keyframes ink-scene {
   to {
@@ -93,17 +88,6 @@
   from {
     opacity: 0;
     transform: translate(var(--dx, 0), var(--dy, 8px)) scale(var(--s0, 1));
-  }
-}
-
-.ink-settle {
-  --ink-enter: ink-settle;
-  --ink-ease: var(--ease-in-out);
-  transform-origin: var(--origin, center);
-}
-@keyframes ink-settle {
-  from {
-    transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--s0, 2));
   }
 }
 
@@ -160,50 +144,41 @@
   }
 }
 
-.ink-liquid {
+.ink-open {
+  --ink-enter: ink-open;
+}
+@keyframes ink-open {
+  from {
+    opacity: 0;
+    clip-path: var(--clip, inset(0 44% 92% 44% round var(--radius-xl)));
+  }
+  20% {
+    opacity: 1;
+  }
+  /* Past the edge, so a focus ring is not cut once it is open. */
+  to {
+    clip-path: inset(-8px round var(--radius-xl));
+  }
+}
+
+.ink-liquid,
+.ink-film {
   position: absolute;
   inset: 0;
-  background: var(--canvas);
-  filter: blur(var(--ink-goo, 8px)) contrast(30);
-  mix-blend-mode: lighten;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
-[data-theme="light"] .ink-liquid {
-  mix-blend-mode: darken;
+.ink-film {
+  overflow: hidden;
 }
-.ink-drop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--drop, 32px);
-  height: var(--drop, 32px);
-  margin: calc(var(--drop, 32px) / -2) 0 0 calc(var(--drop, 32px) / -2);
-  border-radius: var(--radius-full);
-  background: var(--ink);
-  /* Its place is `translate` and its size is `scale`, two properties, so a drop grows and shrinks where it is. */
-  translate: var(--x1, 0) var(--y1, 0);
-}
-.ink-flow {
-  --ink-enter: ink-flow;
-  --ink-leave: ink-flow-back;
-  --ink-ease: var(--ease-in-out);
-}
-@keyframes ink-flow {
-  0% {
-    translate: var(--x0, 0) var(--y0, 0);
-    scale: 0;
-  }
-  28% {
-    translate: var(--x0, 0) var(--y0, 0);
-    scale: 1;
-    animation-timing-function: var(--ease-in-out);
-  }
-}
-@keyframes ink-flow-back {
-  to {
-    translate: var(--x0, 0) var(--y0, 0);
-    scale: 0;
-  }
+.ink-film__label {
+  fill: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .ink-swell {
   --ink-enter: ink-swell;
@@ -303,7 +278,53 @@
   translate: 0 -8px;
 }
 
+/* What is new comes in once the things that travel have made room for it. */
+.ink-arrive {
+  animation: ink-in var(--duration-arrive) var(--ease-out) calc(220ms + var(--ink-order, 0) * 45ms) backwards;
+}
+
+/* The rest of the page stays live under a move, so only what moves is a picture. */
+:root[data-space-moving] {
+  view-transition-name: none;
+}
+:root[data-space-moving]::view-transition {
+  pointer-events: none;
+}
+/* The box a thing grows in would cut its ring, so the ring waits until the thing has landed. */
+:root[data-space-moving] :focus-visible {
+  outline-color: transparent;
+}
+::view-transition-group(.ink-space) {
+  animation-duration: var(--duration-travel);
+  animation-timing-function: var(--ease-in-out);
+}
+::view-transition-old(.ink-carry),
+::view-transition-new(.ink-carry) {
+  animation-duration: var(--duration-travel);
+}
+::view-transition-group(.ink-grow) {
+  overflow: clip;
+}
+::view-transition-old(.ink-grow),
+::view-transition-new(.ink-grow) {
+  inline-size: auto;
+  block-size: auto;
+  object-fit: none;
+  object-position: left top;
+  mix-blend-mode: normal;
+}
+::view-transition-new(.ink-grow) {
+  animation: ink-in var(--duration-arrive) var(--ease-out) 220ms backwards;
+}
+::view-transition-old(.ink-grow),
+::view-transition-old(.ink-space):only-child {
+  animation: ink-out var(--duration-base) var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ink-arrive {
+    animation: none;
+  }
   .ink-scene {
     --ink-now: var(--ink-still, var(--ink-length, 8)) !important;
   }

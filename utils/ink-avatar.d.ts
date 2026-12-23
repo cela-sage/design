@@ -50,7 +50,7 @@ export interface InkAvatarSpec {
   glyphs: Record<string, string>;
   colors: Record<string, { dark: string; light: string }>;
   roles: Record<string, { silhouettes: string[]; eyes?: string[]; colors?: string[] }>;
-  rig: Record<string, unknown>;
+  rig: { eyeLift: number; lean: number; pupilLead: number; squashWidth: number; [part: string]: unknown };
   states: Record<string, InkAvatarMotion>;
   gestures: Record<string, InkAvatarMotion>;
   /** Presence, not a state: grey, eyes shut and still, for an agent that is not running. */

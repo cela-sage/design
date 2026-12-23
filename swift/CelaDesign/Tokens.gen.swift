@@ -72,8 +72,11 @@ public enum Motion {
   public static let quick: Double = 0.14
   public static let base: Double = 0.2
   public static let slow: Double = 0.32
+  public static let arrive: Double = 0.5
+  public static let travel: Double = 0.6
   public static func easeOut(_ duration: Double) -> Animation { .timingCurve(0.2, 0, 0, 1, duration: duration) }
   public static func easeInOut(_ duration: Double) -> Animation { .timingCurve(0.4, 0, 0.2, 1, duration: duration) }
+  public static func easeIn(_ duration: Double) -> Animation { .timingCurve(0.55, 0, 0.85, 0.35, duration: duration) }
 }
 
 public enum Typo {
