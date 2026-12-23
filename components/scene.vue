@@ -5,14 +5,12 @@ import { Clock } from "../utils/clock";
 
 const {
   clock = "once",
-  hurry = false,
   length = 8,
   now = 0,
   still,
   wait = false,
 } = defineProps<{
   clock?: "frame" | "loop" | "once";
-  hurry?: boolean;
   length?: number;
   now?: number;
   still?: number;
@@ -40,23 +38,9 @@ const finish = (): void => {
   if (root.value && clock === "once") Clock.seek(root.value, length);
 };
 
-const SETTLED = 0.2;
-const onPress = (): void => {
-  if (!root.value || !hurry || clock !== "once") return;
-  if (Clock.now(root.value) > SETTLED) Clock.hurry(root.value);
-};
-
-onMounted(() => {
-  start();
-  addEventListener("pointerdown", onPress);
-  addEventListener("keydown", onPress);
-});
+onMounted(start);
 watch([() => clock, () => length, () => now, () => wait], start, { flush: "post" });
-onBeforeUnmount(() => {
-  stop?.();
-  removeEventListener("pointerdown", onPress);
-  removeEventListener("keydown", onPress);
-});
+onBeforeUnmount(() => stop?.());
 
 const onAnimationEnd = (event: AnimationEvent): void => {
   if (clock === "once" && event.target === root.value) emit("end");

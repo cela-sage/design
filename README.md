@@ -183,7 +183,7 @@ A moment that is a motion graphic (principle 15) is a `Scene`: a first run, an a
 - **Lines and numbers.** A line draws itself from where it starts (`enter="draw"`), and a number counts up in tabular mono (`Count`).
 - **A scene is a clock, and a cue is one move on it.** Every cue says when it comes in and when it leaves, in seconds (`at`, `for`, `out`, `outFor`). Nothing is timed against anything else, so one move can change without the rest drifting.
 - **Three clocks.** `once`: the browser plays it and it holds its last frame; this is how a first run ships. `loop`: it plays again and again, for a hero or a canvas. `frame`: the host says what time it is, so the same scene is a still, a scrubber, or a film: a Remotion composition sets `--ink-now` to `frame / fps` on the scene (`Clock.frame`) and renders it frame by frame.
-- **It ends as the interface.** The last frame of a scene is the real screen: the first run ends as the Chief of Staff over its one button. The next scene starts from the shape this one ended on. The person never waits for a scene to finish before they can act: the button is pressable the moment it is drawn, and with `hurry` a click or a key runs the rest at speed.
+- **It ends as the interface.** The last frame of a scene is the real screen: the first run ends as the Chief of Staff over its one button. The next scene starts from the shape this one ended on. The button is pressable the moment it is drawn, and until then a scene keeps its own pace: a click or a key never speeds it up.
 - **One scene at a time**, at most a few seconds before the first thing the person can press, and never over work in progress.
 - With `prefers-reduced-motion` a scene holds its `still` frame, or its last.
 

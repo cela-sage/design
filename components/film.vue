@@ -9,14 +9,12 @@ import Scene from "./scene.vue";
 const {
   clock = "once",
   hold = 0,
-  hurry = false,
   make,
   now,
   still,
 } = defineProps<{
   clock?: "frame" | "loop" | "once";
   hold?: number;
-  hurry?: boolean;
   make: (root: HTMLElement) => Film;
   now?: number;
   still?: number;
@@ -59,7 +57,6 @@ defineExpose({ finish: () => scene.value?.finish(), replay: () => scene.value?.r
   <Scene
     ref="scene"
     :clock="clock"
-    :hurry="hurry"
     :length="(length ?? 8) + hold"
     :now="now"
     :still="still"

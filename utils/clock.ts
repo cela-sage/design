@@ -1,5 +1,3 @@
-const RUSH = 6;
-
 const reduced = (): boolean =>
   typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -32,13 +30,8 @@ const now = (scene: HTMLElement): number => {
 const seek = (scene: HTMLElement, seconds: number): void => {
   for (const move of moves(scene)) {
     move.currentTime = seconds * 1000;
-    move.updatePlaybackRate(1);
     if (move.playState === "finished") move.play();
   }
-};
-
-const hurry = (scene: HTMLElement): void => {
-  for (const move of moves(scene)) move.updatePlaybackRate(RUSH);
 };
 
 /** Calls `draw` with the scene's time whenever that changes, so what script draws keeps step with what CSS moves. */
@@ -85,7 +78,7 @@ const run = (scene: HTMLElement, { from = 0, length, loop = false, onEnd, rate =
   return () => cancelAnimationFrame(handle);
 };
 
-export const Clock = { at, follow, frame, hurry, now, reduced, run, seek };
+export const Clock = { at, follow, frame, now, reduced, run, seek };
 
 export namespace Clock {
   export interface Run {

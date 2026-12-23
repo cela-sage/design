@@ -497,10 +497,10 @@ One motion graphic with its own clock.
 - `clock="once"` (the default) lets the browser play it, and it holds its last frame; `@end` fires after `length` seconds. `clock="loop"` plays it again and again and needs `length`. `clock="frame"` shows the moment `now`, for a still, a scrubber or a film.
 - Make the last frame the real screen, and let cues that belong to it stay (no `out`). When it loops, give everything an `out` shortly before `length` so the scene empties before it starts again.
 - `still` is the moment shown to a person who asked for less motion; the last frame when unset. `replay()` starts it again and `finish()` goes to its last frame; both are exposed.
-- `hurry` lets a click or a key run the rest at speed. `wait` holds the scene at its first moment, with nothing shown, until what it needs has loaded.
+- A click or a key never changes its pace. `wait` holds the scene at its first moment, with nothing shown, until what it needs has loaded.
 - One scene on a screen. Keep the time before the first pressable thing short, and keep that thing pressable from the moment it is drawn.
 
-Props: `clock`, `hurry`, `length`, `now`, `still`, `wait` · Events: `@end` · Slots: `#default`
+Props: `clock`, `length`, `now`, `still`, `wait` · Events: `@end` · Slots: `#default`
 
 ### Film
 
@@ -509,7 +509,7 @@ A scene drawn by hand, over the screen it ends as.
 - Use it when shapes turn into other shapes, which cues cannot do. When things only come and go, a `Scene` with cues is enough.
 - The slot is the finished screen. The film plays over it and leaves, and it is all that shows with `prefers-reduced-motion`, unless `still` names a moment to hold.
 - `make` is given the film's root element and returns `{ length, render }`, where `render(now)` draws the moment `now` in seconds. A film is a picture of any moment and remembers nothing between frames, so it can be hurried, scrubbed, drawn again at a new size and rendered for a video.
-- It is a `Scene`, so `Cue` and `Kinetic` in the slot share its clock, and `clock`, `now`, `still`, `hurry`, `@end`, `replay()` and `finish()` work as they do there. `hold` keeps the finished screen for that many seconds before a loop starts over. It waits up to a second for the fonts, because it measures type.
+- It is a `Scene`, so `Cue` and `Kinetic` in the slot share its clock, and `clock`, `now`, `still`, `@end`, `replay()` and `finish()` work as they do there. `hold` keeps the finished screen for that many seconds before a loop starts over. It waits up to a second for the fonts, because it measures type.
 - `make` is read once, when the film starts. Give the film a `key` to start another.
 
 ```vue
@@ -519,7 +519,7 @@ import { firstRun } from "@cela/design/film";
 </script>
 
 <template>
-  <Film :make="(root) => firstRun(root, { domains, folders })" hurry>
+  <Film :make="(root) => firstRun(root, { domains, folders })">
     <div data-film="face"><AgentAvatar name="Chief of Staff" rank="chief" :size="160" /></div>
     <div data-film="name">Sidecar</div>
     <h1 data-film="title">Folders in, an organization out.</h1>
@@ -538,7 +538,7 @@ To draw one of your own, open a sheet and add ink to it. `@cela/design/film` hol
 - `folder` is a folder that fills with ink, `setLine` sets type one glyph at a time, and `readLine` finds where the page set its own, so a drawn line can land on a real one.
 - `share`, `mix`, `Ease`, `spring` and `ring` are time. `Ease` holds the same curves as the tokens.
 
-Props: `clock`, `hold`, `hurry`, `make*`, `now`, `still` · Events: `@end` · Slots: `#default`
+Props: `clock`, `hold`, `make*`, `now`, `still` · Events: `@end` · Slots: `#default`
 
 ### Cue
 
