@@ -1,15 +1,17 @@
 <script lang="ts" setup>
-import { computed } from "vue";
+import { inject, onBeforeUnmount } from "vue";
 
-import { Cues } from "../utils/cues";
+import { drop } from "../film";
+import { LIQUID } from "../utils/liquid";
 
 const {
-  at,
-  for: takes,
+  at = 0,
+  for: time = 0.6,
   from,
+  goo,
   leave = "back",
   out,
-  outFor,
+  outFor: outTime = 0.4,
   size = 32,
   x,
   y,
@@ -17,7 +19,8 @@ const {
   at?: number;
   for?: number;
   from?: [x: number, y: number];
-  leave?: "back" | Cues.Leave;
+  goo?: number;
+  leave?: "back" | "shrink";
   out?: number;
   outFor?: number;
   size?: number;
@@ -25,19 +28,11 @@ const {
   y: number;
 }>();
 
-const style = computed(() => ({
-  ...Cues.style({ at, for: takes, out, outFor }),
-  "--drop": `${size}px`,
-  "--x0": `${from?.[0] ?? x}px`,
-  "--x1": `${x}px`,
-  "--y0": `${from?.[1] ?? y}px`,
-  "--y1": `${y}px`,
-}));
+const liquid = inject(LIQUID);
+const remove = liquid?.add(() => (now, inks) => {
+  drop({ at, from, goo: goo ?? liquid.goo(), leave, out, outTime, size, time, to: [x, y] })(now, inks);
+});
+onBeforeUnmount(() => remove?.());
 </script>
 
-<template>
-  <i
-    :class="['ink-drop', 'ink-cue', { 'ink-flow': from, 'ink-swell': !from, [`ink-leave-${leave}`]: leave !== 'back' }]"
-    :style="style"
-  />
-</template>
+<template><!-- Drawn by the Liquid around it. --></template>

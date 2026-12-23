@@ -19,6 +19,7 @@
     "types.ts",
     "components/**/*",
     "editor/**/*",
+    "film/**/*.ts",
     "utils/**/*.ts",
     "scripts/**/*.ts",
     ".storybook/**/*"

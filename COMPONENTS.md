@@ -474,20 +474,59 @@ Props: `open`, `tag` · Slots: `#default`
 One motion graphic with its own clock.
 
 - Use it where the person arrives or waits and there is no work on screen yet: the first run, an empty workspace coming to life, a landing hero. Never over a conversation, a board or a review.
-- Everything inside is placed on the scene's clock in seconds, with `Cue`, `Kinetic`, `Drop` and `Count`. Give the scene a size; it is the box its drops and lines are measured in.
+- Everything inside is placed on the scene's clock in seconds, with `Cue`, `Kinetic`, `Drop`, `Pour` and `Count`. Give the scene a size; it is the box its drops and lines are measured in.
 - `clock="once"` (the default) lets the browser play it, and it holds its last frame; `@end` fires after `length` seconds. `clock="loop"` plays it again and again and needs `length`. `clock="frame"` shows the moment `now`, for a still, a scrubber or a film.
 - Make the last frame the real screen, and let cues that belong to it stay (no `out`). When it loops, give everything an `out` shortly before `length` so the scene empties before it starts again.
-- `still` is the moment shown to a person who asked for less motion; the last frame when unset. `replay()` is exposed and starts it again.
+- `still` is the moment shown to a person who asked for less motion; the last frame when unset. `replay()` starts it again and `finish()` goes to its last frame; both are exposed.
+- `hurry` lets a click or a key run the rest at speed. `wait` holds the scene at its first moment, with nothing shown, until what it needs has loaded.
 - One scene on a screen. Keep the time before the first pressable thing short, and keep that thing pressable from the moment it is drawn.
 
-Props: `clock`, `length`, `now`, `still` · Events: `@end` · Slots: `#default`
+Props: `clock`, `hurry`, `length`, `now`, `still`, `wait` · Events: `@end` · Slots: `#default`
+
+### Film
+
+A scene drawn by hand, over the screen it ends as.
+
+- Use it when shapes turn into other shapes, which cues cannot do. When things only come and go, a `Scene` with cues is enough.
+- The slot is the finished screen. The film plays over it and leaves, and it is all that shows with `prefers-reduced-motion`, unless `still` names a moment to hold.
+- `make` is given the film's root element and returns `{ length, render }`, where `render(now)` draws the moment `now` in seconds. A film is a picture of any moment and remembers nothing between frames, so it can be hurried, scrubbed, drawn again at a new size and rendered for a video.
+- It is a `Scene`, so `Cue` and `Kinetic` in the slot share its clock, and `clock`, `now`, `still`, `hurry`, `@end`, `replay()` and `finish()` work as they do there. `hold` keeps the finished screen for that many seconds before a loop starts over. It waits up to a second for the fonts, because it measures type.
+- `make` is read once, when the film starts. Give the film a `key` to start another.
+
+```vue
+<script lang="ts" setup>
+import { AgentAvatar, Button, Film } from "@cela/design";
+import { firstRun } from "@cela/design/film";
+</script>
+
+<template>
+  <Film :make="(root) => firstRun(root, { domains, folders })" hurry>
+    <div data-film="face"><AgentAvatar name="Chief of Staff" rank="chief" :size="160" /></div>
+    <div data-film="name">Sidecar</div>
+    <h1 data-film="title">Folders in, an organization out.</h1>
+    <p data-film="lead">Pick the folders of one project.</p>
+    <div data-film="go"><Button variant="primary">Choose folders</Button></div>
+  </Film>
+</template>
+```
+
+To draw one of your own, open a sheet and add ink to it. `@cela/design/film` holds everything the first run is made of:
+
+- `openStage(root)` is the sheet, with layers from back to front (`back`, the ink, `cast`, `front`). Call `stage.pool(inks)` once a frame with everything that is liquid, and it joins what touches into one outline.
+- `circle`, `fromPath`, `blend`, `scaled` and `rippled` make shapes: anything drawn as a path can blend into anything else, and a drop rings where it was hit.
+- `drop`, `pour` and `leap` are how ink moves: it wells up and flows, runs along a `route`, or jumps with a tail behind it.
+- `actor` is an agent as a puppet, the same face `AgentAvatar` draws, posed with `glance`, `hop`, `blink` and `waking`. `standIn` keeps the real one out of sight, marked `data-film="<name>"`, until the film hands over to it.
+- `folder` is a folder that fills with ink, `setLine` sets type one glyph at a time, and `readLine` finds where the page set its own, so a drawn line can land on a real one.
+- `share`, `mix`, `Ease`, `spring` and `ring` are time. `Ease` holds the same curves as the tokens.
+
+Props: `clock`, `hold`, `hurry`, `make*`, `now`, `still` · Events: `@end` · Slots: `#default`
 
 ### Cue
 
 One thing that comes in at a time on the scene's clock, and leaves at another.
 
 - `at` is when it comes in and `for` how long that takes (0.6 s); `out` is when it leaves, never when unset, and `outFor` how long that takes (0.4 s).
-- `enter` is the way in: `in` fades as it rises 8px, `settle` comes from large to its own place and size, `draw` draws a path that has `pathLength="1"`, `swell` grows from nothing with one soft overshoot, for a row's mark as a list arrives, `none` is there from the start. `leave` is the way out: `fade`, `melt` (it blurs and shrinks, as a thing does when it turns to liquid) or `shrink`.
+- `enter` is the way in: `in` fades as it rises 8px, `settle` comes from large to its own place and size, `draw` draws a path that has `pathLength="1"`, `swell` grows from nothing with one soft overshoot, for a row's mark as a list arrives, `open` unclips from a small part of itself, the middle of its top edge unless `--clip` gives another `inset()`, for a card that opens where a drop lands, `none` is there from the start. `leave` is the way out: `fade`, `melt` (it blurs and shrinks, as a thing does when it turns to liquid) or `shrink`.
 - `tag` is the element it draws, a `div` when unset; inside an `svg` make it the `path`.
 - Tune a move with `--dx`, `--dy` and `--s0` in its style: where it rises from and at what scale.
 - Outside Vue it is the class `ink-cue` with `--at`, `--for`, `--out` and `--out-for`; `Cues.style` and `Cues.classes` give the same from script, and `Cues.stagger` spreads one timing over a list.
@@ -510,10 +549,10 @@ Props: `at`, `by`, `for`, `out`, `outFor`, `stagger`, `tag`, `text*`
 
 The surface on which drops join where they touch and pull apart in strings.
 
-- Put every `Drop` of a scene inside one `Liquid`; it covers the scene and takes no presses.
-- It is one ink on `canvas`, in both themes, and never a colour: the effect only holds in black and white, and colour belongs to agents.
-- Nothing but drops goes inside. Text and faces sit above it, as cues of their own.
-- `goo` is how far drops reach for each other, in pixels: 8 when unset, 6 for drops smaller than 24px.
+- Put every `Drop` and `Pour` of a scene inside one `Liquid`; it covers the scene and takes no presses.
+- It draws one outline in `ink`, in both themes and over any background, and never in a colour: colour belongs to agents.
+- Nothing but drops and pours goes inside. Text and faces sit above it, as cues of their own.
+- `goo` is how far drops reach for each other, in pixels: 20 when unset, less for drops smaller than 24px. A `Drop` can set its own.
 
 Props: `goo` · Slots: `#default`
 
@@ -522,11 +561,21 @@ Props: `goo` · Slots: `#default`
 One drop of ink.
 
 - `x` and `y` are where it rests, in pixels from the scene's top left, and `size` its width.
-- With `from` it wells up there and flows to `x`, `y`, and at `out` it flows back the way it came. Without `from` it swells in place, with one soft overshoot as others land in it.
-- `leave` changes the way out: `shrink` for a drop that has joined a larger one, `fade` for the one a face replaces.
+- With `from` it wells up there and flows to `x`, `y`, and at `out` it flows back the way it came, stretching as it speeds up. Without `from` it swells in place, with one soft overshoot as others land in it.
+- `leave="shrink"` makes it vanish where it is, for a drop that has joined a larger one or that a face covers.
 - A thing becomes liquid in two moves: the thing leaves with `leave="melt"` as a drop of its size wells up in the same place.
 
-Props: `at`, `for`, `from`, `leave`, `out`, `outFor`, `size`, `x*`, `y*`
+Props: `at`, `for`, `from`, `goo`, `leave`, `out`, `outFor`, `size`, `x*`, `y*`
+
+### Pour
+
+Ink that runs along a line and lands as a drop.
+
+- Use it where one thing gives rise to another along a line the person can see: a lead under the Chief of Staff, a team under its lead.
+- `path` is the points it runs through, in pixels from the scene's top left, and `bend` how round its corners are. It leaves at `at` and lands `for` seconds later, as a drop `size` wide, with a stream `thick` pixels wide behind it.
+- The pour dries once it has landed. Put a `Drop` where it lands, coming in just before, to keep the ink there.
+
+Props: `at`, `bend`, `for`, `path*`, `size`, `thick`
 
 ### Count
 

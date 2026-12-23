@@ -24,6 +24,7 @@
     "./tokens.json": "./tokens.json",
     "./components/*": "./components/*",
     "./editor": "./editor/index.ts",
+    "./film": "./film/index.ts",
     "./utils/ink-avatar": "./utils/ink-avatar.js",
     "./package.json": "./package.json"
   },
