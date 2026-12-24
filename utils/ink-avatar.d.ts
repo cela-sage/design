@@ -52,7 +52,7 @@ export interface InkAvatarSpec {
   glyphs: Record<string, string>;
   colors: Record<string, { dark: string; light: string }>;
   roles: Record<string, { silhouettes: string[]; eyes?: string[]; colors?: string[] }>;
-  rig: { eyeLift: number; lean: number; pupilLead: number; squashWidth: number; [part: string]: unknown };
+  rig: { edge: number; eyeLift: number; lean: number; pupilLead: number; squashWidth: number; [part: string]: unknown };
   states: Record<string, InkAvatarMotion>;
   gestures: Record<string, InkAvatarMotion>;
   /** Presence, not a state: grey, eyes shut and still, for an agent that is not running. */
@@ -84,6 +84,8 @@ export interface InkAvatarElement extends HTMLElement {
   readonly look: InkAvatarLook | null;
   pose: InkAvatarPose | null;
   readonly body: SVGPathElement | null;
+  /** What lies inside the edge of the Chief of Staff's body. Every other body is one flat fill. */
+  readonly skin: SVGPathElement | null;
   readonly features: SVGGElement[];
   /** Play a one-shot gesture over the current state. */
   play(gesture: InkAvatarGesture | string): this;

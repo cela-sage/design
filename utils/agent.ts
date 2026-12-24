@@ -39,7 +39,7 @@ const LABEL: Record<Agent.State, string> = {
   working: "Working",
 };
 
-// An agent's colour as a value, for the live marks that carry it. The Chief of Staff is ink, so it has none.
+// An agent's colour as a value, for the live marks that carry it. The Chief of Staff is ink, a pale face with no colour of its own, so it has none.
 const hue = (color?: Agent.Color): string | undefined =>
   color && color !== "ink" ? `var(--agent-${color})` : undefined;
 

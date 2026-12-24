@@ -25,6 +25,9 @@
   --color-diff-add-bg: var(--diff-add-bg);
   --color-diff-remove-bg: var(--diff-remove-bg);
   --color-scrim: var(--scrim);
+  --color-chief: var(--chief);
+  --color-chief-eye: var(--chief-eye);
+  --color-chief-edge: var(--chief-edge);
   --color-agent-amber: var(--agent-amber);
   --color-agent-lime: var(--agent-lime);
   --color-agent-teal: var(--agent-teal);
