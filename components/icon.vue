@@ -1,10 +1,20 @@
 <script lang="ts" setup>
-import { ICONS, type IconName } from "../utils/icons";
+import { computed } from "vue";
+import { ICONS, type IconName, type IconPath } from "../utils/icons";
 
-const { name, size = 16 } = defineProps<{
-  name: IconName;
+const {
+  draws = false,
+  name,
+  size = 16,
+} = defineProps<{
+  /** Draws itself in, line by line, for one that was just made. */
+  draws?: boolean;
+  name: IconName | IconPath;
   size?: number;
 }>();
+
+const isNamed = (given: IconName | IconPath): given is IconName => Object.hasOwn(ICONS, given);
+const path = computed(() => (isNamed(name) ? ICONS[name] : name));
 </script>
 
 <template>
@@ -20,6 +30,19 @@ const { name, size = 16 } = defineProps<{
     stroke-linejoin="round"
     viewBox="0 0 16 16"
   >
-    <path :d="ICONS[name]" />
+    <path v-if="draws" :key="path" class="ink-cue ink-draw" :d="path" pathLength="1" />
+    <path v-else :d="path" />
   </svg>
 </template>
+
+<style scoped>
+.ink-draw {
+  --for: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-draw {
+    animation: none;
+  }
+}
+</style>

@@ -273,6 +273,7 @@ What breaks it, and what Ink does instead:
 - **A line, never a fill.** Every icon is one path in `currentColor` on a 16px grid: a 1.25px stroke (1.5px from 24px), round caps and joins, an 11px live area with 2.5px clear on every side, and points on half pixels. Fills belong to controls and to agents.
 - **Round, not pointy.** A closed shape has round corners: radius 2 on an outline, 1.5 when it is narrower than 9px, and small parts are circles. A slanted corner takes a radius-1 arc. Open strokes end in their round caps.
 - **The glyph people already know.** A magnifier is search and a chevron is a direction. Invent a shape only for a thing that is Ink's own.
+- **A project can have its own.** An icon drawn for one thing alone, such as a project's face, follows the same rules and never joins the set: `Icon` takes its path where it takes a name. With `draws` it draws itself in, once, as it is made.
 - **Quiet and still.** One colour, the text's. No dot or badge on an icon: a count is a number beside it. An icon never moves and never looks alive, and it is never an emoji.
 - Storybook shows the whole set under Foundations, Icons, each under the name that `Icon` and every `icon` prop take.
 - [ICONS.md](./ICONS.md) says how to add one, and gives the Ink name for each Lucide icon Sidecar used. The `ink-icons` skill in `.claude/skills` walks an agent through drawing and checking one.
@@ -379,7 +380,7 @@ How they fit:
 - **To name a thing:** in a sentence, a `Tag`. On a card or a row, its title. Never its id.
 - **To show where a ticket stands:** a `Badge` for a word about the ticket, a `StatePill` or an avatar for an agent's state, and the verb on a `BoardCard` when it waits on the person.
 
-Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Space` (`Space.move`, which takes the window from one state to the next), `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName` and each component's item types.
+Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Space` (`Space.move`, which takes the window from one state to the next), `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName`, `IconPath` and each component's item types.
 
 ## Working on the package
 

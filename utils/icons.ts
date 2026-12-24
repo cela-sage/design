@@ -152,3 +152,5 @@ export const ICONS = {
 } as const;
 
 export type IconName = keyof typeof ICONS;
+/** An icon drawn by the same rules for one thing alone, as its path. A name starts small and a path with its M. */
+export type IconPath = `M${string}`;
