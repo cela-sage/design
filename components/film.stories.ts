@@ -33,7 +33,7 @@ const SCRIPT: Script = {
 
 const meta = {
   args: { clock: "once", make: (root) => firstRun(root, SCRIPT) },
-  argTypes: { make: { control: false }, now: { control: { max: 6.3, min: 0, step: 0.02, type: "range" } } },
+  argTypes: { make: { control: false }, now: { control: { max: 7.1, min: 0, step: 0.02, type: "range" } } },
   component: Film,
   parameters: { layout: "fullscreen" },
   render: (args) => ({

@@ -1,5 +1,6 @@
 import type { Who } from "../cast";
 import type { Sheet } from "../liquid";
+import { Ease, share } from "../time";
 
 export interface Lead {
   who: Who;
@@ -24,11 +25,15 @@ export const BEAT = {
   pour: 3.16,
   second: 3.3,
   life: 4.6,
-  push: 5,
-  name: 5.45,
-  full: 5.72,
-  end: 6.3,
+  back: 5,
+  lift: 5.72,
+  name: 6.2,
+  full: 6.52,
+  end: 7.1,
 };
+
+/** The headline and Chief of Staff rise into the screen as one, on this one move. */
+export const lifted = (now: number): number => Ease.inOut(share(now, BEAT.lift, 0.85));
 
 export const SIZE = { height: 900, width: 1440 };
 

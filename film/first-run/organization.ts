@@ -1,7 +1,7 @@
 import { actor, CHIEF, blink, glance, hop, waking } from "../cast";
 import type { Ink } from "../liquid";
 import { leap } from "../leap";
-import { route, type Point } from "../path";
+import { route } from "../path";
 import { pour } from "../pour";
 import { blend, circle } from "../shape";
 import type { Stage } from "../stage";
@@ -9,9 +9,9 @@ import { draw, show } from "../svg";
 import { clamp, Ease, mix, share, spring } from "../time";
 import type { Gathering } from "./gather";
 import type { Landing } from "./landing";
-import { BEAT, type FirstRun, type Layout } from "./script";
+import { BEAT, lifted, type FirstRun, type Layout } from "./script";
 
-/** Act two. The pool leaps to the top, pours down the lines an organization is drawn with, and every drop becomes someone. */
+/** Act two. The pool leaps to the top, pours down the lines an organization is drawn with, every drop becomes someone, and all of it runs back up into the chief. */
 export const organization = (
   stage: Stage,
   { domains }: FirstRun,
@@ -37,9 +37,9 @@ export const organization = (
       "stroke-dasharray": `${length} ${length}`,
       "vector-effect": "non-scaling-stroke",
     });
-    return (now: number, opacity: number): void => {
+    return (now: number): void => {
       const drawn = clamp(Ease.inOut(share(now, start, time)) - hidden / length);
-      show(node, drawn > 0 ? opacity : 0);
+      show(node, drawn > 0 ? 1 : 0);
       node.setAttribute("stroke-dashoffset", String(length * (1 - drawn)));
     };
   };
@@ -107,20 +107,15 @@ export const organization = (
   return (now: number, inks: Ink[]): void => {
     const formed = share(now, BEAT.pour + 0.34, 0.36);
     if (now >= BEAT.leap && formed < 1) jump.run(now, inks);
+    const then = now < BEAT.back ? now : mix(BEAT.back, BEAT.pour, Ease.inOut(share(now, BEAT.back, 0.98)));
     for (const { run, seats } of people) {
-      run.run(now, inks);
-      for (const seat of seats) seat.run.run(now, inks);
+      run.run(then, inks);
+      for (const seat of seats) seat.run.run(then, inks);
     }
-
-    const push = Ease.inOut(share(now, BEAT.push, 0.95));
-    const near = 1 - share(push, 0, 0.35);
-    for (const string of wires) string(now, near);
+    for (const string of wires) string(then);
 
     const { face } = landing;
-    const zoom = mix(1, 4.4, Ease.inOut(share(now, BEAT.push, 0.8)));
-    const [chiefX, chiefY] = [mix(middle, face.x, push), mix(top.y, face.y, push)];
-    chart.setAttribute("transform", `translate(${chiefX} ${chiefY}) scale(${zoom}) translate(${-middle} ${-top.y})`);
-    const seen = (x: number, y: number): Point => [chiefX + (x - middle) * zoom, chiefY + (y - top.y) * zoom];
+    const lift = lifted(now);
 
     const [px, py] = jump.at(now);
     const settling = spring(now - BEAT.pour - 0.34, { damping: 0.55, hz: 2.6 });
@@ -135,19 +130,19 @@ export const organization = (
             [BEAT.pour + 0.7, -26, -20],
             [BEAT.pour + 1, 26, -20],
             [BEAT.life, 0, -14],
-            [BEAT.push + 0.1, 0, 0],
+            [BEAT.back + 0.1, 0, 0],
             [BEAT.full, 0, -20],
             [BEAT.end - 0.22, 0, 0],
           ],
           now,
         ),
-        ...hop(now - BEAT.push - 0.18, 0),
-        lid: Math.min(...[BEAT.pour + 1.35, BEAT.push + 0.12, BEAT.end - 0.12].map((shut) => blink(now, shut))),
+        ...hop(now - BEAT.lift + 0.2, 3),
+        lid: Math.min(...[BEAT.pour + 1.35, BEAT.back + 0.12, BEAT.end - 0.12].map((shut) => blink(now, shut))),
       },
       ...(formed < 1 && { shape: soft }),
-      size: mix(top.size, face.size, push),
-      x: mix(px, face.x, push),
-      y: mix(py, face.y, push),
+      size: mix(top.size, face.size, lift),
+      x: mix(px, face.x, lift),
+      y: mix(py, face.y, lift),
     });
 
     for (const [
@@ -160,16 +155,15 @@ export const organization = (
         x,
       },
     ] of people.entries()) {
-      const born = now - land;
+      const born = then - land;
       const woken = born - 0.26;
       const grown = mix(0.74, 1, Ease.out(share(born, -0.04, 0.4)));
-      const [sx, sy] = seen(x, lead.y);
       const wave = BEAT.life + 0.07 * index;
       const inward = x < middle ? 1 : -1;
       if (born > 0 && woken < 0.3) inks.push({ goo: 26, shape: circle(lead.size * 0.44 * grown), x, y: lead.y });
       one.act({
         ...waking(woken),
-        opacity: born > -0.02 && sy < at.height + 260 ? 1 : 0,
+        opacity: born > -0.02 ? 1 : 0,
         pose: {
           ...glance(
             [
@@ -177,18 +171,18 @@ export const organization = (
               [land + 0.42, 20 * inward, 20],
               [land + 0.68, 0, -22],
               [wave + 0.3, 14 * inward, 16],
-              [BEAT.push, 0, 0],
+              [BEAT.back, 0, 0],
             ],
-            now,
+            then,
           ),
-          ...hop(now - wave, 7),
-          lid: blink(now, land + 0.66),
+          ...hop(then - wave, 7),
+          lid: blink(then, land + 0.66),
         },
-        size: lead.size * grown * zoom,
-        x: sx,
-        y: sy,
+        size: lead.size * grown,
+        x,
+        y: lead.y,
       });
-      show(label, Ease.out(share(now, land + 0.62, 0.3)) * near);
+      show(label, Ease.out(share(then, land + 0.62, 0.3)));
       for (const [
         seat,
         {
@@ -197,11 +191,10 @@ export const organization = (
           x: seatX,
         },
       ] of seats.entries()) {
-        const alive = now - seated + 0.03;
-        const [mx, my] = seen(seatX, team.y);
+        const alive = then - seated + 0.03;
         member.act({
           ...waking(alive),
-          opacity: alive > 0 && my < at.height + 260 ? 1 : 0,
+          opacity: alive > 0 ? 1 : 0,
           pose: {
             ...glance(
               [
@@ -209,14 +202,14 @@ export const organization = (
                 [seated + 0.2, (x - seatX) / 5, 22],
                 [wave + 0.42, 0, 0],
               ],
-              now,
+              then,
             ),
-            ...hop(now - wave - 0.12 - 0.04 * seat, 6),
-            lid: blink(now, seated + 0.5),
+            ...hop(then - wave - 0.12 - 0.04 * seat, 6),
+            lid: blink(then, seated + 0.5),
           },
-          size: team.size * mix(0.7, 1, spring(alive, { damping: 0.6, hz: 2.6 })) * zoom,
-          x: mx,
-          y: my,
+          size: team.size * mix(0.7, 1, spring(alive, { damping: 0.6, hz: 2.6 })),
+          x: seatX,
+          y: team.y,
         });
       }
     }
