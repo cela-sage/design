@@ -458,7 +458,7 @@ Props: `actionLabel`, `dismissible`, `duration` · Events: `@action`, `@close` �
 
 ## Motion
 
-Scenes for the moments that are motion graphics: a first run, an arrival, a hero, the film. The working interface never uses them; its moves are `Space`, from one screen to the next, and `Fold`, inside one.
+Scenes for the moments that are motion graphics: a first run, an arrival, a hero, the film. The working interface never uses them; its moves are `Space`, from one screen to the next, `Fold`, inside one, and `Flow`, for what is given to an agent and what comes out of one.
 
 ### Space
 
@@ -472,6 +472,7 @@ Scenes for the moments that are motion graphics: a first run, an arrival, a hero
 - The focus follows the thing it was in: a ticket that opens takes it, and the card it folds back into gets it again.
 - Keys are unique on a screen. Put `carry` on something that fits its text, such as a `span`, so it is not stretched on the way.
 - With `prefers-reduced-motion` the change is made at once.
+- `Space.flow(change)` is for a change that moves only ink, such as handing something to an agent. The rest of the page changes at once, and no picture of it is taken, so it can answer every press. `Space.move` takes the ink along by itself.
 
 ```ts
 const open = (id: string): Promise<void> => Space.move(() => { ticketId.value = id; });
@@ -487,6 +488,33 @@ A row that folds shut in place and opens again.
 - Outside Vue it is `ink-fold` with an `ink-fold__body` inside, closed by `data-open="false"`.
 
 Props: `open`, `tag` · Slots: `#default`
+
+### Flow
+
+The sheet of live ink over a page.
+
+- Put one around everything ink travels through, usually the whole window. Each `Blot` inside is one piece of ink, and the sheet takes no presses.
+- Change what is on the screen inside `Space.flow`, or inside `Space.move` when boxes travel too. It reads where every blot stands before and after. The same `id` on both sides is one piece and flows from one place to the other, whatever its size and its drawing.
+- A press while ink is moving is never lost and never waits. What was falling turns round, and what was on its way goes somewhere else from where it is.
+- Give the ink room: what leaves the box of the `Flow` is cut off.
+- Two screens may be there at once while the old one fades, as in `<Transition name="…">`. Never use `mode="out-in"`: the ink would find nothing to flow to.
+
+Slots: `#default`
+
+### Blot
+
+One piece of ink on the page.
+
+- Empty it is a round drop. `path` gives it an outline and `cuts` the lines cut into it, both drawn 32 units wide round 16 16, with `pen` as the width of the lines and `turn` in degrees. Every point of the outline must be in a straight line of sight from the middle. Keep a drawing as one object of type `Drawing` and bind it: `v-bind="PEAR"`.
+- With an `AgentAvatar` in it the agent is ink: a drop that lands as one takes its shape and its colour, and opens its eyes.
+- Its width is the size of the piece, 32px when unset. Set it with a class. An avatar brings its own.
+- `from` is the `id` of what it comes out of and falls back into. Without it, or while that one is not on the screen, it swells and shrinks where it is. `leave="shrink"` makes it do that anyway.
+- `pour` makes it arrive as a stream that runs from its home and lands, `for` seconds later (0.62). Use it when an agent makes several things at once. The home stays where it is until the last one has landed.
+- `at` is how many seconds after the change it sets out. When unset, each new blot goes 0.05 s after the one before it. When they land in a row beside their home, let the farthest go first, so none runs into another.
+- Leave the cuts out below about 30px, where they fill in.
+- Never put a blot in something that moves in by itself, such as a `Cue` or `ink-arrive`: the ink brings it.
+
+Props: `at`, `cuts`, `for`, `from`, `id*`, `leave`, `path`, `pen`, `pour`, `turn` · Slots: `#default`
 
 ### Scene
 

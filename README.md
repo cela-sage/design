@@ -94,7 +94,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 
 **Moving**
 
-15. **A moment is a motion graphic.** Ink moves three ways: type that rises through a mask, ink that flows like liquid and joins where it touches, and lines and numbers that draw themselves. A first run, an arrival, a hero and the film are scenes made of those three, in one ink, and each one ends as the screen the person then uses. The working interface stays still: a scene plays where the person arrives or waits, never over their work.
+15. **A moment is a motion graphic.** Ink moves three ways: type that rises through a mask, ink that flows like liquid and joins where it touches, and lines and numbers that draw themselves. A first run, an arrival, a hero and the film are scenes made of those three, in one ink, and each one ends as the screen the person then uses. The working interface stays still: a scene plays where the person arrives or waits, never over their work. Ink answers the hand in one case, when something is given to an agent or comes out of one ([Live ink](#live-ink)).
 16. **One space, not a stack of pages.** Sidecar is one place the person moves through. They zoom into a thing and back out; things grow, fold and move, but never vanish and get replaced. Whatever opens grows out of what was pressed, keeps the work around it in view, and closes the way it came. Only a real interruption, such as confirming a delete, stops the person with a modal.
 
 ## Voice
@@ -170,8 +170,8 @@ Every screen changes in the same order: what leaves goes first, what stays trave
 | Answer the hand | `duration-instant` and `duration-quick` | `ease-out` | Press, hover and selection. |
 
 - Only agents and ink overshoot. A card, a panel and a line of text stop exactly where they are going.
-- Nothing waits for a move to end. A press during one takes the screen to where it was going, and the next change starts from there.
-- `ease-in` is for what falls into ink, and only in a scene.
+- Nothing waits for a move to end. A press during one takes the screen to where it was going, and the next change starts from there. Ink does not even jump: it goes on from where it is, as fast as it is going.
+- `ease-in` is for what falls into ink, and nothing else.
 
 ### Scenes
 
@@ -201,6 +201,30 @@ A moment that is a motion graphic (principle 15) is a `Scene`: a first run, an a
 
 Outside Vue the same scene is classes and custom properties: `ink-scene`, `ink-cue` with `--at` and `--out`, `ink-rise`, `ink-open`, `ink-draw`, `ink-count`, and `ink-arrive` with `--ink-order` for what arrives one piece after another. They live in `css/motion.css`, which `@cela/design/css` already includes. The ink is drawn by `@cela/design/film`, which needs no Vue either.
 
+### Live ink
+
+A scene is made in advance and plays at its own pace. Live ink is the same liquid with no script: it answers a press, turns round half way when the person changes their mind, and flows from one screen to the next. A `Flow` goes around the page, a `Blot` is one piece of ink on it, and `Space.flow` makes a change that the ink follows.
+
+- **It is for giving and getting.** What the person gives an agent falls into it, and what the agent makes pours out of it: a file, a folder, a teammate, a week of dinners. A button, a menu or a tab is never ink.
+- **Everything has a home.** A blot comes out of the one it belongs to (`from`) and falls back into it. The home grows by what falls in and sinks as it pours, so the ink adds up.
+- **The agent watches.** An `AgentAvatar` in a `Blot` is ink too: things join its body, and its eyes follow what falls, what pours and what moves.
+- **It is ink only while it moves.** At rest a blot is an ordinary part of the page, with nothing running. It melts into the sheet when it has to move and is handed back when it has settled.
+- With `prefers-reduced-motion` everything is where it goes at once.
+
+```vue
+<Flow>
+  <button v-for="file in files" :key="file.id" type="button" @click="give(file)">
+    <Blot v-if="!given.has(file.id)" :id="file.id" from="chief" />
+    {{ file.name }}
+  </button>
+  <Blot id="chief"><AgentAvatar name="Chief of Staff" rank="chief" :size="64 + 4 * given.size" /></Blot>
+</Flow>
+```
+
+```ts
+const give = ({ id }: File): Promise<void> => Space.flow(() => { given.value.add(id); });
+```
+
 ## Continuity
 
 Sidecar is one space (principle 16): the person never loses their place, because everything on screen came from something they saw and goes back into it.
@@ -213,12 +237,13 @@ Sidecar is one space (principle 16): the person never loses their place, because
 - **One prompt.** It stays at the foot of the window at every depth, and only who hears it changes: its face and its words turn to whoever the person is looking at, and ⌘K turns them to the Chief of Staff. What it needs, such as commands, an ask or a file, rises out of its top edge as a tray and folds back into it (`Composer` with `#start` and `#tray`).
 - **Where it ends.** A real interruption may be a modal, because stopping the person is the point: confirming the delete of a domain and its teams. The test is whether the person is going deeper into something or being stopped.
 
-There are three ways to get from one screen to the next, and `Space` draws the first two:
+There are four ways to get from one screen to the next. `Space` draws the first two, and the third when there is a `Flow` around the page:
 
 | Move | What it is for | How |
 | --- | --- | --- |
 | Grow and fold | A thing opens into its detail: a project into its board, a card into its ticket | Its box travels to its new place and size, corners and fill with it. What was inside leaves, and the detail arrives in the room it made. |
 | Carry | Whatever is on both screens: a title, an agent, a tag | It travels whole. It is never faded out in one place and in at another. |
+| Flow | What is given to an agent, and what comes out of one | Its ink flows to its new place while the boxes travel under it ([Live ink](#live-ink)). |
 | Pour | Work turning into agents, in a scene | Ink ([Scenes](#scenes)). |
 
 ```vue
@@ -336,9 +361,11 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `Tooltip`: A one-line hint that appears when the person hovers or focuses a control.
 - `Toast`: A short confirmation of what just happened, with a way back.
 
-**Motion**. `Fold` belongs to the working interface, and so does `Space`, the function that moves it from one screen to the next; the rest are scenes, for the moments that are motion graphics.
+**Motion**. `Fold`, `Flow` and `Blot` belong to the working interface, and so does `Space`, whose two functions change it; the rest are scenes, for the moments that are motion graphics.
 
 - `Fold`: A row that folds shut in place and opens again, so a list changes without a jump.
+- `Flow`: The sheet of live ink over a page, which answers every press and flows between screens.
+- `Blot`: One piece of that ink: a drop, a drawing or an agent, with the one it comes out of.
 - `Scene`: One motion graphic with its own clock: played once, looped, or set frame by frame.
 - `Film`: A scene drawn by hand, where one shape turns into another, over the screen it ends as.
 - `Cue`: One thing that comes in at a time on the scene's clock and leaves at another.
@@ -382,7 +409,7 @@ How they fit:
 - **To name a thing:** in a sentence, a `Tag`. On a card or a row, its title. Never its id.
 - **To show where a ticket stands:** a `Badge` for a word about the ticket, a `StatePill` or an avatar for an agent's state, and the verb on a `BoardCard` when it waits on the person.
 
-Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Space` (`Space.move`, which takes the window from one state to the next), `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName`, `IconPath` and each component's item types.
+Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Space` (`Space.move`, which takes the window from one state to the next, and `Space.flow`, which moves only the ink), the type `Drawing`, `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName`, `IconPath` and each component's item types.
 
 ## Working on the package
 
