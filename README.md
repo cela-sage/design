@@ -344,6 +344,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 **Input**
 
 - `Composer`: The one text box where a person asks, answers or hands work over. Enter sends, Shift+Enter adds a line.
+- `RuleEditor`: The rules somebody works by, as a card you type in: one line for each rule, with undo and redo.
 - `TextField`: One line of text with a label above it and one line of help or error below.
 - `Select`: A choice of one from a short list, with the same label, hint and error as `TextField`.
 - `Switch`: A setting that is on or off and takes effect at once.
