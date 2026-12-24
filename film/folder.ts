@@ -15,7 +15,16 @@ export interface Folder {
 
 const FLOOR = 4.6;
 const RIM = -4.6;
-const NAME_FITS = 12;
+const LINE_FITS = 11;
+const LINE_HEIGHT = 1.6;
+
+const linesOf = (name: string): string[] => {
+  if (name.length <= LINE_FITS) return [name];
+  const breaks = ["-", "_", ".", " "].map((mark) => name.lastIndexOf(mark, LINE_FITS - 1) + 1);
+  const cut = Math.max(...breaks) || LINE_FITS;
+  const rest = name.slice(cut);
+  return [name.slice(0, cut), rest.length > LINE_FITS ? `${rest.slice(0, LINE_FITS - 1)}…` : rest];
+};
 
 const surface = (level: number, now: number): string => {
   const top = FLOOR + (RIM - FLOOR) * level;
@@ -49,10 +58,10 @@ export const folder = (parent: Element, name: string, uid: string): Folder => {
       "font-family": "var(--font-mono)",
       "font-size": 1.3,
       "font-weight": 500,
-      x: -4.1,
-      y: 3.1,
     });
-    text.textContent = name.length > NAME_FITS ? `${name.slice(0, NAME_FITS - 1)}…` : name;
+    const lines = linesOf(name);
+    for (const [at, line] of lines.entries())
+      draw(text, "tspan", { x: -4.1, y: 3.1 - (lines.length - 1 - at) * LINE_HEIGHT }).textContent = line;
     return text;
   };
   const under = word("var(--ink)", node);
