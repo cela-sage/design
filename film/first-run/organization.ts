@@ -9,7 +9,7 @@ import { draw, show } from "../svg";
 import { clamp, Ease, mix, share, spring } from "../time";
 import type { Gathering } from "./gather";
 import type { Landing } from "./landing";
-import { BEAT, lifted, type FirstRun, type Layout } from "./script";
+import { BEAT, lifted, poured, type FirstRun, type Layout } from "./script";
 
 /** Act two. The pool leaps to the top, pours down the lines an organization is drawn with, every drop becomes someone, and all of it runs back up into the chief. */
 export const organization = (
@@ -107,7 +107,7 @@ export const organization = (
   return (now: number, inks: Ink[]): void => {
     const formed = share(now, BEAT.pour + 0.34, 0.36);
     if (now >= BEAT.leap && formed < 1) jump.run(now, inks);
-    const then = now < BEAT.back ? now : mix(BEAT.back, BEAT.pour, Ease.inOut(share(now, BEAT.back, 0.98)));
+    const then = poured(now);
     for (const { run, seats } of people) {
       run.run(then, inks);
       for (const seat of seats) seat.run.run(then, inks);
@@ -130,7 +130,7 @@ export const organization = (
             [BEAT.pour + 0.7, -26, -20],
             [BEAT.pour + 1, 26, -20],
             [BEAT.life, 0, -14],
-            [BEAT.back + 0.1, 0, 0],
+            [BEAT.lift, 0, 0],
             [BEAT.full, 0, -20],
             [BEAT.end - 0.22, 0, 0],
           ],
@@ -171,12 +171,11 @@ export const organization = (
               [land + 0.42, 20 * inward, 20],
               [land + 0.68, 0, -22],
               [wave + 0.3, 14 * inward, 16],
-              [BEAT.back, 0, 0],
             ],
-            then,
+            now,
           ),
-          ...hop(then - wave, 7),
-          lid: blink(then, land + 0.66),
+          ...hop(now - wave, 7),
+          lid: blink(now, land + 0.66),
         },
         size: lead.size * grown,
         x,
@@ -201,11 +200,12 @@ export const organization = (
                 [0, 0, 0],
                 [seated + 0.2, (x - seatX) / 5, 22],
                 [wave + 0.42, 0, 0],
+                [BEAT.back - 0.1, (x - seatX) / 5, 22],
               ],
-              then,
+              now,
             ),
-            ...hop(then - wave - 0.12 - 0.04 * seat, 6),
-            lid: blink(then, seated + 0.5),
+            ...hop(now - wave - 0.12 - 0.04 * seat, 6),
+            lid: blink(now, seated + 0.5),
           },
           size: team.size * mix(0.7, 1, spring(alive, { damping: 0.6, hz: 2.6 })),
           x: seatX,

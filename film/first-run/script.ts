@@ -1,6 +1,6 @@
 import type { Who } from "../cast";
 import type { Sheet } from "../liquid";
-import { Ease, share } from "../time";
+import { Ease, mix, share } from "../time";
 
 export interface Lead {
   who: Who;
@@ -25,11 +25,18 @@ export const BEAT = {
   pour: 3.16,
   second: 3.3,
   life: 4.6,
-  back: 5,
-  lift: 5.72,
-  name: 6.2,
-  full: 6.52,
-  end: 7.1,
+  still: 4.8,
+  back: 5.6,
+  lift: 7.12,
+  name: 7.6,
+  full: 7.92,
+  end: 8.5,
+};
+
+/** Where the organization is drawn at a moment: poured out, standing whole, then the same pour run backwards. */
+export const poured = (now: number): number => {
+  const back = share(now, BEAT.back, 1.8);
+  return Math.min(now, mix(BEAT.still, BEAT.pour, back ** 2 * (3 - 2 * back)));
 };
 
 /** The headline and Chief of Staff rise into the screen as one, on this one move. */
