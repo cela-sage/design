@@ -1,6 +1,6 @@
 # Drawing a film
 
-How to draw a scene of your own with Ink's liquid engine, `@cela/design/film`. For when a film is the right thing, see [Film](./COMPONENTS.md#film); for how it should feel, see [Scenes](./README.md#scenes). The engine needs no Vue.
+How to draw a scene of your own with Ink's liquid engine, `@cela/design/film`. For when a film is the right thing, see [Film](./COMPONENTS.md#film); for how it should feel, see [Scenes](./README.md#scenes). The engine needs no Vue. A film plays at its own pace; for ink that answers a press, see [Flow](./COMPONENTS.md#flow).
 
 - [A whole film](#a-whole-film)
 - [The sheet](#the-sheet), [ink](#ink), [shapes](#shapes), [moves](#moves), [time](#time), [faces and type](#faces-and-type)
@@ -64,7 +64,7 @@ Five things in it are true of every film:
 
 `openStage(root, unit = 1)` lays an SVG over `root`. `width` and `height` are its size in units, and `x` and `y` run from its top left.
 
-- `unit` is how many pixels of the screen one unit covers. The ink is measured every 4 units, so a smaller unit draws finer edges and costs more: 0.5 is four times the work of 1. Use 1 for drops and pools, and 0.5 for a drawing with small parts.
+- `unit` is how many pixels of the screen one unit covers. What stands alone is drawn exactly as it is. Where things come close enough to join, the ink is measured every 4 units, so a smaller unit draws finer edges there and costs more: 0.5 is four times the work of 1. Use 1 for drops and pools, and 0.5 for a drawing with small parts.
 - To design at one size, pass the scale instead: `firstRun` opens its sheet at `Math.min(root.offsetWidth / 1440, root.offsetHeight / 900)` and draws every film as if the window were that large.
 - Layers, from back to front: `back`, the ink, `cast` for faces, `front` for type. `draw(layer, "path", { … })` adds to one, `place` moves it, `show` fades it and takes it out of the page at 0. `defs` holds clips; name them after `stage.uid`.
 - `boxOf(node, stage)` is where something on the page stands on the sheet: its size, and its middle as `x` and `y`.
@@ -135,7 +135,7 @@ Each is made once and then run every frame with `now` and the frame's `inks`, wh
 
 | You see | It is |
 | --- | --- |
-| Lumpy edges on something small | The sheet is too coarse. Open it at 0.5. |
+| Lumpy edges where small things join | The sheet is too coarse. Open it at 0.5. |
 | Neighbours that melt together | Their `goo` is too large for the gap between them. |
 | A handle or a stalk that bends or fills in | It is out of sight from the middle. Make it a stream. |
 | White type that vanishes as ink passes | Both are `ink`. Keep them from crossing. |

@@ -321,6 +321,23 @@
   animation: ink-out var(--duration-base) var(--ease-out) both;
 }
 
+/* Live ink stays live, over the pictures of everything that travels. */
+:root[data-space-moving] .ink-flow__sheet {
+  view-transition-name: var(--name);
+  view-transition-class: ink-flow;
+}
+::view-transition-group(.ink-flow) {
+  z-index: 1;
+  animation: none;
+}
+::view-transition-old(.ink-flow) {
+  display: none;
+}
+::view-transition-new(.ink-flow) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ink-arrive {
     animation: none;

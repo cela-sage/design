@@ -751,6 +751,7 @@
       f.el.style.opacity = at.show ? '' : '0';
     }
     rec.rig.setAttribute('transform', rigTransform(pose, rec.sil, !!rec.def.spin || !!(x && x.spinning)));
+    rec.shown = pose;
   }
   function step(now) {
     raf = 0;
@@ -890,6 +891,15 @@
     }
     /* The face this avatar has: { shape, eyes, color }. */
     get look() { return this._rec ? { shape: this._rec.shape, eyes: this._rec.eyes, color: this._rec.color } : null; }
+    get pose() { return this._rec ? this._rec.shown : null; }
+    set pose(from) {
+      if (!this._rec || !from) return;
+      var p = this._rec.pose;
+      for (var key in p) if (typeof p[key] === 'number') p[key] = from[key];
+      draw(this._rec);
+    }
+    get features() { return this._rec ? this._rec.feats.map(function (f) { return f.el; }) : []; }
+    get body() { return this._svg ? this._svg.querySelector('.body') : null; }
     /* Play a one-shot gesture over the current state: 'nod', 'hop', 'shake', 'spin', or any other in the spec. */
     play(gesture) {
       var def = SPEC.gestures[gesture];

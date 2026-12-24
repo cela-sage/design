@@ -3,10 +3,10 @@ import "../utils/ink-avatar.js";
 import type { InkAvatarSpec } from "../utils/ink-avatar";
 import type { Agent } from "../utils/agent";
 
-import { trace } from "./liquid";
 import { blend, circle, fromPath, type Shape } from "./shape";
 import { draw, place, show, type Placement } from "./svg";
 import { Ease, share, spring } from "./time";
+import { trace } from "./trace";
 
 export type Who = Pick<Agent, "color" | "name" | "rank">;
 export const CHIEF: Who = { name: "Chief of Staff", rank: "chief" };

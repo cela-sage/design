@@ -1,6 +1,7 @@
 import { contour } from "./contour";
 import { radiiAround, radiusAt, type Shape } from "./shape";
 import { clamp, mix } from "./time";
+import { pullOf, trace } from "./trace";
 
 export interface Body {
   /** Pulled long along `angle`: 1 is at rest, 1.4 is moving fast. Its area stays the same. */
@@ -25,8 +26,9 @@ export interface Sheet {
   width: number;
 }
 
+type Box = readonly [left: number, top: number, right: number, bottom: number];
 interface Part {
-  box: [left: number, top: number, right: number, bottom: number];
+  box: Box;
   goo: number;
   isRun: boolean;
   near: (x: number, y: number) => number;
@@ -114,9 +116,10 @@ const depth = (parts: Part[], x: number, y: number): number => {
   return value;
 };
 
-/** The outline of everything the ink covers, drops joined where they come close, as one SVG path. */
-export const outline = (inks: Ink[], { height, width }: Sheet): string => {
-  if (!inks.length) return "";
+const meets = ([left, top, right, bottom]: Box, [x, y, toX, toY]: Box): boolean =>
+  left < toX && x < right && top < toY && y < bottom;
+
+const joined = (all: Part[], { height, width }: Sheet): string => {
   const [wide, tall] = [Math.ceil(width / CELL / BLOCK), Math.ceil(height / CELL / BLOCK)];
   const [columns, rows] = [wide * BLOCK, tall * BLOCK];
   const across = columns + 1;
@@ -126,7 +129,7 @@ export const outline = (inks: Ink[], { height, width }: Sheet): string => {
   // Only the blocks some ink reaches are measured, which is what keeps a whole window at 60 frames a second.
   const blocks = new Map<number, Part[]>();
   const into = (value: number, most: number): number => clamp(Math.floor(value / CELL / BLOCK), 0, most - 1);
-  for (const part of inks.map((ink) => ("shape" in ink ? bodyPart(ink) : streamPart(ink)))) {
+  for (const part of all) {
     const [left, top, right, bottom] = part.box;
     if (right < 0 || bottom < 0 || left > width || top > height) continue;
     for (let row = into(top, tall); row <= into(bottom, tall); row++) {
@@ -163,12 +166,17 @@ export const outline = (inks: Ink[], { height, width }: Sheet): string => {
   return contour({ cell: CELL, columns, field, isLive, rows });
 };
 
-const round = (value: number): number => Math.round(value * 100) / 100;
-
-export const trace = (shape: Shape): string => {
-  const points = Array.from(shape, (radius, index) => {
-    const angle = (index / shape.length) * Math.PI * 2;
-    return `${round(radius * Math.cos(angle))} ${round(radius * Math.sin(angle))}`;
-  });
-  return `M${points.join("L")}Z`;
+/** The outline of all the ink as one SVG path. What nothing can join keeps the outline it came with, which is finer than the field and costs next to nothing. */
+export const outline = (inks: Ink[], sheet: Sheet): string => {
+  const parts = inks.map((ink) => ("shape" in ink ? bodyPart(ink) : streamPart(ink)));
+  const close: Part[] = [];
+  let d = "";
+  for (const [index, ink] of inks.entries()) {
+    const part = parts[index];
+    if (!part) continue;
+    const isAlone = parts.every((other) => other === part || !meets(part.box, other.box));
+    if (isAlone && "shape" in ink) d += trace(ink.shape, { pull: pullOf(ink), x: ink.x, y: ink.y });
+    else close.push(part);
+  }
+  return close.length ? d + joined(close, sheet) : d;
 };

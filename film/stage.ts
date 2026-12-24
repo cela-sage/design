@@ -6,6 +6,7 @@ export interface Stage extends Sheet {
   back: SVGGElement;
   cast: SVGGElement;
   defs: SVGDefsElement;
+  fit: () => void;
   front: SVGGElement;
   /** Joins everything given into one outline, so call it once a frame. */
   pool: (inks: Ink[]) => void;
@@ -18,15 +19,22 @@ export interface Stage extends Sheet {
 let count = 0;
 
 export const openStage = (root: HTMLElement, unit = 1): Stage => {
-  const [height, width] = [root.offsetHeight / unit, root.offsetWidth / unit];
   root.querySelector(":scope > svg.ink-film")?.remove();
-  const svg = draw(root, "svg", { "aria-hidden": "true", class: "ink-film", viewBox: `0 0 ${width} ${height}` });
+  const svg = draw(root, "svg", { "aria-hidden": "true", class: "ink-film" });
   const defs = draw(svg, "defs");
   const back = draw(svg, "g");
   const ink = draw(svg, "path", { fill: "var(--ink)" });
   const cast = draw(svg, "g");
   const front = draw(svg, "g");
-  const pool = (inks: Ink[]): void => ink.setAttribute("d", outline(inks, { height, width }));
+  const pool = (inks: Ink[]): void => ink.setAttribute("d", outline(inks, stage));
+  const fit = (): void => {
+    const [height, width] = [root.offsetHeight / unit, root.offsetWidth / unit];
+    if (height === stage.height && width === stage.width) return;
+    [stage.height, stage.width] = [height, width];
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  };
   count += 1;
-  return { back, cast, defs, front, height, pool, svg, uid: `ink-film-${count}`, unit, width };
+  const stage: Stage = { back, cast, defs, fit, front, height: 0, pool, svg, uid: `ink-film-${count}`, unit, width: 0 };
+  fit();
+  return stage;
 };
