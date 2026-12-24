@@ -298,6 +298,22 @@ The one text box where a person asks, answers or hands work over. Enter sends, S
 
 Props: `attach`, `attachLabel`, `busy`, `canSend`, `error`, `hint`, `hintOpens`, `hintTip`, `label`, `placeholder`, `sendTip`, `trayOpen` · Models: `v-model` · Events: `@attach`, `@hint`, `@send`, `@stop` · Slots: `#start`, `#input`, `#end`, `#tray`
 
+### RuleEditor
+
+The rules somebody works by, as a card you type in: one line for each rule, grouped in parts. It is the only editor for rules, in the first run and in the app.
+
+- `parts` are the groups, in order: `{ id, label, add, hasTaker }`. Write each `label` in the owner's own voice, "I take care of", "I leave to others", "My rules", and `add` as what its last line says, "Add a rule".
+- `v-model` holds the lines of each part by its `id`, `{ owns: [{ text }], leaves: [{ text, taker }] }`. It never holds an empty line, so save it as it changes. Turning a file into lines and back is the app's work.
+- It types like a document. Enter splits a line, Backspace at its start joins it to the one above, the arrows walk between lines, a pasted list becomes lines, and a line left empty goes.
+- ⌘Z and ⌘⇧Z, and the two buttons above the card, undo and redo. Words typed together are one step, and so is a change the app makes to `v-model`. Draw the editor once the rules are there, with a `:key` of whose they are, so one lead's steps never reach another's.
+- In a part with `hasTaker` each line ends with who takes it, and pressing the face opens `takers`, `{ id, agent, detail }`. `guess` gets the words of a new line and answers with a taker's `id`, now or later. Without an answer the line asks "Who?".
+- `proposed` draws a suggested line in green where it would go, `{ part, text, taker }`. The answer is given where the change was asked for, such as the prompt: add the line to `v-model` or drop it, and clear `proposed`.
+- `agent` gives the cursor its colour. `autofocus` puts it at the end of the first line. ⌘↵ emits `@submit`, for the main action of the screen around it.
+- `readonly` shows the same card with nothing to press, while an agent writes the rules or for somebody who may only read them.
+- It takes the width it is given, and the labels move above their lines when it is narrow. Give its box a height and only the lines scroll. `#head` stands left of undo, for a title or "Saved".
+
+Props: `agent`, `autofocus`, `guess`, `parts*`, `proposed`, `readonly`, `takers` · Models: `v-model*` · Events: `@submit` · Slots: `#head`
+
 ### TextField
 
 One line of text with a label above it and one line of help or error below.
