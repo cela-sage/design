@@ -46,6 +46,7 @@ Each Lucide icon Sidecar imported is listed here with its Ink icon, and six have
 | `Bot` | None. Only agents have faces, so an agent is an `AgentAvatar` |
 | `Bug` | `bug` |
 | `Check` | `check` |
+| `CheckCheck` | `checks` |
 | `ChevronDown` | `chevronDown` |
 | `ChevronLeft` | `chevronLeft` |
 | `ChevronRight` | `chevronRight` |

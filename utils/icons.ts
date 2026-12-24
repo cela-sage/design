@@ -15,6 +15,7 @@ export const ICONS = {
   bookText: "M3.5 12V4.5a2 2 0 0 1 2-2h6a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1.5 1.5 0 0 1 0-3h7.5M6.5 5.5h3.5M6.5 8h2",
   bug: "M5.5 8a2.5 2.5 0 0 1 5 0v2.5a2.5 2.5 0 0 1-5 0zM6.5 6L5 3.5M9.5 6L11 3.5M5.5 9.5H3M10.5 9.5H13",
   check: "M3.5 8.5l3 3 6-7",
+  checks: "M2.5 9l2.5 2.5 5.5-6.5M8 11l.5.5 5-6.5",
   chevronDown: "M4 6l4 4 4-4",
   chevronLeft: "M10 4l-4 4 4 4",
   chevronRight: "M6 4l4 4-4 4",
