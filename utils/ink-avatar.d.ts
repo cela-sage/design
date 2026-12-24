@@ -7,6 +7,8 @@ export type InkAvatarColor = 'amber' | 'lime' | 'teal' | 'sky' | 'iris' | 'viole
 export type InkAvatarGesture = 'nod' | 'hop' | 'shake' | 'spin';
 /** What an avatar looks at: the pointer, a CSS selector, an element, or a point in viewport pixels. */
 export type InkAvatarTarget = 'pointer' | string | Element | { x: number; y: number } | null;
+/** How a face stands: the head in degrees, the lid from 0 to 1, and in its 32 units how far the body is lifted. */
+export interface InkAvatarPose { dy: number; lid: number; pitch: number; sq: number; tilt: number; yaw: number }
 export interface InkAvatarLook { shape: InkAvatarShape; eyes: InkAvatarEyes; color: InkAvatarColor }
 
 /** One state or gesture: head keys are held until the next one (pose to pose). Times are seconds. */
@@ -75,9 +77,14 @@ export interface InkAvatarElement extends HTMLElement {
   asleep: boolean;
   /** false holds the still pose of the state. */
   animated: boolean;
-  follow: InkAvatarTarget;
+  get follow(): InkAvatarTarget;
+  /** Undefined goes back to what its attribute says. */
+  set follow(value: InkAvatarTarget | undefined);
   /** The face this avatar ended up with. */
   readonly look: InkAvatarLook | null;
+  pose: InkAvatarPose | null;
+  readonly body: SVGPathElement | null;
+  readonly features: SVGGElement[];
   /** Play a one-shot gesture over the current state. */
   play(gesture: InkAvatarGesture | string): this;
 }
