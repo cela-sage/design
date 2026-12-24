@@ -1,6 +1,6 @@
 import { contour } from "./contour";
 import { radiiAround, radiusAt, type Shape } from "./shape";
-import { clamp } from "./time";
+import { clamp, mix } from "./time";
 
 export interface Body {
   /** Pulled long along `angle`: 1 is at rest, 1.4 is moving fast. Its area stays the same. */
@@ -75,6 +75,7 @@ const streamPart = ({ from: [ax, ay, ar], to: [bx, by, br] }: Stream): Part => {
   const [ex, ey] = [bx - ax, by - ay];
   const length = ex * ex + ey * ey || 1;
   const far = Math.max(ar, br) + RUN_GOO;
+  const steep = Math.hypot(1, (br - ar) / (Math.hypot(ex, ey) || Infinity));
   const near = (x: number, y: number): number => {
     const at = clamp(((x - ax) * ex + (y - ay) * ey) / length);
     return Math.hypot(x - ax - ex * at, y - ay - ey * at) - (ar + (br - ar) * at);
@@ -84,7 +85,7 @@ const streamPart = ({ from: [ax, ay, ar], to: [bx, by, br] }: Stream): Part => {
     goo: RUN_GOO,
     isRun: true,
     near,
-    range: (x, y, reach) => [near(x, y) - reach, near(x, y) + reach],
+    range: (x, y, reach) => [near(x, y) - reach * steep, near(x, y) + reach * steep],
   };
 };
 
@@ -98,6 +99,7 @@ const BLOCK = 8;
 const REACH = (CELL * BLOCK * Math.SQRT2) / 2;
 const DEEP = REACH * 1.4;
 
+/** Two drops join by the smaller goo of the two, so what is joined so far keeps the goo of whichever part of it is near. */
 const depth = (parts: Part[], x: number, y: number): number => {
   let value = Infinity;
   for (const part of parts) if (part.isRun) value = Math.min(value, part.near(x, y));
@@ -105,8 +107,9 @@ const depth = (parts: Part[], x: number, y: number): number => {
   for (const part of parts) {
     if (part.isRun) continue;
     const near = part.near(x, y);
-    value = value === Infinity ? near : join(value, near, Math.min(goo, part.goo));
-    goo = Math.max(goo, part.goo);
+    const least = Math.min(goo, part.goo);
+    goo = mix(goo, part.goo, clamp(0.5 + (value - near) / (2 * least)));
+    value = join(value, near, least);
   }
   return value;
 };
