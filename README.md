@@ -8,7 +8,8 @@ This repository is `cela-sage/design`. Every app installs `github:cela-sage/desi
 
 - [Use it](#use-it)
 - [Principles](#principles), and the rules for voice, colour, type, shape, motion and agents that follow from them
-- [Components](#components), 50 of them, with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
+- [Components](#components), with a how-to for each in [COMPONENTS.md](./COMPONENTS.md)
+- [FILM.md](./FILM.md): how to draw a film of your own with Ink's liquid engine
 - [ICONS.md](./ICONS.md): the icon set, how one is drawn on demand, and the name each Lucide icon maps to
 - [Working on the package](#working-on-the-package)
 
@@ -178,7 +179,7 @@ A moment that is a motion graphic (principle 15) is a `Scene`: a first run, an a
 
 - **Kinetic type.** Words rise through their own mask, one after another, and leave the same way, upward (`Kinetic`). A line is replaced in place: the old one leaves as the new one arrives. Set it large, in Geist 500, the one place a headline is bold, and let small mono labels and a `Count` do the commentary.
 - **Liquid.** Things melt into drops, drops flow, stretch as they speed up, join where they touch and divide again (`Liquid`, `Drop`). Ink pours along a line, a drop running ahead of the thread it leaves (`Pour`). A wave of ink rises to wipe between two scenes (`ink-wave`). Liquid is one ink and never a colour: a drop takes a colour only as it becomes an agent.
-- **A film is drawn by hand.** When shapes turn into other shapes, a folder into a drop, a drop into someone, the scene is a `Film`: one function that draws any moment of it with the engine in `@cela/design/film`. The first run is one, `firstRun`.
+- **A film is drawn by hand.** When shapes turn into other shapes, a folder into a drop, a drop into someone, the scene is a `Film`: one function that draws any moment of it with the engine in `@cela/design/film`. The first run is one, `firstRun`, and [FILM.md](./FILM.md) shows how to draw another.
 - **Ink has weight.** A drop gathers before it leaps, rings where it is hit and settles. It grows by what falls into it, so nothing that goes in is lost.
 - **Lists.** A list that arrives with a step comes row by row, 0.08 s apart: each row's mark swells (`enter="swell"`), its name rises through its mask (`Kinetic`), the rest fades in, and the add row comes last.
 - **Lines and numbers.** A line draws itself from where it starts (`enter="draw"`), and a number counts up in tabular mono (`Count`).
@@ -198,7 +199,7 @@ A moment that is a motion graphic (principle 15) is a `Scene`: a first run, an a
 </Scene>
 ```
 
-Outside Vue the same scene is classes and custom properties: `ink-scene`, `ink-cue` with `--at` and `--out`, `ink-rise`, `ink-open`, `ink-draw`, `ink-count`. They live in `css/motion.css`, which `@cela/design/css` already includes. The ink is drawn by `@cela/design/film`, which needs no Vue either.
+Outside Vue the same scene is classes and custom properties: `ink-scene`, `ink-cue` with `--at` and `--out`, `ink-rise`, `ink-open`, `ink-draw`, `ink-count`, and `ink-arrive` with `--ink-order` for what arrives one piece after another. They live in `css/motion.css`, which `@cela/design/css` already includes. The ink is drawn by `@cela/design/film`, which needs no Vue either.
 
 ## Continuity
 

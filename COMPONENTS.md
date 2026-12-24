@@ -1,6 +1,6 @@
 # Components
 
-How to use each of the 48 components: when it is the right one, what you provide, and the rule that goes with it.
+How to use each component: when it is the right one, what you provide, and the rule that goes with it.
 The guidance is Ink's own, from the design system. Storybook has a page for each with every prop documented.
 
 **Reading the API lines.** A prop marked `*` is required. `v-model` and `v-model:open` are two-way. `@name` is an event.
@@ -494,7 +494,7 @@ One motion graphic with its own clock.
 
 - Use it where the person arrives or waits and there is no work on screen yet: the first run, an empty workspace coming to life, a landing hero. Never over a conversation, a board or a review.
 - Everything inside is placed on the scene's clock in seconds, with `Cue`, `Kinetic`, `Drop`, `Pour` and `Count`. Give the scene a size; it is the box its drops and lines are measured in.
-- `clock="once"` (the default) lets the browser play it, and it holds its last frame; `@end` fires after `length` seconds. `clock="loop"` plays it again and again and needs `length`. `clock="frame"` shows the moment `now`, for a still, a scrubber or a film.
+- `clock="once"` (the default) lets the browser play it, and it holds its last frame; `@end` fires after `length` seconds, or at once with `prefers-reduced-motion` when the last frame is what shows. `clock="loop"` plays it again and again and needs `length`. `clock="frame"` shows the moment `now`, for a still, a scrubber or a film.
 - Make the last frame the real screen, and let cues that belong to it stay (no `out`). When it loops, give everything an `out` shortly before `length` so the scene empties before it starts again.
 - `still` is the moment shown to a person who asked for less motion; the last frame when unset. `replay()` starts it again and `finish()` goes to its last frame; both are exposed.
 - A click or a key never changes its pace. `wait` holds the scene at its first moment, with nothing shown, until what it needs has loaded.
@@ -508,7 +508,7 @@ A scene drawn by hand, over the screen it ends as.
 
 - Use it when shapes turn into other shapes, which cues cannot do. When things only come and go, a `Scene` with cues is enough.
 - The slot is the finished screen. The film plays over it and leaves, and it is all that shows with `prefers-reduced-motion`, unless `still` names a moment to hold.
-- `make` is given the film's root element and returns `{ length, render }`, where `render(now)` draws the moment `now` in seconds. A film is a picture of any moment and remembers nothing between frames, so it can be hurried, scrubbed, drawn again at a new size and rendered for a video.
+- `make` is given the film's root element and returns `{ length, render }`, where `render(now)` draws the moment `now` in seconds. A film is a picture of any moment and remembers nothing between frames, so it can be scrubbed, drawn again at a new size and rendered for a video.
 - It is a `Scene`, so `Cue` and `Kinetic` in the slot share its clock, and `clock`, `now`, `still`, `@end`, `replay()` and `finish()` work as they do there. `hold` keeps the finished screen for that many seconds before a loop starts over. It waits up to a second for the fonts, because it measures type.
 - `make` is read once, when the film starts. Give the film a `key` to start another.
 
@@ -529,14 +529,7 @@ import { firstRun } from "@cela/design/film";
 </template>
 ```
 
-To draw one of your own, open a sheet and add ink to it. `@cela/design/film` holds everything the first run is made of:
-
-- `openStage(root)` is the sheet, with layers from back to front (`back`, the ink, `cast`, `front`). Call `stage.pool(inks)` once a frame with everything that is liquid, and it joins what touches into one outline.
-- `circle`, `fromPath`, `blend`, `scaled` and `rippled` make shapes: anything drawn as a path can blend into anything else, and a drop rings where it was hit.
-- `drop`, `pour` and `leap` are how ink moves: it wells up and flows, runs along a `route`, or jumps with a tail behind it.
-- `actor` is an agent as a puppet, the same face `AgentAvatar` draws, posed with `glance`, `hop`, `blink` and `waking`. `standIn` keeps the real one out of sight, marked `data-film="<name>"`, until the film hands over to it.
-- `folder` is a folder that fills with ink, `setLine` sets type one glyph at a time, and `readLine` finds where the page set its own, so a drawn line can land on a real one.
-- `share`, `mix`, `Ease`, `spring` and `ring` are time. `Ease` holds the same curves as the tokens.
+To draw one of your own, see [FILM.md](./FILM.md): a whole small film, and everything in `@cela/design/film`.
 
 Props: `clock`, `hold`, `make*`, `now`, `still` · Events: `@end` · Slots: `#default`
 

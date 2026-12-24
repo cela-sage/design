@@ -58,7 +58,7 @@ const meta = {
 
 export default meta;
 
-/** The first run: folders fall into one drop, the drop pours out an organization, and it lands on the screen the person starts from. A click or a key hurries it. */
+/** The first run: folders fall into one drop, the drop pours out an organization, and it lands on the screen the person starts from. Nothing the person presses changes its pace. */
 export const FirstRun: Story = {};
 
 /** `clock="frame"`: drag `now` to see any moment. The same call renders it for a video, frame by frame. */
