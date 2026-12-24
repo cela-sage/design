@@ -328,6 +328,10 @@
   .ink-scene {
     --ink-now: var(--ink-still, var(--ink-length, 8)) !important;
   }
+  /* What is left after its still moment, which is nothing when it stands on its last. */
+  .ink-scene:not([data-wait="true"]) {
+    animation-duration: calc((var(--ink-length, 8) - var(--ink-now)) * 1s);
+  }
   .ink-scene .ink-cue {
     animation-play-state: paused;
     animation-delay: calc((var(--at, 0) - var(--ink-now)) * 1s), calc((var(--out, 86400) - var(--ink-now)) * 1s);

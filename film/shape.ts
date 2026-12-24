@@ -19,6 +19,19 @@ export const radiusAt = (shape: Shape, angle: number): number => {
   return mix(shape[whole % TURNS] ?? 0, shape[(whole + 1) % TURNS] ?? 0, turn - whole);
 };
 
+/** The shortest and the longest radius between `angle - spread` and `angle + spread`. */
+export const radiiAround = (shape: Shape, angle: number, spread: number): [shortest: number, longest: number] => {
+  const middle = (angle / FULL) * TURNS;
+  const wide = Math.min(TURNS / 2, (spread / FULL) * TURNS);
+  let [shortest, longest] = [Infinity, 0];
+  for (let turn = Math.floor(middle - wide); turn <= Math.ceil(middle + wide); turn++) {
+    const radius = shape[((turn % TURNS) + TURNS) % TURNS] ?? 0;
+    shortest = Math.min(shortest, radius);
+    longest = Math.max(longest, radius);
+  }
+  return [shortest, longest];
+};
+
 const known = new Map<string, Shape>();
 const STEPS = 16;
 

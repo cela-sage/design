@@ -1,3 +1,4 @@
+import { boxOf } from "../box";
 import type { Ink } from "../liquid";
 import { circle } from "../shape";
 import type { Stage } from "../stage";
@@ -17,20 +18,9 @@ export const land = (stage: Stage, root: HTMLElement, at: Layout): Landing => {
   const part = (name: string): HTMLElement | undefined =>
     root.querySelector<HTMLElement>(`[data-film="${name}"]`) ?? undefined;
   const parts = { face: part("face"), go: part("go"), lead: part("lead"), name: part("name"), title: part("title") };
-  const frame = stage.svg.getBoundingClientRect();
-  const scale = frame.width / stage.width || 1;
-  const box = (node: Element | undefined) => {
-    const rect = node?.getBoundingClientRect() ?? new DOMRect(frame.x, frame.y, 0, 0);
-    return {
-      height: rect.height / scale,
-      width: rect.width / scale,
-      x: (rect.left - frame.left + rect.width / 2) / scale,
-      y: (rect.top - frame.top + rect.height / 2) / scale,
-    };
-  };
-  const face = box(parts.face);
+  const face = boxOf(parts.face, stage);
   const button = parts.go?.querySelector("a, button") ?? undefined;
-  const go = box(button);
+  const go = boxOf(button, stage);
   const corner = button ? (Number.parseFloat(getComputedStyle(button).borderRadius) || 0) / stage.unit : 0;
   const spots = parts.title ? readLine(parts.title, stage) : [];
   const [{ size, y: baseline } = { size: 60, y: 480 }] = spots;

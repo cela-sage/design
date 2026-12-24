@@ -1,3 +1,4 @@
+export { boxOf } from "./box";
 export { actor, blink, CHIEF, glance, hop, waking } from "./cast";
 export { drop } from "./drop";
 export { firstRun } from "./first-run";
@@ -12,6 +13,7 @@ export { draw, place, show } from "./svg";
 export { clamp, Ease, mix, ring, share, spring } from "./time";
 export { readLine, setGlyph, setLine } from "./type";
 
+export type { Box } from "./box";
 export type { Act, Actor, Glance, Pose, Who } from "./cast";
 export type { DropOptions } from "./drop";
 export type { Film } from "./film";
