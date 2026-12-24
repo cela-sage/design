@@ -78,7 +78,7 @@ Five things in it are true of every film:
 | Kind | What it is | Fields |
 | --- | --- | --- |
 | Body | A drop, a pool, a thing | `shape`, and `x` and `y` of its middle. `goo` (20) is how close another must come to join it; where two meet, the smaller counts. `stretch` pulls it long along `angle` and keeps its area: 1 is at rest, 1.4 is fast. `turn` turns the shape itself. |
-| Stream | A run between two points | `from` and `to`, each `[x, y, radius]`. Streams meet end to end with no bulge. |
+| Stream | A run between two points | `from` and `to`, each `[x, y, radius]`. Streams meet end to end with no bulge, and a drop joins one at 14. |
 
 Angles are in radians, from the right and clockwise, so `Math.PI / 2` is down.
 
