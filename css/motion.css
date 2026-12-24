@@ -227,7 +227,7 @@
 
 .ink-draw {
   --ink-enter: ink-draw;
-  stroke-dasharray: 1;
+  stroke-dasharray: 1 2;
 }
 @keyframes ink-draw {
   from {
