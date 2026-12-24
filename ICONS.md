@@ -11,6 +11,12 @@ Use one through an `icon` prop, or the `Icon` component for anything else:
 
 Storybook shows the whole set under Foundations, Icons.
 
+An icon drawn for one thing alone, such as a project's own face, stays out of the set. `Icon` takes its path in place of a name, and `draws` has it draw itself in once, as it is made:
+
+```vue
+<Icon draws name="M8 2.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11zM8 5v3l2 1.5" />
+```
+
 ## When a screen needs one that is not here
 
 1. Ask whether it needs an icon at all. An icon appears only where it replaces a word, and a button whose label already says it has none.
