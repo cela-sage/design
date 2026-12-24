@@ -135,6 +135,7 @@ Each Lucide icon Sidecar imported is listed here with its Ink icon, and six have
 | `Search` | `search` |
 | `Send` | `send` |
 | `ShieldAlert` | `shieldAlert` |
+| `SlidersHorizontal` | `sliders` |
 | `Smile` | None. Only agents have faces |
 | `SmilePlus` | None. Only agents have faces |
 | `Square` | `stop` |
