@@ -118,8 +118,8 @@ const send = (): void => {
   display: grid;
   place-items: center;
   flex: none;
-  width: var(--control-md);
   height: var(--control-md);
+  margin-inline: var(--space-1);
 }
 .ink-composer__tray {
   flex: 0 0 100%;
