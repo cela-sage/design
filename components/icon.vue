@@ -30,14 +30,24 @@ const path = computed(() => (isNamed(name) ? ICONS[name] : name));
     stroke-linejoin="round"
     viewBox="0 0 16 16"
   >
-    <path v-if="draws" :key="path" class="ink-cue ink-draw" :d="path" pathLength="1" />
+    <template v-if="draws">
+      <path
+        v-for="(stroke, at) in path.split(/(?=M)/)"
+        :key="stroke"
+        class="ink-cue ink-draw"
+        :d="stroke"
+        pathLength="1"
+        :style="{ '--at': at * 0.2 }"
+      />
+    </template>
     <path v-else :d="path" />
   </svg>
 </template>
 
 <style scoped>
 .ink-draw {
-  --for: 1.2;
+  --for: 0.7;
+  --ink-ease: var(--ease-in-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
