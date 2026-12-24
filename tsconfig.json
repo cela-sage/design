@@ -20,6 +20,7 @@
     "components/**/*",
     "editor/**/*",
     "film/**/*.ts",
+    "flow/**/*.ts",
     "utils/**/*.ts",
     "scripts/**/*.ts",
     ".storybook/**/*"

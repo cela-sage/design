@@ -3,6 +3,7 @@ export { default as AgentCard } from "./components/agent-card.vue";
 export { default as ApprovalBar } from "./components/approval-bar.vue";
 export { default as AskCard } from "./components/ask-card.vue";
 export { default as Badge } from "./components/badge.vue";
+export { default as Blot } from "./components/blot.vue";
 export { default as BoardCard } from "./components/board-card.vue";
 export { default as BriefCard } from "./components/brief-card.vue";
 export { default as BrowserHandoff } from "./components/browser-handoff.vue";
@@ -20,6 +21,7 @@ export { default as Drop } from "./components/drop.vue";
 export { default as ErrorLine } from "./components/error-line.vue";
 export { default as FileList } from "./components/file-list.vue";
 export { default as Film } from "./components/film.vue";
+export { default as Flow } from "./components/flow.vue";
 export { default as Fold } from "./components/fold.vue";
 export { default as Icon } from "./components/icon.vue";
 export { default as IconButton } from "./components/icon-button.vue";
@@ -78,6 +80,8 @@ export type { RailItem } from "./components/rail.vue";
 export type { SelectGroup, SelectOption } from "./components/select.vue";
 export type { Tab } from "./components/tabs.vue";
 export type { TimelineItem } from "./components/timeline.vue";
+
+export type { Drawing } from "./flow";
 
 export { Agent } from "./utils/agent";
 export { Clock } from "./utils/clock";

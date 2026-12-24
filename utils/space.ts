@@ -17,6 +17,13 @@ interface Plan {
   reshaped: { from: Place; id: string; to: Place }[];
 }
 
+/** `lift` runs before the browser takes its picture of the page, so nothing that will move is left in it. */
+export interface Follower {
+  lift: () => void;
+  look: () => () => void;
+}
+export const followers = new Set<Follower>();
+
 const FOCUSABLE = 'a[href], button:not(:disabled), input, textarea, [tabindex]:not([tabindex="-1"])';
 const LAST_IN_STEP = 8;
 
@@ -150,6 +157,14 @@ const refocus = (places: Places, holders: string[]): void => {
   target?.focus({ preventScroll: true });
 };
 
+/** No picture is taken, so only the ink on the page moves and it can answer every press. */
+const flow = async (change: () => Promise<void> | void): Promise<void> => {
+  const sends = [...followers].map((follower) => follower.look());
+  await change();
+  await nextTick();
+  for (const send of sends) send();
+};
+
 /** Moves the screen from one state to the next. Whatever carries the same `data-space` on both sides is one thing, and travels. */
 const move = async (change: () => Promise<void> | void): Promise<void> => {
   settle();
@@ -158,8 +173,7 @@ const move = async (change: () => Promise<void> | void): Promise<void> => {
   const own = turn;
   const holders = holdersOf();
   const apply = async (): Promise<Places> => {
-    await change();
-    await nextTick();
+    await flow(change);
     const after = look();
     refocus(after, holders);
     return after;
@@ -176,6 +190,7 @@ const move = async (change: () => Promise<void> | void): Promise<void> => {
   let plan: Plan = { arriving: [], named: [], reshaped: [] };
   let shapes: Animation[] = [];
   root.dataset.spaceMoving = "true";
+  for (const follower of followers) follower.lift();
   settle = () => {
     unname([...old, ...plan.named]);
     settled(plan.arriving);
@@ -204,4 +219,4 @@ const move = async (change: () => Promise<void> | void): Promise<void> => {
   }
 };
 
-export const Space = { move };
+export const Space = { flow, move };
