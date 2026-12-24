@@ -92,10 +92,10 @@ Do not trust the path by reading it. Render it. Save the page below, put the new
   body { margin: 0; font: 12px/1.4 ui-monospace, Menlo, monospace; }
   .theme { padding: 20px; display: flex; flex-wrap: wrap; gap: 14px 18px; }
   .dark { background: #161616; color: #b0b0b0; --ink: #ededed; --line: #343434; }
-  .light { background: #fff; color: #525252; --ink: #000; --line: #e6e6e6; }
+  .light { background: #d5d5d5; color: #454545; --ink: #1c1c1c; --line: #cdcdcd; }
   figure { margin: 0; width: 92px; display: flex; flex-direction: column; gap: 6px; }
   figure.bad figcaption { color: #f87171; }
-  .light figure.bad figcaption { color: #b91c1c; }
+  .light figure.bad figcaption { color: #b61819; }
   .row { display: flex; align-items: center; gap: 10px; color: var(--ink); }
   .big { width: 64px; height: 64px; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 4px 4px; outline: 1px solid var(--line); }
   svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; display: block; }

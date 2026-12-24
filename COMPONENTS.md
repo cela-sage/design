@@ -892,7 +892,7 @@ The brief: what the assistant prepared and what it needs from you, as short labe
 
 - Sections in this order: **Decide** (marked `needs`, so its count inverts), **Prepared**, **Today**. Leave a section out when it is empty.
 - Items are one line each. Times are 24-hour, tabular, in mono ("09:30"). Lead with the person or thing, then the action: "Luca: demo moved to Thursday 15:00".
-- `variant="print"` forces the light theme, sets everything in Geist Mono at 384px (58mm paper), turns every grey into `ink` and draws dashed rules, so the brief survives a 1-bit thermal printer.
+- `variant="print"` forces the light theme in pure black on white, sets everything in Geist Mono at 384px (58mm paper), turns every grey into `ink` and draws dashed rules, so the brief survives a 1-bit thermal printer.
 - The kicker is the occasion and date: "Morning brief · Wed 3 Dec". The title is the one-sentence summary: "2 decisions, then a quiet morning."
 - Print only when something is worth paper: a morning brief, an incident summary. Never print a novelty.
 

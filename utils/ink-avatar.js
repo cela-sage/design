@@ -823,8 +823,8 @@
     ':host{display:inline-block;flex:none;vertical-align:middle;line-height:0;' +
       '--_ink:var(--ink,#ededed);--_canvas:var(--canvas,#161616);--_danger:var(--danger,#f87171);--_asleep:var(--line-strong,#787878);' +
       '--_chief:var(--chief,#ededed);--_chief-eye:var(--chief-eye,#161616);--_chief-edge:var(--chief-edge,#ededed)}' +
-    ':host([theme="light"]){--_ink:var(--ink,#000);--_canvas:var(--canvas,#fff);--_danger:var(--danger,#b91c1c);--_asleep:var(--line-strong,#8a8a8a);' +
-      '--_chief:var(--chief,#fbfbfb);--_chief-eye:var(--chief-eye,#262626);--_chief-edge:var(--chief-edge,#8a8a8a)}' +
+    ':host([theme="light"]){--_ink:var(--ink,#1c1c1c);--_canvas:var(--canvas,#d5d5d5);--_danger:var(--danger,#b61819);--_asleep:var(--line-strong,#787878);' +
+      '--_chief:var(--chief,#fbfbfb);--_chief-eye:var(--chief-eye,#262626);--_chief-edge:var(--chief-edge,#787878)}' +
     ':host([hidden]){display:none}' +
     'svg{display:block;width:100%;height:100%;overflow:visible}' +
     '.body{fill:var(--_body,var(--_ink))}' +
