@@ -1,5 +1,5 @@
 import { contour } from "./contour";
-import { radiusAt, type Shape } from "./shape";
+import { radiiAround, radiusAt, type Shape } from "./shape";
 import { clamp } from "./time";
 
 export interface Body {
@@ -30,6 +30,13 @@ interface Part {
   goo: number;
   isRun: boolean;
   near: (x: number, y: number) => number;
+  /** The least and the most `near` can be within `reach` of a point. */
+  range: (x: number, y: number, reach: number) => [least: number, most: number];
+}
+
+interface Polar {
+  away: number;
+  facing: number;
 }
 
 const RUN_GOO = 14;
@@ -39,17 +46,27 @@ const bodyPart = ({ angle = 0, goo = 20, shape, stretch = 1, turn = 0, x: cx, y:
   const [long, wide] = [stretch, 1 / stretch];
   const tight = Math.min(long, wide);
   const far = Math.max(...shape) * Math.max(long, wide) + goo;
+  const seen = (x: number, y: number): Polar => {
+    const [dx, dy] = [x - cx, y - cy];
+    const along = (dx * cos + dy * sin) / long;
+    const across = (dy * cos - dx * sin) / wide;
+    const px = along * cos - across * sin;
+    const py = along * sin + across * cos;
+    return { away: Math.hypot(px, py), facing: Math.atan2(py, px) - turn };
+  };
   return {
     box: [cx - far, cy - far, cx + far, cy + far],
     goo,
     isRun: false,
     near: (x, y) => {
-      const [dx, dy] = [x - cx, y - cy];
-      const along = (dx * cos + dy * sin) / long;
-      const across = (dy * cos - dx * sin) / wide;
-      const px = along * cos - across * sin;
-      const py = along * sin + across * cos;
-      return (Math.hypot(px, py) - radiusAt(shape, Math.atan2(py, px) - turn)) * tight;
+      const { away, facing } = seen(x, y);
+      return (away - radiusAt(shape, facing)) * tight;
+    },
+    range: (x, y, reach) => {
+      const { away, facing } = seen(x, y);
+      const about = reach / tight;
+      const [shortest, longest] = radiiAround(shape, facing, about < away ? Math.asin(about / away) : Math.PI);
+      return [(away - about - longest) * tight, (away + about - shortest) * tight];
     },
   };
 };
@@ -58,14 +75,16 @@ const streamPart = ({ from: [ax, ay, ar], to: [bx, by, br] }: Stream): Part => {
   const [ex, ey] = [bx - ax, by - ay];
   const length = ex * ex + ey * ey || 1;
   const far = Math.max(ar, br) + RUN_GOO;
+  const near = (x: number, y: number): number => {
+    const at = clamp(((x - ax) * ex + (y - ay) * ey) / length);
+    return Math.hypot(x - ax - ex * at, y - ay - ey * at) - (ar + (br - ar) * at);
+  };
   return {
     box: [Math.min(ax, bx) - far, Math.min(ay, by) - far, Math.max(ax, bx) + far, Math.max(ay, by) + far],
     goo: RUN_GOO,
     isRun: true,
-    near: (x, y) => {
-      const at = clamp(((x - ax) * ex + (y - ay) * ey) / length);
-      return Math.hypot(x - ax - ex * at, y - ay - ey * at) - (ar + (br - ar) * at);
-    },
+    near,
+    range: (x, y, reach) => [near(x, y) - reach, near(x, y) + reach],
   };
 };
 
@@ -77,6 +96,7 @@ const join = (a: number, b: number, goo: number): number => {
 const CELL = 4;
 const BLOCK = 8;
 const REACH = (CELL * BLOCK * Math.SQRT2) / 2;
+const DEEP = REACH * 1.4;
 
 const depth = (parts: Part[], x: number, y: number): number => {
   let value = Infinity;
@@ -124,12 +144,12 @@ export const outline = (inks: Ink[], { height, width }: Sheet): string => {
   };
   for (const [block, parts] of blocks) {
     const [x, y] = [((block % wide) + 0.5) * BLOCK * CELL, (Math.floor(block / wide) + 0.5) * BLOCK * CELL];
-    const gaps = parts.map((part) => part.near(x, y));
-    if (Math.min(...gaps) < -REACH * 2.4) {
+    const ranges = parts.map((part) => part.range(x, y, REACH));
+    if (ranges.some(([, most]) => most < -DEEP)) {
       fill(block, () => -1);
       continue;
     }
-    const close = parts.filter(({ goo }, index) => (gaps[index] ?? Infinity) < REACH * 1.5 + goo);
+    const close = parts.filter(({ goo }, index) => (ranges[index]?.[0] ?? Infinity) < REACH / 2 + goo);
     if (!close.length) continue;
     fill(block, (px, py) => depth(close, px, py));
     edges.add(block);
