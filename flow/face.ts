@@ -13,6 +13,7 @@ export interface Likeness {
   features: SVGGElement[];
   fill: string;
   silhouette?: string;
+  skin?: string;
 }
 export interface Stance {
   squash: number;
@@ -43,9 +44,16 @@ const silhouetteOf = ({ look }: InkAvatarElement) => look && window.InkAvatar.sp
 
 /** Copied, because the avatar may be off the page by the time its face is drawn. */
 export const likenessOf = (avatar: InkAvatarElement): Likeness => {
-  const { body, features } = avatar;
+  const { body, features, skin } = avatar;
   const fill = body ? getComputedStyle(body).fill : "var(--ink)";
-  return { avatar, copies: features.map(copyOf), features, fill, silhouette: silhouetteOf(avatar)?.path };
+  return {
+    avatar,
+    copies: features.map(copyOf),
+    features,
+    fill,
+    silhouette: silhouetteOf(avatar)?.path,
+    skin: skin ? getComputedStyle(skin).fill : undefined,
+  };
 };
 
 export const stanceOf = (avatar?: InkAvatarElement): Stance => {
@@ -62,9 +70,11 @@ export const faceOf = (parent: Element, start: Likeness): Face => {
   let likeness = start;
   const node = draw(parent, "g");
   const tint = draw(node, "path");
+  const skin = draw(node, "path");
   const eyes = draw(node, "g", { transform: `translate(${-MIDDLE} ${-MIDDLE})` });
   const paint = (): void => {
     tint.setAttribute("fill", likeness.fill);
+    skin.setAttribute("fill", likeness.skin ?? "none");
     eyes.replaceChildren(...likeness.copies);
   };
   paint();
@@ -78,8 +88,12 @@ export const faceOf = (parent: Element, start: Likeness): Face => {
       }
       node.style.display = open > 0.02 ? "" : "none";
       node.setAttribute("transform", transformOf(place));
-      tint.setAttribute("d", trace(shape));
-      tint.setAttribute("transform", `scale(${Math.min(1, open).toFixed(3)})`);
+      const grown = Math.min(1, open);
+      const d = trace(shape);
+      tint.setAttribute("d", d);
+      tint.setAttribute("transform", `scale(${grown.toFixed(3)})`);
+      skin.setAttribute("d", d);
+      skin.setAttribute("transform", `scale(${(grown * window.InkAvatar.spec.rig.edge).toFixed(3)})`);
       for (const [index, feature] of likeness.features.entries()) {
         const copy = likeness.copies[index];
         copy?.setAttribute("transform", `${feature.getAttribute("transform")} scale(${open.toFixed(3)})`);

@@ -79,8 +79,9 @@ const {
   font-size: 12.5px;
   font-weight: 400;
 }
+/* Ink on a full line-strong fill is 3.8:1, so a pressed chip steps toward the canvas until its words hold 4.5:1. */
 .ink-chip[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--line-strong) var(--ink-pressed), var(--canvas));
+  background: color-mix(in srgb, var(--line-strong) 84%, var(--canvas));
   color: var(--ink);
 }
 </style>

@@ -183,6 +183,7 @@
       "lean": 3.2,
       "squashWidth": 0.6,
       "ring": 1.24,
+      "edge": 0.93,
       "blinkLid": 0.05,
       "tapDecay": 16,
       "springs": {
@@ -820,8 +821,10 @@
 
   var CSS =
     ':host{display:inline-block;flex:none;vertical-align:middle;line-height:0;' +
-      '--_ink:var(--ink,#ededed);--_canvas:var(--canvas,#161616);--_danger:var(--danger,#f87171);--_asleep:var(--line-strong,#787878)}' +
-    ':host([theme="light"]){--_ink:var(--ink,#000);--_canvas:var(--canvas,#fff);--_danger:var(--danger,#b91c1c);--_asleep:var(--line-strong,#8a8a8a)}' +
+      '--_ink:var(--ink,#ededed);--_canvas:var(--canvas,#161616);--_danger:var(--danger,#f87171);--_asleep:var(--line-strong,#787878);' +
+      '--_chief:var(--chief,#ededed);--_chief-eye:var(--chief-eye,#161616);--_chief-edge:var(--chief-edge,#ededed)}' +
+    ':host([theme="light"]){--_ink:var(--ink,#1c1c1c);--_canvas:var(--canvas,#d5d5d5);--_danger:var(--danger,#b61819);--_asleep:var(--line-strong,#787878);' +
+      '--_chief:var(--chief,#fbfbfb);--_chief-eye:var(--chief-eye,#262626);--_chief-edge:var(--chief-edge,#787878)}' +
     ':host([hidden]){display:none}' +
     'svg{display:block;width:100%;height:100%;overflow:visible}' +
     '.body{fill:var(--_body,var(--_ink))}' +
@@ -829,6 +832,10 @@
     '.pupil{fill:var(--_ink)}' +
     '.line{fill:none;stroke:var(--_canvas);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}' +
     '.ring{fill:none;stroke:var(--invert,var(--_ink));stroke-width:1.6}' +
+    '.chief .body{fill:var(--_chief-edge)}' +
+    '.skin,.chief .pupil{fill:var(--_chief)}' +
+    '.chief .white{fill:var(--_chief-eye)}' +
+    '.chief .line{stroke:var(--_chief-eye)}' +
     '.danger .body{fill:var(--_danger)}' +
     '.asleep .body{fill:var(--_asleep)}';
   var shared = null;
@@ -900,6 +907,7 @@
     }
     get features() { return this._rec ? this._rec.feats.map(function (f) { return f.el; }) : []; }
     get body() { return this._svg ? this._svg.querySelector('.body') : null; }
+    get skin() { return this._svg ? this._svg.querySelector('.skin') : null; }
     /* Play a one-shot gesture over the current state: 'nod', 'hop', 'shake', 'spin', or any other in the spec. */
     play(gesture) {
       var def = SPEC.gestures[gesture];
@@ -929,7 +937,8 @@
       this._style.textContent = (shared ? '' : CSS) + ':host{width:' + size + 'px;height:' + size + 'px}';
       if (this._svg) this._shadow.removeChild(this._svg);
       var label = (name || 'Agent') + ', ' + (asleep && given !== 'idle' ? def.label + ', ' + SPEC.states[given].label : def.label);
-      var el = this._svg = svg('svg', { viewBox: '0 0 32 32', role: 'img', 'aria-label': label, focusable: 'false', 'class': def.body === 'danger' || def.body === 'asleep' ? def.body : undefined });
+      var pale = color === 'ink' && !on(this, 'mono') && !def.body;
+      var el = this._svg = svg('svg', { viewBox: '0 0 32 32', role: 'img', 'aria-label': label, focusable: 'false', 'class': def.body || (pale ? 'chief' : undefined) });
       if (!asleep && color !== 'ink' && SPEC.colors[color]) {
         var hue = SPEC.colors[color];
         el.style.setProperty('--_body', 'var(--agent-' + color + ',' + (this.getAttribute('theme') === 'light' ? hue.light : hue.dark) + ')');
@@ -940,6 +949,7 @@
       var rigEl = svg('g', {}, el);
       if (ringed) svg('path', { 'class': 'ring', d: sil.path, transform: 'translate(16 16) scale(' + rig.ring + ') translate(-16 -16)' }, rigEl);
       svg('path', { 'class': 'body', d: sil.path }, rigEl);
+      if (pale) svg('path', { 'class': 'skin', d: sil.path, transform: 'translate(16 16) scale(' + rig.edge + ') translate(-16 -16)' }, rigEl);
       var faceEl = svg('g', { 'clip-path': 'url(#face)' }, rigEl);
       var feats = [];
       function feat(kind, ox, cls) {

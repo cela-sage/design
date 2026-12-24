@@ -94,12 +94,23 @@ const project = ({ pitch, yaw }: Spot, { face: [rx, ry], lift, offset }: Feature
   };
 };
 
+interface Paint {
+  body: string;
+  eye: string;
+  pupil: string;
+  skin?: string;
+}
+const paintOf = (hue: Agent.Color): Paint => {
+  if (hue !== "ink") return { body: `var(--agent-${hue})`, eye: "var(--canvas)", pupil: "var(--ink)" };
+  return { body: "var(--chief-edge)", eye: "var(--chief-eye)", pupil: "var(--chief)", skin: "var(--chief)" };
+};
+
 const partsOf = (who: Who) => {
   const { eyes, rig, silhouettes } = window.InkAvatar.spec;
   const look = window.InkAvatar.look(who.name, who.rank);
   const [body, eye] = [silhouettes[look.shape], eyes[look.eyes]];
   if (!body || !eye) throw new Error(`Ink has no ${look.shape} silhouette with ${look.eyes} eyes`);
-  return { body, color: who.color ?? look.color, eye, rig };
+  return { body, eye, paint: paintOf(who.color ?? look.color), rig };
 };
 
 const drawWhite = (parent: Element, { circle: r, path: d, rect }: InkAvatarSpec["eyes"][string]["white"]): void => {
@@ -112,21 +123,22 @@ const drawWhite = (parent: Element, { circle: r, path: d, rect }: InkAvatarSpec[
 
 /** Ink's own avatar as a puppet, posed by hand frame by frame, since the real one only acts out its states. */
 export const actor = (parent: Element, who: Who): Actor => {
-  const { body, color: hue, eye, rig } = partsOf(who);
+  const { body, eye, paint, rig } = partsOf(who);
   const silhouette = fromPath(body.path, { cx: 16, cy: 16, unit: 1 });
   const round = circle(15);
 
   const node = draw(parent, "g");
   const figure = draw(node, "g");
   const skin = draw(figure, "path", { fill: "var(--ink)" });
-  const tint = draw(figure, "path", { fill: hue === "ink" ? "var(--ink)" : `var(--agent-${hue})` });
+  const tints = [{ node: draw(figure, "path", { fill: paint.body }), reach: 1 }];
+  if (paint.skin) tints.push({ node: draw(figure, "path", { fill: paint.skin }), reach: rig.edge });
   const whites = (eye.joined ? [0] : [-eye.offset, eye.offset]).map((offset) => {
-    const group = draw(figure, "g", { fill: "var(--canvas)" });
+    const group = draw(figure, "g", { fill: paint.eye });
     drawWhite(group, eye.white);
     return { group, offset };
   });
   const pupils = [-eye.offset, eye.offset].map((offset) => {
-    const group = draw(figure, "g", { fill: "var(--ink)" });
+    const group = draw(figure, "g", { fill: paint.pupil });
     draw(group, "circle", { cy: eye.pupilY ?? 0, r: eye.pupil });
     return { group, offset };
   });
@@ -146,12 +158,13 @@ export const actor = (parent: Element, who: Who): Actor => {
     const at = whole ? "" : "translate(16 16)";
     skin.setAttribute("d", d);
     skin.setAttribute("transform", at);
-    show(tint, color > 0 ? 1 : 0);
-    if (color > 0) {
+    for (const { node: tint, reach } of tints) {
+      const grown = Math.min(1, color) * reach;
+      show(tint, grown > 0 ? 1 : 0);
       tint.setAttribute("d", d);
       tint.setAttribute(
         "transform",
-        color >= 1 ? at : `translate(16 16) scale(${color})${whole ? " translate(-16 -16)" : ""}`,
+        grown >= 1 ? at : `translate(16 16) scale(${grown})${whole ? " translate(-16 -16)" : ""}`,
       );
     }
     show(skin, color >= 1 ? 0 : 1);

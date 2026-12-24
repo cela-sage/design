@@ -151,6 +151,10 @@ const {
   color: var(--ink-tertiary);
 }
 .ink-brief--print {
+  --canvas: #ffffff;
+  --ink: #000000;
+  --invert: #000000;
+  --on-invert: #ffffff;
   width: 384px;
   max-width: 384px;
   padding: var(--space-4);

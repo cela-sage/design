@@ -68,7 +68,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 
 **Calm**
 
-1. **Charcoal, off-white, and one inversion.** Screens are built from `canvas`, `surface`, `ink` and the grey `ink-*` steps. Dark holds no pure black and no pure white: at full screen the one is a hole and the other glares. The only fill that shouts is `invert` with `on-invert` on it, and it always means the same thing: this is what you do now.
+1. **Charcoal, off-white, and one inversion.** Screens are built from `canvas`, `surface`, `ink` and the grey `ink-*` steps. Neither theme holds pure black or pure white: at full screen the one is a hole and the other glares. The only fill that shouts is `invert` with `on-invert` on it, and it always means the same thing: this is what you do now.
 2. **Colour means alive.** At rest nothing has a colour. Anything running may carry colour in its live mark: a working agent's dot pulses and ripples in its own colour and a thinking one only pulses in it, an unread thread shows its last writer's colour. An agent that is not running has no colour at all: a grey face with its eyes shut. Colour says who, motion says now, the word says what.
 3. **Loud only when you're needed.** Working and Thinking are colour and motion, never a fill. Only Needs you inverts, and only Failed is red. Never invert anything for decoration.
 4. **Nothing shows until it has something to say.** A count appears above zero, a second line appears when something is off, a control appears when it can be used. An empty row is the calm state, not a gap to fill. The window frame holds ten things and no more.
@@ -119,8 +119,9 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - `invert` is used once per view for the primary action, and for anything that waits on the person (the Needs you state, an attention count on a tab). Text on it is `on-invert`. Needs you takes no colour: `invert` alone makes it the loudest thing on screen.
 - `success`, `danger` and `caution` appear only where meaning requires it. `success` is a passed check, an added line and a Done not yet seen, which turns grey once seen. `danger` is a failure, a removed line, the words of a button that cannot be undone, and Failed, which means the connection was lost. `caution` is the hollow dot of Blocked and nothing else. Never fill a control with any of them. Each always comes with a glyph or a word (check and +, x and -, a hollow dot and Blocked), so meaning never rests on hue alone. Diff rows use `diff-add-bg` and `diff-remove-bg` behind `ink` text.
 - The `code-*` colours colour code and nothing else, in a chat's code block, a diff's rows and the editor: `code-keyword` violet, `code-function` sky, `code-string` lime, `code-number` amber, `code-type` teal, `code-error` the values of `danger` and `code-comment` the values of `ink-tertiary`. Their dark values are the agent hues, and their light values are a step darker on the same hues, so each clears 4.5:1 on canvas, surface and surface-raised in both themes. An app's editor reads them from `tokens.json` and keeps no colour of its own.
-- The `agent-*` colours (amber, lime, teal, sky, iris, violet, pink) are the bodies of agent avatars and that agent's live marks: its Working and Thinking dots, with a tint of the colour behind the word (18% in dark, 12% in light), and the Unread dot of a thread it last wrote in. Never set text, a control, a background or a chart in them. There is no red, orange or green among them, so an agent is never mistaken for `danger`, `caution` or `success`. The Chief of Staff takes no colour: it is `ink`.
-- Dark is the first theme and the default. Its greys are neutral, and each step up is light enough that a panel stands off the `canvas` by its own shade, not only by its hairline.
+- The `agent-*` colours (amber, lime, teal, sky, iris, violet, pink) are the bodies of agent avatars and that agent's live marks: its Working and Thinking dots, with a tint of the colour behind the word (18% in dark, 12% in light), and the Unread dot of a thread it last wrote in. Never set text, a control, a background or a chart in them. There is no red, orange or green among them, so an agent is never mistaken for `danger`, `caution` or `success`. The Chief of Staff takes no colour: its face is the `chief` tokens, pale in both themes.
+- Dark is the first theme and the default. The greys of both themes are neutral, and each step up is light enough that a panel stands off the `canvas` by its own shade, not only by its hairline.
+- Light is a grey room, and its steps run the same way as dark's: `canvas` is the darkest ground, `surface` a step lighter, `surface-raised` the lightest. So what is raised is always the lighter part, in both themes.
 - Light is a full theme, not an afterthought: every pair above holds 4.5:1 or better in both.
 
 ## Type
@@ -271,9 +272,9 @@ What breaks it, and what Ink does instead:
 
 ## Agents and people
 
-- An agent is a face: a flat `ink` silhouette with two large eyes cut in `canvas` and `ink` pupils. A person is an outlined monogram. Never give a person eyes or an agent a photo.
+- An agent is a face: a flat silhouette with two large eyes cut in `canvas` and `ink` pupils. A person is an outlined monogram. Never give a person eyes or an agent a photo.
 - The face sits on an implied sphere. As the head turns, the eyes slide across the silhouette, narrow near its edge and tilt with the curve, and the pupils lead the turn. The fills stay flat; the movement is what makes the shape read as a solid head.
-- **The Chief of Staff is the core of every team.** There is one per workspace. It takes the person's requests, hands work to the domain leads, and brings results back for review. It is the only agent drawn as the tile and the only one in `ink` instead of a colour, it is always the first row of the roster, and its face stands for the product on sign-in, hand-off and empty screens.
+- **The Chief of Staff is the core of every team.** There is one per workspace. It takes the person's requests, hands work to the domain leads, and brings results back for review. It is the only agent drawn as the tile and the only one with no colour: a pale `chief` body with `chief-eye` eyes, held in light by a thin `chief-edge`. It is always the first row of the roster, and its face stands for the product on sign-in, hand-off and empty screens.
 - Every other agent's face is three traits dealt at random: a silhouette, one of five eye shapes (round, tall, square, half, band) and one of the seven `agent-*` colours. Any silhouette can meet any eyes and any colour. Leads and contributors draw from the same five silhouettes (hex, shield, drop, pill, clover), because the tile is the one shape a rank owns.
 - A face is dealt once and kept. By default it is drawn from the agent's name, so the same agent looks the same in the roster, in a channel and on the board. For a whole team use `Agent.deal`, which deals the traits so that no two teammates share a colour until all seven are out, and store the result with the agent.
 - The eyes are the largest feature, so the face still reads at 20px. Colour helps tell agents apart but never stands alone: silhouette and eyes differ too.
@@ -291,7 +292,7 @@ What breaks it, and what Ink does instead:
 - **One window:** projects, one project, one thing in it, with one prompt at the foot ([Continuity](#continuity)). A ticket or a thread grows out of its card and folds back into it. Pressing Artifacts puts the conversation and its artifact side by side.
 - **Assistant (phone and desktop):** the Chief of Staff is the one agent the person talks to. What needs them is a short queue of ask and question cards, the first one open, the rest folded to a row; answering one opens the next.
 - **Desk display:** the brief and the count of what needs you at `display` size on `canvas`, nothing else. Dark theme by default.
-- **Thermal printer:** the brief's print variant is forced to the light theme, pure `ink` on `canvas`, 384px wide (58mm paper), dashed `ink` rules between sections, no greys.
+- **Thermal printer:** the brief's print variant is forced to the light theme with its own pure black on white, so the paper stays bare, 384px wide (58mm paper), dashed `ink` rules between sections, no greys.
 
 ## Iconography
 

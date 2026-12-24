@@ -121,6 +121,7 @@ export const organization = (
     const settling = spring(now - BEAT.pour - 0.34, { damping: 0.55, hz: 2.6 });
     const soft = blend(circle(15), chief.silhouette, settling);
     chief.act({
+      color: Ease.out(share(now, BEAT.pour + 0.34, 0.34)),
       open: spring(now - BEAT.pour - 0.62, { damping: 0.6, hz: 3.4 }),
       opacity: formed > 0 ? 1 : 0,
       pose: {
