@@ -40,7 +40,11 @@ const finish = (): void => {
 
 onMounted(start);
 watch([() => clock, () => length, () => now, () => wait], start, { flush: "post" });
-onBeforeUnmount(() => stop?.());
+// Vue's Transition waits for the longest animation on what leaves, and the clock is one as long as the scene.
+onBeforeUnmount(() => {
+  stop?.();
+  if (root.value) root.value.style.animation = "none";
+});
 
 const onAnimationEnd = (event: AnimationEvent): void => {
   if (clock === "once" && event.target === root.value) emit("end");
