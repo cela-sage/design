@@ -1,0 +1,294 @@
+/* For a frame that holds one drawing or widget and nothing else. DRAWINGS.md says what each part is for. */
+
+/* Words an svg draws take their fill from here, because a rule on `text` would beat the `fill` an older drawing wrote on it.
+   The line height has no unit, so a word a drawing sizes itself keeps its lines apart. */
+body {
+  accent-color: var(--ink);
+  color: var(--ink);
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: calc(20 / 14);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Words ---------- */
+.ink-title {
+  font-weight: 500;
+}
+
+.ink-note {
+  color: var(--ink-secondary);
+  fill: var(--ink-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ink-good {
+  color: var(--success);
+  fill: var(--success);
+}
+
+.ink-bad {
+  color: var(--danger);
+  fill: var(--danger);
+}
+
+/* ---------- Shapes ---------- */
+.ink-box {
+  fill: var(--surface-raised);
+}
+
+.ink-box:not([rx]) {
+  rx: var(--radius-lg);
+}
+
+.ink-area {
+  fill: none;
+  stroke: var(--line);
+}
+
+.ink-area:not([rx]) {
+  rx: 16px;
+}
+
+.ink-bar {
+  fill: var(--line-strong);
+}
+
+.ink-bar:not([rx]) {
+  rx: var(--radius-xs);
+}
+
+.ink-line,
+.ink-arrow {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.ink-arrow {
+  marker-end: url("#ink-arrow");
+}
+
+.ink-dashed {
+  stroke-dasharray: 4 4;
+}
+
+:is(.ink-box, .ink-line, .ink-arrow).ink-good {
+  stroke: var(--success);
+}
+
+:is(.ink-box, .ink-line, .ink-arrow).ink-bad {
+  stroke: var(--danger);
+}
+
+.ink-bar.ink-good {
+  fill: var(--success);
+}
+
+.ink-bar.ink-bad {
+  fill: var(--danger);
+}
+
+/* ---------- The one part that matters ---------- */
+:is(.ink-box, .ink-bar).ink-main,
+.ink-main :is(.ink-box, .ink-bar) {
+  fill: var(--ink-who, var(--invert));
+}
+
+:is(.ink-line, .ink-arrow).ink-main,
+.ink-main :is(.ink-line, .ink-arrow) {
+  stroke: var(--ink-who, var(--invert));
+  stroke-width: 2;
+}
+
+/* Words follow the box they stand on, whether a group holds both or they come right after it. */
+.ink-main:has(.ink-box) text,
+.ink-box.ink-main + text,
+.ink-box.ink-main + text + text,
+.ink-box.ink-main + text + text + text {
+  fill: var(--on-agent);
+}
+
+/* ---------- Widgets ---------- */
+h1,
+h2,
+h3 {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  margin: 0 0 var(--space-3);
+}
+
+h1 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  line-height: 24px;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+label:has(input) {
+  align-items: center;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+label:has(input[type="range"]) {
+  display: flex;
+  gap: var(--space-3);
+}
+
+input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
+
+output {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  background: var(--ink-fill, var(--surface-raised));
+  border: 0;
+  border-radius: var(--radius-full);
+  color: var(--ink);
+  cursor: pointer;
+  font: 500 14px / 20px var(--font-sans);
+  min-height: var(--control-md);
+  padding: 6px 14px;
+  transition:
+    background-color var(--duration-quick) var(--ease-out),
+    opacity var(--duration-quick) var(--ease-out);
+}
+
+button:hover:not(:disabled) {
+  background: var(--line);
+}
+
+button:disabled {
+  color: var(--ink-disabled);
+  cursor: not-allowed;
+}
+
+button.ink-main {
+  background: var(--invert);
+  color: var(--on-invert);
+}
+
+button.ink-main:hover:not(:disabled) {
+  background: var(--invert);
+  opacity: 0.88;
+}
+
+:is(input:not([type]), input:is([type="text"], [type="number"], [type="search"]), select, textarea) {
+  background: var(--ink-fill, var(--surface-raised));
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-sizing: border-box;
+  color: var(--ink);
+  font: inherit;
+  min-height: var(--control-md);
+  padding: 6px var(--space-3);
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  text-align: left;
+}
+
+th {
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+tr:last-child > td {
+  border-bottom: 0;
+}
+
+.ink-panel {
+  --ink-fill: var(--surface);
+  background: var(--surface-raised);
+  border-radius: 16px;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.ink-panel > * {
+  margin: 0;
+}
+
+.ink-panel > button {
+  justify-self: start;
+}
+
+.ink-stats {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.ink-stat {
+  background: var(--ink-fill, var(--surface-raised));
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+}
+
+.ink-stat > b {
+  display: block;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 32px;
+}
+
+.ink-stat > span {
+  color: var(--ink-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ink-stat.ink-main {
+  background: var(--ink-who, var(--invert));
+  color: var(--on-agent);
+}
+
+.ink-stat.ink-main > span {
+  color: inherit;
+}
