@@ -305,7 +305,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-popover[data-over="start"] > .ink-popover__mouth { width: 100%; padding: var(--ink-seat-y) var(--ink-inset) 0 var(--ink-seat-x); }
 .ink-popover[data-over="start"] > .ink-popover__mouth > * { display: flex; min-width: var(--ink-seat-width); }
 .ink-popover[data-over="start"] > .ink-popover__mouth .ink-tip { flex: 1; min-width: 0; }
-.ink-popover[data-over="start"] > .ink-popover__mouth :is(button, a) { flex: 1; justify-content: flex-start; }
+.ink-popover[data-over="start"] > .ink-popover__mouth :is(button, a) { flex: 1; justify-content: flex-start; max-width: none; text-align: start; }
 .ink-popover[data-over="start"] > .ink-popover__mouth [data-turns] { margin-inline-start: auto; }
 .ink-popover[data-over="start"][data-side="top"] > .ink-popover__mouth { order: 1; padding: 0 var(--ink-inset) var(--ink-seat-y) var(--ink-seat-x); }
 .ink-popover[data-over="end"] > .ink-popover__mouth { position: absolute; top: var(--ink-seat-y); right: var(--ink-seat-x); z-index: 2; border-radius: var(--radius-full); background: var(--surface-raised); }
