@@ -79,10 +79,11 @@ interface Spot {
 interface Feature {
   face: [rx: number, ry: number];
   lift: number;
+  middle: number;
   offset: number;
 }
 
-const project = ({ pitch, yaw }: Spot, { face: [rx, ry], lift, offset }: Feature): Required<Placement> => {
+const project = ({ pitch, yaw }: Spot, { face: [rx, ry], lift, middle, offset }: Feature): Required<Placement> => {
   const [restYaw, restPitch] = [Math.asin(offset / rx), Math.asin(lift / ry)];
   const [a, b] = [yaw * DEGREE + restYaw, pitch * DEGREE + restPitch];
   return {
@@ -90,7 +91,7 @@ const project = ({ pitch, yaw }: Spot, { face: [rx, ry], lift, offset }: Feature
     scale: Math.max(0.04, Math.cos(a) / Math.cos(restYaw)),
     scaleY: Math.max(0.04, Math.cos(b) / Math.cos(restPitch)),
     x: 16 + rx * Math.sin(a) * Math.cos(b),
-    y: 16 - ry * Math.sin(b),
+    y: middle - ry * Math.sin(b),
   };
 };
 
@@ -113,12 +114,18 @@ const paintOf = (hue: Agent.Color): Paint => {
 };
 
 const partsOf = (who: Who) => {
-  const { eyes, rig, silhouettes } = window.InkAvatar.spec;
+  const { eyes, rig } = window.InkAvatar.spec;
   const look = window.InkAvatar.look(who.name, who.rank);
   const [shape, gaze] = [who.shape ?? look.shape, who.eyes ?? look.eyes];
-  const [body, eye] = [silhouettes[shape], eyes[gaze]];
+  const [body, eye] = [window.InkAvatar.head(shape, who.wear), eyes[gaze]];
   if (!body || !eye) throw new Error(`Ink has no ${shape} silhouette with ${gaze} eyes`);
-  return { body, eye, paint: paintOf(who.color ?? look.color), rig, worn: window.InkAvatar.parts(who.wear) };
+  return {
+    body,
+    eye,
+    paint: paintOf(who.color ?? look.color),
+    rig,
+    worn: window.InkAvatar.parts(who.wear).filter(({ at }) => at["fill"] !== "body"),
+  };
 };
 
 type Eye = InkAvatarSpec["eyes"][string];
@@ -134,9 +141,15 @@ const drawWhite = (parent: Element, { circle: r, path: d, rect }: Eye["white"]):
 /** An odd pair has a right eye of its own. */
 const eyeAt = (eye: Eye, offset: number): Pick<Eye, "pupil" | "white"> => (offset > 0 && eye.other) || eye;
 
-const drawWorn = (parent: Element, parts: InkAvatarPart[], shades: Paint["worn"], y: number): SVGGElement => {
+interface Outfit {
+  parts: InkAvatarPart[];
+  shades: Paint["worn"];
+  stand: [right: number, down: number];
+}
+
+const drawWorn = (parent: Element, { parts, shades, stand }: Outfit): SVGGElement => {
   const group = draw(parent, "g");
-  const object = draw(group, "g", { "stroke-linejoin": "round", transform: `translate(0 ${y})` });
+  const object = draw(group, "g", { "stroke-linejoin": "round", transform: `translate(${stand.join(" ")})` });
   for (const { at, tag } of parts) {
     const inks = { fill: at["fill"] ?? "object", stroke: at["stroke"] ?? "none" };
     draw(object, tag, { ...at, fill: shades[inks.fill] ?? "none", stroke: shades[inks.stroke] ?? "none" });
@@ -156,7 +169,6 @@ export const actor = (parent: Element, who: Who): Actor => {
   const skin = draw(figure, "path", { fill: "var(--ink)" });
   const tints = [{ node: draw(figure, "path", { fill: paint.body }), reach: 1 }];
   if (paint.skin) tints.push({ node: draw(figure, "path", { fill: paint.skin }), reach: rig.edge });
-  const wear = drawWorn(figure, worn, paint.worn, rig.wear);
   const whites = (eye.joined ? [0] : [-eye.offset, eye.offset]).map((offset) => {
     const group = draw(figure, "g", { fill: paint.eye });
     const isMirrored = eye.mirror && offset > 0;
@@ -168,6 +180,7 @@ export const actor = (parent: Element, who: Who): Actor => {
     draw(group, "circle", { cy: eye.pupilY ?? 0, r: eyeAt(eye, offset).pupil });
     return { group, offset };
   });
+  const wear = drawWorn(figure, { parts: worn, shades: paint.worn, stand: body.wear ?? [0, rig.wear] });
 
   const act = ({ color = 1, form = 1, open = 1, opacity = 1, pose = {}, shape, size, x, y }: Act): void => {
     show(node, opacity);
@@ -196,7 +209,7 @@ export const actor = (parent: Element, who: Who): Actor => {
     show(skin, color >= 1 ? 0 : 1);
     for (const top of [leaf, wear])
       top?.setAttribute("transform", `translate(16 16) scale(${open}) translate(-16 -16)`);
-    const feature = { face: body.face, lift: body.lift ?? rig.eyeLift };
+    const feature = { face: body.face, lift: body.lift ?? rig.eyeLift, middle: body.middle ?? 16 };
     for (const { group, offset } of whites) {
       show(group, open > 0 ? 1 : 0);
       const spot = project({ pitch, yaw }, { ...feature, offset });

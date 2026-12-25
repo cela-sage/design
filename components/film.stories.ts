@@ -23,7 +23,7 @@ const SCRIPT: Script = {
     {
       members: team("sky", ["Kai", "Nova", "Remy"]),
       name: "Engineering",
-      who: { name: "Wren", color: "sky", eyes: "half", rank: "lead", wear: "wrench" },
+      who: { name: "Wren", color: "sky", eyes: "half", rank: "lead", wear: "hard-hat" },
     },
     {
       members: team("amber", ["Theo", "Milo", "Sol"]),

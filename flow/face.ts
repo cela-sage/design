@@ -42,7 +42,7 @@ const copyOf = (node: Element): Element => {
   return copy;
 };
 
-const silhouetteOf = ({ look }: InkAvatarElement) => look && window.InkAvatar.spec.silhouettes[look.shape];
+const silhouetteOf = ({ look }: InkAvatarElement) => look && window.InkAvatar.head(look.shape, look.wear);
 
 /** Copied, because the avatar may be off the page by the time its face is drawn. */
 export const likenessOf = (avatar: InkAvatarElement): Likeness => {
@@ -77,8 +77,8 @@ export const faceOf = (parent: Element, start: Likeness): Face => {
   const leaf = draw(node, "path");
   const tint = draw(node, "path");
   const skin = draw(node, "path");
-  const wear = draw(node, "g");
   const eyes = draw(node, "g", { transform: `translate(${-MIDDLE} ${-MIDDLE})` });
+  const wear = draw(node, "g");
   const paint = (): void => {
     leaf.setAttribute("d", likeness.leaf ?? "");
     leaf.setAttribute("fill", likeness.fill);
