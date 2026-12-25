@@ -62,13 +62,14 @@ A named thing inside a sentence. An id never shows on screen: its tag shows the 
 - When an agent writes an id into a message, the app swaps it for a tag before it is shown.
 - `agent` takes the agent's `name`, `rank` and face in `agent`, and draws the same face as everywhere else.
 - Pass `href` or listen to `@click`. A tag that opens nothing should be plain words.
+- `asleep` shuts the face's eyes while the agent isn't running, as everywhere else its face shows.
 - `gone` draws a removed agent: its name in `ink-secondary` and its face asleep, since its name still names what it did.
 - It takes the size of the words around it and sits on their baseline, so it reads as part of the sentence.
 - Cut a long name at a word with an ellipsis before it reaches the tag, so the tag is as wide as its words. The tag still cuts at its line's width as a last resort. Give the full name in `title`.
 
 - `removable` makes a tag name a pick that can be taken back, such as a file attached to a card's reply: a press still opens what it names, and a remove at its end emits `remove`. `removeLabel` names the remove for a screen reader: "Remove plan.png". Removable tags take a line of their own above an input, never a place inside it.
 
-Props: `agent`, `gone`, `href`, `kind` · Slots: `#default`
+Props: `agent`, `asleep`, `gone`, `href`, `kind`, `removable`, `removeLabel` · Events: `@remove` · Slots: `#default`
 
 ## Status
 

@@ -17,6 +17,7 @@ const MARK: Record<Exclude<Kind, "agent">, IconName> = {
 
 const {
   agent,
+  asleep = false,
   gone = false,
   href,
   kind = "ticket",
@@ -24,6 +25,8 @@ const {
   removeLabel = "Remove",
 } = defineProps<{
   agent?: Agent;
+  /** The agent it names isn't running, so its face shuts its eyes. */
+  asleep?: boolean;
   gone?: boolean;
   href?: string;
   kind?: Kind;
@@ -53,7 +56,7 @@ const emit = defineEmits<{ remove: [] }>();
         v-if="kind === 'agent' && agent"
         v-bind="Agent.face(agent)"
         :animated="false"
-        :asleep="gone"
+        :asleep="asleep || gone"
         :size="14"
         state="idle"
       />
