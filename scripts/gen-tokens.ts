@@ -95,7 +95,7 @@ const tailwind = (): string => {
     "   For an app that writes Tailwind: Ink's tokens as theme values, so `bg-surface`, `text-ink-secondary`,",
     "   `border-line`, `rounded-lg`, `shadow-float` and `duration-quick` give the values the components use.",
     "   Tailwind's own palette is switched off: there is one set of colours. The type styles are utilities too,",
-    "   and so is `ink-breathe`, so a scoped style can `@apply ink-text-body`.",
+    "   and so are `ink-breathe` and `ink-quote`, so a scoped style can `@apply ink-text-body`.",
     "   Import it after `tailwindcss` and after this package's `css`. */",
     "@theme inline {",
     "  --color-*: initial;",
@@ -121,6 +121,11 @@ const tailwind = (): string => {
     "@utility ink-breathe {",
     "  animation: ink-breathe 2s var(--ease-in-out) infinite;",
     "  @media (prefers-reduced-motion: reduce) { animation: none; }",
+    "}",
+    "@utility ink-quote {",
+    "  position: relative; margin: 0; padding: 0 0 0 var(--space-3); color: color-mix(in srgb, var(--ink) 75%, transparent);",
+    "  font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400;",
+    '  &::before { content: ""; position: absolute; inset: 2px auto 2px 0; width: 2px; border-radius: var(--radius-full); background: currentColor; opacity: 0.5; }',
     "}",
   );
   return `${out.join("\n")}\n`;

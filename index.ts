@@ -43,6 +43,7 @@ export { default as Popover } from "./components/popover.vue";
 export { default as Pour } from "./components/pour.vue";
 export { default as QuestionCard } from "./components/question-card.vue";
 export { default as QuestionOption } from "./components/question-option.vue";
+export { default as Quote } from "./components/quote.vue";
 export { default as Rail } from "./components/rail.vue";
 export { default as Reaction } from "./components/reaction.vue";
 export { default as ReviewCard } from "./components/review-card.vue";

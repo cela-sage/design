@@ -766,6 +766,19 @@ One message in a chat between a person and an agent, texted like in a messaging 
 
 Props: `above`, `below`, `color`, `marked`, `reactions`, `side`, `wide` · Events: `@react` · Slots: `#default`, `#aside`, `#attached`
 
+### Quote
+
+Words someone said before, over what is said about them now: a thin line on the left and quieter text.
+
+- Use it for the passage an answer or a comment is about. It comes first, and the new words stand 8px under it at full ink.
+- It has no box and no fill, so it reads as part of the bubble, card or page it is in. The line and the words take the ink of whatever they stand on.
+- `linked` is for a quote whose words are on screen too: it becomes a button, and `@click` goes to them. `marked` on the `Bubble` they came from shows where the person landed.
+- `lines` cuts a long passage where only a reminder is needed, such as over a field. In a message it shows whole.
+- `size="sm"` is for a bar or a card in a side column.
+- A quote in rendered Markdown is drawn by the app, not by this component, so its style takes the same look with `@apply ink-quote`.
+
+Props: `lines`, `linked`, `size` · Slots: `#default`
+
 ### Reaction
 
 One emoji under a message, with how many put it there and who.

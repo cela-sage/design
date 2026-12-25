@@ -62,7 +62,7 @@ A Nuxt app can register `node_modules/@cela/design/components` as a components d
 @import "@cela/design/css/tailwind";
 ```
 
-That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `shadow-float` and `duration-quick`, and switches Tailwind's own palette off, so there is one set of colours. The type styles are classes, `ink-text-title`, `ink-text-body` and `ink-label`, and utilities too, so a scoped style can `@apply ink-text-body`, and so is `ink-breathe`.
+That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `shadow-float` and `duration-quick`, and switches Tailwind's own palette off, so there is one set of colours. The type styles are classes, `ink-text-title`, `ink-text-body` and `ink-label`, and utilities too, so a scoped style can `@apply ink-text-body`, and so are `ink-breathe` and `ink-quote`.
 
 **Tokens** live in `tokens.json`, which says what every one is for. `css/tokens.css` and the Swift package are generated from it.
 
@@ -391,6 +391,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `AgentCard`: One agent's profile: who it is, what it is doing now, a few facts, and what you can do with it.
 - `Message`: One entry in a channel's timeline: an agent's message, a person's message, or a system event.
 - `Bubble`: One message in a chat between a person and an agent, in the colour of who says it, with its reactions on the corner.
+- `Quote`: Words someone said before, over what is said about them now: a thin line on the left and quieter text.
 - `Reaction`: One emoji under a message, with how many put it there and who.
 - `BoardCard`: A ticket on the board: its title, its team, and the one line that says where it stands.
 
