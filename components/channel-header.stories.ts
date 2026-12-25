@@ -10,7 +10,11 @@ const meta = {
     kicker: "Auth",
     title: "auth",
     meta: "Sign-in, sessions and rate limits",
-    agents: [{ name: "Auth", rank: "lead", state: "thinking" }, { name: "Nova", state: "working" }, { name: "Pike" }],
+    agents: [
+      { name: "Lachlan", color: "cobalt", eyes: "keen", rank: "lead", state: "thinking", wear: "padlock" },
+      { name: "Nova", color: "cobalt", state: "working" },
+      { name: "Pike", color: "cobalt" },
+    ],
   },
   component: ChannelHeader,
   render: (args) => ({

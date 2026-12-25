@@ -60,7 +60,7 @@ A named thing inside a sentence. An id never shows on screen: its tag shows the 
 - Six kinds: `agent`, `channel`, `ticket`, `page` (an artifact), `file` and `commit`. Each has its own small mark, so the kind reads before the words.
 - The label is the thing's name as a person would say it: a ticket's title, a commit's subject line, a file's name and line. Never a slug, a hash, a key or a number.
 - When an agent writes an id into a message, the app swaps it for a tag before it is shown.
-- `agent` takes the agent's `name`, `rank` and dealt face in `agent`, and draws the same face as everywhere else.
+- `agent` takes the agent's `name`, `rank` and face in `agent`, and draws the same face as everywhere else.
 - Pass `href` or listen to `@click`. A tag that opens nothing should be plain words.
 - `gone` draws a removed agent: its name in `ink-secondary` and its face asleep, since its name still names what it did.
 - It takes the size of the words around it and sits on their baseline, so it reads as part of the sentence.
@@ -118,9 +118,10 @@ An agent's face: a flat coloured silhouette with two large eyes that sit on an i
 
 - **One element, every framework.** The avatar is the `<ink-avatar>` custom element, and `AgentAvatar` is a thin Vue wrapper around it. The wrapper loads the element on the client, so it is safe in a server render, and its props match the element's attributes. `element.play('nod' | 'hop' | 'shake' | 'spin')` plays a one-shot gesture.
 - **The character is data.** Shapes, eyes, colours, the rig and every state's motion live in the spec inside `utils/ink-avatar.js`, which is copied from the Ink design system. Tune motion in Ink, never in component code; `window.InkAvatar.use(spec)` swaps the spec at run time.
-- **Identity is three traits, dealt at random:** a silhouette, an eye shape (round, tall, square, half, band) and one of seven colours (`agent-amber`, `agent-lime`, `agent-teal`, `agent-sky`, `agent-iris`, `agent-violet`, `agent-pink`). Each trait is drawn on its own from the agent's `name`, so any silhouette can meet any eyes and any colour: 175 faces. The same name gives the same face in every component.
-- **For a whole team, deal instead of drawing.** `Agent.deal(agents, seed)` shuffles each trait and deals it in order, so no two teammates share a colour until all seven are out. Store the look it returns with the agent and pass `shape`, `eyes` and `color` wherever that agent is drawn.
-- **Rank.** `chief` is the Chief of Staff: the only agent drawn as the tile, with no colour: it is pale in both themes, in the `chief` tokens. `mono` still prints it in `ink`. `aide` is a helper the Chief of Staff splits off for one job, and the only agent drawn as the sprout: a low tile in the same tokens with a leaf on top, so it is told from the Chief of Staff by its shape at 16px, not by its size. The leaf is one flat fill in `chief-edge` and stands up to 5 units above the box, so leave a sprout the room a hop needs. `lead` and `member` both draw from the other five silhouettes (hex, shield, drop, pill, clover), so the shape no longer tells a lead from a member and the role tag beside the name does.
+- **A face is a silhouette, a pair of eyes, a colour and, for a lead, the thing it wears.** There are eleven silhouettes for contributors (hex, shield, drop, pill, clover, ball, egg, bean, triangle, loaf, pebble), eleven pairs of eyes (round, tall, square, half, band, bead, one, odd, keen, kind, specs) and twelve colours. What is not passed is drawn from the agent's `name`, so the same name gives the same face in every component.
+- **Everyone in a domain has the same `color`.** Store the domain's colour and pass it with every agent in it, and give no two domains the same one.
+- **`wear` is what a lead wears for its job:** the name of an object in Ink's set (`megaphone`, `coin`, `wrench`, `flag` for the lead of a team), or a drawing of your own as markup. It takes a shade of the body's colour by itself. [FACES.md](./FACES.md) lists the rules a drawing follows. A worn object stands up to 8 units above the box, so leave a lead's face the room.
+- **Rank.** `chief` is the Chief of Staff: the only agent drawn as the tile, with no colour: it is pale in both themes, in the `chief` tokens. `mono` still prints it in `ink`. `aide` is a helper the Chief of Staff splits off for one job, and the only agent drawn as the sprout: a low tile in the same tokens with a leaf on top, so it is told from the Chief of Staff by its shape at 16px, not by its size. The leaf is one flat fill in `chief-edge` and stands up to 5 units above the box, so leave a sprout the room a hop needs. `lead` is the `head`, low and rounded so that what it wears has room, and `member` is any of the other eleven.
 - **Flat fills, depth from motion.** No gradients, highlights or shadows. The eyes slide across the silhouette, narrow near its edge and tilt with the curve; the body leans, squashes and stretches from its base.
 - **State is a short performance**, pose to pose with holds, readable without colour:
   - idle: looks one way and holds, back to you, the other way, a double blink; breathes
@@ -138,9 +139,9 @@ An agent's face: a flat coloured silhouette with two large eyes that sit on an i
 - The accessible label is "name, state". People never use this component; they get an outlined monogram (see `Message`).
 - **Asleep is presence, not a state.** Pass `asleep` for an agent that is not running: it keeps its colour, its eyes shut and it holds still. It keeps its state underneath, so an asleep agent that needs you keeps its `invert` ring. Don't fade or recolour an offline face yourself.
 - Under `prefers-reduced-motion`, or with `:animated="false"`, each state holds one still pose that still tells the states apart. Use `mono` with `:animated="false"` on the thermal printer and other one-bit displays: the body prints in `ink`.
-- Colour never carries meaning alone: it tells agents apart, next to silhouette and eyes, and a live mark (`StatePill`, `StateMark`) may carry the agent's colour to say who is working. Don't add gradients, mouths, limbs, fur, hats or other accessories.
+- Colour never carries meaning alone: it tells agents apart, next to silhouette and eyes, and a live mark (`StatePill`, `StateMark`) may carry the agent's colour to say who is working. Don't add gradients, mouths, limbs or fur, and give no contributor something to wear.
 
-Props: `activity`, `animated`, `asleep`, `color`, `eyes`, `follow`, `mono`, `name`, `rank`, `shape`, `size`, `state`
+Props: `activity`, `animated`, `asleep`, `color`, `eyes`, `follow`, `mono`, `name`, `rank`, `shape`, `size`, `state`, `wear`
 
 ## The curtain
 
@@ -152,7 +153,7 @@ What an agent is doing right now, in one line that changes in place.
 
 - While an agent works, this line is all the person sees. It replaces the stream of tool calls: each new step rewrites the line instead of adding a row.
 - Write it as the agent and a verb in the present: "Nova is planning rate limiting". No counts, no ids, no file lists.
-- `agent` is `{ name, role, state }` with its dealt face. The avatar's motion carries the state, so don't add a `StatePill`.
+- `agent` is `{ name, role, state }` with its face. The avatar's motion carries the state, so don't add a `StatePill`.
 - `quiet` is for something that happened to an agent, not by it: "Pike went offline". It is grey and still.
 - `time` is how long it has run while it runs, such as 40 s, 6 min or 1 hr 5 min, with no seconds past the first minute so the line does not tick, then a clock time.
 - When the work finishes, the line gives way to one `Trace`.
@@ -648,7 +649,7 @@ Props: `at`, `for`, `from`, `to*`
 
 A team in the sidebar: its name and its lead's face. A second line appears only when something is off.
 
-- One row per team, named as its channel. `lead` is the team's lead with its dealt face; the face's motion is the team's state, so there is no pill and no count.
+- One row per team, named as its channel. `lead` is the team's lead with its face; the face's motion is the team's state, so there is no pill and no count.
 - `note` adds the second line, and only for something the person must know: "Billing is waiting on you". When nothing is off, there is no second line.
 - `current` marks the open team.
 - A team with nobody working shows its name alone. An empty row is the calm state, not a gap to fill.
@@ -698,14 +699,14 @@ One agent in the sidebar roster: avatar, name, one line of activity, and an inve
 - The Chief of Staff (`rank="chief"`) is always the first row, above the domains; it needs no `title`.
 - Mark the open channel with `current`. Order rows by what needs the person first, then by recent activity.
 
-Props: `activity`, `color`, `current`, `eyes`, `name*`, `rank`, `shape`, `state`, `title`, `waiting`
+Props: `activity`, `color`, `current`, `eyes`, `name*`, `rank`, `shape`, `state`, `title`, `waiting`, `wear`
 
 ### OrgTree
 
 The whole team in one view: the Chief of Staff on top, one lead per domain under it, and each lead's contributors below.
 
 - This is the map of who hands work to whom. Use it for the team overview and for picking a channel; use `RosterRow` for the everyday sidebar.
-- `chief` is one agent. `domains` is a list of `{ name, lead, members }`; every agent is `{ name, state, activity, waiting }` and may carry the `shape`, `eyes` and `color` it was dealt.
+- `chief` is one agent. `domains` is a list of `{ name, lead, members }`; every agent is `{ name, state, activity, waiting }` and may carry its `shape`, `eyes`, `color` and `wear`.
 - It lays itself out by the width it is given, not the screen: a chart with `line-strong` connectors when there is room, an indented outline under 520px (phone, sidebar). Same markup, same reading order.
 - Each agent is a button. Pass `current` (a name) to mark the open one and listen to `@select`, which carries the name, to open another.
 - `activity` is one line, present tense. `waiting` shows the inverted count, only for items that need the person.
@@ -730,12 +731,12 @@ Props: `agents`, `kicker`, `max`, `meta`, `title*` · Slots: `#default`
 One agent's profile: who it is, what it is doing now, a few facts, and what you can do with it.
 
 - Use it as a hover card on any avatar or name, or as the header of an agent's side panel. It is 320px wide and never the main content of a screen.
-- `name`, `rank` and `state` draw the 56px avatar and the state pill; pass the dealt `shape`, `eyes` and `color` so the face matches the roster.
+- `name`, `rank` and `state` draw the 56px avatar and the state pill; pass its `shape`, `eyes`, `color` and `wear` so the face matches the roster.
 - `title` is a short mono line: the domain and the role ("Auth · contributor"). `activity` is one sentence about now.
 - `facts` are up to four `{ label, value }` pairs. Use numbers and names, not sentences.
 - The default slot holds actions, small. Use a primary button only when the agent is waiting on the person ("Review 2").
 
-Props: `activity`, `color`, `eyes`, `facts`, `name*`, `rank`, `shape`, `state`, `title` · Slots: `#default`
+Props: `activity`, `color`, `eyes`, `facts`, `name*`, `rank`, `shape`, `state`, `title`, `wear` · Slots: `#default`
 
 ### Message
 
@@ -747,7 +748,7 @@ One entry in a channel's timeline: an agent's message, a person's message, or a 
 - Agents write in the first person and lead with the outcome. Long output collapses; the full log is one click away, not on screen.
 - Interactive results (a draft ready to send, a diff to approve) go in a `ReviewCard` inside the thread, not in plain text.
 
-Props: `color`, `eyes`, `from`, `name`, `rank`, `shape`, `state`, `time` · Slots: `#default`
+Props: `color`, `eyes`, `from`, `name`, `rank`, `shape`, `state`, `time`, `wear` · Slots: `#default`
 
 ### Bubble
 

@@ -36,6 +36,11 @@
   --color-agent-iris: var(--agent-iris);
   --color-agent-violet: var(--agent-violet);
   --color-agent-pink: var(--agent-pink);
+  --color-agent-lemon: var(--agent-lemon);
+  --color-agent-mint: var(--agent-mint);
+  --color-agent-cobalt: var(--agent-cobalt);
+  --color-agent-orchid: var(--agent-orchid);
+  --color-agent-clay: var(--agent-clay);
   --color-code-keyword: var(--code-keyword);
   --color-code-function: var(--code-function);
   --color-code-string: var(--code-string);

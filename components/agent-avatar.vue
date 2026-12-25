@@ -16,6 +16,7 @@ const {
   shape,
   size = 32,
   state = "idle",
+  wear,
 } = defineProps<{
   activity?: string;
   animated?: boolean;
@@ -29,6 +30,8 @@ const {
   shape?: Agent.Shape;
   size?: number;
   state?: Agent.State;
+  /** What a lead wears: an object of Ink's by its name, or a drawing as its markup. */
+  wear?: string;
 }>();
 </script>
 
@@ -48,5 +51,6 @@ const {
     :shape.attr="shape"
     :size.attr="size"
     :state.attr="state"
+    :wear.attr="wear"
   />
 </template>

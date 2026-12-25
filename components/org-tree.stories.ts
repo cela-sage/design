@@ -11,15 +11,32 @@ const meta = {
     domains: [
       {
         name: "Auth",
-        lead: { name: "Auth", state: "thinking", activity: "Reading the session code" },
-        members: [{ name: "Nova", state: "working", activity: "Planning rate limiting" }, { name: "Pike" }],
+        lead: {
+          name: "Lachlan",
+          activity: "Reading the session code",
+          color: "cobalt",
+          eyes: "keen",
+          state: "thinking",
+          wear: "padlock",
+        },
+        members: [
+          { name: "Nova", activity: "Planning rate limiting", color: "cobalt", state: "working" },
+          { name: "Pike", color: "cobalt" },
+        ],
       },
       {
         name: "Billing",
-        lead: { name: "Billing", state: "blocked", activity: "Blocked on a review" },
+        lead: {
+          name: "Bill",
+          activity: "Blocked on a review",
+          color: "teal",
+          eyes: "half",
+          state: "blocked",
+          wear: "coin",
+        },
         members: [
-          { name: "Wren", state: "done" },
-          { name: "Juno", state: "working" },
+          { name: "Wren", color: "teal", state: "done" },
+          { name: "Juno", color: "teal", state: "working" },
         ],
       },
     ],

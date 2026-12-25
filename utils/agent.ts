@@ -16,6 +16,8 @@ export interface Agent {
   rank?: Agent.Rank;
   shape?: Agent.Shape;
   state?: Agent.State;
+  /** What a lead wears: an object of Ink's by its name, or a drawing as its markup. */
+  wear?: string;
 }
 
 export namespace Agent {
@@ -52,6 +54,13 @@ export const Agent = {
   isLive,
   /** The colour an agent's face is drawn in, so its live marks can match it. */
   colorOf: ({ color, name, rank }: Agent): Agent.Color => color ?? window.InkAvatar.look(name, rank).color,
-  deal: (agents: { rank?: Agent.Rank }[], seed?: number | string): Agent.Look[] => window.InkAvatar.deal(agents, seed),
-  face: ({ color, eyes, name, rank, shape, state }: Agent): Agent => ({ color, eyes, name, rank, shape, state }),
+  face: ({ color, eyes, name, rank, shape, state, wear }: Agent): Agent => ({
+    color,
+    eyes,
+    name,
+    rank,
+    shape,
+    state,
+    wear,
+  }),
 };
