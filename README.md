@@ -69,7 +69,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 **Calm**
 
 1. **Charcoal, off-white, and one inversion.** Screens are built from `canvas`, `surface`, `ink` and the grey `ink-*` steps. Neither theme holds pure black or pure white: at full screen the one is a hole and the other glares. The only fill that shouts is `invert` with `on-invert` on it, and it always means the same thing: this is what you do now.
-2. **Colour means alive.** At rest nothing has a colour. Anything running may carry colour in its live mark: a working agent's dot pulses and ripples in its own colour and a thinking one only pulses in it, an unread thread shows its last writer's colour. An agent that is not running has no colour at all: a grey face with its eyes shut. Colour says who, motion says now, the word says what.
+2. **Colour means an agent.** Nothing else has a colour at rest. Every agent's face keeps its colour, with its eyes open while it runs and shut while it doesn't, and a live mark takes the colour of its agent: a working one's dot pulses and ripples, a thinking one's only pulses, an unread thread shows its last writer's. Colour says who, eyes say awake, motion says now, the word says what.
 3. **Loud only when you're needed.** Working and Thinking are colour and motion, never a fill. Only Needs you inverts, and only Failed is red. Never invert anything for decoration.
 4. **Nothing shows until it has something to say.** A count appears above zero, a second line appears when something is off, a control appears when it can be used. An empty row is the calm state, not a gap to fill. The window frame holds ten things and no more.
 
@@ -283,7 +283,7 @@ What breaks it, and what Ink does instead:
 - An agent can look at real things. On the hand-off screen the Chief of Staff follows the pointer while it waits for you; elsewhere `follow` can aim an agent at the card it prepared. Use it where one agent is the subject, never across a whole list.
 - The cast is defined once, as data. Silhouettes, eyes, colours and each state's motion (head keys, blinks, taps, hops) live in the avatar spec, and every platform reads that one file. Change the character there, never in a component.
 - A silhouette, two eyes, a colour and the way it moves are the whole vocabulary. No gradients, mouths, limbs, fur, hats or other accessories: an agent should feel alive without becoming a pet.
-- **Alive or asleep.** Presence is its own axis beside state. An agent that is not running is drawn `asleep`: a grey body, eyes shut, still. It keeps its state underneath, so an asleep agent that needs you still has its `invert` ring, and answering wakes it.
+- **Alive or asleep.** Presence is its own axis beside state. An agent that is not running is drawn `asleep`: in its own colour, eyes shut, still. It keeps its state underneath, so an asleep agent that needs you still has its `invert` ring, and answering wakes it.
 - On the thermal printer and other one-bit displays, avatars are still and in ink (`:animated="false"` with `mono`); each state has a still pose that can be told apart in one bit.
 - Pair the avatar with a state pill wherever the state matters for a decision. The avatar alone is for peripheral glances (roster, board).
 

@@ -80,7 +80,7 @@ The fixed vocabulary of agent state as a small uppercase mono label: Needs you, 
 
 - It is something you read, so it is a rectangle with a quiet fill, not a pill and not an outline.
 - `needs` is the only inverted one. It is how the person finds what is waiting on them, so never use it for anything else.
-- Colour means alive. Working and Thinking are the live states: pass the agent's `color` and the dot takes that colour, with a tint of it behind the word. Working's dot pulses and ripples, because a tool is running; Thinking's only pulses, because it is reading, reasoning or writing with no tool open. Every other pill is plain, with one coloured mark: Blocked a hollow `caution` dot, Done a `success` check that turns grey once `seen`, Failed an x in `danger`.
+- Working and Thinking are the live states: pass the agent's `color` and the dot takes that colour, with a tint of it behind the word. Working's dot pulses and ripples, because a tool is running; Thinking's only pulses, because it is reading, reasoning or writing with no tool open. Every other pill is plain, with one coloured mark: Blocked a hollow `caution` dot, Done a `success` check that turns grey once `seen`, Failed an x in `danger`.
 - Failed means the connection was lost: a technical error, never a judgement on the work.
 - Fill the default slot only to show a past result in the same style, such as "Approved" or "Rejected". Don't invent new states.
 - Where an `AgentAvatar` is on screen, its motion already says the state. Add the pill only where the state decides something and no face is near.
@@ -136,7 +136,7 @@ An agent's face: a flat coloured silhouette with two large eyes that sit on an i
 - Sizes: 20px in cards, 32px in rows and messages, 40px and up where the agent is the subject (hand-off, sign-in, profile, the Chief of Staff at the top of a team). Leave 6px of clear space above an avatar so a hop is not clipped.
 - Pass `activity` to show what the agent is doing on hover. Don't print step text under every avatar.
 - The accessible label is "name, state". People never use this component; they get an outlined monogram (see `Message`).
-- **Asleep is presence, not a state.** Pass `asleep` for an agent that is not running: its body turns grey, its eyes shut and it holds still. It keeps its state underneath, so an asleep agent that needs you keeps its `invert` ring. Don't fade or recolour an offline face yourself.
+- **Asleep is presence, not a state.** Pass `asleep` for an agent that is not running: it keeps its colour, its eyes shut and it holds still. It keeps its state underneath, so an asleep agent that needs you keeps its `invert` ring. Don't fade or recolour an offline face yourself.
 - Under `prefers-reduced-motion`, or with `:animated="false"`, each state holds one still pose that still tells the states apart. Use `mono` with `:animated="false"` on the thermal printer and other one-bit displays: the body prints in `ink`.
 - Colour never carries meaning alone: it tells agents apart, next to silhouette and eyes, and a live mark (`StatePill`, `StateMark`) may carry the agent's colour to say who is working. Don't add gradients, mouths, limbs, fur, hats or other accessories.
 

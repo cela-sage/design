@@ -553,10 +553,9 @@
       }
     },
     "asleep": {
-      "about": "Presence, not a state: an agent that is not running. Grey, eyes shut, still. It holds whatever state it had, and Needs you keeps its ring.",
+      "about": "Presence, not a state: an agent that is not running. Its own colour, eyes shut, still. It holds whatever state it had, and Needs you keeps its ring.",
       "label": "Offline",
       "face": "shut",
-      "body": "asleep",
       "slump": 0.05,
       "still": {
         "pitch": -6
@@ -842,9 +841,9 @@
 
   var CSS =
     ':host{display:inline-block;flex:none;vertical-align:middle;line-height:0;' +
-      '--_ink:var(--ink,#ededed);--_canvas:var(--canvas,#161616);--_danger:var(--danger,#f87171);--_asleep:var(--line-strong,#787878);' +
+      '--_ink:var(--ink,#ededed);--_canvas:var(--canvas,#161616);--_danger:var(--danger,#f87171);' +
       '--_chief:var(--chief,#ededed);--_chief-eye:var(--chief-eye,#161616);--_chief-edge:var(--chief-edge,#ededed)}' +
-    ':host([theme="light"]){--_ink:var(--ink,#1c1c1c);--_canvas:var(--canvas,#d5d5d5);--_danger:var(--danger,#b61819);--_asleep:var(--line-strong,#787878);' +
+    ':host([theme="light"]){--_ink:var(--ink,#1c1c1c);--_canvas:var(--canvas,#d5d5d5);--_danger:var(--danger,#b61819);' +
       '--_chief:var(--chief,#fbfbfb);--_chief-eye:var(--chief-eye,#262626);--_chief-edge:var(--chief-edge,#787878)}' +
     ':host([hidden]){display:none}' +
     'svg{display:block;width:100%;height:100%;overflow:visible}' +
@@ -857,8 +856,7 @@
     '.skin,.chief .pupil{fill:var(--_chief)}' +
     '.chief .white{fill:var(--_chief-eye)}' +
     '.chief .line{stroke:var(--_chief-eye)}' +
-    '.danger .body{fill:var(--_danger)}' +
-    '.asleep .body{fill:var(--_asleep)}';
+    '.danger .body{fill:var(--_danger)}';
   var shared = null;
   try {
     if (root.CSSStyleSheet && 'adoptedStyleSheets' in root.Document.prototype) { shared = new root.CSSStyleSheet(); shared.replaceSync(CSS); }
@@ -960,7 +958,7 @@
       var label = (name || 'Agent') + ', ' + (asleep && given !== 'idle' ? def.label + ', ' + SPEC.states[given].label : def.label);
       var pale = color === 'ink' && !on(this, 'mono') && !def.body;
       var el = this._svg = svg('svg', { viewBox: '0 0 32 32', role: 'img', 'aria-label': label, focusable: 'false', 'class': def.body || (pale ? 'chief' : undefined) });
-      if (!asleep && color !== 'ink' && SPEC.colors[color]) {
+      if (color !== 'ink' && SPEC.colors[color]) {
         var hue = SPEC.colors[color];
         el.style.setProperty('--_body', 'var(--agent-' + color + ',' + (this.getAttribute('theme') === 'light' ? hue.light : hue.dark) + ')');
       }

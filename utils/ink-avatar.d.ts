@@ -38,7 +38,7 @@ export interface InkAvatarMotion {
   slump?: number;
   ring?: boolean;
   face?: 'arc' | 'cross' | 'shut';
-  body?: 'danger' | 'asleep';
+  body?: 'danger';
   still?: { yaw?: number; pitch?: number; tilt?: number; sq?: number };
   /** Gestures only: how long it lasts. */
   length?: number;
@@ -56,7 +56,7 @@ export interface InkAvatarSpec {
   rig: { edge: number; eyeLift: number; lean: number; pupilLead: number; squashWidth: number; [part: string]: unknown };
   states: Record<string, InkAvatarMotion>;
   gestures: Record<string, InkAvatarMotion>;
-  /** Presence, not a state: grey, eyes shut and still, for an agent that is not running. */
+  /** Presence, not a state: its own colour, eyes shut and still, for an agent that is not running. */
   asleep?: InkAvatarMotion;
 }
 
@@ -74,7 +74,7 @@ export interface InkAvatarElement extends HTMLElement {
   activity: string | null;
   /** Body in ink whatever its colour (print, one-bit displays). */
   mono: boolean;
-  /** Not running: grey, eyes shut, still. Needs you keeps its ring. */
+  /** Not running: its own colour, eyes shut, still. Needs you keeps its ring. */
   asleep: boolean;
   /** false holds the still pose of the state. */
   animated: boolean;
