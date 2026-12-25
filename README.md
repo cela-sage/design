@@ -80,13 +80,13 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 5. **Behind the curtain.** While an agent works the person sees one `StatusLine` that changes in place. When it is done they see one folded `Trace`. The machinery (tool calls, messages between agents) shows only on a press.
 6. **Act first.** An agent does whatever can be undone, then reports it. It stops only for a push, a delete, a spend or a real choice, and asks once. It never hands work back as a command for the person to run.
 7. **One decision per card.** An `AskCard` asks one thing, shows the evidence, and puts the real verb on its one filled button. A `QuestionCard` offers lettered ways forward and always "Something else". Both are answered in place.
-8. **One count, one place.** Everything that waits on the person is counted once, beside the Chief of Staff: "2 need you". There is no bell, no badge on a row, and no toast when something arrives.
+8. **One count, one place.** Everything that waits on the person is counted once, beside the Chief of Staff: "2 need you". There is no bell and no toast when something arrives. A count of what waits on the person is a white circle wherever it stands (`Badge` with `needs`), and any other count is a plain grey number beside its word.
 
 **Clarity**
 
 9. **Names, never ids.** Nothing on screen is called by an id, a slug, a hash or a key. A thing is called by its name, and inside a sentence it is a `Tag` that opens it.
-10. **Fills, not outlines.** Depth comes from the grey steps: `canvas`, then `surface`, then `surface-raised`. Controls are filled, never outlined. A `line` hairline is for where two areas of the same grey meet, so a pane's head takes one only while text scrolls under it, through `ink-scroll-edge` on the box around the scroller with `data-edge` set, or where a box that scrolls itself meets a fixed part beside it through `ink-scroller` with `useScrollEdge`'s `start` and `end` as `data-edge-start` and `data-edge-end`, and a box that scrolls sideways takes it on the side that has more through `ink-scroll-edge-x` on the box around it with `useScrollEdge(scroller, "x")`, never on a border. The one border is a pane's, a `surface` card on the `canvas`, which takes one `line` hairline round it through `ink-pane`, so every pane has the same edge, and only layers that float (menus, popovers, a sheet over a pane) take `shadow-float`.
-11. **Press a pill, read a rectangle.** Anything you press is a pill or a circle: buttons, chips, tabs, tags, the composer. Anything you only read is a rectangle: badges, state pills, key hints.
+10. **Fills, not outlines.** Depth comes from the grey steps: `canvas`, then `surface`, then `surface-raised`. Controls are filled, never outlined. A `line` hairline is for where two areas of the same grey meet, so a pane's head takes one only while text scrolls under it, through `ink-scroll-edge` on the box around the scroller with `data-edge` set, or where a box that scrolls itself meets a fixed part beside it through `ink-scroller` with `useScrollEdge`'s `start` and `end` as `data-edge-start` and `data-edge-end`, and a box that scrolls sideways takes it on the side that has more through `ink-scroll-edge-x` on the box around it with `useScrollEdge(scroller, "x")`, never on a border. The one border is a pane's, a `surface` card on the `canvas`, which takes one `line` hairline round it through `ink-pane`, so every pane has the same edge, and only layers that float (menus, popovers, toasts, tooltips, a sheet over a pane) take `shadow-float`, whose own ring is their one edge (`ink-float`).
+11. **Press a pill, read a rectangle.** Anything you press is a pill or a circle: buttons, chips, tabs, tags, the composer. Anything you only read is a rectangle: badges and state pills. A key hint is plain grey text with no box.
 12. **Standard things stay standard.** A board has Backlog, Todo, In progress, Review and Done, in that order. Calm comes from showing less on a familiar shape, never from inventing a new one.
 
 **Durable**
@@ -97,7 +97,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 **Moving**
 
 15. **A moment is a motion graphic.** Ink moves three ways: type that rises through a mask, ink that flows like liquid and joins where it touches, and lines and numbers that draw themselves. A first run, an arrival, a hero and the film are scenes made of those three, in one ink, and each one ends as the screen the person then uses. The working interface stays still: a scene plays where the person arrives or waits, never over their work. Ink answers the hand in one case, when something is given to an agent or comes out of one ([Live ink](#live-ink)).
-16. **One space, not a stack of pages.** Sidecar is one place the person moves through. They zoom into a thing and back out; things grow, fold and move, but never vanish and get replaced. Whatever opens grows out of what was pressed, keeps the work around it in view, and closes the way it came. Only a real interruption, such as confirming a delete, stops the person with a modal.
+16. **One space, not a stack of pages.** Sidecar is one place the person moves through. They zoom into a thing and back out; things grow, fold and move, but never vanish and get replaced. Whatever opens grows out of what was pressed, keeps the work around it in view, and closes the way it came: a menu is its own button, grown. Only a real interruption, such as confirming a delete, stops the person with a modal.
 
 ## Voice
 
@@ -128,11 +128,11 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 
 ## Type
 
-- Set everything in Geist; set code, commands, paths, timestamps and micro labels in Geist Mono.
+- Set everything in Geist; set code, commands, paths and ids in Geist Mono.
 - Two weights only: 400 and 500. Display styles (`display-xl`, `display`, `title`) are 400 with tight negative tracking; never bold a headline, except the one line a scene is built on, which is 500.
 - Emphasis inside a style takes its strong twin at 500, never a weight class beside it: `body-strong`, `small-strong`, `caption-strong` and `meta-strong` keep their base's size and line, so a word turns strong with no pixel of its line moving.
 - Desktop body is `body` (14/20); phone body is `body-lg` (16/24).
-- `heading` is the decision line of a review card. `label` is the uppercase mono kicker for pills, column names and brief sections.
+- `heading` is the decision line of a review card. `label` names a group: a menu's group, a list's section, a table's column. It is sentence case in `ink-tertiary`, never small capitals.
 - Use tabular numbers (`font-variant-numeric: tabular-nums`) anywhere numbers line up: times in the brief, counts, line numbers.
 
 ## Space, size and shape
@@ -140,11 +140,12 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - Everything sits on a 4px grid: `space-1` to `space-16`.
 - Controls are `control-md` (32px) on desktop and `control-lg` (40px) on sign-in and the phone. Anything tappable on the phone has a `touch-target` (44px) hit area.
 - The roster sidebar is `sidebar-width` (248px). Reading columns (review queue, channel, brief) stop at `column-width` (640px).
-- Corners follow the rule "press a pill, read a rectangle". `radius-full` for everything you press (buttons, icon buttons, chips, tabs, tags, the composer) and for avatars. `radius-xs` for what you only read (badges, state pills, key hints). `radius-md` for rows and diffs, `radius-lg` for inputs and an open trace, 16px for board cards, `radius-xl` for ask cards, question cards and sheets.
+- Corners follow the rule "press a pill, read a rectangle". `radius-full` for everything you press (buttons, icon buttons, chips, tabs, tags, the composer) and for avatars. `radius-xs` for badges and `radius-sm` for state pills, which you only read. `radius-md` for diffs, `radius-lg` for every row that lights up, inputs, tooltips and an open trace, 16px for board cards, `radius-xl` for what floats, such as a menu or a toast, and for cards: an ask, a question, a review, an agent, a brief.
 
 ## Focus and states
 
 - Keyboard focus is a solid 2px `focus-ring` outline with a 2px offset on every interactive element. The composer shows focus with a thin `line-strong` ring inside its pill.
+- A menu's field shows focus as the composer does, with a thin `line-strong` ring, because it always holds the focus.
 - Hover lifts the background one grey step over `duration-quick`: to `surface-raised`, or to `line` for something already raised. Selection uses the same background plus `aria-current`.
 - Disabled controls keep their fill and take `ink-disabled` words; a disabled primary button falls back to `surface-raised`.
 
@@ -169,6 +170,7 @@ Every screen changes in the same order: what leaves goes first, what stays trave
 | Leave | `duration-base`, 200 ms | `ease-out` | It fades where it stands. It never travels, unless it folds back into the thing it came from. |
 | Travel | `duration-travel`, 600 ms | `ease-in-out` | One thing goes from its old place and size to its new ones: a card growing into its page, an agent on its way to a ticket. |
 | Arrive | `duration-arrive`, 500 ms | `ease-out` | It fades in over an 8px rise, starting 220 ms after the change, with 45 ms between one piece and the next. |
+| Open a menu | `duration-base`, and `duration-quick` to close | `ease-out` | The pressed button grows into the menu and shrinks back into itself (`Popover`). |
 | Open on the spot | `duration-slow`, 320 ms | `ease-in-out` | A panel, a sheet or a tray that opens where it is and goes nowhere. |
 | Answer the hand | `duration-instant` and `duration-quick` | `ease-out` | Press, hover and selection. |
 
@@ -329,7 +331,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 
 **Status**. You read them, so they are rectangles, except the avatar.
 
-- `StatePill`: The fixed vocabulary of agent state as a small uppercase mono label: Needs you, Failed, Working, Thinking, Blocked, Done, Idle.
+- `StatePill`: The fixed vocabulary of agent state as a small label: Needs you, Failed, Working, Thinking, Blocked, Done, Idle.
 - `StateMark`: A state as one mark at the end of a row, without its word, in a fixed column so the marks line up.
 - `Badge`: A small rectangle you read and never press: where a ticket stands, what a check found, what an action will do.
 - `AgentAvatar`: An agent's face: a flat coloured silhouette with two large eyes that sit on an implied sphere, so the agent turns its head, taps, hops and slumps while the interface around it stays flat.
@@ -362,7 +364,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 
 **Overlays**. The only layers that take `shadow-float`.
 
-- `Popover`: A panel that floats beside a control or at a point, stays inside the window, and closes on Escape or a click outside.
+- `Popover`: A panel that grows out of the control that opens it, or stands beside one or at a point, stays inside the window, and closes on Escape or a click outside.
 - `Menu`: A button that opens a short list of actions.
 - `MenuList`, `MenuItem`, `MenuLabel`, `MenuSeparator` and `MenuField`: The parts of every menu, for one that holds more than `Menu`'s list: groups, checks, a second line, a filter.
 - `Tooltip`: A one-line hint that appears when the person hovers or focuses a control.
@@ -402,7 +404,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `TerminalBlock`: A command an agent ran and what came back: the command, its exit status, how long it took, and the tail of the output.
 - `FileList`: The files an agent changed, with what happened to each and how much.
 - `DiffBlock`: What an agent changed in one file: line numbers, a + or - sign and a row tint, in Geist Mono.
-- `Table`: Rows compared on the same points, with hairlines between rows, mono column names and a label column in weight 500.
+- `Table`: Rows compared on the same points, with hairlines between rows, grey column names and a label column in weight 500.
 
 **Assistant**
 
