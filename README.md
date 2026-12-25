@@ -412,7 +412,7 @@ How they fit:
 - **To name a thing:** in a sentence, a `Tag`. On a card or a row, its title. Never its id.
 - **To show where a ticket stands:** a `Badge` for a word about the ticket, a `StatePill` or an avatar for an agent's state, and the verb on a `BoardCard` when it waits on the person.
 
-Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Space` (`Space.move`, which takes the window from one state to the next, and `Space.flow`, which moves only the ink), the type `Drawing`, `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName`, `IconPath` and each component's item types.
+Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Space` (`Space.move`, which takes the window from one state to the next, and `Space.flow`, which moves only the ink), the type `Drawing`, `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `useScrollEdge` (whether a scroller has more before its start and past its end), `useSeenOnce` (whether an element has been on screen yet, for what loads only then), `IconName`, `IconPath` and each component's item types.
 
 ## Working on the package
 

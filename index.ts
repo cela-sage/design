@@ -90,6 +90,7 @@ export { Cues } from "./utils/cues";
 export { ICONS } from "./utils/icons";
 export type { Align, Side } from "./utils/place";
 export { useScrollEdge } from "./utils/scroll-edge";
+export { useSeenOnce } from "./utils/seen-once";
 export { Space } from "./utils/space";
 export type { IconName, IconPath } from "./utils/icons";
 export type { RuleLine, RulePart, RuleProposal, Rules, RuleTaker } from "./utils/rules";
