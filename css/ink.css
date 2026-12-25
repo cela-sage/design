@@ -287,7 +287,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-float { box-sizing: border-box; background: var(--surface-raised); --ink-fill: var(--surface); border-radius: var(--radius-xl); box-shadow: var(--shadow-float); }
 
 /* ---------- Menu ---------- */
-.ink-popover { position: fixed; z-index: 50; display: flex; flex-direction: column; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: hidden; --ink-inset: 6px; --ink-indent: 10px; }
+.ink-popover { position: fixed; z-index: 50; display: flex; flex-direction: column; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: clip; --ink-inset: 6px; --ink-indent: 10px; }
 .ink-popover:not([data-over]) { animation: ink-pop var(--duration-quick) var(--ease-out); }
 .ink-popover__body { display: flex; flex-direction: column; min-height: 0; overflow: auto; }
 .ink-popover__trigger { display: inline-flex; }
