@@ -90,9 +90,9 @@ const reject = (): void => {
   max-width: var(--column-width);
   box-sizing: border-box;
   padding: var(--space-5);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  --ink-fill: var(--surface);
+  border-radius: var(--radius-xl);
 }
 .ink-review__top {
   display: flex;
@@ -104,19 +104,14 @@ const reject = (): void => {
   font-weight: 500;
 }
 .ink-review__kind {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 14px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 18px;
   color: var(--ink-tertiary);
 }
 .ink-review__time {
   margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 18px;
   color: var(--ink-tertiary);
 }
 .ink-review__title {
@@ -143,8 +138,7 @@ const reject = (): void => {
 }
 .ink-review__preview {
   background: var(--canvas);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: var(--space-4);
   color: var(--ink-secondary);
 }
@@ -155,6 +149,7 @@ const reject = (): void => {
   margin-bottom: 0;
 }
 .ink-review__preview :deep(.ink-diff) {
+  width: auto;
   border: 0;
   margin: calc(var(--space-4) * -1);
 }
@@ -166,9 +161,8 @@ const reject = (): void => {
 }
 .ink-review__risk {
   margin-right: auto;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 18px;
   color: var(--ink-tertiary);
 }
 .ink-review--resolved {

@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import type { IconName } from "../utils/icons";
 
-import Badge from "./badge.vue";
 import IconButton from "./icon-button.vue";
 import Tooltip from "./tooltip.vue";
 
@@ -44,7 +43,7 @@ const emit = defineEmits<{ select: [item: RailItem] }>();
             @click="emit('select', item)"
           />
         </Tooltip>
-        <Badge v-if="item.count" class="ink-rail__count">{{ item.count }}</Badge>
+        <span v-if="item.count" class="ink-rail__count">{{ item.count }}</span>
       </span>
     </template>
     <span v-if="$slots.foot" class="ink-rail__item"><slot name="foot" /></span>
@@ -69,7 +68,9 @@ const emit = defineEmits<{ select: [item: RailItem] }>();
   gap: 2px;
 }
 .ink-rail__count {
-  padding: 0 4px;
+  color: var(--ink-tertiary);
+  font-size: 12px;
+  line-height: 16px;
   font-variant-numeric: tabular-nums;
 }
 .ink-rail__gap {

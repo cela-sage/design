@@ -17,7 +17,7 @@ export interface MenuAction {
 export type MenuEntry = { separator: true } | MenuAction;
 
 const {
-  align = "start",
+  align,
   ariaLabel = "More actions",
   id: given,
   items,
@@ -46,7 +46,7 @@ const choose = (item: MenuAction, close: () => void): void => {
 </script>
 
 <template>
-  <Popover v-model:open="open" :align="align">
+  <Popover v-model:open="open" :align="align ?? (label ? 'start' : 'end')">
     <template #trigger>
       <button
         :aria-controls="open ? id : undefined"

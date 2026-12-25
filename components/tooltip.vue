@@ -86,14 +86,18 @@ const measure = (): void => {
   });
 };
 
-watch(shown, async (isShown) => {
-  spot.value = undefined;
-  window.removeEventListener("scroll", onScroll, true);
-  if (!isShown) return;
-  await nextTick();
-  measure();
-  window.addEventListener("scroll", onScroll, true);
-});
+watch(
+  shown,
+  async (isShown) => {
+    spot.value = undefined;
+    window.removeEventListener("scroll", onScroll, true);
+    if (!isShown) return;
+    await nextTick();
+    measure();
+    window.addEventListener("scroll", onScroll, true);
+  },
+  { immediate: true },
+);
 
 onBeforeUnmount(() => {
   clearTimeout(timer);
@@ -126,7 +130,7 @@ const control = (): VNode | undefined => {
         ref="bubble"
         :data-side="spot?.side ?? side"
         :style="spot ? { left: `${spot.left}px`, top: `${spot.top}px` } : { opacity: 0 }"
-        class="ink-tip__bubble"
+        class="ink-tip__bubble ink-float"
         role="tooltip"
       >
         {{ label }}
@@ -150,14 +154,11 @@ const control = (): VNode | undefined => {
   width: max-content;
   max-width: min(320px, calc(100vw - 16px));
   box-sizing: border-box;
-  padding: 4px var(--space-2);
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-float);
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-lg);
   color: var(--ink);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 18px;
   font-weight: 400;
   pointer-events: none;
 }

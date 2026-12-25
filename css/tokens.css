@@ -129,7 +129,7 @@
   --ease-in: cubic-bezier(0.55, 0, 0.85, 0.35);
 }
 
-/* The type styles, one class each. `ink-label` is in ink.css, because it also sets the case. */
+/* The type styles, one class each. `ink-label` is in ink.css, because it also sets the colour. */
 .ink-text-display-xl { font-family: var(--font-sans); font-size: 64px; line-height: 64px; font-weight: 400; letter-spacing: -0.04em; }
 .ink-text-display { font-family: var(--font-sans); font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -0.03em; }
 .ink-text-title { font-family: var(--font-sans); font-size: 28px; line-height: 32px; font-weight: 400; letter-spacing: -0.02em; }

@@ -23,7 +23,7 @@ const emit = defineEmits<{ approve: []; edit: []; reject: [] }>();
 </script>
 
 <template>
-  <div :aria-label="label" class="ink-approve" role="toolbar">
+  <div :aria-label="label" class="ink-approve ink-float" role="toolbar">
     <div class="ink-approve__text">
       <div class="ink-approve__title">{{ title }}</div>
       <div v-if="meta" class="ink-approve__meta">{{ meta }}</div>
@@ -46,10 +46,6 @@ const emit = defineEmits<{ approve: []; edit: []; reject: [] }>();
   max-width: var(--column-width);
   box-sizing: border-box;
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-float);
 }
 .ink-approve__text {
   flex: 1 1 180px;
@@ -63,9 +59,8 @@ const emit = defineEmits<{ approve: []; edit: []; reject: [] }>();
   -webkit-line-clamp: 2;
 }
 .ink-approve__meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 18px;
   color: var(--ink-tertiary);
 }
 .ink-approve__actions {

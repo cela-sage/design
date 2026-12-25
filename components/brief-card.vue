@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import Badge from "./badge.vue";
+
 export interface BriefSection {
   items: { text: string; time?: string }[];
   label: string;
@@ -39,7 +41,8 @@ const {
     >
       <div class="ink-brief__label">
         {{ section.label }}
-        <span class="ink-brief__count">{{ section.items.length }}</span>
+        <Badge v-if="section.needs && variant === 'screen'" needs>{{ section.items.length }}</Badge>
+        <span v-else class="ink-brief__count">{{ section.items.length }}</span>
       </div>
       <ul class="ink-brief__list">
         <li v-for="(item, index) in section.items" :key="index" class="ink-brief__item">
@@ -61,18 +64,13 @@ const {
   max-width: var(--column-width);
   box-sizing: border-box;
   padding: var(--space-6);
-  background: var(--surface);
+  background: var(--surface-raised);
   color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
 }
 .ink-brief__kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 14px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 18px;
   color: var(--ink-tertiary);
 }
 .ink-brief__head {
@@ -96,31 +94,16 @@ const {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 14px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 18px;
   color: var(--ink-secondary);
 }
-.ink-brief__count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  box-sizing: border-box;
-  border-radius: var(--radius-xs);
-  border: 0;
-  background: var(--ink-fill, var(--surface-raised));
+.ink-brief__section--needs > .ink-brief__label {
   color: var(--ink);
-  font-variant-numeric: tabular-nums;
 }
-.ink-brief__section--needs .ink-brief__count {
-  background: var(--invert);
-  border-color: var(--invert);
-  color: var(--on-invert);
+.ink-brief__count {
+  color: var(--ink-tertiary);
+  font-variant-numeric: tabular-nums;
 }
 .ink-brief__list {
   list-style: none;
@@ -132,16 +115,13 @@ const {
 .ink-brief__item {
   display: flex;
   gap: var(--space-3);
-  padding: var(--space-2) 0;
-  border-top: 1px solid var(--line);
+  padding: 5px 0;
   font-size: 14px;
   line-height: 20px;
 }
 .ink-brief__time {
   flex: none;
   width: 44px;
-  font-family: var(--font-mono);
-  font-size: 13px;
   color: var(--ink-tertiary);
   font-variant-numeric: tabular-nums;
 }
@@ -160,13 +140,13 @@ const {
   padding: var(--space-4);
   gap: var(--space-4);
   background: var(--canvas);
-  border: 0;
   border-radius: 0;
   font-family: var(--font-mono);
 }
 .ink-brief--print .ink-brief__kicker,
 .ink-brief--print .ink-brief__label,
 .ink-brief--print .ink-brief__time,
+.ink-brief--print .ink-brief__count,
 .ink-brief--print .ink-brief__footer {
   color: var(--ink);
 }
@@ -177,11 +157,9 @@ const {
   font-weight: 500;
 }
 .ink-brief--print .ink-brief__item {
+  padding: var(--space-2) 0;
   border-top: 1px dashed var(--ink);
   font-size: 13px;
-}
-.ink-brief--print .ink-brief__count {
-  border-color: var(--ink);
 }
 .ink-brief--print .ink-brief__footer {
   border-top: 2px solid var(--ink);

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from "vue";
 
+import Badge from "./badge.vue";
 import Icon from "./icon.vue";
 import Tooltip from "./tooltip.vue";
 
@@ -110,13 +111,10 @@ const onKey = (event: KeyboardEvent, index: number): void => {
             <template v-else>{{ index + 1 }}</template>
           </span>
           <span :data-id="tab.id" class="ink-tab__label">{{ tab.label }}</span>
-          <span
-            v-if="typeof tab.count === 'number'"
-            :class="{ 'ink-tab__count--needs': tab.attention }"
-            class="ink-tab__count"
-          >
-            {{ tab.count }}
-          </span>
+          <template v-if="typeof tab.count === 'number'">
+            <Badge v-if="tab.attention" needs>{{ tab.count }}</Badge>
+            <span v-else class="ink-tab__count">{{ tab.count }}</span>
+          </template>
         </button>
       </Tooltip>
     </template>
@@ -215,22 +213,8 @@ const onKey = (event: KeyboardEvent, index: number): void => {
   color: var(--ink-secondary);
 }
 .ink-tab__count {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 14px;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-tertiary);
   font-variant-numeric: tabular-nums;
-}
-.ink-tab__count--needs {
-  display: inline-grid;
-  place-items: center;
-  min-width: 16px;
-  height: 16px;
-  box-sizing: border-box;
-  padding: 0 4px;
-  border-radius: var(--radius-full);
-  background: var(--invert);
-  color: var(--on-invert);
 }
 </style>
