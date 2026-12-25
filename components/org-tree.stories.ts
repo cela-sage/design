@@ -32,7 +32,7 @@ const meta = {
           color: "teal",
           eyes: "half",
           state: "blocked",
-          wear: "coin",
+          wear: "money-bag",
         },
         members: [
           { name: "Wren", color: "teal", state: "done" },

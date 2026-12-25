@@ -113,15 +113,6 @@
         "lift": 0.4,
         "base": 30.6
       },
-      "head": {
-        "path": "M7 5.5h18a7 7 0 0 1 7 7v9a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7v-9a7 7 0 0 1 7-7z",
-        "face": [
-          15,
-          9.5
-        ],
-        "lift": 0,
-        "base": 28.5
-      },
       "sprout": {
         "path": "M7 4.5h18a7 7 0 0 1 7 7v9a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7v-9a7 7 0 0 1 7-7z",
         "leaf": "M14.8 5.6V3.4C14.8-1.6 18.4-4.6 25.2-4.6Q26.4-4.6 26.3-3.4C25.9 1.4 22.6 3.8 17.8 3.6V5.6z",
@@ -130,6 +121,318 @@
           11
         ],
         "base": 27.5
+      },
+      "bell": {
+        "path": "M4.92 10.53A7 7 0 0 1 11.64 5.5L20.36 5.5A7 7 0 0 1 27.08 10.53L30.92 23.59A5 5 0 0 1 26.12 30L5.88 30A5 5 0 0 1 1.08 23.59z",
+        "face": [
+          14,
+          11
+        ],
+        "lift": -3,
+        "wear": [
+          0,
+          -8.5
+        ],
+        "base": 30
+      },
+      "bowl": {
+        "path": "M4 5.5H28A4 4 0 0 1 32 9.5V15.5A16 15 0 0 1 0 15.5V9.5A4 4 0 0 1 4 5.5z",
+        "face": [
+          15,
+          11
+        ],
+        "lift": 0.6,
+        "wear": [
+          0,
+          -8.5
+        ],
+        "base": 30.5
+      },
+      "bucket": {
+        "path": "M0.8 11.61A5 5 0 0 1 5.67 5.5L26.33 5.5A5 5 0 0 1 31.2 11.61L27.89 26.11A5 5 0 0 1 23.01 30L8.99 30A5 5 0 0 1 4.11 26.11z",
+        "face": [
+          14,
+          11
+        ],
+        "lift": -0.4,
+        "wear": [
+          0,
+          -8.5
+        ],
+        "base": 30
+      },
+      "bun": {
+        "path": "M9.4 6.4C15 4.4 18 8.2 23 7.6C29 7 32 12 31.6 17.8C31 25.4 25.6 29.6 17 29.6C7.4 29.6 .6 25.6 .4 17.8C.3 12 4 7.6 9.4 6.4z",
+        "face": [
+          14,
+          11
+        ],
+        "lift": -2,
+        "wear": [
+          0,
+          -7.5
+        ],
+        "base": 29.6
+      },
+      "capsule": {
+        "path": "M16 4.4A12 12 0 0 1 28 16.4V19.6A12 12 0 0 1 4 19.6V16.4A12 12 0 0 1 16 4.4z",
+        "face": [
+          12,
+          12
+        ],
+        "lift": 0,
+        "wear": [
+          0,
+          -8.1
+        ],
+        "base": 31.6
+      },
+      "cloud": {
+        "path": "M16 4.4C20.6 4.4 24 7 25.2 10.8C29.4 11 32 13.8 32 17.4C32 19 31.6 20.2 30.8 21.2A5 5 0 0 1 27 29.8H5A5 5 0 0 1 1.2 21.2C.4 20.2 0 19 0 17.4C0 13.8 2.6 11 6.8 10.8C8 7 11.4 4.4 16 4.4z",
+        "face": [
+          14,
+          11
+        ],
+        "lift": -3,
+        "wear": [
+          0,
+          -8.1
+        ],
+        "base": 29.8
+      },
+      "club": {
+        "path": "M16 3.6a7.2 7.2 0 0 1 7.2 7a7.2 7.2 0 0 1 1 14.2a7.2 7.2 0 0 1-0.6 0a7.6 7.2 0 0 1-15.2 0a7.2 7.2 0 0 1-.6 0a7.2 7.2 0 0 1 1-14.2a7.2 7.2 0 0 1 7.2-7z",
+        "face": [
+          12.5,
+          11
+        ],
+        "lift": -1.6,
+        "wear": [
+          0,
+          -8.9
+        ],
+        "base": 31.6
+      },
+      "cog": {
+        "path": "M14.8 2.67A1.8 1.8 0 0 1 17.2 2.67L19.62 4.83A1.4 1.4 0 0 0 20.69 5.18L23.92 4.86A1.8 1.8 0 0 1 25.86 6.27L26.55 9.44A1.4 1.4 0 0 0 27.21 10.35L30.02 11.98A1.8 1.8 0 0 1 30.76 14.27L29.45 17.24A1.4 1.4 0 0 0 29.45 18.36L30.76 21.33A1.8 1.8 0 0 1 30.02 23.62L27.21 25.25A1.4 1.4 0 0 0 26.55 26.16L25.86 29.33A1.8 1.8 0 0 1 23.92 30.74L20.69 30.42A1.4 1.4 0 0 0 19.62 30.77L17.2 32.93A1.8 1.8 0 0 1 14.8 32.93L12.38 30.77A1.4 1.4 0 0 0 11.31 30.42L8.08 30.74A1.8 1.8 0 0 1 6.14 29.33L5.45 26.16A1.4 1.4 0 0 0 4.79 25.25L1.98 23.62A1.8 1.8 0 0 1 1.24 21.33L2.55 18.36A1.4 1.4 0 0 0 2.55 17.24L1.24 14.27A1.8 1.8 0 0 1 1.98 11.98L4.79 10.35A1.4 1.4 0 0 0 5.45 9.44L6.14 6.27A1.8 1.8 0 0 1 8.08 4.86L11.31 5.18A1.4 1.4 0 0 0 12.38 4.83z",
+        "face": [
+          13,
+          11
+        ],
+        "lift": -1.8,
+        "wear": [
+          0,
+          -9.1
+        ],
+        "base": 32
+      },
+      "crest": {
+        "path": "M4.6 5.5H27.4A4.6 4.6 0 0 1 32 10.1V15.6C32 23 25.6 28.8 18.2 31.6Q16 32.4 13.8 31.6C6.4 28.8 0 23 0 15.6V10.1A4.6 4.6 0 0 1 4.6 5.5z",
+        "face": [
+          15,
+          11
+        ],
+        "lift": 0.8,
+        "wear": [
+          0,
+          -8.5
+        ],
+        "base": 32
+      },
+      "dome": {
+        "path": "M0 20.5A16 15.6 0 0 1 32 20.5V25.5A4 4 0 0 1 28 29.5H4A4 4 0 0 1 0 25.5z",
+        "face": [
+          15,
+          11
+        ],
+        "lift": -3,
+        "wear": [
+          0,
+          -7.9
+        ],
+        "base": 29.5
+      },
+      "flower": {
+        "path": "M9.73 7.9A6.6 6.14 0 0 1 22.27 7.9A6.6 6.14 0 0 1 28.54 18A6.6 6.14 0 0 1 22.27 28.1A6.6 6.14 0 0 1 9.73 28.1A6.6 6.14 0 0 1 3.46 18A6.6 6.14 0 0 1 9.73 7.9z",
+        "face": [
+          13,
+          11
+        ],
+        "lift": -2,
+        "wear": [
+          0,
+          -9.9
+        ],
+        "base": 32
+      },
+      "gem": {
+        "path": "M4.98 6.3A3.4 3.4 0 0 1 7.65 5L24.35 5A3.4 3.4 0 0 1 27.02 6.3L31.57 12.07A3.6 3.6 0 0 1 31.46 16.65L19.79 30.2A5 5 0 0 1 12.21 30.2L0.54 16.65A3.6 3.6 0 0 1 0.43 12.07z",
+        "face": [
+          14,
+          11
+        ],
+        "lift": 1.6,
+        "wear": [
+          0,
+          -8.5
+        ],
+        "base": 32
+      },
+      "ghost": {
+        "path": "M16 4.4C24.4 4.4 30.6 10 30.6 18V28.4C30.6 31.4 27.2 32 25.8 29.8C24.6 28 22.4 28 21.2 29.8L20.6 30.6C18.6 33 13.4 33 11.4 30.6L10.8 29.8C9.6 28 7.4 28 6.2 29.8C4.8 32 1.4 31.4 1.4 28.4V18C1.4 10 7.6 4.4 16 4.4z",
+        "face": [
+          14,
+          12
+        ],
+        "lift": 0,
+        "wear": [
+          0,
+          -8.1
+        ],
+        "base": 31
+      },
+      "leaf": {
+        "path": "M0 17.5A12 12 0 0 1 12 5.5L29.4 5.5A2.6 2.6 0 0 1 32 8.1L32 18A12 12 0 0 1 20 30L2.6 30A2.6 2.6 0 0 1 0 27.4z",
+        "face": [
+          15,
+          11
+        ],
+        "lift": -1.4,
+        "wear": [
+          1,
+          -8.5
+        ],
+        "base": 30
+      },
+      "nut": {
+        "path": "M6.42 6.86A4 4 0 0 1 9.8 5L22.2 5A4 4 0 0 1 25.58 6.86L31.04 15.46A4 4 0 0 1 31.04 19.74L25.58 28.34A4 4 0 0 1 22.2 30.2L9.8 30.2A4 4 0 0 1 6.42 28.34L0.96 19.74A4 4 0 0 1 0.96 15.46z",
+        "face": [
+          15,
+          11
+        ],
+        "lift": -1.4,
+        "wear": [
+          0,
+          -8.5
+        ],
+        "base": 30.2
+      },
+      "orb": {
+        "path": "M16 4.4a13.2 13.2 0 0 1 0 26.4a13.2 13.2 0 0 1 0-26.4z",
+        "face": [
+          13,
+          12
+        ],
+        "lift": -1.4,
+        "wear": [
+          0,
+          -7.9
+        ],
+        "base": 30.8
+      },
+      "peak": {
+        "path": "M10.29 5.25A6.6 6.6 0 0 1 21.71 5.25L31.18 21.59A6 6 0 0 1 25.99 30.6L6.01 30.6A6 6 0 0 1 0.82 21.59z",
+        "face": [
+          12,
+          11
+        ],
+        "lift": -5,
+        "wear": [
+          0,
+          -9.5
+        ],
+        "base": 30.6
+      },
+      "plus": {
+        "path": "M7 9.4A4.4 4.4 0 0 1 11.4 5L20.6 5A4.4 4.4 0 0 1 25 9.4L25 8.8A1.6 1.6 0 0 0 26.6 10.4L28 10.4A4.4 4.4 0 0 1 32.4 14.8L32.4 21A4.4 4.4 0 0 1 28 25.4L26.6 25.4A1.6 1.6 0 0 0 25 27L25 26.4A4.4 4.4 0 0 1 20.6 30.8L11.4 30.8A4.4 4.4 0 0 1 7 26.4L7 27A1.6 1.6 0 0 0 5.4 25.4L4 25.4A4.4 4.4 0 0 1 -0.4 21L-0.4 14.8A4.4 4.4 0 0 1 4 10.4L5.4 10.4A1.6 1.6 0 0 0 7 8.8z",
+        "face": [
+          15,
+          11
+        ],
+        "lift": -1.8,
+        "wear": [
+          0,
+          -8.5
+        ],
+        "base": 30.8
+      },
+      "puck": {
+        "path": "M10.4 6.5h11.2a10.8 10.8 0 0 1 0 21.6H10.4a10.8 10.8 0 0 1 0-21.6z",
+        "face": [
+          15,
+          9.5
+        ],
+        "lift": -1,
+        "wear": [
+          0,
+          -7.5
+        ],
+        "base": 28.1
+      },
+      "slant": {
+        "path": "M5.78 8.74A5 5 0 0 1 10.47 5.5L26.78 5.5A5 5 0 0 1 31.47 12.26L26.22 26.26A5 5 0 0 1 21.53 29.5L5.22 29.5A5 5 0 0 1 0.53 22.74z",
+        "face": [
+          14,
+          10
+        ],
+        "lift": -1.4,
+        "wear": [
+          2.4,
+          -8.5
+        ],
+        "base": 29.5
+      },
+      "spool": {
+        "path": "M4 5.5H28C32 5.5 33.4 9.4 30.6 12C27.8 14.6 27.8 21 30.6 23.6C33.4 26.2 32 30 28 30H4C0 30-1.4 26.2 1.4 23.6C4.2 21 4.2 14.6 1.4 12C-1.4 9.4 0 5.5 4 5.5z",
+        "face": [
+          14,
+          11
+        ],
+        "lift": -1.6,
+        "wear": [
+          0,
+          -8.5
+        ],
+        "base": 30
+      },
+      "star": {
+        "path": "M12.9 3.42A4 4 0 0 1 19.1 3.42L22.79 7.95A3 3 0 0 0 24.03 8.86L29.48 10.96A4 4 0 0 1 31.4 16.86L28.23 21.76A3 3 0 0 0 27.75 23.23L27.43 29.06A4 4 0 0 1 22.41 32.71L16.77 31.21A3 3 0 0 0 15.23 31.21L9.59 32.71A4 4 0 0 1 4.57 29.06L4.25 23.23A3 3 0 0 0 3.77 21.76L0.6 16.86A4 4 0 0 1 2.52 10.96L7.97 8.86A3 3 0 0 0 9.21 7.95z",
+        "face": [
+          13,
+          11
+        ],
+        "lift": -2,
+        "wear": [
+          0,
+          -9.5
+        ],
+        "base": 33
+      },
+      "stool": {
+        "path": "M0 13.5A8 8 0 0 1 8 5.5L24 5.5A8 8 0 0 1 32 13.5L32 27A4 4 0 0 1 28 31L24 31A2.4 2.4 0 0 1 21.6 28.6L21.6 27.6A1.6 1.6 0 0 0 20 26L12 26A1.6 1.6 0 0 0 10.4 27.6L10.4 28.6A2.4 2.4 0 0 1 8 31L4 31A4 4 0 0 1 0 27z",
+        "face": [
+          15,
+          10
+        ],
+        "lift": 0.4,
+        "wear": [
+          0,
+          -8.5
+        ],
+        "base": 31
+      },
+      "wedge": {
+        "path": "M0.6 26A21 21 0 0 1 21.6 5L27 5A4.4 4.4 0 0 1 31.4 9.4L31.4 26A4.4 4.4 0 0 1 27 30.4L5 30.4A4.4 4.4 0 0 1 0.6 26z",
+        "face": [
+          14,
+          11
+        ],
+        "lift": -2,
+        "wear": [
+          2.6,
+          -8.5
+        ],
+        "base": 30.4
       }
     },
     "eyes": {
@@ -244,29 +547,29 @@
       "shut": "M-3.4-0.6q3.4 3 6.8 0"
     },
     "objects": {
-      "bars": "<rect x='5.4' y='8.8' width='5.6' height='7.2' rx='1.3' fill='object'/><rect x='13.2' y='5.1' width='5.6' height='10.9' rx='1.3' fill='object'/><rect x='21' y='1.4' width='5.6' height='14.6' rx='1.3' fill='object'/><rect x='5' y='13.4' width='22' height='2.6' rx='1.2' fill='object'/>",
-      "briefcase": "<path d='M11.6 6.4V4.4C11.6 3.2 12.4 2.6 13.4 2.6H18.6C19.6 2.6 20.4 3.2 20.4 4.4V6.4' fill='none' stroke='object' stroke-width='2.2'/><rect x='5' y='5.8' width='22' height='10.2' rx='2.2' fill='object'/><rect x='5' y='9.4' width='22' height='1.5' fill='detail'/><rect x='14.2' y='8.4' width='3.6' height='3.8' rx='0.9' fill='detail'/>",
-      "bulb": "<path d='M16 .4C20.6 .4 24 3.5 24 7.5C24 10 22.5 11.8 20.4 13.2V16.4H11.6V13.2C9.5 11.8 8 10 8 7.5C8 3.5 11.4 .4 16 .4Z' fill='object'/><path d='M12.6 7.2L16 10.2L19.4 7.2M16 10.2V13' fill='none' stroke='detail' stroke-width='1.8' stroke-linecap='round'/>",
-      "cap": "<path d='M8.6 8V14.8C10.8 16.8 21.2 16.8 23.4 14.8V8Z' fill='detail'/><path d='M16 1.2L30 6.6L16 12L2 6.6Z' fill='object'/><path d='M27.2 7V13.6' fill='none' stroke='object' stroke-width='1.8'/><circle cx='27.2' cy='14' r='1.6' fill='object'/>",
-      "chip": "<path d='M5.6 6H26.4M5.6 11.2H26.4M12.8 .4V5M19.2 .4V5' fill='none' stroke='object' stroke-width='2.2'/><rect x='8.4' y='2.6' width='15.2' height='13' rx='2.4' fill='object'/><rect x='12.8' y='6' width='6.4' height='6' rx='1.2' fill='detail'/>",
-      "clipboard": "<rect x='8.6' y='2.8' width='14.8' height='13.4' rx='2.2' fill='object'/><rect x='12.2' y='0.8' width='7.6' height='3.8' rx='1.5' fill='detail'/><path d='M12.2 10L15 12.7L20 7.4' fill='none' stroke='detail' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/>",
-      "coin": "<circle cx='16' cy='7.9' r='7.7' fill='object'/><path d='M19 5.4C18.5 4.3 17.4 3.7 16 3.7C14.2 3.7 13 4.6 13 5.9C13 7.2 14.2 7.6 16 7.9C17.8 8.2 19 8.7 19 10C19 11.3 17.8 12.2 16 12.2C14.6 12.2 13.5 11.6 13 10.5M16 1.9V14' fill='none' stroke='detail' stroke-width='1.8' stroke-linecap='round'/>",
+      "bars": "<path d='M0 13A2 2 0 0 1 2 11L30 11A2 2 0 0 1 32 13L32 24.4A6 6 0 0 1 26 30.4L6 30.4A6 6 0 0 1 0 24.4z' fill='body' eyes='21.4'/><rect x='0' y='6.6' width='9.6' height='8' rx='1.8' fill='object'/><rect x='11.2' y='1.2' width='9.6' height='13.4' rx='1.8' fill='object'/><rect x='22.4' y='-4.6' width='9.6' height='19.2' rx='1.8' fill='object'/>",
+      "beret": "<path d='M16 4.4C25.4 4.4 31 10.4 31 17.8C31 25.4 25 30.8 16 30.8C7 30.8 1 25.4 1 17.8C1 10.4 6.6 4.4 16 4.4z' fill='body' eyes='18.4'/><path d='M13.4-3.4L12.6-5.4' fill='none' stroke='object' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M2.6 11.6C-1.6 8.6-1.4 2.4 4.4-1C11-4.8 22.6-4.2 30-.2C37 3.8 38 10.4 34 12C31.6 13 29.4 10.8 26.4 9.6C19 7 9.6 7.8 2.6 11.6Z' fill='object'/><path d='M2.6 11.4C9.6 7.4 19 6.8 27 9.8' fill='none' stroke='detail' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/>",
+      "briefcase": "<path d='M-0.6 11.4A4 4 0 0 1 3.4 7.4L28.6 7.4A4 4 0 0 1 32.6 11.4L32.6 26.6A4 4 0 0 1 28.6 30.6L3.4 30.6A4 4 0 0 1 -0.6 26.6z' fill='body' eyes='22'/><path d='M10.4 8.4V5.4A3 3 0 0 1 13.4 2.4H18.6A3 3 0 0 1 21.6 5.4V8.4' fill='none' stroke='object' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M.2 13H31.8' fill='none' stroke='detail' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/><rect x='12.8' y='10.6' width='6.4' height='4.8' rx='1.4' fill='object'/>",
+      "bulb": "<path d='M16 -.6C20.8 -.6 24.2 2.6 24.2 6.8C24.2 9.4 22.8 11.4 20.8 12.6V14.6H11.2V12.6C9.2 11.4 7.8 9.4 7.8 6.8C7.8 2.6 11.2 -.6 16 -.6Z' fill='object'/><path d='M12.8 6.4L16 9.2L19.2 6.4M16 9.2V13' fill='none' stroke='detail' stroke-width='1.8' stroke-linecap='round'/><path d='M10 13.4H22V16.6C19 17.4 13 17.4 10 16.6Z' fill='detail'/>",
+      "cap": "<path d='M0.6 26A21 21 0 0 1 21.6 5L27 5A4.4 4.4 0 0 1 31.4 9.4L31.4 26A4.4 4.4 0 0 1 27 30.4L5 30.4A4.4 4.4 0 0 1 0.6 26z' fill='body' eyes='18'/><path d='M11.2-.5V6.3C13.4 8.3 23.8 8.3 26 6.3V-.5Z' fill='detail'/><path d='M18.6-7.3L32.6-1.9L18.6 3.5L4.6-1.9Z' fill='object'/><path d='M29.8-1.5V5.1' fill='none' stroke='object' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/><circle cx='29.8' cy='5.5' r='1.6' fill='object'/>",
+      "chip": "<path d='M3.8 9.2A4.2 4.2 0 0 1 8 5L24 5A4.2 4.2 0 0 1 28.2 9.2L28.2 25.4A4.2 4.2 0 0 1 24 29.6L8 29.6A4.2 4.2 0 0 1 3.8 25.4z' fill='body' eyes='17.4'/><rect x='8.4' y='0.8' width='2.8' height='5' rx='1' fill='object'/><rect x='8.4' y='28.8' width='2.8' height='4.8' rx='1' fill='object'/><rect x='14.6' y='0.8' width='2.8' height='5' rx='1' fill='object'/><rect x='14.6' y='28.8' width='2.8' height='4.8' rx='1' fill='object'/><rect x='20.8' y='0.8' width='2.8' height='5' rx='1' fill='object'/><rect x='20.8' y='28.8' width='2.8' height='4.8' rx='1' fill='object'/><rect x='-0.4' y='9.2' width='5' height='2.8' rx='1' fill='object'/><rect x='27.4' y='9.2' width='5' height='2.8' rx='1' fill='object'/><rect x='-0.4' y='15.9' width='5' height='2.8' rx='1' fill='object'/><rect x='27.4' y='15.9' width='5' height='2.8' rx='1' fill='object'/><rect x='-0.4' y='22.6' width='5' height='2.8' rx='1' fill='object'/><rect x='27.4' y='22.6' width='5' height='2.8' rx='1' fill='object'/><circle cx='8' cy='9.2' r='1.4' fill='detail'/>",
+      "clipboard": "<path d='M3 8A4.4 4.4 0 0 1 7.4 3.6L24.6 3.6A4.4 4.4 0 0 1 29 8L29 27.6A4.4 4.4 0 0 1 24.6 32L7.4 32A4.4 4.4 0 0 1 3 27.6z' fill='body' eyes='19.4'/><path d='M11.4 .8A4.7 4.7 0 0 1 20.6 .8H22.4A2.2 2.2 0 0 1 24.6 3V8.6H7.4V3A2.2 2.2 0 0 1 9.6 .8Z' fill='object'/><circle cx='16' cy='1.4' r='1.7' fill='detail'/><rect x='7.4' y='7' width='17.2' height='1.8' rx='0.4' fill='detail'/>",
       "flag": "<path d='M16 16V3' fill='none' stroke='object' stroke-width='2.2' stroke-linecap='round'/><path d='M16 2.6L25.6 5.6Q26.4 5.9 25.6 6.3L16 10.4Z' fill='object'/>",
-      "headset": "<path d='M.4 20V17.4C.4 9.2 7 4.6 16 4.6C25 4.6 31.6 9.2 31.6 17.4V20' fill='none' stroke='object' stroke-width='4'/><path d='M0 27C0 32 2.4 34 6.4 34' fill='none' stroke='object' stroke-width='2'/><rect x='-3' y='17.6' width='5.6' height='10.8' rx='2.4' fill='object'/><rect x='29.4' y='17.6' width='5.6' height='10.8' rx='2.4' fill='object'/><rect x='4.8' y='32.2' width='5.2' height='3.6' rx='1.8' fill='object'/><path d='M-1 20.6H.6V25.4H-1ZM31.4 20.6H33V25.4H31.4Z' fill='detail'/>",
-      "heart": "<path d='M16 17.2C9.4 12.9 5.6 9.8 5.6 6C5.6 3 7.8 1 10.6 1C13 1 14.9 2.2 16 4.2C17.1 2.2 19 1 21.4 1C24.2 1 26.4 3 26.4 6C26.4 9.8 22.6 12.9 16 17.2Z' fill='object'/><path d='M6.6 8H11.8L14 4.9L17.4 11.4L19.6 8H25.4' fill='none' stroke='detail' stroke-width='1.8' stroke-linejoin='round'/>",
-      "house": "<rect x='20.8' y='1.6' width='3.2' height='6.4' fill='object'/><path d='M16 .8L27.2 9.2C28 9.9 27.6 11 26.6 11H24.4V16.4H7.6V11H5.4C4.4 11 4 9.9 4.8 9.2Z' fill='object'/><path d='M13.6 16.4V11.4C13.6 10.6 14.2 10 15 10H17C17.8 10 18.4 10.6 18.4 11.4V16.4Z' fill='detail'/>",
-      "lens": "<rect x='18.1' y='7.6' width='10.4' height='3.8' rx='1.7' fill='object' transform='rotate(-28 12.5 9.5)'/><circle cx='12.5' cy='9.5' r='5.3' fill='none' stroke='object' stroke-width='2.6'/><rect x='20.2' y='7.6' width='1.7' height='3.8' fill='detail' transform='rotate(-28 12.5 9.5)'/>",
-      "megaphone": "<path d='M9.2 9.8H13.6L15 16.4H11.2Z' fill='object' transform='rotate(-8 16 9)'/><path d='M6.8 5.6H12L23.4 1.2V14.8L12 10.8H6.8C5 10.8 4 9.8 4 8.2C4 6.6 5 5.6 6.8 5.6Z' fill='object' transform='rotate(-8 16 9)'/><rect x='22.4' y='0.6' width='3.2' height='14.8' rx='1.6' fill='detail' transform='rotate(-8 16 9)'/>",
-      "padlock": "<path d='M11 10V7.2C11 4.2 13.2 2.4 16 2.4C18.8 2.4 21 4.2 21 7.2V10' fill='none' stroke='object' stroke-width='2.8'/><rect x='7.6' y='8.2' width='16.8' height='7.8' rx='2' fill='object'/><circle cx='16' cy='10.9' r='1.6' fill='detail'/><rect x='15.2' y='11.3' width='1.6' height='2.9' rx='0.7' fill='detail'/>",
-      "palette": "<path d='M16 1.4C9.4 1.4 5 4.8 5 9.6C5 13.6 8.4 16 13 16H16.6C18.8 16 19.6 14.8 19 13.4C18.4 11.8 19.4 10.8 21 10.8H23.4C25.8 10.8 27 9.4 27 7.6C27 3.8 22.6 1.4 16 1.4ZM14.2 9.2A1.8 1.8 0 1 0 14.2 12.8A1.8 1.8 0 1 0 14.2 9.2Z' fill='object' fill-rule='evenodd'/><circle cx='9.2' cy='8.6' r='1.7' fill='detail'/><circle cx='13.4' cy='5.2' r='1.7' fill='detail'/><circle cx='20.2' cy='5.8' r='1.7' fill='detail'/>",
-      "parcel": "<path d='M16 .8L25.6 4.8V12.6L16 17L6.4 12.6V4.8Z' fill='object'/><path d='M6.8 5L16 9L25.2 5M16 9V16.6' fill='none' stroke='detail' stroke-width='1.6'/><path d='M11.4 2.8L20.8 7V10.4' fill='none' stroke='detail' stroke-width='1.6'/>",
-      "piggy-bank": "<path d='M13.2 3.4C14.4 3.1 15.6 3 16.8 3C21.4 3 24.6 5.6 24.6 9C24.6 10.8 23.8 12.3 22.4 13.3V15.2C22.4 15.8 22 16.2 21.4 16.2H19.6C19 16.2 18.6 15.8 18.6 15.2V14H14.4V15.2C14.4 15.8 14 16.2 13.4 16.2H11.6C11 16.2 10.6 15.8 10.6 15.2V13.6C9.4 13 8.6 12.3 8 11.4H6.2C5.6 11.4 5.2 11 5.2 10.4V8.2C5.2 7.6 5.6 7.2 6.2 7.2H7.4C7.8 6.5 8.3 5.9 8.9 5.4V2.2C8.9 1.4 9.6 1 10.3 1.4Z' fill='object'/><path d='M23.8 8C26 8 26.4 6.4 25.6 4.6' fill='none' stroke='object' stroke-width='2'/><rect x='14.6' y='4.8' width='5.4' height='1.5' rx='.7' fill='detail'/><circle cx='10.8' cy='8' r='1' fill='detail'/>",
-      "plug": "<rect x='10.2' y='1.2' width='3.2' height='6' rx='1' fill='object'/><rect x='18.6' y='1.2' width='3.2' height='6' rx='1' fill='object'/><path d='M7 6.4C7 5.8 7.4 5.4 8 5.4H24C24.6 5.4 25 5.8 25 6.4V7.6C25 11 22.4 13.6 19 13.6V16H13V13.6C9.6 13.6 7 11 7 7.6Z' fill='object'/><polygon points='17.6,6.4 12.6,10.4 15.4,10.4 14.4,13.2 19.4,9 16.6,9' fill='detail'/>",
-      "quill": "<path d='M9 16.4C10.4 9.6 14.6 3 24.8 .8C25.2 6 22.8 12.6 13.4 13L11.2 16.6Z' fill='object'/><path d='M12 14C14 9.6 17 6.4 20.6 4.4' fill='none' stroke='detail' stroke-width='1.6' stroke-linecap='round'/>",
-      "scales": "<path d='M15 3H17V13H19.4C20.6 13 21 14 21 16H11C11 14 11.4 13 12.6 13H15Z' fill='object'/><path d='M6 9L9 4.2M9 4.2L12 9M20 7.8L23 3M23 3L26 7.8' fill='none' stroke='object' stroke-width='2'/><line x1='7.6' y1='4.3' x2='24.4' y2='2.9' stroke='object' stroke-width='2.2'/><path d='M5 8.4H13C13 10.6 11.3 11.6 9 11.6C6.7 11.6 5 10.6 5 8.4ZM19 7.2H27C27 9.4 25.3 10.4 23 10.4C20.7 10.4 19 9.4 19 7.2Z' fill='object'/><circle cx='16' cy='3.5' r='2.3' fill='object'/><circle cx='16' cy='3.5' r='1.1' fill='detail'/>",
-      "suitcase": "<path d='M11.8 7.4V4.6C11.8 3.3 12.6 2.6 13.8 2.6H18.2C19.4 2.6 20.2 3.3 20.2 4.6V7.4' fill='none' stroke='object' stroke-width='2.2'/><rect x='5' y='6' width='22' height='10.2' rx='2.4' fill='object'/><rect x='8.8' y='6' width='1.8' height='10.2' fill='detail'/><rect x='21.4' y='6' width='1.8' height='10.2' fill='detail'/>",
-      "tag": "<path d='M4.6 9.6L9.6 4.2C10 3.8 10.6 3.6 11.2 3.6H25C26.2 3.6 27 4.4 27 5.6V13.6C27 14.8 26.2 15.6 25 15.6H11.2C10.6 15.6 10 15.4 9.6 15ZM10.6 7.7A1.9 1.9 0 1 0 10.6 11.5A1.9 1.9 0 1 0 10.6 7.7Z' fill='object' fill-rule='evenodd' transform='rotate(-20 16 9.6)'/><path d='M16.4 7.9H23M16.4 11.6H20.6' fill='none' stroke='detail' stroke-width='1.7' stroke-linecap='round' transform='rotate(-20 16 9.6)'/>",
-      "wrench": "<path d='M17.8 8.8L10.6 16' fill='none' stroke='object' stroke-width='4' stroke-linecap='round'/><path d='M20.9 2.2A3.7 3.7 0 1 0 24.2 5.6' fill='none' stroke='object' stroke-width='3.4'/>"
+      "hard-hat": "<path d='M2.4 10.6H29.6V18.6A13.6 12.8 0 0 1 2.4 18.6z' fill='body' eyes='19.5'/><path d='M3 11.6C3 2.8 8.4-3 16-3C23.6-3 29 2.8 29 11.6Z' fill='object'/><path d='M12-1.4C10.8 1.6 10.6 5.6 10.6 9M20-1.4C21.2 1.6 21.4 5.6 21.4 9' fill='none' stroke='detail' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/><rect x='-1.8' y='9' width='35.6' height='3.8' rx='1.9' fill='object'/>",
+      "headset": "<path d='M0 20.5A16 15.6 0 0 1 32 20.5V25.5A4 4 0 0 1 28 29.5H4A4 4 0 0 1 0 25.5z' fill='body' eyes='19'/><path d='M.4 12.1V9.5C.4 1.3 7-3.3 16-3.3C25-3.3 31.6 1.3 31.6 9.5V12.1' fill='none' stroke='object' stroke-width='4' stroke-linecap='butt' stroke-linejoin='butt'/><path d='M0 19.1C0 24.1 2.4 26.1 6.4 26.1' fill='none' stroke='object' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><rect x='-3' y='9.7' width='5.6' height='10.8' rx='2.4' fill='object'/><rect x='29.4' y='9.7' width='5.6' height='10.8' rx='2.4' fill='object'/><rect x='4.8' y='24.3' width='5.2' height='3.6' rx='1.8' fill='object'/><path d='M-1 12.7H.6V17.5H-1ZM31.4 12.7H33V17.5H31.4Z' fill='detail'/>",
+      "heart": "<path d='M16 32C8 26.4-1 20.4-1 12.2C-1 6.6 3.2 2.8 8.2 2.8C11.6 2.8 14.6 4.4 16 7.2C17.4 4.4 20.4 2.8 23.8 2.8C28.8 2.8 33 6.6 33 12.2C33 20.4 24 26.4 16 32z' fill='body' eyes='13.8'/><path d='M5.6 23H11.6L13.8 20.4L17.6 26.6L19.8 23H26.4' fill='none' stroke='object' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>",
+      "house": "<path d='M3 13.4A3.4 3.4 0 0 1 6.4 10L25.6 10A3.4 3.4 0 0 1 29 13.4L29 28A3.4 3.4 0 0 1 25.6 31.4L6.4 31.4A3.4 3.4 0 0 1 3 28z' fill='body' eyes='21.6'/><rect x='22.6' y='-2.4' width='5' height='10' rx='1.2' fill='object'/><path d='M13.92 -3.6A3 3 0 0 1 18.08 -3.6L33.78 11.5A1.8 1.8 0 0 1 32.53 14.6L-0.53 14.6A1.8 1.8 0 0 1 -1.78 11.5z' fill='object'/>",
+      "lens": "<path d='M16 -.6a15 15 0 0 1 0 30a15 15 0 0 1 0-30z' fill='body' eyes='14.8'/><circle cx='16' cy='14.4' r='14.8' fill='none' stroke='object' stroke-width='2.9'/><path d='M27 25.4L32.4 30.8' fill='none' stroke='object' stroke-width='5' stroke-linecap='round'/>",
+      "megaphone": "<path d='M0.6 13.4A2.6 2.6 0 0 1 2.4 10.9L27.4 2.9A2.6 2.6 0 0 1 30.8 5.4L30.8 29.4A2.6 2.6 0 0 1 27.4 31.9L2.4 23.9A2.6 2.6 0 0 1 0.6 21.4z' fill='body' eyes='17.4'/><rect x='29.8' y='-.2' width='5.8' height='35.2' rx='2.9' fill='object'/><rect x='-3.4' y='10.6' width='4.8' height='13.6' rx='2.2' fill='object'/><path d='M6.8 25L8.4 31.6Q8.8 33 10.2 33H13Q14.6 33 14.3 31.4L13.6 27.2Z' fill='object'/>",
+      "money-bag": "<path d='M10.6 7.4L7.2 .4C6.6-1 7.8-2 9.2-1.2L12 .4L14.4-1.8Q16-3 17.6-1.8L20 .4L22.8-1.2C24.2-2 25.4-1 24.8 .4L21.4 7.4C28.6 11 32.4 18 31.6 24.4C31 29.4 27.4 31.8 22.4 31.8H9.6C4.6 31.8 1 29.4 .4 24.4C-.4 18 3.4 11 10.6 7.4z' fill='body' eyes='16.4'/><rect x='8.8' y='4.6' width='14.4' height='4' rx='2' fill='object'/><path d='M18.4 24C18 23.2 17.1 22.8 16 22.8C14.6 22.8 13.6 23.4 13.6 24.4C13.6 25.5 14.6 25.8 16 26.1C17.4 26.4 18.4 26.7 18.4 27.8C18.4 28.7 17.4 29.4 16 29.4C14.8 29.4 13.9 28.9 13.6 28.1M16 21.7V30.4' fill='none' stroke='object' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/>",
+      "padlock": "<path d='M2 14.4A4 4 0 0 1 6 10.4L26 10.4A4 4 0 0 1 30 14.4L30 23.4A8 8 0 0 1 22 31.4L10 31.4A8 8 0 0 1 2 23.4z' fill='body' eyes='20.6'/><path d='M8 11.6V5.4A8 7.6 0 0 1 24 5.4V11.6' fill='none' stroke='object' stroke-width='4.4' stroke-linecap='butt' stroke-linejoin='butt'/>",
+      "parcel": "<path d='M2 13A3.4 3.4 0 0 1 5.4 9.6L26.6 9.6A3.4 3.4 0 0 1 30 13L30 27.6A3.4 3.4 0 0 1 26.6 31L5.4 31A3.4 3.4 0 0 1 2 27.6z' fill='body' eyes='21'/><rect x='2.4' y='9' width='27.2' height='3' rx='0.6' fill='detail'/><path d='M2 11.4L-2.9 5.2Q-3.8 3.8-2 3.5L10.6 2.6Q11.8 2.6 12.3 3.6L16 11.4Z' fill='object'/><path d='M30 11.4L34.9 5.2Q35.8 3.8 34 3.5L21.4 2.6Q20.2 2.6 19.7 3.6L16 11.4Z' fill='object'/>",
+      "pencil": "<path d='M3.4 12.52A0.4 0.4 0 0 1 3.47 12.3L5.58 9.18A0.4 0.4 0 0 1 5.91 9L26.09 9A0.4 0.4 0 0 1 26.42 9.18L28.53 12.3A0.4 0.4 0 0 1 28.6 12.52L28.6 26.6A5 5 0 0 1 23.6 31.6L8.4 31.6A5 5 0 0 1 3.4 26.6z' fill='body' eyes='20.4'/><path d='M3.4 12.8L13.2-3.6Q16-7.4 18.8-3.6L28.6 12.8Q25.45 9.4 22.3 12.8Q19.15 9.4 16 12.8Q12.85 9.4 9.7 12.8Q6.55 9.4 3.4 12.8Z' fill='object'/><path d='M11.4-.6L13.2-3.6Q16-7.4 18.8-3.6L20.6-.6Q16 1.6 11.4-.6Z' fill='detail'/>",
+      "piggy-bank": "<path d='M16 5.4C26 5.4 32.4 10.6 32.4 18C32.4 22 30.4 25.2 27.4 27.2V30A1.8 1.8 0 0 1 25.6 31.8H22.6A1.8 1.8 0 0 1 20.8 30V29.8H11.2V30A1.8 1.8 0 0 1 9.4 31.8H6.4A1.8 1.8 0 0 1 4.6 30V27.2C1.6 25.2-.4 22-.4 18C-.4 10.6 6 5.4 16 5.4z' fill='body' eyes='16.4'/><path d='M2.4 11.4L1.4 4.6Q1.4 2.8 3 3.2L10.4 6.4Z' fill='object'/><path d='M29.6 11.4L30.6 4.6Q30.6 2.8 29 3.2L21.6 6.4Z' fill='object'/><path d='M11 6.4A6 6 0 1 1 21 6.4Z' fill='object'/><path d='M16-1.2V3' fill='none' stroke='detail' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/><rect x='9' y='5.4' width='14' height='2.1' rx='1' fill='detail'/><ellipse cx='16' cy='25' rx='4.8' ry='3' fill='object'/><circle cx='14.3' cy='25' r='0.9' fill='detail'/><circle cx='17.7' cy='25' r='0.9' fill='detail'/>",
+      "plug": "<path d='M2.4 8.4A3.2 3.2 0 0 1 5.6 5.2H26.4A3.2 3.2 0 0 1 29.6 8.4V16.4A13.6 13 0 0 1 2.4 16.4z' fill='body' eyes='16'/><rect x='7.6' y='-4.6' width='4.6' height='11.4' rx='1.6' fill='object'/><rect x='19.8' y='-4.6' width='4.6' height='11.4' rx='1.6' fill='object'/><rect x='13.2' y='28' width='5.6' height='5.4' rx='1.6' fill='object'/>",
+      "scales": "<path d='M13 1.8H19C22.4 1.8 23.4 4 24 7C24.8 11.2 30.2 13 30.2 18.6V26.4A5 5 0 0 1 25.2 31.4H6.8A5 5 0 0 1 1.8 26.4V18.6C1.8 13 7.2 11.2 8 7C8.6 4 9.6 1.8 13 1.8Z' fill='body' eyes='21.4'/><path d='M-.4 1.4Q16-4.6 32.4 1.4' fill='none' stroke='object' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/><path d='M12.6-3H19.4L21 3.4H11Z' fill='object'/><circle cx='16' cy='-3.4' r='2.9' fill='object'/><path d='M-.4 1.6L-3 9M-.4 1.6L2.2 9M32.4 1.6L29.8 9M32.4 1.6L35 9' fill='none' stroke='object' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/><path d='M-4.6 8.6H3.8A4.2 4.8 0 0 1-4.6 8.6ZM28.2 8.6H36.6A4.2 4.8 0 0 1 28.2 8.6Z' fill='object'/>",
+      "suitcase": "<path d='M2.8 9.4A5.4 5.4 0 0 1 8.2 4L23.8 4A5.4 5.4 0 0 1 29.2 9.4L29.2 24.6A5.4 5.4 0 0 1 23.8 30L8.2 30A5.4 5.4 0 0 1 2.8 24.6z' fill='body' eyes='17'/><path d='M10 5V-2.4A2.2 2.2 0 0 1 12.2-4.6H19.8A2.2 2.2 0 0 1 22 -2.4V5' fill='none' stroke='object' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/><rect x='5.6' y='29' width='5.4' height='4' rx='1.8' fill='object'/><rect x='21' y='29' width='5.4' height='4' rx='1.8' fill='object'/><path d='M9.4 7V9M16 7V9M22.6 7V9M9.4 25V27M16 25V27M22.6 25V27' fill='none' stroke='detail' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>",
+      "tag": "<path d='M9.13 4.25A3 3 0 0 1 11.22 3.4L20.78 3.4A3 3 0 0 1 22.87 4.25L29.19 10.42A4 4 0 0 1 30.4 13.29L30.4 27.6A4 4 0 0 1 26.4 31.6L5.6 31.6A4 4 0 0 1 1.6 27.6L1.6 13.29A4 4 0 0 1 2.81 10.42zM16 6.4a2.6 2.6 0 0 0 0 5.2a2.6 2.6 0 0 0 0-5.2z' fill='body' eyes='22'/><circle cx='16' cy='9' r='3.6' fill='none' stroke='object' stroke-width='2'/><path d='M15 5.6C11.4 1 12-5.4 16.6-5.6C21-5.6 20.6 1 17 5.6' fill='none' stroke='object' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>"
     },
     "colors": {
       "amber": {
@@ -343,7 +646,30 @@
       },
       "lead": {
         "silhouettes": [
-          "head"
+          "bell",
+          "bowl",
+          "bucket",
+          "bun",
+          "capsule",
+          "cloud",
+          "club",
+          "cog",
+          "crest",
+          "dome",
+          "flower",
+          "gem",
+          "ghost",
+          "leaf",
+          "nut",
+          "orb",
+          "peak",
+          "plus",
+          "puck",
+          "slant",
+          "spool",
+          "star",
+          "stool",
+          "wedge"
         ]
       },
       "member": {
@@ -365,6 +691,11 @@
     "rig": {
       "eyeLift": 1.5,
       "wear": -8.5,
+      "face": [
+        13,
+        11
+      ],
+      "base": 31,
       "glyphOffset": 6,
       "pupilLead": 16,
       "lean": 3.2,
@@ -755,17 +1086,17 @@
       seed: (x % 997) / 997
     };
   }
-  /* ---------- what a lead wears: a drawing as plain markup, read into parts and nothing else ---------- */
+  /* ---------- what a lead wears, and the head it is part of: a drawing as plain markup, read into parts and nothing else ---------- */
 
   var TAGS = /^(path|circle|ellipse|rect|polygon|line)$/;
-  var NUMBERS = /^[-\d.,\s]+$/, NUMBER = /^-?[\d.]+$/, INK = /^(object|detail|none)$/;
+  var NUMBERS = /^[-\d.,\s]+$/, NUMBER = /^-?[\d.]+$/, INK = /^(body|object|detail|none)$/;
   var TRAITS = {
     d: /^[MmLlHhVvCcSsQqTtAaZz\d\s.,-]+$/, points: NUMBERS, transform: /^rotate\([-\d.,\s]+\)$/, fill: INK, stroke: INK,
     'fill-rule': /^(evenodd|nonzero)$/, 'stroke-linecap': /^(round|butt|square)$/, 'stroke-linejoin': /^(round|miter|bevel)$/
   };
-  ['x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'stroke-width'].forEach(function (key) { TRAITS[key] = NUMBER; });
+  ['eyes', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'stroke-width'].forEach(function (key) { TRAITS[key] = NUMBER; });
   var worn = {};
-  /* The parts of an object by its name, or of a drawing. What is not a plain shape in the words object, detail and none is left out. */
+  /* The parts of a drawing by its name, or of its own markup. What is not a plain shape in the words body, object, detail and none is left out. */
   function partsOf(wear) {
     if (!wear) return [];
     if (worn[wear]) return worn[wear];
@@ -781,17 +1112,26 @@
     }
     return (worn[wear] = parts);
   }
+  /* The head an agent has: the body of what it wears where that is drawn with one, or else the silhouette of its shape. */
+  function headOf(shape, wear) {
+    var parts = partsOf(wear);
+    for (var i = 0; i < parts.length; i++) {
+      var at = parts[i].at;
+      if (at.fill === 'body' && at.d) return { path: at.d, face: SPEC.rig.face, middle: Number(at.eyes) || 16, lift: 0, base: SPEC.rig.base, wear: [0, 0] };
+    }
+    return SPEC.silhouettes[shape];
+  }
 
   /* ---------- geometry: a face on an implied sphere, a body that leans and squashes ---------- */
 
   /* Where a face feature lands, and how much it foreshortens, when the head is turned (degrees). */
-  function project(yaw, pitch, ox, oy, face) {
-    var rx = face[0], ry = face[1];
+  function project(yaw, pitch, ox, oy, sil) {
+    var rx = sil.face[0], ry = sil.face[1];
     var a0 = Math.asin(ox / rx), b0 = Math.asin(oy / ry);
     var a = yaw * DEG + a0, b = pitch * DEG + b0;
     return {
       x: 16 + rx * Math.sin(a) * Math.cos(b),
-      y: 16 - ry * Math.sin(b),
+      y: (sil.middle || 16) - ry * Math.sin(b),
       sx: Math.max(0.04, Math.cos(a) / Math.cos(a0)),
       sy: Math.max(0.04, Math.cos(b) / Math.cos(b0)),
       tilt: -(Math.atan2(Math.sin(a), Math.cos(a)) / DEG) * Math.sin(b),
@@ -799,10 +1139,10 @@
     };
   }
   /* kind: w = eye white, p = pupil, g = glyph (closed-eye arc or cross). */
-  function place(kind, ox, oy, pose, face) {
+  function place(kind, ox, oy, pose, sil) {
     var yaw = pose.yaw, pitch = pose.pitch, lead = SPEC.rig.pupilLead;
     if (kind === 'p') { yaw += lead * Math.sin(yaw * DEG); pitch += lead * Math.sin(pitch * DEG); } /* pupils lead the turn */
-    var pr = project(yaw, pitch, ox, oy, face);
+    var pr = project(yaw, pitch, ox, oy, sil);
     var sy = pr.sy * (kind === 'w' ? Math.max(0.1, pose.lid) : 1);
     return {
       t: 'translate(' + r2(pr.x) + ' ' + r2(pr.y) + ') rotate(' + r2(pr.tilt) + ') scale(' + r3(pr.sx) + ' ' + r3(sy) + ')',
@@ -875,6 +1215,7 @@
     get spec() { return SPEC; },
     look: function (name, role) { var l = lookFor(name, role); return { shape: l.shape, eyes: l.eyes, color: l.color }; },
     parts: partsOf,
+    head: headOf,
     states: function () { return Object.keys(SPEC.states); },
     use: function (spec) { SPEC = spec; worn = {}; },
     _sample: sample, _still: stillPose, _hop: hop
@@ -929,7 +1270,7 @@
     var pose = x ? { yaw: p.yaw + x.yaw, pitch: p.pitch, lid: p.lid, dy: p.dy + x.dy, sq: p.sq + x.sq, tilt: p.tilt } : p;
     for (var i = 0; i < rec.feats.length; i++) {
       var f = rec.feats[i];
-      var at = place(f.kind, f.ox, f.oy, pose, rec.sil.face);
+      var at = place(f.kind, f.ox, f.oy, pose, rec.sil);
       f.el.setAttribute('transform', at.t);
       f.el.style.opacity = at.show ? '' : '0';
     }
@@ -1118,7 +1459,8 @@
       var asked = this.getAttribute('color');
       var color = on(this, 'mono') ? 'ink' : (asked === 'ink' || SPEC.colors[asked]) ? asked : look.color;
       var size = parseFloat(this.getAttribute('size')) || 32;
-      var sil = SPEC.silhouettes[shape], eye = SPEC.eyes[eyes], rig = SPEC.rig;
+      var wear = this.getAttribute('wear') || undefined;
+      var sil = headOf(shape, wear), eye = SPEC.eyes[eyes], rig = SPEC.rig;
       var old = this._rec;
       var pose = old ? old.pose : stillPose(def);
       if (old && old.state !== state) pose.yaw = ((pose.yaw + 180) % 360 + 360) % 360 - 180;
@@ -1127,7 +1469,6 @@
       if (this._svg) this._shadow.removeChild(this._svg);
       var label = (name || 'Agent') + ', ' + (asleep && given !== 'idle' ? def.label + ', ' + SPEC.states[given].label : def.label);
       var pale = color === 'ink' && !on(this, 'mono') && !def.body;
-      var wear = this.getAttribute('wear') || undefined;
       var el = this._svg = svg('svg', { viewBox: '0 0 32 32', role: 'img', 'aria-label': label, focusable: 'false', 'class': pale ? 'chief' : undefined });
       if (def.body) el.style.setProperty('--_body', 'var(--_' + def.body + ')');
       else if (SPEC.colors[color]) {
@@ -1142,10 +1483,6 @@
       svg('path', { 'class': 'body', d: sil.path }, rigEl);
       if (sil.leaf) svg('path', { 'class': 'body', d: sil.leaf }, rigEl);
       if (pale) svg('path', { 'class': 'skin', d: sil.path, transform: 'translate(16 16) scale(' + rig.edge + ') translate(-16 -16)' }, rigEl);
-      if (wear) {
-        var wearEl = svg('g', { 'class': 'wear', transform: 'translate(0 ' + rig.wear + ')' }, rigEl);
-        partsOf(wear).forEach(function (part) { dress(svg(part.tag, part.at, wearEl)); });
-      }
       var faceEl = svg('g', { 'clip-path': 'url(#face)' }, rigEl);
       var feats = [];
       function feat(kind, ox, cls) {
@@ -1163,6 +1500,11 @@
         (eye.single ? [0] : [-eye.offset, eye.offset]).forEach(function (ox) {
           svg('circle', { cy: eye.pupilY || 0, r: ox > 0 && eye.other ? eye.other.pupil : eye.pupil }, feat('p', ox, 'pupil'));
         });
+      }
+      if (wear) {
+        var stand = sil.wear || [0, rig.wear];
+        var wearEl = svg('g', { 'class': 'wear', transform: 'translate(' + stand[0] + ' ' + stand[1] + ')' }, rigEl);
+        partsOf(wear).forEach(function (part) { if (part.at.fill !== 'body') dress(svg(part.tag, part.at, wearEl)); });
       }
       this._shadow.appendChild(el);
       this._rec = {

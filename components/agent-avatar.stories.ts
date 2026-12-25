@@ -39,11 +39,20 @@ export const Aide: Story = {
 export const Cast: Story = {
   render: () => ({
     components: { AgentAvatar },
-    template: `<div class="ink-stage" style="gap: 16px"><AgentAvatar name="Chief of Staff" rank="chief" :size="48" /><AgentAvatar name="Blair" rank="lead" color="pink" eyes="tall" wear="megaphone" :size="40" /><AgentAvatar name="Ona" rank="lead" color="pink" wear="flag" :size="32" /><AgentAvatar name="Nova" color="pink" :size="32" /><AgentAvatar name="Pike" color="pink" :size="32" /><AgentAvatar name="Bill" rank="lead" color="teal" eyes="half" wear="coin" :size="40" /><AgentAvatar name="Wren" color="teal" :size="32" /><AgentAvatar name="Juno" color="teal" :size="32" /><AgentAvatar name="Odin" rank="lead" wear="chip" :size="40" mono :animated="false" /></div>`,
+    template: `<div class="ink-stage" style="gap: 16px"><AgentAvatar name="Chief of Staff" rank="chief" :size="48" /><AgentAvatar name="Blair" rank="lead" color="pink" eyes="tall" wear="megaphone" :size="40" /><AgentAvatar name="Ona" rank="lead" color="pink" wear="flag" :size="32" /><AgentAvatar name="Nova" color="pink" :size="32" /><AgentAvatar name="Pike" color="pink" :size="32" /><AgentAvatar name="Bill" rank="lead" color="teal" eyes="half" wear="money-bag" :size="40" /><AgentAvatar name="Wren" color="teal" :size="32" /><AgentAvatar name="Juno" color="teal" :size="32" /><AgentAvatar name="Odin" rank="lead" wear="chip" :size="40" mono :animated="false" /></div>`,
   }),
 };
 
-/** Every object a lead can wear by name. FACES.md says how another is drawn. */
+/** The plain heads. A team's lead has one with a flag in it, and a domain's lead has one until its drawing is there. */
+export const Heads: Story = {
+  render: () => ({
+    components: { AgentAvatar },
+    setup: () => ({ heads: window.InkAvatar.spec.roles.lead?.silhouettes }),
+    template: `<div class="ink-stage" style="gap: 32px 24px"><div v-for="h in heads" :key="h" style="display: flex; flex-direction: column; align-items: center; gap: 10px"><AgentAvatar :name="h" rank="lead" color="sky" eyes="round" :shape="h" :size="48" wear="flag" /><span class="ink-label">{{ h }}</span></div></div>`,
+  }),
+};
+
+/** Every drawing a lead can have by name. FACES.md says how another is drawn. */
 export const Objects: Story = {
   render: () => ({
     components: { AgentAvatar },
@@ -59,7 +68,7 @@ export const Drawn: Story = {
     eyes: "round",
     name: "Basil",
     rank: "lead",
-    wear: `<path d="M8.6 16V10.6C5.4 10 4.2 7.6 5 5.4C5.9 3 8.6 2.4 10.6 3.4C11.6 1.4 13.6 .6 16 .6C18.4 .6 20.4 1.4 21.4 3.4C23.4 2.4 26.1 3 27 5.4C27.8 7.6 26.6 10 23.4 10.6V16Z"/><rect x="8.6" y="11.4" width="14.8" height="1.8" fill="detail"/>`,
+    wear: `<path d="M2.4 11H29.6V18.6A13.6 12.8 0 0 1 2.4 18.6z" fill="body" eyes="20"/><path d="M3.4 9.4C-.4 7.6 -.8 3.2 2.2 .8C4.6 -1.2 8 -1.2 9.8 .2C11 -3 13.4 -4.4 16 -4.4C18.6 -4.4 21 -3 22.2 .2C24 -1.2 27.4 -1.2 29.8 .8C32.8 3.2 32.4 7.6 28.6 9.4V12H3.4Z"/><rect x="1" y="9.4" width="30" height="4.6" rx="1.8"/><path d="M10.4 5.4V8.4M16 3.8V8.4M21.6 5.4V8.4" fill="none" stroke="detail" stroke-width="1.8" stroke-linecap="round"/>`,
   },
 };
 
