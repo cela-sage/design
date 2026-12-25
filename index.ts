@@ -91,7 +91,7 @@ export type { Drawing } from "./flow";
 export { Agent } from "./utils/agent";
 export { Clock } from "./utils/clock";
 export { Cues } from "./utils/cues";
-export { Grow } from "./utils/grow";
+export { Grow, type Growth } from "./utils/grow";
 export { ICONS } from "./utils/icons";
 export type { Align, Side } from "./utils/place";
 export { useScrollEdge } from "./utils/scroll-edge";

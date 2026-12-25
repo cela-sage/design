@@ -405,7 +405,7 @@ The only layers that take `shadow-float`.
 A panel that grows out of the control that opens it, or stands beside one, or opens at a point for a context menu, and keeps every edge inside the window.
 
 - Use it for anything that opens over the page and stays until it is dismissed: a menu, a picker, a short form, a hover card. A one-line hint is a `Tooltip`, never a popover.
-- The `#trigger` slot is the control that opens it, on a press, or on hover with `hover`, which waits `delay` (400ms) and stays open while the pointer is over the trigger or the panel, until a press on a button or a link inside it closes it. Without a trigger, `at` opens it at a point, `{ x, y }` in the window, and it closes when the window scrolls, resizes or loses focus, while `anchor` opens it beside another element and follows it, such as the row a list's keys reach.
+- The `#trigger` slot is the control that opens it, on a press, or on hover with `hover`, which waits `delay` (400ms) and stays open while the pointer is over the trigger or the panel, until a press on a button or a link inside it closes it. Without a trigger, `at` opens it at a point, `{ x, y }` in the window, and it closes when the window scrolls, resizes or loses focus, while `anchor` opens it beside another element and follows it, such as the row a list's keys reach. `from` opens it out of a control that stands elsewhere, such as a button in a bar that several rows share, exactly as a trigger of its own would.
 - Above or below its trigger, a press popover opens over it and holds it, so the button becomes a part of what it opened. With `align="start"` the button is the panel's first line, its first mark on the same line as the marks of the rows, and its chevron rides to the far end and turns. With `align="end"` the button keeps the panel's corner and the first line of a `MenuList` stops before it, so a button with only an icon takes `end`. A panel that opens upward does the same from its foot. Pressing the button there folds the panel back into it. What the panel draws is a copy, so a press reaches the panel and never the trigger's own handler.
 - What opens at `left` or `right`, beside an `anchor` or on hover stands beside its trigger, `gap` away, and fades in. What opens at a point grows from that point. `beside` asks for the same of a press popover, for a question about what the press does, where the person still needs to see the button they pressed.
 - A hover card's trigger never takes the press, so a press inside it reaches the button or row it wraps. A press popover's trigger keeps its press, so the row around it does not take it too.
@@ -414,8 +414,9 @@ A panel that grows out of the control that opens it, or stands beside one, or op
 - `block` lets the trigger span its row, a full-width box that its words truncate in, for a hover card on a whole row such as a team in a tree. `inline` keeps it inline in a sentence, so a link's words may wrap, and places the panel from the first line the words fill.
 - Other content than a `MenuList` starts right under the button with `align="start"`, and with `align="end"` it leaves the corner free itself: `--ink-seat-room` is how much its first line gives up.
 - `label` names the panel as a dialog for screen readers. A menu leaves it out and names its `MenuList` instead.
+- A panel that an app keeps in its own layout, such as a search over its field, grows the same way through `Grow`: `Grow.open({ home, panel, trigger, twin, body, corner })` from its `Transition`'s enter, `Grow.close` from its leave, and `Grow.rest(panel)` once a panel that is hidden and not removed is out of sight.
 
-Props: `align`, `anchor`, `at`, `beside`, `block`, `delay`, `gap`, `hover`, `inline`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
+Props: `align`, `anchor`, `at`, `beside`, `block`, `delay`, `from`, `gap`, `hover`, `inline`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
 
 ### Menu
 
@@ -674,7 +675,7 @@ Props: `label*`, `checked` (v-model)
 
 ### Disclosure
 
-A group that folds in place, lifted from the tree's head: its chevron turns as it opens, its label and a count as a plain grey number, on the row's height and fills.
+A group that folds in place, lifted from the tree's head: its chevron turns as it opens and its rows come out from under it, its label and a count as a plain grey number, on the row's height and fills.
 
 - Use it for a list or a block that folds under its own head: a review's group of changes, a folded team, an older section of a list.
 - `v-model:open` holds whether it is open, and it starts open. The default slot is what folds; `#end` holds a part that sits at the head's end, such as a `Chip`.

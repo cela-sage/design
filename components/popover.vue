@@ -201,12 +201,17 @@ const onScroll = (event: Event): void => {
 const controlOf = (held?: HTMLElement): HTMLElement | undefined =>
   held?.matches("button") ? held : (held?.querySelector<HTMLElement>("button, a[href], [tabindex]") ?? undefined);
 
-const onKey = (event: KeyboardEvent): void => {
-  if (event.key !== "Escape" || !open.value) return;
-  event.stopPropagation();
+/** Folds back into its trigger, which takes the focus the panel held. */
+const giveBack = (): void => {
   const wasInside = !!panel.value?.contains(document.activeElement);
   close();
   if (wasInside) controlOf(source())?.focus();
+};
+
+const onKey = (event: KeyboardEvent): void => {
+  if (event.key !== "Escape" || !open.value) return;
+  event.stopPropagation();
+  giveBack();
 };
 
 const enter = (): void => {
@@ -314,7 +319,14 @@ defineExpose({ close, open: show, toggle });
         @mouseenter="hover ? enter() : undefined"
         @mouseleave="hover ? leave() : undefined"
       >
-        <div v-if="seat" ref="mouth" aria-hidden="true" class="ink-popover__mouth" @click="close" />
+        <div
+          v-if="seat"
+          ref="mouth"
+          aria-hidden="true"
+          class="ink-popover__mouth"
+          @click="giveBack"
+          @mousedown.prevent
+        />
         <div ref="body" :data-edge-end="edgeEnd" :data-edge-start="edgeStart" class="ink-popover__body ink-scroller">
           <slot :close="close" />
         </div>

@@ -147,9 +147,16 @@ const move = (growth: Growth, isOpening: boolean): Animation[] => {
   );
 };
 
+/** A panel that is hidden when it closes, not removed, gets its own size back for the next time. */
+const rest = (panel: HTMLElement): void => {
+  folded.get(panel)?.();
+  folded.delete(panel);
+};
+
 const open = async (growth: Growth): Promise<void> => {
   if (Clock.reduced()) return;
   const { body, panel } = growth;
+  rest(panel);
   const letGo = hold(body);
   const moves = move(growth, true);
   growing.set(panel, moves);
@@ -174,12 +181,6 @@ const close = async (growth: Growth): Promise<void> => {
     letGo?.();
   });
   await settled(moves);
-};
-
-/** A panel that is hidden when it closes, not removed, gets its own size back for the next time. */
-const rest = (panel: HTMLElement): void => {
-  folded.get(panel)?.();
-  folded.delete(panel);
 };
 
 const isGrowing = (panel: HTMLElement): boolean => growing.has(panel);
