@@ -15,7 +15,7 @@ const meta = {
       <div style="height: 220px">
         <Popover v-bind="args">
           <template #trigger><Button>Hand over</Button></template>
-          <div style="padding: 12px; width: 240px">Nova takes the ticket and asks before it pushes.</div>
+          <div style="padding: var(--space-1) var(--space-4) var(--space-4); width: 260px; box-sizing: border-box">Nova takes the ticket and asks before it pushes.</div>
         </Popover>
       </div>`,
   }),

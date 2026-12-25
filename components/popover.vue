@@ -6,6 +6,7 @@ const hoverCards = new Set<() => void>();
 <script lang="ts" setup>
 import { inject, nextTick, onBeforeUnmount, provide, ref, useTemplateRef, watch } from "vue";
 
+import { Grow, type Growth, type Hold, type Seat } from "../utils/grow";
 import { place, type Align, type Box, type Side } from "../utils/place";
 import { PopoverScope } from "../utils/popover";
 import { useScrollEdge } from "../utils/scroll-edge";
@@ -43,15 +44,24 @@ const {
 const open = defineModel<boolean>("open", { default: false });
 
 const LEAVE_MS = 120;
+const NEAR = 4;
 
 const trigger = useTemplateRef<HTMLSpanElement>("trigger");
 const panel = useTemplateRef<HTMLDivElement>("panel");
-const { end: edgeEnd, start: edgeStart } = useScrollEdge(panel);
+const body = useTemplateRef<HTMLDivElement>("body");
+const mouth = useTemplateRef<HTMLDivElement>("mouth");
+const { end: edgeEnd, start: edgeStart } = useScrollEdge(body);
 const spot = ref<{ left: number; top: number }>();
 const placed = ref<Side>(side);
+const seat = ref<Seat>();
 let frame = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let seen = "";
+
+const drawTrigger = (): void => {
+  if (trigger.value && mouth.value) Grow.copy(trigger.value, mouth.value);
+};
+const redraw = new MutationObserver(drawTrigger);
 
 const parent = inject(PopoverScope, undefined);
 const nested = new Set<() => HTMLElement[]>();
@@ -60,28 +70,78 @@ const unnest = parent?.nest(panels);
 
 const anchorOf = (): Box | undefined => {
   if (at) return { left: at.x, top: at.y, width: 0, height: 0 };
+  if (seat.value && trigger.value) return Grow.homeOf(trigger.value);
   const element = anchor ?? trigger.value;
   const box = inline ? element?.getClientRects()[0] : element?.getBoundingClientRect();
   return box && { left: box.left, top: box.top, width: box.width, height: box.height };
 };
 
-// A popover open from its first render may have no panel yet after one tick, so it looks again next frame.
+/** It opens over what was pressed and holds it, unless it stands beside something or at a point. */
+const holdOf = (): Hold | undefined => {
+  const isBeside = hover || inline || !!at || !!anchor || side === "left" || side === "right";
+  if (isBeside || !trigger.value || !Grow.homeOf(trigger.value).width) return;
+  return align === "end" ? "end" : "start";
+};
+
+const growthOf = (card: HTMLElement, home: Box): Growth => ({
+  home,
+  panel: card,
+  trigger: seat.value && (trigger.value ?? undefined),
+});
+
+const settle = (box: Box, card: HTMLElement): void => {
+  const isFirst = !spot.value;
+  const { hold, x = 0, y = 0 } = seat.value ?? {};
+  const {
+    left,
+    top,
+    side: landed,
+  } = place({
+    align: hold ?? align,
+    anchor: { ...box, left: box.left - x, width: box.width + x * 2 },
+    gap: hold ? -box.height - y : gap,
+    margin: hold ? NEAR : undefined,
+    panel: { width: card.offsetWidth, height: card.offsetHeight },
+    side,
+  });
+  spot.value = { left, top };
+  placed.value = landed;
+  if (isFirst && (hold || at)) void nextTick(() => Grow.open(growthOf(card, box)));
+};
+
 const reposition = (): void => {
-  const anchor = anchorOf();
+  frame = requestAnimationFrame(reposition);
+  const box = anchorOf();
   const card = panel.value;
-  if (!anchor || !card) {
-    frame = requestAnimationFrame(reposition);
+  if (!box || !card || Grow.isGrowing(card)) return;
+  const key = [box.left, box.top, box.width, box.height, card.offsetWidth, card.offsetHeight].join("|");
+  if (key === seen) return;
+  seen = key;
+  settle(box, card);
+};
+
+// A popover open from its first render may have no panel yet after one tick, so it looks again next frame.
+const arrive = async (): Promise<void> => {
+  await nextTick();
+  if (!open.value) return;
+  const hold = holdOf();
+  if (!panel.value) {
+    frame = requestAnimationFrame(arrive);
     return;
   }
-  const size = { width: card.offsetWidth, height: card.offsetHeight };
-  const key = [anchor.left, anchor.top, anchor.width, anchor.height, size.width, size.height].join("|");
-  if (key !== seen) {
-    seen = key;
-    const { left, top, side: landed } = place({ anchor, panel: size, side, align, gap });
-    spot.value = { left, top };
-    placed.value = landed;
+  if (hold && trigger.value) {
+    seat.value = Grow.seat(panel.value, trigger.value, hold);
+    await nextTick();
+    drawTrigger();
+    redraw.observe(trigger.value, { characterData: true, childList: true, subtree: true });
   }
-  frame = requestAnimationFrame(reposition);
+  reposition();
+};
+
+const leavePanel = async (card: Element, done: () => void): Promise<void> => {
+  const box = anchorOf();
+  if (card instanceof HTMLElement && box && (seat.value || at)) await Grow.close(growthOf(card, box));
+  done();
 };
 
 const close = (): void => {
@@ -142,6 +202,7 @@ const leave = (): void => {
 
 const stopWatching = (): void => {
   cancelAnimationFrame(frame);
+  redraw.disconnect();
   document.removeEventListener("pointerdown", away, true);
   window.removeEventListener("blur", close);
   window.removeEventListener("resize", close);
@@ -158,8 +219,9 @@ watch(
     else for (const card of hoverCards) if (!lineage.includes(card)) card();
     seen = "";
     spot.value = undefined;
+    seat.value = undefined;
+    void arrive();
     await nextTick();
-    reposition();
     document.addEventListener("pointerdown", away, true);
     if (!at) return;
     window.addEventListener("blur", close);
@@ -209,23 +271,35 @@ defineExpose({ close, open: show, toggle });
     <slot :open="open" name="trigger" />
   </span>
   <Teleport to="body">
-    <div
-      v-if="open"
-      ref="panel"
-      :aria-label="label"
-      :data-edge-end="edgeEnd"
-      :data-edge-start="edgeStart"
-      :data-side="placed"
-      :role="label ? 'dialog' : undefined"
-      :style="spot ? { left: `${spot.left}px`, top: `${spot.top}px` } : { opacity: 0, pointerEvents: 'none' }"
-      class="ink-popover ink-scroller"
-      @click="hover ? pressedIn($event) : undefined"
-      @contextmenu.prevent
-      @keydown="onKey"
-      @mouseenter="hover ? enter() : undefined"
-      @mouseleave="hover ? leave() : undefined"
-    >
-      <slot :close="close" />
-    </div>
+    <Transition :css="false" @leave="leavePanel">
+      <div
+        v-if="open"
+        ref="panel"
+        :aria-label="label"
+        :data-over="seat?.hold"
+        :data-side="placed"
+        :role="label ? 'dialog' : undefined"
+        :style="[
+          spot ? { left: `${spot.left}px`, top: `${spot.top}px` } : { opacity: 0, pointerEvents: 'none' },
+          seat && {
+            '--ink-seat-room': `${seat.room}px`,
+            '--ink-seat-width': `${seat.width}px`,
+            '--ink-seat-x': `${seat.x}px`,
+            '--ink-seat-y': `${seat.y}px`,
+          },
+        ]"
+        class="ink-popover ink-float"
+        @click="hover ? pressedIn($event) : undefined"
+        @contextmenu.prevent
+        @keydown="onKey"
+        @mouseenter="hover ? enter() : undefined"
+        @mouseleave="hover ? leave() : undefined"
+      >
+        <div v-if="seat" ref="mouth" aria-hidden="true" class="ink-popover__mouth" @click="close" />
+        <div ref="body" :data-edge-end="edgeEnd" :data-edge-start="edgeStart" class="ink-popover__body ink-scroller">
+          <slot :close="close" />
+        </div>
+      </div>
+    </Transition>
   </Teleport>
 </template>

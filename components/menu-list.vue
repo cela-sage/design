@@ -76,7 +76,7 @@ const measureHead = (): void => {
 const centreChosen = (): void => {
   const box = list.value;
   const row = box?.querySelector<HTMLElement>(`${ROW}[aria-checked="true"]`);
-  const scroller = box && (box.scrollHeight > box.clientHeight ? box : box.closest<HTMLElement>(".ink-popover"));
+  const scroller = box && (box.scrollHeight > box.clientHeight ? box : box.closest<HTMLElement>(".ink-popover__body"));
   if (!box || !row || !scroller) return;
   const head = box.querySelector<HTMLElement>(".ink-menu__head")?.offsetHeight ?? 0;
   const at = row.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;

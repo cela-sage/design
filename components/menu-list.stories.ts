@@ -28,7 +28,7 @@ const inPopover = (rows: string) => ({
   },
   template: `
     <div style="height: 360px">
-      <Popover :open="true">
+      <Popover align="end" :open="true">
         <template #trigger><IconButton icon="more" label="More" /></template>
         ${rows}
       </Popover>
