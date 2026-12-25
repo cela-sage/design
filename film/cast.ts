@@ -129,6 +129,7 @@ export const actor = (parent: Element, who: Who): Actor => {
 
   const node = draw(parent, "g");
   const figure = draw(node, "g");
+  const leaf = body.leaf ? draw(draw(figure, "g", { fill: paint.body }), "path", { d: body.leaf }) : undefined;
   const skin = draw(figure, "path", { fill: "var(--ink)" });
   const tints = [{ node: draw(figure, "path", { fill: paint.body }), reach: 1 }];
   if (paint.skin) tints.push({ node: draw(figure, "path", { fill: paint.skin }), reach: rig.edge });
@@ -168,6 +169,7 @@ export const actor = (parent: Element, who: Who): Actor => {
       );
     }
     show(skin, color >= 1 ? 0 : 1);
+    leaf?.setAttribute("transform", `translate(16 16) scale(${open}) translate(-16 -16)`);
     const feature = { face: body.face, lift: rig.eyeLift };
     for (const { group, offset } of whites) {
       show(group, open > 0 ? 1 : 0);
