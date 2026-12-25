@@ -70,7 +70,9 @@ body {
 .ink-live::after { animation: ink-ripple 2s var(--ease-out) infinite; }
 @keyframes ink-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 @keyframes ink-breathe-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.2; transform: scale(0.7); } }
+.ink-breathe { animation: ink-breathe 2s var(--ease-in-out) infinite; }
 @media (prefers-reduced-motion: reduce) {
+  .ink-breathe { animation: none; }
   .ink-live::before, .ink-live::after { animation: none !important; }
   .ink-btn[aria-busy="true"], .ink-question__option[aria-busy="true"] { animation: none; }
   .ink-btn[aria-busy="true"] { opacity: 0.6; }

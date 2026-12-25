@@ -60,7 +60,7 @@ A Nuxt app can register `node_modules/@cela/design/components` as a components d
 @import "@cela/design/css/tailwind";
 ```
 
-That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `shadow-float` and `duration-quick`, and switches Tailwind's own palette off, so there is one set of colours. The type styles are classes, `ink-text-title`, `ink-text-body` and `ink-label`, and utilities too, so a scoped style can `@apply ink-text-body`.
+That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `shadow-float` and `duration-quick`, and switches Tailwind's own palette off, so there is one set of colours. The type styles are classes, `ink-text-title`, `ink-text-body` and `ink-label`, and utilities too, so a scoped style can `@apply ink-text-body`, and so is `ink-breathe`.
 
 **Tokens** live in `tokens.json`, which says what every one is for. `css/tokens.css` and the Swift package are generated from it.
 
@@ -119,7 +119,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - `invert` is used once per view for the primary action, and for anything that waits on the person (the Needs you state, an attention count on a tab). Text on it is `on-invert`. Needs you takes no colour: `invert` alone makes it the loudest thing on screen.
 - `success`, `danger` and `caution` appear only where meaning requires it. `success` is a passed check, an added line and a Done not yet seen, which turns grey once seen. `danger` is a failure, a removed line, the words of a button that cannot be undone, and Failed, which means the connection was lost. `caution` is the hollow dot of Blocked and nothing else. Never fill a control with any of them. Each always comes with a glyph or a word (check and +, x and -, a hollow dot and Blocked), so meaning never rests on hue alone. Diff rows use `diff-add-bg` and `diff-remove-bg` behind `ink` text.
 - The `code-*` colours colour code and nothing else, in a chat's code block, a diff's rows and the editor: `code-keyword` violet, `code-function` sky, `code-string` lime, `code-number` amber, `code-type` teal, `code-error` the values of `danger` and `code-comment` the values of `ink-tertiary`. Their dark values are the agent hues, and their light values are a step darker on the same hues, so each clears 4.5:1 on canvas, surface and surface-raised in both themes. An app's editor reads them from `tokens.json` and keeps no colour of its own.
-- The `agent-*` colours (amber, lime, teal, sky, iris, violet, pink) are the bodies of agent avatars and that agent's live marks: its Working and Thinking dots, with a tint of the colour behind the word (18% in dark, 12% in light), and the Unread dot of a thread it last wrote in. Never set text, a control, a background or a chart in them. There is no red, orange or green among them, so an agent is never mistaken for `danger`, `caution` or `success`. The Chief of Staff takes no colour: its face is the `chief` tokens, pale in both themes.
+- The `agent-*` colours (amber, lime, teal, sky, iris, violet, pink) are the bodies of agent avatars and that agent's live marks: its Working and Thinking dots, with a tint of the colour behind the word (18% in dark, 12% in light), the Unread dot of a thread it last wrote in, and the `Bubble` of what it says, a 20% tint over `surface-raised`. Never set text, a control, a background or a chart in them. There is no red, orange or green among them, so an agent is never mistaken for `danger`, `caution` or `success`. The Chief of Staff takes no colour: its face is the `chief` tokens, pale in both themes.
 - Dark is the first theme and the default. The greys of both themes are neutral, and each step up is light enough that a panel stands off the `canvas` by its own shade, not only by its hairline.
 - Light is a grey room, and its steps run the same way as dark's: `canvas` is the darkest ground, `surface` a step lighter, `surface-raised` the lightest. So what is raised is always the lighter part, in both themes.
 - Light is a full theme, not an afterthought: every pair above holds 4.5:1 or better in both.
@@ -152,7 +152,7 @@ That gives `bg-surface`, `text-ink-secondary`, `border-line`, `rounded-lg`, `sha
 - Only the thing that changed moves. Never slide or reflow a parent container because a child updated.
 - Default easing is `ease-out`, and what travels takes `ease-in-out` ([Timing](#timing)). Agent avatars are the exception: they act pose to pose, with short moves and long holds, and a change of state is a turn of the head, never a cut.
 - An avatar's moves have weight. A hop gathers first (squash), rises while slowing, falls while speeding up, then lands and settles. A step across comes with a small tap of the body. Nothing moves at one flat speed.
-- The interface has two loops, both every 2s. Thinking, and anything else running, pulses: it fades to 0.2 and back on `ease-in-out`, and a live dot also shrinks to 0.7 as it fades (`ink-breathe-dot`); a line of text only fades (`ink-breathe`). Working pulses the same way and ripples too: on every beat a ring of its colour fades in as it leaves the dot and fades out as it grows, on `ease-out` (`ink-ripple`). The dot and the ring are separate layers, so the pulse never dims the ring. Working and Thinking are the only states that move; every other mark is still.
+- The interface has two loops, both every 2s. Thinking, and anything else running, pulses: it fades to 0.2 and back on `ease-in-out`, and a live dot also shrinks to 0.7 as it fades (`ink-breathe-dot`); a line of text only fades, through the class `ink-breathe`, which is a Tailwind utility too. Working pulses the same way and ripples too: on every beat a ring of its colour fades in as it leaves the dot and fades out as it grows, on `ease-out` (`ink-ripple`). The dot and the ring are separate layers, so the pulse never dims the ring. Working and Thinking are the only states that move; every other mark is still.
 - The working interface never flashes, bounces or spins. Avatars may: a spin when one finishes and a head shake when one fails happen once; the hop of an agent that needs you repeats every few seconds until it is answered, and it is the only repeating jump on a screen.
 - A review card that resolves collapses to one line over `duration-base`.
 - A list changes in place. A row that leaves folds shut over `duration-base` and the rows below close up; a row that comes back opens where it was (`Fold`). Never cut a row out or drop one in.
@@ -386,6 +386,8 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `ChannelHeader`: The top of a channel: what it is, who is in it, and the few actions that apply to the whole channel.
 - `AgentCard`: One agent's profile: who it is, what it is doing now, a few facts, and what you can do with it.
 - `Message`: One entry in a channel's timeline: an agent's message, a person's message, or a system event.
+- `Bubble`: One message in a chat between a person and an agent, in the colour of who says it, with its reactions on the corner.
+- `Reaction`: One emoji under a message, with how many put it there and who.
 - `BoardCard`: A ticket on the board: its title, its team, and the one line that says where it stands.
 
 **Sidecar, the work**
@@ -412,7 +414,7 @@ How they fit:
 - **To name a thing:** in a sentence, a `Tag`. On a card or a row, its title. Never its id.
 - **To show where a ticket stands:** a `Badge` for a word about the ticket, a `StatePill` or an avatar for an agent's state, and the verb on a `BoardCard` when it waits on the person.
 
-Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Space` (`Space.move`, which takes the window from one state to the next, and `Space.flow`, which moves only the ink), the type `Drawing`, `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `IconName`, `IconPath` and each component's item types.
+Also exported: `Clock` (runs or sets a scene's clock: `Clock.run`, `Clock.at`, `Clock.frame`), `Cues` (a cue's timing as style, its classes, and `Cues.stagger`), `Space` (`Space.move`, which takes the window from one state to the next, and `Space.flow`, which moves only the ink), the type `Drawing`, `Icon` and `ICONS` (the built-in glyphs), `Agent` (the agent type, its trait types such as `Agent.State` and `Agent.Rank`, and `Agent.LABEL`, `Agent.deal` and `Agent.face`), `useScrollEdge` (whether a scroller has more before its start and past its end), `useSeenOnce` (whether an element has been on screen yet, for what loads only then), `IconName`, `IconPath` and each component's item types.
 
 ## Working on the package
 

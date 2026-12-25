@@ -749,6 +749,32 @@ One entry in a channel's timeline: an agent's message, a person's message, or a 
 
 Props: `color`, `eyes`, `from`, `name`, `rank`, `shape`, `state`, `time` · Slots: `#default`
 
+### Bubble
+
+One message in a chat between a person and an agent, texted like in a messaging app.
+
+- `side="theirs"` hangs on the left in the colour of who says it, `side="mine"` on the right in grey. `color` is the agent's. A chat with one agent sets `--ink-who` on its own box instead, and every bubble in it takes that colour. The Chief of Staff has no colour, so its bubbles stay `surface-raised`.
+- Put bubbles in a flex column with `container-type: inline-size`, 3px apart. `above` and `below` say that the same speaker has a bubble right there, and tighten those corners, so a run reads as one turn.
+- One bubble is one short thought, up to 560px. `wide` lets a table, code or a card go to 680px.
+- `#attached` holds what the message brings, such as a page or a file, under its words and nearer the edge.
+- `#aside` holds the time and the icons that act on the message. They stand beside the bubble, which leaves them room at any width, and show on hover, on focus and while a menu opened from them is open.
+- `reactions` stand on the corner away from the bubble's side, each a `Reaction`. A press on one sends `@react` with its emoji. On a bubble of the person's own they can't be pressed.
+- `marked` draws a ring for a moment around the message that a quote leads to.
+- For a channel, where many speak and each entry has a face and a name, use `Message`.
+
+Props: `above`, `below`, `color`, `marked`, `reactions`, `side`, `wide` · Events: `@react` · Slots: `#default`, `#aside`, `#attached`
+
+### Reaction
+
+One emoji under a message, with how many put it there and who.
+
+- `names` is who reacted, as a sentence would list them: "Nova, Iris and you". It is the hint on hover and what a screen reader says.
+- `count` shows from 2 up. `own` is for one the person put there too, and a press takes it back. `@toggle` is the press.
+- `locked` is for a message the person can't react to. `gone` is for a reaction whose agents have all left: it stays, quieter.
+- `code` is the emoji's short name, such as "shipit", for the hint.
+
+Props: `code`, `count`, `emoji*`, `gone`, `locked`, `names*`, `own` · Events: `@toggle`
+
 ### BoardCard
 
 A ticket on the board: its title, its team, and the one line that says where it stands.
