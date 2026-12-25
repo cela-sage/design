@@ -60,7 +60,7 @@ const emit = defineEmits<{ remove: [] }>();
         :size="14"
         state="idle"
       />
-      <Icon v-else-if="kind !== 'agent'" :name="MARK[kind]" :size="12" />
+      <Icon v-else-if="kind !== 'agent'" :name="MARK[kind]" :size="14" />
       <span class="ink-tag__name"><slot /></span>
     </component>
     <button
