@@ -57,6 +57,15 @@
           12.5
         ],
         "base": 32
+      },
+      "sprout": {
+        "path": "M7 4.5h18a7 7 0 0 1 7 7v9a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7v-9a7 7 0 0 1 7-7z",
+        "leaf": "M14.8 5.6V3.4C14.8-1.6 18.4-4.6 25.2-4.6Q26.4-4.6 26.3-3.4C25.9 1.4 22.6 3.8 17.8 3.6V5.6z",
+        "face": [
+          15,
+          11
+        ],
+        "base": 27.5
       }
     },
     "eyes": {
@@ -149,6 +158,17 @@
       "chief": {
         "silhouettes": [
           "tile"
+        ],
+        "eyes": [
+          "round"
+        ],
+        "colors": [
+          "ink"
+        ]
+      },
+      "aide": {
+        "silhouettes": [
+          "sprout"
         ],
         "eyes": [
           "round"
@@ -588,8 +608,9 @@
     var n = 0;
     return (agents || []).map(function (a) {
       var role = a && (a.rank || a.role);
-      if (role === 'chief') { var c = SPEC.roles.chief; return { shape: c.silhouettes[0], eyes: c.eyes[0], color: c.colors[0] }; }
-      var deck = deckFor(roleOf(role).silhouettes);
+      var own = roleOf(role);
+      if (own.colors) return { shape: own.silhouettes[0], eyes: own.eyes[0], color: own.colors[0] };
+      var deck = deckFor(own.silhouettes);
       var look = {
         shape: deck.cards[deck.next++ % deck.cards.length],
         eyes: eyes[n % eyes.length],
@@ -949,6 +970,7 @@
       var rigEl = svg('g', {}, el);
       if (ringed) svg('path', { 'class': 'ring', d: sil.path, transform: 'translate(16 16) scale(' + rig.ring + ') translate(-16 -16)' }, rigEl);
       svg('path', { 'class': 'body', d: sil.path }, rigEl);
+      if (sil.leaf) svg('path', { 'class': 'body', d: sil.leaf }, rigEl);
       if (pale) svg('path', { 'class': 'skin', d: sil.path, transform: 'translate(16 16) scale(' + rig.edge + ') translate(-16 -16)' }, rigEl);
       var faceEl = svg('g', { 'clip-path': 'url(#face)' }, rigEl);
       var feats = [];

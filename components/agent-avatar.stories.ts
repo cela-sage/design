@@ -28,6 +28,13 @@ export const Asleep: Story = {
   }),
 };
 
+export const Aide: Story = {
+  render: () => ({
+    components: { AgentAvatar },
+    template: `<div class="ink-stage" style="gap: 24px"><AgentAvatar name="Chief of Staff" rank="chief" :size="48" /><div v-for="s in ['idle', 'working', 'thinking', 'needs', 'blocked', 'done', 'error']" :key="s" style="display: flex; flex-direction: column; align-items: center; gap: 10px"><AgentAvatar name="Aide" rank="aide" :size="32" :state="s" /><span class="ink-label">{{ s }}</span></div></div>`,
+  }),
+};
+
 export const Cast: Story = {
   render: () => ({
     components: { AgentAvatar },

@@ -1,7 +1,7 @@
 /** Types for ink-avatar.js: the framework-free <ink-avatar> element and the window.InkAvatar helpers. */
 export type InkAvatarState = 'idle' | 'working' | 'thinking' | 'needs' | 'blocked' | 'done' | 'error';
-export type InkAvatarRank = 'chief' | 'lead' | 'member';
-export type InkAvatarShape = 'tile' | 'hex' | 'shield' | 'drop' | 'pill' | 'clover';
+export type InkAvatarRank = 'chief' | 'aide' | 'lead' | 'member';
+export type InkAvatarShape = 'tile' | 'hex' | 'shield' | 'drop' | 'pill' | 'clover' | 'sprout';
 export type InkAvatarEyes = 'round' | 'tall' | 'square' | 'half' | 'band';
 export type InkAvatarColor = 'amber' | 'lime' | 'teal' | 'sky' | 'iris' | 'violet' | 'pink' | 'ink';
 export type InkAvatarGesture = 'nod' | 'hop' | 'shake' | 'spin';
@@ -47,7 +47,8 @@ export interface InkAvatarSpec {
   name: string;
   version: number;
   salt: string;
-  silhouettes: Record<string, { path: string; face: [number, number]; base: number }>;
+  /** `leaf` stands above the body's 32 units, flat in the colour of its edge. */
+  silhouettes: Record<string, { path: string; leaf?: string; face: [number, number]; base: number }>;
   eyes: Record<string, { offset: number; white: { circle?: number; rect?: [number, number, number]; path?: string }; pupil: number; pupilY?: number; joined?: boolean }>;
   glyphs: Record<string, string>;
   colors: Record<string, { dark: string; light: string }>;

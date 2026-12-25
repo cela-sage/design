@@ -12,6 +12,7 @@ export interface Likeness {
   copies: Element[];
   features: SVGGElement[];
   fill: string;
+  leaf?: string;
   silhouette?: string;
   skin?: string;
 }
@@ -46,12 +47,14 @@ const silhouetteOf = ({ look }: InkAvatarElement) => look && window.InkAvatar.sp
 export const likenessOf = (avatar: InkAvatarElement): Likeness => {
   const { body, features, skin } = avatar;
   const fill = body ? getComputedStyle(body).fill : "var(--ink)";
+  const silhouette = silhouetteOf(avatar);
   return {
     avatar,
     copies: features.map(copyOf),
     features,
     fill,
-    silhouette: silhouetteOf(avatar)?.path,
+    leaf: silhouette?.leaf,
+    silhouette: silhouette?.path,
     skin: skin ? getComputedStyle(skin).fill : undefined,
   };
 };
@@ -69,10 +72,13 @@ export const stanceOf = (avatar?: InkAvatarElement): Stance => {
 export const faceOf = (parent: Element, start: Likeness): Face => {
   let likeness = start;
   const node = draw(parent, "g");
+  const leaf = draw(node, "path");
   const tint = draw(node, "path");
   const skin = draw(node, "path");
   const eyes = draw(node, "g", { transform: `translate(${-MIDDLE} ${-MIDDLE})` });
   const paint = (): void => {
+    leaf.setAttribute("d", likeness.leaf ?? "");
+    leaf.setAttribute("fill", likeness.fill);
     tint.setAttribute("fill", likeness.fill);
     skin.setAttribute("fill", likeness.skin ?? "none");
     eyes.replaceChildren(...likeness.copies);
@@ -89,6 +95,7 @@ export const faceOf = (parent: Element, start: Likeness): Face => {
       node.style.display = open > 0.02 ? "" : "none";
       node.setAttribute("transform", transformOf(place));
       const grown = Math.min(1, open);
+      leaf.setAttribute("transform", `scale(${open.toFixed(3)}) translate(${-MIDDLE} ${-MIDDLE})`);
       const d = trace(shape);
       tint.setAttribute("d", d);
       tint.setAttribute("transform", `scale(${grown.toFixed(3)})`);
