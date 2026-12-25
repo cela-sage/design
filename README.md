@@ -171,6 +171,7 @@ Every screen changes in the same order: what leaves goes first, what stays trave
 | Travel | `duration-travel`, 600 ms | `ease-in-out` | One thing goes from its old place and size to its new ones: a card growing into its page, an agent on its way to a ticket. |
 | Arrive | `duration-arrive`, 500 ms | `ease-out` | It fades in over an 8px rise, starting 220 ms after the change, with 45 ms between one piece and the next. |
 | Open a menu | `duration-base`, and `duration-quick` to close | `ease-out` | The pressed button grows into the menu and shrinks back into itself (`Popover`). |
+| Sprout | `duration-arrive`, 500 ms | `ease-out` | A message in a chat grows from nothing out of its own bottom corner, on the side of who says it, while the ones above slide up at the same pace. A reaction does it from the edge of its bubble. |
 | Open on the spot | `duration-slow`, 320 ms | `ease-in-out` | A panel, a sheet or a tray that opens where it is and goes nowhere. |
 | Answer the hand | `duration-instant` and `duration-quick` | `ease-out` | Press, hover and selection. |
 

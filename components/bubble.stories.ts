@@ -55,6 +55,26 @@ export const AChat: Story = {
   }),
 };
 
+export const Arriving: Story = {
+  render: () => ({
+    components: { Bubble, Button },
+    setup: () => {
+      const said = ref<("mine" | "theirs")[]>([]);
+      return { said };
+    },
+    template: `
+      <div style="${CHAT}; --ink-who: var(--agent-teal)">
+        <Bubble v-for="(side, at) in said" :key="at" arriving :side="side" style="margin-top: 12px">
+          {{ side === "mine" ? "how's the offline map going?" : "both regions download now" }}
+        </Bubble>
+        <div style="display: flex; gap: 8px; margin-top: 24px">
+          <Button size="sm" @click="said.push('mine')">Send one</Button>
+          <Button size="sm" @click="said.push('theirs')">Get one</Button>
+        </div>
+      </div>`,
+  }),
+};
+
 export const SomethingAttached: Story = {
   render: () => ({
     components: { Bubble, Button },

@@ -765,11 +765,12 @@ One message in a chat between a person and an agent, texted like in a messaging 
 - One bubble is one short thought, up to 560px. `wide` lets a table, code or a card go to 680px.
 - `#attached` holds what the message brings, such as a page or a file, under its words and nearer the edge.
 - `#aside` holds the time and the icons that act on the message. They stand beside the bubble, which leaves them room at any width, and show on hover, on focus and while a menu opened from them is open.
-- `reactions` stand on the corner away from the bubble's side, each a `Reaction`. A press on one sends `@react` with its emoji. On a bubble of the person's own they can't be pressed.
+- `arriving` is for a message that has just come. It grows out of its own bottom corner, on the side of who says it, over `duration-arrive`, and stays in its place while the app slides the ones above it up at the same pace. History opens without it.
+- `reactions` stand on the corner away from the bubble's side, each a `Reaction`, and a new one grows out of the bubble's edge. A press on one sends `@react` with its emoji. On a bubble of the person's own they can't be pressed.
 - `marked` draws a ring for a moment around the message that a quote leads to.
 - For a channel, where many speak and each entry has a face and a name, use `Message`.
 
-Props: `above`, `below`, `color`, `marked`, `reactions`, `side`, `wide` · Events: `@react` · Slots: `#default`, `#aside`, `#attached`
+Props: `above`, `arriving`, `below`, `color`, `marked`, `reactions`, `side`, `wide` · Events: `@react` · Slots: `#default`, `#aside`, `#attached`
 
 ### Quote
 
