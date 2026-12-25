@@ -95,7 +95,8 @@ const tailwind = (): string => {
     "   For an app that writes Tailwind: Ink's tokens as theme values, so `bg-surface`, `text-ink-secondary`,",
     "   `border-line`, `rounded-lg`, `shadow-float` and `duration-quick` give the values the components use.",
     "   Tailwind's own palette is switched off: there is one set of colours. The type styles are utilities too,",
-    "   so a scoped style can `@apply ink-text-body`. Import it after `tailwindcss` and after this package's `css`. */",
+    "   and so is `ink-breathe`, so a scoped style can `@apply ink-text-body`.",
+    "   Import it after `tailwindcss` and after this package's `css`. */",
     "@theme inline {",
     "  --color-*: initial;",
     "  --color-transparent: transparent;",
@@ -116,6 +117,12 @@ const tailwind = (): string => {
   for (const group of tokens.type.groups) {
     for (const style of group.styles) out.push(`@utility ${typeClass(style)} { ${typeRules(group.family, style)} }`);
   }
+  out.push(
+    "@utility ink-breathe {",
+    "  animation: ink-breathe 2s var(--ease-in-out) infinite;",
+    "  @media (prefers-reduced-motion: reduce) { animation: none; }",
+    "}",
+  );
   return `${out.join("\n")}\n`;
 };
 
