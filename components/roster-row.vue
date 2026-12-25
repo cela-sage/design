@@ -14,6 +14,7 @@ const {
   state,
   title,
   waiting,
+  wear,
 } = defineProps<{
   activity?: string;
   color?: Agent.Color;
@@ -25,12 +26,22 @@ const {
   state?: Agent.State;
   title?: string;
   waiting?: number;
+  wear?: string;
 }>();
 </script>
 
 <template>
   <button :aria-current="current ? 'true' : undefined" class="ink-row" type="button">
-    <AgentAvatar :color="color" :eyes="eyes" :name="name" :rank="rank" :shape="shape" :size="32" :state="state" />
+    <AgentAvatar
+      :color="color"
+      :eyes="eyes"
+      :name="name"
+      :rank="rank"
+      :shape="shape"
+      :size="32"
+      :state="state"
+      :wear="wear"
+    />
     <span class="ink-row__text">
       <span class="ink-row__name">
         {{ name }}

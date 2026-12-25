@@ -2,31 +2,39 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import { useTemplateRef } from "vue";
 
-import { firstRun, type FirstRun as Script } from "../film";
+import type { Agent } from "../utils/agent";
+
+import { firstRun, type FirstRun as Script, type Who } from "../film";
 import AgentAvatar from "./agent-avatar.vue";
 import Button from "./button.vue";
 import Film from "./film.vue";
 
 type Story = StoryObj<typeof meta>;
 
+const team = (color: Agent.Color, names: string[]): Who[] => names.map((name) => ({ color, name }));
+
 const SCRIPT: Script = {
   domains: [
     {
-      members: [{ name: "Iris" }, { name: "Otto" }, { name: "Juno" }],
+      members: team("orchid", ["Iris", "Hollis", "Juno"]),
       name: "Product",
-      who: { name: "Maya", rank: "lead" },
+      who: { name: "Pax", color: "orchid", eyes: "specs", rank: "lead", wear: "parcel" },
     },
     {
-      members: [{ name: "Kai" }, { name: "Nova" }, { name: "Remy" }],
+      members: team("sky", ["Kai", "Nova", "Remy"]),
       name: "Engineering",
-      who: { name: "Theo", rank: "lead" },
+      who: { name: "Wren", color: "sky", eyes: "half", rank: "lead", wear: "wrench" },
     },
     {
-      members: [{ name: "Wren" }, { name: "Milo" }, { name: "Sol" }],
+      members: team("amber", ["Theo", "Milo", "Sol"]),
       name: "Applied AI",
-      who: { name: "Ada", rank: "lead" },
+      who: { name: "Chip", color: "amber", eyes: "band", rank: "lead", wear: "chip" },
     },
-    { members: [{ name: "Lena" }, { name: "Hugo" }], name: "Marketing", who: { name: "Noor", rank: "lead" } },
+    {
+      members: team("lime", ["Lena", "Hugo"]),
+      name: "Marketing",
+      who: { name: "Blair", color: "lime", eyes: "tall", rank: "lead", wear: "megaphone" },
+    },
   ],
   folders: ["Cela", "cela", "cli", "design", "sage", "sidecar", "sites"],
 };

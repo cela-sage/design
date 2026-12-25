@@ -15,6 +15,7 @@ export interface Likeness {
   leaf?: string;
   silhouette?: string;
   skin?: string;
+  worn?: Element;
 }
 export interface Stance {
   squash: number;
@@ -45,7 +46,7 @@ const silhouetteOf = ({ look }: InkAvatarElement) => look && window.InkAvatar.sp
 
 /** Copied, because the avatar may be off the page by the time its face is drawn. */
 export const likenessOf = (avatar: InkAvatarElement): Likeness => {
-  const { body, features, skin } = avatar;
+  const { body, features, skin, worn } = avatar;
   const fill = body ? getComputedStyle(body).fill : "var(--ink)";
   const silhouette = silhouetteOf(avatar);
   return {
@@ -56,6 +57,7 @@ export const likenessOf = (avatar: InkAvatarElement): Likeness => {
     leaf: silhouette?.leaf,
     silhouette: silhouette?.path,
     skin: skin ? getComputedStyle(skin).fill : undefined,
+    worn: worn ? copyOf(worn) : undefined,
   };
 };
 
@@ -75,12 +77,14 @@ export const faceOf = (parent: Element, start: Likeness): Face => {
   const leaf = draw(node, "path");
   const tint = draw(node, "path");
   const skin = draw(node, "path");
+  const wear = draw(node, "g");
   const eyes = draw(node, "g", { transform: `translate(${-MIDDLE} ${-MIDDLE})` });
   const paint = (): void => {
     leaf.setAttribute("d", likeness.leaf ?? "");
     leaf.setAttribute("fill", likeness.fill);
     tint.setAttribute("fill", likeness.fill);
     skin.setAttribute("fill", likeness.skin ?? "none");
+    wear.replaceChildren(...(likeness.worn ? [likeness.worn] : []));
     eyes.replaceChildren(...likeness.copies);
   };
   paint();
@@ -95,7 +99,8 @@ export const faceOf = (parent: Element, start: Likeness): Face => {
       node.style.display = open > 0.02 ? "" : "none";
       node.setAttribute("transform", transformOf(place));
       const grown = Math.min(1, open);
-      leaf.setAttribute("transform", `scale(${open.toFixed(3)}) translate(${-MIDDLE} ${-MIDDLE})`);
+      for (const top of [leaf, wear])
+        top.setAttribute("transform", `scale(${open.toFixed(3)}) translate(${-MIDDLE} ${-MIDDLE})`);
       const d = trace(shape);
       tint.setAttribute("d", d);
       tint.setAttribute("transform", `scale(${grown.toFixed(3)})`);

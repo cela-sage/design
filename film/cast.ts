@@ -1,6 +1,6 @@
 import "../utils/ink-avatar.js";
 
-import type { InkAvatarSpec } from "../utils/ink-avatar";
+import type { InkAvatarPart, InkAvatarSpec } from "../utils/ink-avatar";
 import type { Agent } from "../utils/agent";
 
 import { blend, circle, fromPath, type Shape } from "./shape";
@@ -8,7 +8,7 @@ import { draw, place, show, type Placement } from "./svg";
 import { Ease, share, spring } from "./time";
 import { trace } from "./trace";
 
-export type Who = Pick<Agent, "color" | "name" | "rank">;
+export type Who = Pick<Agent, "color" | "eyes" | "name" | "rank" | "shape" | "wear">;
 export const CHIEF: Who = { name: "Chief of Staff", rank: "chief" };
 
 export interface Pose {
@@ -99,21 +99,31 @@ interface Paint {
   eye: string;
   pupil: string;
   skin?: string;
+  worn: Record<string, string>;
 }
+const shadeOf = (body: string): Paint["worn"] => ({
+  detail: `color-mix(in oklab, ${body} 76%, var(--canvas))`,
+  object: `color-mix(in oklab, ${body} 50%, var(--ink))`,
+});
 const paintOf = (hue: Agent.Color): Paint => {
-  if (hue !== "ink") return { body: `var(--agent-${hue})`, eye: "var(--canvas)", pupil: "var(--ink)" };
-  return { body: "var(--chief-edge)", eye: "var(--chief-eye)", pupil: "var(--chief)", skin: "var(--chief)" };
+  const body = hue === "ink" ? "var(--chief-edge)" : `var(--agent-${hue})`;
+  const worn = shadeOf(body);
+  if (hue !== "ink") return { body, eye: "var(--canvas)", pupil: "var(--ink)", worn };
+  return { body, eye: "var(--chief-eye)", pupil: "var(--chief)", skin: "var(--chief)", worn };
 };
 
 const partsOf = (who: Who) => {
   const { eyes, rig, silhouettes } = window.InkAvatar.spec;
   const look = window.InkAvatar.look(who.name, who.rank);
-  const [body, eye] = [silhouettes[look.shape], eyes[look.eyes]];
-  if (!body || !eye) throw new Error(`Ink has no ${look.shape} silhouette with ${look.eyes} eyes`);
-  return { body, eye, paint: paintOf(who.color ?? look.color), rig };
+  const [shape, gaze] = [who.shape ?? look.shape, who.eyes ?? look.eyes];
+  const [body, eye] = [silhouettes[shape], eyes[gaze]];
+  if (!body || !eye) throw new Error(`Ink has no ${shape} silhouette with ${gaze} eyes`);
+  return { body, eye, paint: paintOf(who.color ?? look.color), rig, worn: window.InkAvatar.parts(who.wear) };
 };
 
-const drawWhite = (parent: Element, { circle: r, path: d, rect }: InkAvatarSpec["eyes"][string]["white"]): void => {
+type Eye = InkAvatarSpec["eyes"][string];
+
+const drawWhite = (parent: Element, { circle: r, path: d, rect }: Eye["white"]): void => {
   if (r) draw(parent, "circle", { r });
   if (d) draw(parent, "path", { d });
   if (!rect) return;
@@ -121,9 +131,22 @@ const drawWhite = (parent: Element, { circle: r, path: d, rect }: InkAvatarSpec[
   draw(parent, "rect", { height, rx, width, x: -width / 2, y: -height / 2 });
 };
 
+/** An odd pair has a right eye of its own. */
+const eyeAt = (eye: Eye, offset: number): Pick<Eye, "pupil" | "white"> => (offset > 0 && eye.other) || eye;
+
+const drawWorn = (parent: Element, parts: InkAvatarPart[], shades: Paint["worn"], y: number): SVGGElement => {
+  const group = draw(parent, "g");
+  const object = draw(group, "g", { "stroke-linejoin": "round", transform: `translate(0 ${y})` });
+  for (const { at, tag } of parts) {
+    const inks = { fill: at["fill"] ?? "object", stroke: at["stroke"] ?? "none" };
+    draw(object, tag, { ...at, fill: shades[inks.fill] ?? "none", stroke: shades[inks.stroke] ?? "none" });
+  }
+  return group;
+};
+
 /** Ink's own avatar as a puppet, posed by hand frame by frame, since the real one only acts out its states. */
 export const actor = (parent: Element, who: Who): Actor => {
-  const { body, eye, paint, rig } = partsOf(who);
+  const { body, eye, paint, rig, worn } = partsOf(who);
   const silhouette = fromPath(body.path, { cx: 16, cy: 16, unit: 1 });
   const round = circle(15);
 
@@ -133,14 +156,16 @@ export const actor = (parent: Element, who: Who): Actor => {
   const skin = draw(figure, "path", { fill: "var(--ink)" });
   const tints = [{ node: draw(figure, "path", { fill: paint.body }), reach: 1 }];
   if (paint.skin) tints.push({ node: draw(figure, "path", { fill: paint.skin }), reach: rig.edge });
+  const wear = drawWorn(figure, worn, paint.worn, rig.wear);
   const whites = (eye.joined ? [0] : [-eye.offset, eye.offset]).map((offset) => {
     const group = draw(figure, "g", { fill: paint.eye });
-    drawWhite(group, eye.white);
+    const isMirrored = eye.mirror && offset > 0;
+    drawWhite(isMirrored ? draw(group, "g", { transform: "scale(-1 1)" }) : group, eyeAt(eye, offset).white);
     return { group, offset };
   });
-  const pupils = [-eye.offset, eye.offset].map((offset) => {
+  const pupils = (eye.single ? [0] : [-eye.offset, eye.offset]).map((offset) => {
     const group = draw(figure, "g", { fill: paint.pupil });
-    draw(group, "circle", { cy: eye.pupilY ?? 0, r: eye.pupil });
+    draw(group, "circle", { cy: eye.pupilY ?? 0, r: eyeAt(eye, offset).pupil });
     return { group, offset };
   });
 
@@ -169,8 +194,9 @@ export const actor = (parent: Element, who: Who): Actor => {
       );
     }
     show(skin, color >= 1 ? 0 : 1);
-    leaf?.setAttribute("transform", `translate(16 16) scale(${open}) translate(-16 -16)`);
-    const feature = { face: body.face, lift: rig.eyeLift };
+    for (const top of [leaf, wear])
+      top?.setAttribute("transform", `translate(16 16) scale(${open}) translate(-16 -16)`);
+    const feature = { face: body.face, lift: body.lift ?? rig.eyeLift };
     for (const { group, offset } of whites) {
       show(group, open > 0 ? 1 : 0);
       const spot = project({ pitch, yaw }, { ...feature, offset });

@@ -14,6 +14,7 @@ const {
   shape,
   state = "idle",
   title,
+  wear,
 } = defineProps<{
   activity?: string;
   color?: Agent.Color;
@@ -24,13 +25,23 @@ const {
   shape?: Agent.Shape;
   state?: Agent.State;
   title?: string;
+  wear?: string;
 }>();
 </script>
 
 <template>
   <article :aria-label="name" class="ink-agent">
     <div class="ink-agent__top">
-      <AgentAvatar :color="color" :eyes="eyes" :name="name" :rank="rank" :shape="shape" :size="56" :state="state" />
+      <AgentAvatar
+        :color="color"
+        :eyes="eyes"
+        :name="name"
+        :rank="rank"
+        :shape="shape"
+        :size="56"
+        :state="state"
+        :wear="wear"
+      />
       <div class="ink-agent__id">
         <h2 class="ink-agent__name">{{ name }}</h2>
         <div v-if="title" class="ink-agent__title">{{ title }}</div>

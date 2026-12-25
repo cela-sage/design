@@ -1,15 +1,23 @@
 /** Types for ink-avatar.js: the framework-free <ink-avatar> element and the window.InkAvatar helpers. */
 export type InkAvatarState = 'idle' | 'working' | 'thinking' | 'needs' | 'blocked' | 'done' | 'error';
 export type InkAvatarRank = 'chief' | 'aide' | 'lead' | 'member';
-export type InkAvatarShape = 'tile' | 'hex' | 'shield' | 'drop' | 'pill' | 'clover' | 'sprout';
-export type InkAvatarEyes = 'round' | 'tall' | 'square' | 'half' | 'band';
-export type InkAvatarColor = 'amber' | 'lime' | 'teal' | 'sky' | 'iris' | 'violet' | 'pink' | 'ink';
+export type InkAvatarShape =
+  | 'tile' | 'sprout' | 'head'
+  | 'hex' | 'shield' | 'drop' | 'pill' | 'clover' | 'ball' | 'egg' | 'bean' | 'triangle' | 'loaf' | 'pebble';
+export type InkAvatarEyes =
+  | 'round' | 'tall' | 'square' | 'half' | 'band' | 'bead' | 'one' | 'odd' | 'keen' | 'kind' | 'specs';
+export type InkAvatarColor =
+  | 'amber' | 'lime' | 'teal' | 'sky' | 'iris' | 'violet' | 'pink' | 'lemon' | 'mint' | 'cobalt' | 'orchid' | 'clay'
+  | 'ink';
 export type InkAvatarGesture = 'nod' | 'hop' | 'shake' | 'spin';
 /** What an avatar looks at: the pointer, a CSS selector, an element, or a point in viewport pixels. */
 export type InkAvatarTarget = 'pointer' | string | Element | { x: number; y: number } | null;
 /** How a face stands: the head in degrees, the lid from 0 to 1, and in its 32 units how far the body is lifted. */
 export interface InkAvatarPose { dy: number; lid: number; pitch: number; sq: number; tilt: number; yaw: number }
-export interface InkAvatarLook { shape: InkAvatarShape; eyes: InkAvatarEyes; color: InkAvatarColor }
+export interface InkAvatarLook { shape: InkAvatarShape; eyes: InkAvatarEyes; color: InkAvatarColor; wear?: string }
+/** One shape of what a lead wears, whose fill and stroke are `object`, `detail` or `none`. */
+export interface InkAvatarPart { tag: 'circle' | 'ellipse' | 'line' | 'path' | 'polygon' | 'rect'; at: Record<string, string> }
+export interface InkAvatarWhite { circle?: number; rect?: [number, number, number]; path?: string }
 
 /** One state or gesture: head keys are held until the next one (pose to pose). Times are seconds. */
 export interface InkAvatarMotion {
@@ -38,7 +46,7 @@ export interface InkAvatarMotion {
   slump?: number;
   ring?: boolean;
   face?: 'arc' | 'cross' | 'shut';
-  body?: 'danger' | 'asleep';
+  body?: 'danger';
   still?: { yaw?: number; pitch?: number; tilt?: number; sq?: number };
   /** Gestures only: how long it lasts. */
   length?: number;
@@ -47,16 +55,22 @@ export interface InkAvatarSpec {
   name: string;
   version: number;
   salt: string;
-  /** `leaf` stands above the body's 32 units, flat in the colour of its edge. */
-  silhouettes: Record<string, { path: string; leaf?: string; face: [number, number]; base: number }>;
-  eyes: Record<string, { offset: number; white: { circle?: number; rect?: [number, number, number]; path?: string }; pupil: number; pupilY?: number; joined?: boolean }>;
+  /** `leaf` stands above the body's 32 units, flat in the colour of its edge. `lift` is how far the eyes sit above the middle, where it is not the rig's. */
+  silhouettes: Record<string, { path: string; leaf?: string; face: [number, number]; base: number; lift?: number }>;
+  /** `joined` is one white for both pupils, `single` is one eye, `other` is a right eye of its own and `mirror` flips the right one. */
+  eyes: Record<string, {
+    offset: number; white: InkAvatarWhite; pupil: number; pupilY?: number;
+    joined?: boolean; single?: boolean; mirror?: boolean; other?: { white: InkAvatarWhite; pupil: number };
+  }>;
   glyphs: Record<string, string>;
+  /** What a lead can wear by name, each as markup in the words `object` and `detail`. */
+  objects: Record<string, string>;
   colors: Record<string, { dark: string; light: string }>;
   roles: Record<string, { silhouettes: string[]; eyes?: string[]; colors?: string[] }>;
-  rig: { edge: number; eyeLift: number; lean: number; pupilLead: number; squashWidth: number; [part: string]: unknown };
+  rig: { edge: number; eyeLift: number; lean: number; pupilLead: number; squashWidth: number; wear: number; [part: string]: unknown };
   states: Record<string, InkAvatarMotion>;
   gestures: Record<string, InkAvatarMotion>;
-  /** Presence, not a state: grey, eyes shut and still, for an agent that is not running. */
+  /** Presence, not a state: its own colour, eyes shut and still, for an agent that is not running. */
   asleep?: InkAvatarMotion;
 }
 
@@ -68,13 +82,15 @@ export interface InkAvatarElement extends HTMLElement {
   shape: InkAvatarShape | null;
   eyes: InkAvatarEyes | null;
   color: InkAvatarColor | null;
+  /** What a lead wears: a name in the spec's objects, or markup of plain shapes in the words `object` and `detail`. */
+  wear: string | null;
   /** Only matters without Ink's tokens on the page: which fallback colours to use. */
   theme: 'dark' | 'light' | null;
   /** Shown as a tooltip: what the agent is doing. */
   activity: string | null;
   /** Body in ink whatever its colour (print, one-bit displays). */
   mono: boolean;
-  /** Not running: grey, eyes shut, still. Needs you keeps its ring. */
+  /** Not running: its own colour, eyes shut, still. Needs you keeps its ring. */
   asleep: boolean;
   /** false holds the still pose of the state. */
   animated: boolean;
@@ -87,6 +103,8 @@ export interface InkAvatarElement extends HTMLElement {
   readonly body: SVGPathElement | null;
   /** What lies inside the edge of the Chief of Staff's body. Every other body is one flat fill. */
   readonly skin: SVGPathElement | null;
+  /** The object it wears. */
+  readonly worn: SVGGElement | null;
   readonly features: SVGGElement[];
   /** Play a one-shot gesture over the current state. */
   play(gesture: InkAvatarGesture | string): this;
@@ -97,8 +115,8 @@ export interface InkAvatarApi {
   readonly spec: InkAvatarSpec;
   /** The face a name gets. */
   look(name: string, rank?: InkAvatarRank): InkAvatarLook;
-  /** Deal faces to a whole team: no two teammates share a colour until all are out. */
-  deal(agents: Array<{ rank?: InkAvatarRank; role?: InkAvatarRank }>, seed?: string | number): InkAvatarLook[];
+  /** The shapes of an object by its name, or of a drawing, with anything that is not a plain shape left out. */
+  parts(wear?: string): InkAvatarPart[];
   states(): string[];
   /** Swap the spec at run time; every avatar on the page redraws. */
   use(spec: InkAvatarSpec): void;

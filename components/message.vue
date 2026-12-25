@@ -14,6 +14,7 @@ const {
   shape,
   state = "idle",
   time,
+  wear,
 } = defineProps<{
   color?: Agent.Color;
   eyes?: Agent.Eyes;
@@ -24,6 +25,7 @@ const {
   shape?: Agent.Shape;
   state?: Agent.State;
   time?: string;
+  wear?: string;
 }>();
 </script>
 
@@ -44,6 +46,7 @@ const {
         :shape="shape"
         :size="32"
         :state="state"
+        :wear="wear"
       />
     </slot>
     <div class="ink-msg__main">
