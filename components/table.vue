@@ -106,12 +106,9 @@ onBeforeUnmount(() => changed?.disconnect());
   padding-top: 0;
   padding-bottom: var(--space-3);
   vertical-align: bottom;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 14px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
   color: var(--ink-tertiary);
 }
 .ink-table__grid :deep(tbody :is(th, td)) {
@@ -168,12 +165,9 @@ onBeforeUnmount(() => changed?.disconnect());
     content: attr(data-label);
     display: inline-block;
     min-width: 84px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 14px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 400;
     color: var(--ink-tertiary);
   }
 }

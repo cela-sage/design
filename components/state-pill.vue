@@ -40,14 +40,11 @@ const agent = computed(() => Agent.hue(color));
   padding: 0 8px;
   box-sizing: border-box;
   border: 0;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-sm);
   background: var(--ink-fill, var(--surface-raised));
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 14px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   white-space: nowrap;
   color: var(--ink-secondary);
 }

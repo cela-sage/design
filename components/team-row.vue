@@ -55,7 +55,7 @@ const emit = defineEmits<{
   box-sizing: border-box;
   padding: 0 var(--space-2);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: transparent;
   color: var(--ink-secondary);
   font: inherit;

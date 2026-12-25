@@ -2,6 +2,7 @@
 import { Agent } from "../utils/agent";
 
 import AgentAvatar from "./agent-avatar.vue";
+import Badge from "./badge.vue";
 
 export interface OrgAgent extends Agent {
   activity?: string;
@@ -35,8 +36,8 @@ const emit = defineEmits<{ select: [name: string] }>();
       </span>
       <span v-if="agent.activity" class="ink-org__activity">{{ agent.activity }}</span>
     </span>
-    <span v-if="agent.waiting" :aria-label="`${agent.waiting} waiting on you`" class="ink-row__badge">
+    <Badge v-if="agent.waiting" :aria-label="`${agent.waiting} waiting on you`" class="ink-row__badge" needs>
       {{ agent.waiting }}
-    </span>
+    </Badge>
   </button>
 </template>

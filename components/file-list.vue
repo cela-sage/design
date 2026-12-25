@@ -127,7 +127,7 @@ const deletions = computed(() => total("deletions"));
   box-sizing: border-box;
   padding: 0 var(--space-2);
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
   background: transparent;
   color: var(--ink);
   font-family: var(--font-mono);

@@ -17,7 +17,7 @@ const { current = false } = defineProps<{ current?: boolean }>();
   box-sizing: border-box;
   padding: 5px var(--space-2);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: transparent;
   color: inherit;
   font: inherit;

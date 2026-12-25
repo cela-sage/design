@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { useId } from "vue";
 
-import Badge from "./badge.vue";
 import Icon from "./icon.vue";
 
 const { count, label } = defineProps<{ count?: number; label: string }>();
@@ -21,7 +20,7 @@ const id = useId();
       >
         <Icon class="ink-disclosure__chevron" name="chevronRight" :size="12" />
         <span class="ink-disclosure__label">{{ label }}</span>
-        <Badge v-if="count !== undefined">{{ count }}</Badge>
+        <span v-if="count !== undefined" class="ink-disclosure__count">{{ count }}</span>
       </button>
       <slot name="end" />
     </div>
@@ -36,7 +35,7 @@ const id = useId();
   gap: var(--space-2);
   min-height: 30px;
   padding-right: var(--space-2);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   color: var(--ink-secondary);
   transition:
     background-color var(--duration-quick) var(--ease-out),
@@ -59,7 +58,7 @@ const id = useId();
   box-sizing: border-box;
   padding: 0 var(--space-2);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -81,5 +80,12 @@ const id = useId();
   white-space: nowrap;
   font-size: 13px;
   line-height: 18px;
+}
+.ink-disclosure__count {
+  flex: none;
+  color: var(--ink-tertiary);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
 }
 </style>

@@ -79,7 +79,7 @@ const css = (): string => {
   for (const [name, stack] of Object.entries(tokens.type.families)) out.push(`  --font-${name}: ${stack};`);
   for (const token of scales) out.push(`  --${token.name}: ${String(token.value)};`);
   out.push("}", "");
-  out.push("/* The type styles, one class each. `ink-label` is in ink.css, because it also sets the case. */");
+  out.push("/* The type styles, one class each. `ink-label` is in ink.css, because it also sets the colour. */");
   for (const group of tokens.type.groups) {
     for (const style of group.styles) {
       if (style.name === "label") continue;

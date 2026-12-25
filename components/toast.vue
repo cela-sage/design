@@ -35,7 +35,7 @@ const release = (): void => {
 <template>
   <div
     aria-live="polite"
-    class="ink-toast"
+    class="ink-toast ink-float"
     role="status"
     @blur.capture="release"
     @focus.capture="held = true"
@@ -68,11 +68,7 @@ const release = (): void => {
   max-width: min(440px, 100%);
   box-sizing: border-box;
   overflow: hidden;
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-float);
+  padding: 6px 6px 6px var(--space-4);
 }
 .ink-toast__text {
   flex: 1;
@@ -105,7 +101,7 @@ const release = (): void => {
   height: var(--control-sm);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--ink-tertiary);
   cursor: pointer;

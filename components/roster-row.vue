@@ -2,6 +2,7 @@
 import type { Agent } from "../utils/agent";
 
 import AgentAvatar from "./agent-avatar.vue";
+import Badge from "./badge.vue";
 
 const {
   activity,
@@ -49,6 +50,6 @@ const {
       </span>
       <span v-if="activity" class="ink-row__activity">{{ activity }}</span>
     </span>
-    <span v-if="waiting" :aria-label="`${waiting} waiting on you`" class="ink-row__badge">{{ waiting }}</span>
+    <Badge v-if="waiting" :aria-label="`${waiting} waiting on you`" class="ink-row__badge" needs>{{ waiting }}</Badge>
   </button>
 </template>
