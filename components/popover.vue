@@ -20,6 +20,7 @@ const {
   align = "start",
   anchor,
   at,
+  beside = false,
   block = false,
   delay = 400,
   gap = 4,
@@ -32,6 +33,8 @@ const {
   /** An element it opens beside and follows in place of its trigger, such as the row a list's keys reach. */
   anchor?: HTMLElement;
   at?: PopoverPoint;
+  /** It stands next to its trigger instead of over it, for a question about what a press on the trigger does. */
+  beside?: boolean;
   block?: boolean;
   delay?: number;
   gap?: number;
@@ -78,8 +81,8 @@ const anchorOf = (): Box | undefined => {
 
 /** It opens over what was pressed and holds it, unless it stands beside something or at a point. */
 const holdOf = (): Hold | undefined => {
-  const isBeside = hover || inline || !!at || !!anchor || side === "left" || side === "right";
-  if (isBeside || !trigger.value || !Grow.homeOf(trigger.value).width) return;
+  const isApart = beside || hover || inline || !!at || !!anchor || side === "left" || side === "right";
+  if (isApart || !trigger.value || !Grow.homeOf(trigger.value).width) return;
   return align === "end" ? "end" : "start";
 };
 
