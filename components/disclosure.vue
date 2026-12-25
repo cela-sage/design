@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useId } from "vue";
 
+import Fold from "./fold.vue";
 import Icon from "./icon.vue";
 
 const { count, label } = defineProps<{ count?: number; label: string }>();
@@ -24,7 +25,7 @@ const id = useId();
       </button>
       <slot name="end" />
     </div>
-    <div v-show="open" :id="id"><slot /></div>
+    <Fold :id="id" :open="open"><slot /></Fold>
   </div>
 </template>
 
