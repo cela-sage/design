@@ -19,6 +19,8 @@ body {
 }
 
 /* ---------- Words ---------- */
+b,
+strong,
 .ink-title {
   font-weight: 500;
 }
@@ -42,7 +44,7 @@ body {
 
 /* ---------- Shapes ---------- */
 .ink-box {
-  fill: var(--surface-raised);
+  fill: var(--ink-fill, var(--surface-raised));
 }
 
 .ink-box:not([rx]) {
@@ -72,6 +74,9 @@ body {
   stroke: var(--line-strong);
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+:is(.ink-line, .ink-arrow):not([stroke-width]) {
   stroke-width: 1.5;
 }
 
@@ -108,6 +113,10 @@ body {
 :is(.ink-line, .ink-arrow).ink-main,
 .ink-main :is(.ink-line, .ink-arrow) {
   stroke: var(--ink-who, var(--invert));
+}
+
+:is(.ink-line, .ink-arrow).ink-main:not([stroke-width]),
+.ink-main :is(.ink-line, .ink-arrow):not([stroke-width]) {
   stroke-width: 2;
 }
 
