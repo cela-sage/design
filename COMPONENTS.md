@@ -407,7 +407,7 @@ A panel that grows out of the control that opens it, or stands beside one, or op
 - Use it for anything that opens over the page and stays until it is dismissed: a menu, a picker, a short form, a hover card. A one-line hint is a `Tooltip`, never a popover.
 - The `#trigger` slot is the control that opens it, on a press, or on hover with `hover`, which waits `delay` (400ms) and stays open while the pointer is over the trigger or the panel, until a press on a button or a link inside it closes it. Without a trigger, `at` opens it at a point, `{ x, y }` in the window, and it closes when the window scrolls, resizes or loses focus, while `anchor` opens it beside another element and follows it, such as the row a list's keys reach.
 - Above or below its trigger, a press popover opens over it and holds it, so the button becomes a part of what it opened. With `align="start"` the button is the panel's first line, its first mark on the same line as the marks of the rows, and its chevron rides to the far end and turns. With `align="end"` the button keeps the panel's corner and the first line of a `MenuList` stops before it, so a button with only an icon takes `end`. A panel that opens upward does the same from its foot. Pressing the button there folds the panel back into it. What the panel draws is a copy, so a press reaches the panel and never the trigger's own handler.
-- What opens at `left` or `right`, beside an `anchor` or on hover stands beside its trigger, `gap` away, and fades in. What opens at a point grows from that point.
+- What opens at `left` or `right`, beside an `anchor` or on hover stands beside its trigger, `gap` away, and fades in. What opens at a point grows from that point. `beside` asks for the same of a press popover, for a question about what the press does, where the person still needs to see the button they pressed.
 - A hover card's trigger never takes the press, so a press inside it reaches the button or row it wraps. A press popover's trigger keeps its press, so the row around it does not take it too.
 - `side` (`bottom`, `top`, `left`, `right`) is where it wants to be and `align` (`start`, `center`, `end`) how it lines up with the trigger along that side. It flips to the opposite side only when that side has more room, then slides inside the window with an 8px margin, 4px for one over its trigger, and it follows the trigger while it is open.
 - Escape closes it and returns the focus to the trigger. A press outside it closes it, and a press in a popover opened from inside it counts as inside, so a picker in a form keeps the form open. `v-model:open` holds whether it is open, and the default slot gets `close`.
@@ -415,7 +415,7 @@ A panel that grows out of the control that opens it, or stands beside one, or op
 - Other content than a `MenuList` starts right under the button with `align="start"`, and with `align="end"` it leaves the corner free itself: `--ink-seat-room` is how much its first line gives up.
 - `label` names the panel as a dialog for screen readers. A menu leaves it out and names its `MenuList` instead.
 
-Props: `align`, `anchor`, `at`, `block`, `delay`, `gap`, `hover`, `inline`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
+Props: `align`, `anchor`, `at`, `beside`, `block`, `delay`, `gap`, `hover`, `inline`, `label`, `side` · Models: `v-model:open` · Slots: `#trigger`, `#default` with `close`
 
 ### Menu
 
