@@ -7,6 +7,7 @@ import Reaction, { type ReactionItem } from "./reaction.vue";
 
 const {
   above = false,
+  arriving = false,
   below = false,
   color,
   marked = false,
@@ -15,6 +16,7 @@ const {
   wide = false,
 } = defineProps<{
   above?: boolean;
+  arriving?: boolean;
   below?: boolean;
   color?: Agent.Color;
   marked?: boolean;
@@ -31,6 +33,7 @@ const who = computed(() => Agent.hue(color));
 <template>
   <div
     :data-above="above"
+    :data-arriving="arriving"
     :data-below="below"
     :data-holding="!!$slots.attached"
     :data-marked="marked"
@@ -76,6 +79,19 @@ const who = computed(() => Agent.hue(color));
 .ink-bubble[data-side="mine"] {
   align-self: flex-end;
   background: color-mix(in srgb, var(--ink) 20%, var(--surface-raised));
+}
+/* A message grows out of the corner nearest to who says it, in its own place, and never travels there. */
+.ink-bubble[data-arriving="true"] {
+  transform-origin: 0 100%;
+  animation: ink-bubble-sprout var(--duration-arrive) var(--ease-out) both;
+}
+.ink-bubble[data-arriving="true"][data-side="mine"] {
+  transform-origin: 100% 100%;
+}
+@keyframes ink-bubble-sprout {
+  from {
+    scale: 0;
+  }
 }
 .ink-bubble[data-wide="true"] {
   max-width: min(680px, 100% - var(--ink-beside));
@@ -133,18 +149,20 @@ const who = computed(() => Agent.hue(color));
   padding: 2px;
   border-radius: var(--radius-full);
   background: var(--surface);
+  transform-origin: 50% 100%;
 }
-.ink-bubble-reaction-enter-active,
-.ink-bubble-reaction-leave-active {
-  transition:
-    opacity var(--duration-slow) var(--ease-out),
-    scale var(--duration-slow) var(--ease-out);
+.ink-bubble-reaction-enter-active {
+  transition: scale var(--duration-arrive) var(--ease-out);
+}
+.ink-bubble-reaction-enter-from {
+  scale: 0;
 }
 .ink-bubble-reaction-leave-active {
   position: absolute;
-  transition-duration: var(--duration-quick);
+  transition:
+    opacity var(--duration-quick) var(--ease-out),
+    scale var(--duration-quick) var(--ease-out);
 }
-.ink-bubble-reaction-enter-from,
 .ink-bubble-reaction-leave-to {
   opacity: 0;
   scale: 0.5;
@@ -181,6 +199,9 @@ const who = computed(() => Agent.hue(color));
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ink-bubble[data-arriving="true"] {
+    animation: none;
+  }
   .ink-bubble-reaction-enter-active,
   .ink-bubble-reaction-leave-active,
   .ink-bubble__aside {
