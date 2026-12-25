@@ -312,7 +312,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-popover[data-over="end"][data-side="top"] > .ink-popover__mouth { top: auto; bottom: var(--ink-seat-y); }
 @keyframes ink-pop { from { opacity: 0; } }
 .ink-menu__list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; display: flex; flex-direction: column; min-width: 208px; box-sizing: border-box; padding: var(--ink-inset); background: var(--surface-raised); border-radius: var(--radius-xl); box-shadow: var(--shadow-float); outline: none; --ink-inset: 6px; --ink-indent: 10px; }
-.ink-popover .ink-menu__list, .ink-menu__list--flat { position: static; background: none; border-radius: 0; box-shadow: none; }
+.ink-popover .ink-menu__list, .ink-menu__list--flat { position: static; z-index: auto; background: none; border-radius: 0; box-shadow: none; }
 .ink-popover[data-over="start"][data-side="bottom"] .ink-menu__list { padding-top: 0; }
 .ink-popover[data-over="start"][data-side="top"] .ink-menu__list { padding-bottom: 0; }
 .ink-popover[data-over="end"][data-side="bottom"] :is(.ink-menu__list > :first-child:not(.ink-menu__head), .ink-menu__head:first-child > :first-child), .ink-popover[data-over="end"][data-side="top"] .ink-menu__list > :last-child { width: auto; margin-inline-end: var(--ink-seat-room); }
