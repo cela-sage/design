@@ -47,7 +47,7 @@ The body stands in 32 by 32 units, and the rest may reach from x -4 to 36 and fr
 
 1. The two are one piece. Either the thing is worn, so it wraps the head the way a hat, a headset or a pair of glasses does, or the head is the thing: the roof sits on the walls, the shackle goes into the lock. Nothing balances on top.
 2. Cover the lead's name and its eyes, and it is still known by its outline alone. Draw it the way a road sign shows it, from the side everyone knows.
-3. The body holds the widest eyes. It is filled from x 4.5 to 27.5 and for 5.5 units above and below its `eyes`, which sit between y 13 and 22.
+3. The body holds the widest eyes. It is filled from x 4.5 to 27.5 and for 5.5 units above and below its `eyes`, which sit between y 13 and 22. At their height it is best as wide as x 2 to 30 with nothing over it, because the eyes slide to the side when the lead looks around.
 4. Most of the picture is the body. The object is one or two big parts of it, and it meets the body along a wide edge, not at a point.
 5. No part and no gap is thinner than 2, and no detail thinner than 1.4. Two to eight elements in all, and up to three kinds of detail.
 6. Nothing reads as a mouth or a second pair of eyes: no short line under the eyes, no two round holes side by side.
