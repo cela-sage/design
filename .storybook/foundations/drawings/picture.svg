@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 292">
+  <rect class="ink-area" x="8" y="8" width="392" height="276" />
+  <text class="ink-title" x="24" y="34">On the phone</text>
+  <rect class="ink-box" x="24" y="52" width="160" height="60" />
+  <text class="ink-title" x="104" y="78" text-anchor="middle">Map</text>
+  <text class="ink-note" x="104" y="96" text-anchor="middle">what the hiker sees</text>
+  <g class="ink-main">
+    <rect class="ink-box" x="224" y="52" width="160" height="60" />
+    <text class="ink-title" x="304" y="78" text-anchor="middle">Saved regions</text>
+    <text class="ink-note" x="304" y="96" text-anchor="middle">180 MB for a valley</text>
+  </g>
+  <rect class="ink-box" x="224" y="192" width="160" height="60" />
+  <text class="ink-title" x="304" y="218" text-anchor="middle">Download queue</text>
+  <text class="ink-note" x="304" y="236" text-anchor="middle">picks up where it stopped</text>
+  <rect class="ink-box" x="472" y="192" width="160" height="60" />
+  <text class="ink-title" x="552" y="218" text-anchor="middle">Map server</text>
+  <text class="ink-note" x="552" y="236" text-anchor="middle">zoom 10 to 15</text>
+  <path class="ink-arrow" d="M224 82H184" />
+  <path class="ink-arrow" d="M304 192V112" />
+  <text class="ink-note" x="314" y="156">tile by tile</text>
+  <path class="ink-arrow ink-dashed" d="M472 222H384" />
+  <text class="ink-note" x="412" y="180">signal can drop</text>
+</svg>

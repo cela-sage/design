@@ -41,6 +41,7 @@
   --color-agent-cobalt: var(--agent-cobalt);
   --color-agent-orchid: var(--agent-orchid);
   --color-agent-clay: var(--agent-clay);
+  --color-on-agent: var(--on-agent);
   --color-code-keyword: var(--code-keyword);
   --color-code-function: var(--code-function);
   --color-code-string: var(--code-string);

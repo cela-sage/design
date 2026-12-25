@@ -21,6 +21,8 @@
     "./css/ink": "./css/ink.css",
     "./css/motion": "./css/motion.css",
     "./css/tailwind": "./css/tailwind.css",
+    "./drawing/css": "./drawing/drawing.css",
+    "./drawing/arrow": "./drawing/arrow.svg",
     "./tokens.json": "./tokens.json",
     "./components/*": "./components/*",
     "./editor": "./editor/index.ts",
