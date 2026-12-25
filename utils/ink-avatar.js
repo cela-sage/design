@@ -1,6 +1,7 @@
 /*! ink-avatar 1.0 | a flat silhouette with a face on an implied sphere | framework-free custom element
     The character and its motion are data (the spec just below). This file only interprets that data.
-    Use: <ink-avatar name="Wren" rank="member" state="working" size="32"></ink-avatar> */
+    Use: <ink-avatar name="Wren" rank="member" state="working" size="32"></ink-avatar>
+    The code is MIT. The faces it draws are all rights reserved, as BRAND.md in cela-sage/design says. */
 (function (root) {
   'use strict';
 

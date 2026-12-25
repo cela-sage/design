@@ -449,6 +449,10 @@ To set it up on a new account, create a Cloudflare API token with the permission
 
 Wrangler is pinned to an exact version in `package.json`, because Worker Previews are in open beta.
 
+## Licence
+
+The code is MIT, as [LICENSE](./LICENSE) says. The agents' faces, the characters Chief of Staff and Sprout, and Sidecar's name and logo are all rights reserved, and [BRAND.md](./BRAND.md) says what you can do with them.
+
 ## Coming from 0.1
 
 0.1 is not carried forward. An app that is not ready pins its last commit: `github:cela-sage/design#ac7c7d3`.
