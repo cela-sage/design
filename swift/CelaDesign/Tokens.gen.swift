@@ -35,6 +35,7 @@ public enum Palette {
   public static let agentCobalt = Color.cela(light: 0x2747D0FF, dark: 0x5F7DFFFF)
   public static let agentOrchid = Color.cela(light: 0xB32FC4FF, dark: 0xF0A6FFFF)
   public static let agentClay = Color.cela(light: 0x754A30FF, dark: 0xDCB99AFF)
+  public static let onAgent = Color.cela(light: 0xFFFFFFFF, dark: 0x161616FF)
   public static let codeKeyword = Color.cela(light: 0x7635CAFF, dark: 0xC08BFFFF)
   public static let codeFunction = Color.cela(light: 0x015EA4FF, dark: 0x5AB4F5FF)
   public static let codeString = Color.cela(light: 0x446500FF, dark: 0xB4E04AFF)

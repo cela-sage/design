@@ -36,6 +36,7 @@
   --agent-cobalt: #5f7dff;
   --agent-orchid: #f0a6ff;
   --agent-clay: #dcb99a;
+  --on-agent: #161616;
   --code-keyword: #c08bff;
   --code-function: #5ab4f5;
   --code-string: #b4e04a;
@@ -81,6 +82,7 @@
   --agent-cobalt: #2747d0;
   --agent-orchid: #b32fc4;
   --agent-clay: #754a30;
+  --on-agent: #ffffff;
   --code-keyword: #7635ca;
   --code-function: #015ea4;
   --code-string: #446500;
