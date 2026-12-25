@@ -23,6 +23,7 @@ const {
   beside = false,
   block = false,
   delay = 400,
+  from,
   gap = 4,
   hover = false,
   inline = false,
@@ -37,6 +38,8 @@ const {
   beside?: boolean;
   block?: boolean;
   delay?: number;
+  /** A control elsewhere that it opens out of, in place of a trigger of its own, such as a button a bar already draws. */
+  from?: HTMLElement;
   gap?: number;
   hover?: boolean;
   inline?: boolean;
@@ -61,8 +64,11 @@ let frame = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let seen = "";
 
+const source = (): HTMLElement | undefined => from ?? trigger.value ?? undefined;
+
 const drawTrigger = (): void => {
-  if (trigger.value && mouth.value) Grow.copy(trigger.value, mouth.value);
+  const held = source();
+  if (held && mouth.value) Grow.copy(held, mouth.value);
 };
 const redraw = new MutationObserver(drawTrigger);
 
@@ -73,8 +79,9 @@ const unnest = parent?.nest(panels);
 
 const anchorOf = (): Box | undefined => {
   if (at) return { left: at.x, top: at.y, width: 0, height: 0 };
-  if (seat.value && trigger.value) return Grow.homeOf(trigger.value);
-  const element = anchor ?? trigger.value;
+  const held = source();
+  if (seat.value && held) return Grow.homeOf(held);
+  const element = anchor ?? held;
   const box = inline ? element?.getClientRects()[0] : element?.getBoundingClientRect();
   return box && { left: box.left, top: box.top, width: box.width, height: box.height };
 };
@@ -82,14 +89,19 @@ const anchorOf = (): Box | undefined => {
 /** It opens over what was pressed and holds it, unless it stands beside something or at a point. */
 const holdOf = (): Hold | undefined => {
   const isApart = beside || hover || inline || !!at || !!anchor || side === "left" || side === "right";
-  if (isApart || !trigger.value || !Grow.homeOf(trigger.value).width) return;
+  const held = source();
+  if (isApart || !held || !Grow.homeOf(held).width) return;
   return align === "end" ? "end" : "start";
 };
 
+// The refs of a panel are gone by the time it leaves, so its parts are read from the panel itself.
 const growthOf = (card: HTMLElement, home: Box): Growth => ({
+  body: card.querySelector<HTMLElement>(":scope > .ink-popover__body") ?? undefined,
+  corner: { x: seat.value?.hold ?? "start", y: placed.value === "top" ? "end" : "start" },
   home,
   panel: card,
-  trigger: seat.value && (trigger.value ?? undefined),
+  trigger: seat.value && source(),
+  twin: card.querySelector<HTMLElement>(":scope > .ink-popover__mouth > *") ?? undefined,
 });
 
 const settle = (box: Box, card: HTMLElement): void => {
@@ -132,11 +144,12 @@ const arrive = async (): Promise<void> => {
     frame = requestAnimationFrame(arrive);
     return;
   }
-  if (hold && trigger.value) {
-    seat.value = Grow.seat(panel.value, trigger.value, hold);
+  const held = source();
+  if (hold && held) {
+    seat.value = Grow.seat(panel.value, held, hold);
     await nextTick();
     drawTrigger();
-    redraw.observe(trigger.value, { characterData: true, childList: true, subtree: true });
+    redraw.observe(held, { characterData: true, childList: true, subtree: true });
   }
   reposition();
 };
@@ -174,7 +187,7 @@ const onPress = (event: MouseEvent): void => {
 };
 
 const away = (event: PointerEvent): void => {
-  const held = [trigger.value, anchor, ...panels()].filter((one) => one instanceof HTMLElement);
+  const held = [source(), anchor, ...panels()].filter((one) => one instanceof HTMLElement);
   if (event.composedPath().some((one) => one instanceof HTMLElement && held.includes(one))) return;
   close();
 };
@@ -185,12 +198,15 @@ const onScroll = (event: Event): void => {
   close();
 };
 
+const controlOf = (held?: HTMLElement): HTMLElement | undefined =>
+  held?.matches("button") ? held : (held?.querySelector<HTMLElement>("button, a[href], [tabindex]") ?? undefined);
+
 const onKey = (event: KeyboardEvent): void => {
   if (event.key !== "Escape" || !open.value) return;
   event.stopPropagation();
   const wasInside = !!panel.value?.contains(document.activeElement);
   close();
-  if (wasInside) trigger.value?.querySelector<HTMLElement>("button, a[href], [tabindex]")?.focus();
+  if (wasInside) controlOf(source())?.focus();
 };
 
 const enter = (): void => {

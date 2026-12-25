@@ -18,7 +18,14 @@ export interface Seat {
 export interface Growth {
   home: Box;
   panel: HTMLElement;
+  /** What the panel grows out of, whose fill and corner it starts with. */
   trigger?: HTMLElement;
+  /** What fades in as the panel opens. It keeps its full size on the way, so no line wraps. */
+  body?: HTMLElement;
+  /** The trigger as the panel draws it, which travels from where the trigger stands. */
+  twin?: HTMLElement;
+  /** The corner that stays put. */
+  corner?: { x: "end" | "start"; y: "end" | "start" };
 }
 
 const boxOf = (element: Element): Box => {
@@ -73,29 +80,29 @@ const seat = (panel: HTMLElement, trigger: HTMLElement, hold: Hold): Seat => {
 
 const homeOf = (trigger: HTMLElement): Box => boxOf(controlOf(trigger));
 
-const frameOf = ({ height, left, top, width }: Box): Keyframe => ({
-  height: `${height}px`,
-  left: `${left}px`,
-  top: `${top}px`,
-  width: `${width}px`,
-});
-
-const bodyOf = (panel: HTMLElement): HTMLElement | null => panel.querySelector(":scope > .ink-popover__body");
-
-const twinOf = (panel: HTMLElement): HTMLElement | null => panel.querySelector(":scope > .ink-popover__mouth > *");
+/** A box of the window as the panel's own left and top say it, whatever the panel is placed against. */
+const frameOf = (panel: HTMLElement, { height, left, top, width }: Box): Keyframe => {
+  const now = boxOf(panel);
+  const own = getComputedStyle(panel);
+  return {
+    height: `${height}px`,
+    left: `${left - now.left + Number.parseFloat(own.left)}px`,
+    top: `${top - now.top + Number.parseFloat(own.top)}px`,
+    width: `${width}px`,
+  };
+};
 
 const CLEAR = "0 0 0 1px transparent, 0 16px 40px transparent";
 
-const homeFrame = ({ home, trigger }: Growth): Keyframe => {
-  if (!trigger) return { ...frameOf(home), boxShadow: CLEAR };
+const homeFrame = ({ home, panel, trigger }: Growth): Keyframe => {
+  if (!trigger) return { ...frameOf(panel, home), boxShadow: CLEAR };
   const { backgroundColor, borderRadius } = getComputedStyle(controlOf(trigger));
   const corner = Math.min(Number.parseFloat(borderRadius) || 0, home.height / 2);
-  return { ...frameOf(home), backgroundColor, borderRadius: `${corner}px`, boxShadow: CLEAR };
+  return { ...frameOf(panel, home), backgroundColor, borderRadius: `${corner}px`, boxShadow: CLEAR };
 };
 
 /** The parts keep their full size while the box around them moves, so no line wraps on the way. */
-const hold = (panel: HTMLElement): (() => void) => {
-  const body = bodyOf(panel);
+const hold = (body?: HTMLElement): (() => void) => {
   if (!body) return () => {};
   const { height, width } = body.getBoundingClientRect();
   Object.assign(body.style, { flex: "none", height: `${height}px`, width: `${width}px` });
@@ -105,25 +112,24 @@ const hold = (panel: HTMLElement): (() => void) => {
 };
 
 /** How far the trigger's twin must stand from its seat for the panel at home to draw it where the trigger is. */
-const strayOf = ({ home, panel }: Growth): string | undefined => {
-  const twin = twinOf(panel);
+const strayOf = ({ corner, home, panel, twin }: Growth): string | undefined => {
   if (!twin) return;
   const to = boxOf(panel);
   const at = homeOf(twin);
-  const { over, side } = panel.dataset;
-  const x = over === "end" ? to.left + to.width - at.left - home.width : to.left - at.left;
-  const y = side === "top" ? to.top + to.height - at.top - home.height : to.top - at.top;
+  const x = corner?.x === "end" ? to.left + to.width - at.left - home.width : to.left - at.left;
+  const y = corner?.y === "end" ? to.top + to.height - at.top - home.height : to.top - at.top;
   return `translate(${x}px, ${y}px)`;
 };
 
 const growing = new WeakMap<HTMLElement, Animation[]>();
+const folded = new WeakMap<HTMLElement, () => void>();
 
 const settled = (moves: Animation[]): Promise<unknown> => Promise.allSettled(moves.map((one) => one.finished));
 
 const move = (growth: Growth, isOpening: boolean): Animation[] => {
-  const { panel } = growth;
+  const { body, panel, twin } = growth;
   const { backgroundColor, borderRadius, boxShadow } = getComputedStyle(panel);
-  const there = { ...frameOf(boxOf(panel)), backgroundColor, borderRadius, boxShadow };
+  const there = { ...frameOf(panel, boxOf(panel)), backgroundColor, borderRadius, boxShadow };
   const stray = strayOf(growth);
   const options: KeyframeAnimationOptions = {
     duration: millisecondsOf(tokenOf(panel, isOpening ? "--duration-base" : "--duration-quick")),
@@ -132,9 +138,9 @@ const move = (growth: Growth, isOpening: boolean): Animation[] => {
   };
   const parts: [Element | null | undefined, Keyframe, Keyframe][] = [
     [panel, homeFrame(growth), there],
-    [bodyOf(panel), { opacity: 0 }, { opacity: 1 }],
-    [stray ? twinOf(panel) : undefined, { transform: stray }, { transform: "none" }],
-    [twinOf(panel)?.querySelector("[data-turns]"), { rotate: "0deg" }, { rotate: "180deg" }],
+    [body, { opacity: 0 }, { opacity: 1 }],
+    [stray ? twin : undefined, { transform: stray }, { transform: "none" }],
+    [twin?.querySelector("[data-turns]"), { rotate: "0deg" }, { rotate: "180deg" }],
   ];
   return parts.flatMap(([part, home, open]) =>
     part ? [part.animate(isOpening ? [home, open] : [open, home], options)] : [],
@@ -143,8 +149,8 @@ const move = (growth: Growth, isOpening: boolean): Animation[] => {
 
 const open = async (growth: Growth): Promise<void> => {
   if (Clock.reduced()) return;
-  const { panel } = growth;
-  const letGo = hold(panel);
+  const { body, panel } = growth;
+  const letGo = hold(body);
   const moves = move(growth, true);
   growing.set(panel, moves);
   await settled(moves);
@@ -155,16 +161,27 @@ const open = async (growth: Growth): Promise<void> => {
 /** One that closes while it still opens turns round from where it is. */
 const close = async (growth: Growth): Promise<void> => {
   if (Clock.reduced()) return;
-  const { panel } = growth;
+  const { body, panel } = growth;
   const opening = growing.get(panel);
   for (const one of opening ?? []) {
     one.effect?.updateTiming({ fill: "both" });
     one.reverse();
   }
-  if (!opening) hold(panel);
-  await settled(opening ?? move(growth, false));
+  const letGo = opening ? undefined : hold(body);
+  const moves = opening ?? move(growth, false);
+  folded.set(panel, () => {
+    for (const one of moves) one.cancel();
+    letGo?.();
+  });
+  await settled(moves);
+};
+
+/** A panel that is hidden when it closes, not removed, gets its own size back for the next time. */
+const rest = (panel: HTMLElement): void => {
+  folded.get(panel)?.();
+  folded.delete(panel);
 };
 
 const isGrowing = (panel: HTMLElement): boolean => growing.has(panel);
 
-export const Grow = { close, copy, homeOf, isGrowing, open, seat };
+export const Grow = { close, copy, homeOf, isGrowing, open, rest, seat };
