@@ -165,7 +165,7 @@ const open = async (growth: Growth): Promise<void> => {
   letGo();
 };
 
-/** One that closes while it still opens turns round from where it is. */
+/** One that closes while it still opens turns round from where it is. A press on the way reaches the trigger under it. */
 const close = async (growth: Growth): Promise<void> => {
   if (Clock.reduced()) return;
   const { body, panel } = growth;
@@ -176,7 +176,9 @@ const close = async (growth: Growth): Promise<void> => {
   }
   const letGo = opening ? undefined : hold(body);
   const moves = opening ?? move(growth, false);
+  panel.style.pointerEvents = "none";
   folded.set(panel, () => {
+    panel.style.removeProperty("pointer-events");
     for (const one of moves) one.cancel();
     letGo?.();
   });

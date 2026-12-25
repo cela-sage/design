@@ -300,7 +300,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-popover[data-over] > .ink-popover__body { min-width: 100%; }
 .ink-popover__mouth { flex: none; box-sizing: border-box; cursor: pointer; }
 .ink-popover__mouth > * { pointer-events: none; }
-.ink-popover__mouth :is(button, a) { background: none !important; }
+.ink-popover__mouth :is(button, a) { background: none !important; opacity: 1 !important; }
 .ink-popover__mouth [data-turns] { rotate: 180deg; }
 .ink-popover[data-over="start"] > .ink-popover__mouth { width: 100%; padding: var(--ink-seat-y) var(--ink-inset) calc(var(--ink-seat-y) - var(--ink-inset)) var(--ink-seat-x); }
 .ink-popover[data-over="start"] > .ink-popover__mouth > * { display: flex; min-width: var(--ink-seat-width); }
