@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import film from "../.storybook/film.mp4";
+import film from "../.storybook/film.mp4?inline";
 
 import Player from "./player.vue";
 

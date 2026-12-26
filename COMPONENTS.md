@@ -597,6 +597,7 @@ A video with Ink's own controls: one pill over the film, with play, the time, th
 - The controls leave 2.4 seconds after the pointer rests, and never while the film is paused. A press on the film pauses it, and on a touch screen brings the controls and puts them away.
 - Space or K plays and pauses, the arrows go 5 seconds back and on, M is the sound and F is full screen, wherever the focus is inside the player.
 - While the film loads, the played part of the line breathes. Nothing spins.
+- Serve the film from a place that answers `Range` requests, or a browser that opens it for the first time can't jump along the line. Cloudflare's static assets don't.
 - `label` says what the film is, for a screen reader. The corner is `radius-xl`, and a class changes it.
 
 Props: `invite`, `label*`, `poster`, `src*`
