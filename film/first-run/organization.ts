@@ -14,12 +14,12 @@ import { BEAT, lifted, poured, type FirstRun, type Layout } from "./script";
 /** Act two. The pool leaps to the top, pours down the lines an organization is drawn with, every drop becomes someone, and all of it runs back up into the chief. */
 export const organization = (
   stage: Stage,
-  { domains }: FirstRun,
+  { domains, who = CHIEF }: FirstRun,
   { at, gathered, landing }: { at: Layout; gathered: Gathering; landing: Landing },
 ): ((now: number, inks: Ink[]) => void) => {
   const { chief: top, lead, middle, team } = at;
   const chart = draw(stage.back, "g");
-  const chief = actor(stage.cast, CHIEF);
+  const chief = actor(stage.cast, who);
   const drop = (top.size / 32) * 15;
   const full = gathered.radius(BEAT.leap);
   const jump = leap({
@@ -47,7 +47,7 @@ export const organization = (
   const spread = Math.min(296, 1184 / Math.max(1, domains.length));
   const foot = lead.y + lead.size / 2 + 38;
   const wires: ReturnType<typeof wire>[] = [];
-  const people = domains.map(({ members, name, who }, index) => {
+  const people = domains.map(({ members, name, who: leader }, index) => {
     const x = middle + (index - (domains.length - 1) / 2) * spread;
     const start = BEAT.pour + 0.035 * index;
     const down = route(
@@ -101,7 +101,7 @@ export const organization = (
         x: seatX,
       };
     });
-    return { actor: actor(stage.cast, who), label, run, seats, x };
+    return { actor: actor(stage.cast, leader), label, run, seats, x };
   });
 
   return (now: number, inks: Ink[]): void => {

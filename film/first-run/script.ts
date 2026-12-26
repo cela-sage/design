@@ -10,8 +10,12 @@ export interface Lead {
 export interface FirstRun {
   domains: Lead[];
   folders: string[];
+  /** How the title ends, "an organization out." when unset. */
+  out?: string;
   /** How fast it plays: 2 takes half as long. */
   pace?: number;
+  /** Who stands on top, Chief of Staff when unset. */
+  who?: Who;
 }
 
 export const BEAT = {
