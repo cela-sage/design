@@ -48,11 +48,11 @@ export const Project: Story = {
 export const Cast: Story = {
   render: () => ({
     components: { AgentAvatar },
-    template: `<div class="ink-stage" style="gap: 16px"><AgentAvatar name="Chief of Staff" rank="chief" :size="48" /><AgentAvatar name="Rae" rank="project" color="#76b900" :size="48" /><AgentAvatar name="Blair" rank="lead" color="pink" eyes="tall" wear="megaphone" :size="40" /><AgentAvatar name="Ona" rank="lead" color="pink" wear="flag" :size="32" /><AgentAvatar name="Nova" color="pink" :size="32" /><AgentAvatar name="Pike" color="pink" :size="32" /><AgentAvatar name="Bill" rank="lead" color="teal" eyes="half" wear="money-bag" :size="40" /><AgentAvatar name="Wren" color="teal" :size="32" /><AgentAvatar name="Juno" color="teal" :size="32" /><AgentAvatar name="Odin" rank="lead" wear="chip" :size="40" mono :animated="false" /></div>`,
+    template: `<div class="ink-stage" style="gap: 16px"><AgentAvatar name="Chief of Staff" rank="chief" :size="48" /><AgentAvatar name="Rae" rank="project" color="#76b900" :size="48" /><AgentAvatar name="Blair" rank="lead" color="pink" eyes="tall" wear="tulip" :size="40" /><AgentAvatar name="Ona" rank="lead" color="pink" wear="flag" :size="32" /><AgentAvatar name="Nova" color="pink" :size="32" /><AgentAvatar name="Pike" color="pink" :size="32" /><AgentAvatar name="Bill" rank="lead" color="teal" eyes="round" wear="pumpkin" :size="40" /><AgentAvatar name="Wren" color="teal" :size="32" /><AgentAvatar name="Juno" color="teal" :size="32" /><AgentAvatar name="Odin" rank="lead" eyes="round" wear="onion" :size="40" mono :animated="false" /></div>`,
   }),
 };
 
-/** The plain heads. A team's lead has one with a flag in it, and a domain's lead has one until its drawing is there. */
+/** The plain heads. A team's lead has one with a flag in it, and a domain's lead has one until its plant is there. */
 export const Heads: Story = {
   render: () => ({
     components: { AgentAvatar },
@@ -66,18 +66,18 @@ export const Objects: Story = {
   render: () => ({
     components: { AgentAvatar },
     setup: () => ({ objects: Object.keys(window.InkAvatar.spec.objects) }),
-    template: `<div class="ink-stage" style="gap: 32px 24px"><div v-for="o in objects" :key="o" style="display: flex; flex-direction: column; align-items: center; gap: 10px"><AgentAvatar :name="o" rank="lead" :size="48" :wear="o" /><span class="ink-label">{{ o }}</span></div></div>`,
+    template: `<div class="ink-stage" style="gap: 32px 24px"><div v-for="o in objects" :key="o" style="display: flex; flex-direction: column; align-items: center; gap: 10px"><AgentAvatar :name="o" rank="lead" eyes="round" :size="48" :wear="o" /><span class="ink-label">{{ o }}</span></div></div>`,
   }),
 };
 
 /** A lead can wear a drawing that is not in the set, passed as its markup. */
 export const Drawn: Story = {
   args: {
-    color: "lemon",
+    color: "pink",
     eyes: "round",
     name: "Basil",
     rank: "lead",
-    wear: `<path d="M2.4 11H29.6V18.6A13.6 12.8 0 0 1 2.4 18.6z" fill="body" eyes="20"/><path d="M3.4 9.4C-.4 7.6 -.8 3.2 2.2 .8C4.6 -1.2 8 -1.2 9.8 .2C11 -3 13.4 -4.4 16 -4.4C18.6 -4.4 21 -3 22.2 .2C24 -1.2 27.4 -1.2 29.8 .8C32.8 3.2 32.4 7.6 28.6 9.4V12H3.4Z"/><rect x="1" y="9.4" width="30" height="4.6" rx="1.8"/><path d="M10.4 5.4V8.4M16 3.8V8.4M21.6 5.4V8.4" fill="none" stroke="detail" stroke-width="1.8" stroke-linecap="round"/>`,
+    wear: `<path d="M16 5.6C20 3.4 35 3 35 17.6C35 27.6 27 32.2 16 32.2C5 32.2 -3 27.6 -3 17.6C-3 3 12 3.4 16 5.6z" fill="body" eyes="18.6"/><path d="M16 2.6V-3.2Q16 -5.2 18.4 -5.6" fill="none" stroke="object" stroke-width="3.6" stroke-linecap="round"/><path d="M16 .4C18.4 2.2 21.6 2 27 .4Q29 0 28 1.8C26 5 23.4 6.4 21 7C21.2 8.8 20.8 10 19.4 11.4Q18.6 12.2 17.8 11.2L16 8.8L14.2 11.2Q13.4 12.2 12.6 11.4C11.2 10 10.8 8.8 11 7C8.6 6.4 6 5 4 1.8Q3 0 5 .4C10.4 2 13.6 2.2 16 .4Z" fill="object"/>`,
   },
 };
 

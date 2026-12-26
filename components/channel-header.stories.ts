@@ -11,7 +11,7 @@ const meta = {
     title: "auth",
     meta: "Sign-in, sessions and rate limits",
     agents: [
-      { name: "Lachlan", color: "cobalt", eyes: "keen", rank: "lead", state: "thinking", wear: "padlock" },
+      { name: "Lachlan", color: "cobalt", eyes: "round", rank: "lead", state: "thinking", wear: "artichoke" },
       { name: "Nova", color: "cobalt", state: "working" },
       { name: "Pike", color: "cobalt" },
     ],

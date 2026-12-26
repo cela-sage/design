@@ -15,9 +15,9 @@ const meta = {
           name: "Lachlan",
           activity: "Reading the session code",
           color: "cobalt",
-          eyes: "keen",
+          eyes: "round",
           state: "thinking",
-          wear: "padlock",
+          wear: "artichoke",
         },
         members: [
           { name: "Nova", activity: "Planning rate limiting", color: "cobalt", state: "working" },
@@ -30,9 +30,9 @@ const meta = {
           name: "Bill",
           activity: "Blocked on a review",
           color: "teal",
-          eyes: "half",
+          eyes: "round",
           state: "blocked",
-          wear: "money-bag",
+          wear: "pumpkin",
         },
         members: [
           { name: "Wren", color: "teal", state: "done" },
