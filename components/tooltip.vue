@@ -5,6 +5,7 @@ import {
   nextTick,
   onBeforeUnmount,
   ref,
+  shallowRef,
   useId,
   useSlots,
   useTemplateRef,
@@ -39,6 +40,8 @@ const bubble = useTemplateRef<HTMLSpanElement>("bubble");
 const hovered = ref(false);
 const pressed = ref(false);
 const spot = ref<{ left: number; top: number; side: Side }>();
+// What fills the screen hides everything outside it, so there the hint is drawn inside it.
+const home = shallowRef<Element | string>("body");
 const shown = computed(() => open ?? (hovered.value && !pressed.value));
 let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -92,6 +95,7 @@ watch(
     spot.value = undefined;
     window.removeEventListener("scroll", onScroll, true);
     if (!isShown) return;
+    home.value = document.fullscreenElement ?? "body";
     await nextTick();
     measure();
     window.addEventListener("scroll", onScroll, true);
@@ -123,7 +127,7 @@ const control = (): VNode | undefined => {
     @pointerdown="press"
   >
     <component :is="control()" />
-    <Teleport to="body">
+    <Teleport :to="home">
       <span
         v-if="shown"
         :id="id"
