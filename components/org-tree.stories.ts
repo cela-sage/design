@@ -53,3 +53,42 @@ const meta = {
 export default meta;
 
 export const Playground: Story = {};
+
+export const Projects: Story = {
+  args: {
+    chief: { name: "Chief of Staff", activity: "Moss has a sign-off for you" },
+    current: undefined,
+    domains: [
+      {
+        name: "Tidal",
+        lead: {
+          name: "Milo",
+          activity: "Planning the next release",
+          color: "#3f8cff",
+          rank: "project",
+          state: "thinking",
+        },
+        members: [
+          { name: "Drew", color: "violet", eyes: "round", rank: "lead", state: "working", wear: "pear" },
+          { name: "Graham", color: "amber", eyes: "round", rank: "lead", wear: "corn" },
+        ],
+      },
+      {
+        name: "Moss",
+        lead: {
+          name: "Fern",
+          activity: "Ready for your sign-off",
+          color: "#13c26b",
+          rank: "project",
+          state: "needs",
+          waiting: 1,
+        },
+        members: [
+          { name: "Wren", color: "sky", eyes: "round", rank: "lead", state: "done", wear: "cactus" },
+          { name: "Blair", color: "pink", eyes: "tall", rank: "lead", state: "working", wear: "tulip" },
+        ],
+      },
+    ],
+    label: "Every project",
+  },
+};

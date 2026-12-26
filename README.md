@@ -394,7 +394,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 
 - `TeamRow`: A team in the sidebar: its name and its lead's face. A second line appears only when something is off.
 - `RosterRow`: One agent in the sidebar roster: avatar, name, one line of activity, and an inverted count when items wait on the person.
-- `OrgTree`: The whole team in one view: the Chief of Staff on top, one lead per domain under it, and each lead's contributors below.
+- `OrgTree`: The whole team in one view: the Chief of Staff on top, one lead per domain under it, and each lead's contributors below. Or every project, with its lead and the leads of its domains.
 - `ChannelHeader`: The top of a channel: what it is, who is in it, and the few actions that apply to the whole channel.
 - `AgentCard`: One agent's profile: who it is, what it is doing now, a few facts, and what you can do with it.
 - `Message`: One entry in a channel's timeline: an agent's message, a person's message, or a system event.
