@@ -587,6 +587,20 @@ To draw one of your own, see [FILM.md](./FILM.md): a whole small film, and every
 
 Props: `clock`, `hold`, `make*`, `now`, `still` · Events: `@end` · Slots: `#default`
 
+### Player
+
+A video with Ink's own controls: one pill over the film, with play, the time, the line, the sound and full screen.
+
+- Use it for any video a person watches, in place of the browser's `controls`. For a scene that is drawn, use `Film`.
+- `invite` is for a film on a page. It plays silently while it is looked at, under one button with these words ("Watch with sound"). A press starts it from the beginning with its sound, and the button grows into the controls. It pauses while less than half of it is on screen, and goes on when it is back.
+- With `prefers-reduced-motion` the silent film stands still on its `poster` until it is pressed.
+- The controls leave 2.4 seconds after the pointer rests, and never while the film is paused. A press on the film pauses it, and on a touch screen brings the controls and puts them away.
+- Space or K plays and pauses, the arrows go 5 seconds back and on, M is the sound and F is full screen, wherever the focus is inside the player.
+- While the film loads, the played part of the line breathes. Nothing spins.
+- `label` says what the film is, for a screen reader. The corner is `radius-xl`, and a class changes it.
+
+Props: `invite`, `label*`, `poster`, `src*`
+
 ### Cue
 
 One thing that comes in at a time on the scene's clock, and leaves at another.
