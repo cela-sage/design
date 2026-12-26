@@ -581,6 +581,8 @@ import { firstRun } from "@cela/design/film";
 </template>
 ```
 
+`firstRun` puts Chief of Staff on top. `who` puts someone else there, such as the lead of one project, and `out` changes how the title ends. The face and the title inside the `Film` have to say the same.
+
 To draw one of your own, see [FILM.md](./FILM.md): a whole small film, and everything in `@cela/design/film`.
 
 Props: `clock`, `hold`, `make*`, `now`, `still` · Events: `@end` · Slots: `#default`

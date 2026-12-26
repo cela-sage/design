@@ -14,7 +14,7 @@ export interface Landing {
 }
 
 /** Act three. The whole sentence lifts into the real headline, and its full stop falls and opens into the button. */
-export const land = (stage: Stage, root: HTMLElement, at: Layout): Landing => {
+export const land = (stage: Stage, root: HTMLElement, { at, out }: { at: Layout; out: string }): Landing => {
   const part = (name: string): HTMLElement | undefined =>
     root.querySelector<HTMLElement>(`[data-film="${name}"]`) ?? undefined;
   const parts = { face: part("face"), go: part("go"), lead: part("lead"), name: part("name"), title: part("title") };
@@ -28,7 +28,7 @@ export const land = (stage: Stage, root: HTMLElement, at: Layout): Landing => {
   const flying = draw(stage.front, "g");
   const flyClip = draw(stage.defs, "clipPath", { id: `${stage.uid}-second` });
   draw(flyClip, "rect", { height: at.line.size * 1.02, width: at.width, y: at.line.baseline - at.line.size * 0.78 });
-  const line = setLine(flying, "an organization out.", { cx: at.middle, ...at.line });
+  const line = setLine(flying, out, { cx: at.middle, ...at.line });
   const homes = spots.slice(-line.length);
 
   const big = at.line.size / size;
