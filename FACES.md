@@ -29,7 +29,7 @@ Whoever leads a project or a domain is a plant, and everyone who works for them 
 Three things make a lead's plant:
 
 1. **It does what the job does.** Take what the job is for, in one verb, and find what grows that way. Security keeps things behind layers, so it is an artichoke. Data is rows of small things, so it is corn. A plant that only stands near the job, such as a coffee bean for an office, says nothing.
-2. **It is one fat, soft shape with a face.** The eyes are `round` or `tall` and wide open. There are few lines inside, and what makes it that plant stands on its head or at its sides: a cap, a stalk, petals, arms.
+2. **It is one fat, soft shape with a face.** The eyes are `round` and wide open, or `tall` on the tulip and the strawberry. There are few lines inside, and what makes it that plant stands on its head or at its sides: a cap, a stalk, petals, arms.
 3. **It wears at most one small thing, and only when the plant alone doesn't say it.** Glasses, a monocle, a bow tie, a headset. Two are a costume.
 
 | Plant | Leads | Because it |
