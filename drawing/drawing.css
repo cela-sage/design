@@ -120,6 +120,11 @@ strong,
   stroke-width: 2;
 }
 
+/* Black or white, whichever reads on the colour under it, since a logo's colour is the same in both themes. */
+:root {
+  --on-agent: oklch(from var(--ink-who, var(--invert)) clamp(0.2, (0.6 - l) * 999, 1) 0 0);
+}
+
 /* Words follow the box they stand on, whether a group holds both or they come right after it. */
 .ink-main:has(.ink-box) text,
 .ink-box.ink-main + text,

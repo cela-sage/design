@@ -1,7 +1,5 @@
-import "../utils/ink-avatar.js";
-
 import type { InkAvatarPart, InkAvatarSpec } from "../utils/ink-avatar";
-import type { Agent } from "../utils/agent";
+import { Agent } from "../utils/agent";
 
 import { blend, circle, fromPath, type Shape } from "./shape";
 import { draw, place, show, type Placement } from "./svg";
@@ -107,10 +105,12 @@ const shadeOf = (body: string): Paint["worn"] => ({
   object: `color-mix(in oklab, ${body} 50%, var(--ink))`,
 });
 const paintOf = (hue: Agent.Color): Paint => {
-  const body = hue === "ink" ? "var(--chief-edge)" : `var(--agent-${hue})`;
+  const body = Agent.hue(hue) ?? "var(--chief-edge)";
   const worn = shadeOf(body);
-  if (hue !== "ink") return { body, eye: "var(--canvas)", pupil: "var(--ink)", worn };
-  return { body, eye: "var(--chief-eye)", pupil: "var(--chief)", skin: "var(--chief)", worn };
+  const bright = { body, eye: "var(--chief-eye)", pupil: "var(--chief)", worn };
+  if (hue === "ink") return { ...bright, skin: "var(--chief)" };
+  if (hue.startsWith("#")) return bright;
+  return { body, eye: "var(--canvas)", pupil: "var(--ink)", worn };
 };
 
 const partsOf = (who: Who) => {

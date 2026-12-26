@@ -122,6 +122,17 @@
         ],
         "base": 27.5
       },
+      "seedling": {
+        "path": "M7 6h18a7 7 0 0 1 7 7v11a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7v-11a7 7 0 0 1 7-7z",
+        "leaf": "M14.5 7V3.6C9.6 3.8 6.2 1.6 5.7-3.2Q5.6-4.4 6.8-4.4C12-4.4 15-2.6 16 .8C17-2.6 20-4.4 25.2-4.4Q26.4-4.4 26.3-3.2C25.8 1.6 22.4 3.8 17.5 3.6V7z",
+        "face": [
+          15,
+          11
+        ],
+        "middle": 17,
+        "lift": 2.5,
+        "base": 31
+      },
       "bell": {
         "path": "M4.92 10.53A7 7 0 0 1 11.64 5.5L20.36 5.5A7 7 0 0 1 27.08 10.53L30.92 23.59A5 5 0 0 1 26.12 30L5.88 30A5 5 0 0 1 1.08 23.59z",
         "face": [
@@ -644,6 +655,14 @@
           "ink"
         ]
       },
+      "project": {
+        "silhouettes": [
+          "seedling"
+        ],
+        "eyes": [
+          "round"
+        ]
+      },
       "lead": {
         "silhouettes": [
           "bell",
@@ -1086,6 +1105,13 @@
       seed: (x % 997) / 997
     };
   }
+  var LOGO = /^#[\da-f]{6}$/i;
+  /* A logo's colour is the same in both themes, and only one too dark for the eyes or too pale for a light ground is moved into sight. */
+  function hueOf(color, theme) {
+    if (LOGO.test(color)) return 'light-dark(oklab(from ' + color + ' clamp(.55,l,.8) a b),oklab(from ' + color + ' max(.55,l) a b))';
+    var hue = SPEC.colors[color];
+    return hue && 'var(--agent-' + color + ',' + (theme === 'light' ? hue.light : hue.dark) + ')';
+  }
   /* ---------- what a lead wears, and the head it is part of: a drawing as plain markup, read into parts and nothing else ---------- */
 
   var TAGS = /^(path|circle|ellipse|rect|polygon|line)$/;
@@ -1214,6 +1240,7 @@
     version: '2.0.0',
     get spec() { return SPEC; },
     look: function (name, role) { var l = lookFor(name, role); return { shape: l.shape, eyes: l.eyes, color: l.color }; },
+    hue: function (color) { return hueOf(color); },
     parts: partsOf,
     head: headOf,
     states: function () { return Object.keys(SPEC.states); },
@@ -1346,7 +1373,8 @@
     ':host{display:inline-block;flex:none;vertical-align:middle;line-height:0;' +
       '--_ink:var(--ink,#ededed);--_canvas:var(--canvas,#161616);--_danger:var(--danger,#f87171);' +
       '--_chief:var(--chief,#ededed);--_chief-eye:var(--chief-eye,#161616);--_chief-edge:var(--chief-edge,#ededed)}' +
-    ':host([theme="light"]){--_ink:var(--ink,#1c1c1c);--_canvas:var(--canvas,#d5d5d5);--_danger:var(--danger,#b61819);' +
+    ':host([theme="dark"]){color-scheme:dark}' +
+    ':host([theme="light"]){color-scheme:light;--_ink:var(--ink,#1c1c1c);--_canvas:var(--canvas,#d5d5d5);--_danger:var(--danger,#b61819);' +
       '--_chief:var(--chief,#fbfbfb);--_chief-eye:var(--chief-eye,#262626);--_chief-edge:var(--chief-edge,#787878)}' +
     ':host([hidden]){display:none}' +
     'svg{display:block;width:100%;height:100%;overflow:visible}' +
@@ -1357,9 +1385,9 @@
     '.line{fill:none;stroke:var(--_canvas);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}' +
     '.ring{fill:none;stroke:var(--invert,var(--_ink));stroke-width:1.6}' +
     '.chief .body{fill:var(--_chief-edge)}' +
-    '.skin,.chief .pupil{fill:var(--_chief)}' +
-    '.chief .white{fill:var(--_chief-eye)}' +
-    '.chief .line{stroke:var(--_chief-eye)}';
+    '.skin,:is(.chief,.logo) .pupil{fill:var(--_chief)}' +
+    ':is(.chief,.logo) .white{fill:var(--_chief-eye)}' +
+    ':is(.chief,.logo) .line{stroke:var(--_chief-eye)}';
   var shared = null;
   try {
     if (root.CSSStyleSheet && 'adoptedStyleSheets' in root.Document.prototype) { shared = new root.CSSStyleSheet(); shared.replaceSync(CSS); }
@@ -1457,7 +1485,7 @@
       var shape = SPEC.silhouettes[this.getAttribute('shape')] ? this.getAttribute('shape') : look.shape;
       var eyes = SPEC.eyes[this.getAttribute('eyes')] ? this.getAttribute('eyes') : look.eyes;
       var asked = this.getAttribute('color');
-      var color = on(this, 'mono') ? 'ink' : (asked === 'ink' || SPEC.colors[asked]) ? asked : look.color;
+      var color = on(this, 'mono') ? 'ink' : (asked === 'ink' || hueOf(asked)) ? asked : look.color;
       var size = parseFloat(this.getAttribute('size')) || 32;
       var wear = this.getAttribute('wear') || undefined;
       var sil = headOf(shape, wear), eye = SPEC.eyes[eyes], rig = SPEC.rig;
@@ -1469,12 +1497,10 @@
       if (this._svg) this._shadow.removeChild(this._svg);
       var label = (name || 'Agent') + ', ' + (asleep && given !== 'idle' ? def.label + ', ' + SPEC.states[given].label : def.label);
       var pale = color === 'ink' && !on(this, 'mono') && !def.body;
-      var el = this._svg = svg('svg', { viewBox: '0 0 32 32', role: 'img', 'aria-label': label, focusable: 'false', 'class': pale ? 'chief' : undefined });
-      if (def.body) el.style.setProperty('--_body', 'var(--_' + def.body + ')');
-      else if (SPEC.colors[color]) {
-        var hue = SPEC.colors[color];
-        el.style.setProperty('--_body', 'var(--agent-' + color + ',' + (this.getAttribute('theme') === 'light' ? hue.light : hue.dark) + ')');
-      }
+      var kind = pale ? 'chief' : LOGO.test(color) && !def.body ? 'logo' : undefined;
+      var el = this._svg = svg('svg', { viewBox: '0 0 32 32', role: 'img', 'aria-label': label, focusable: 'false', 'class': kind });
+      var hue = def.body ? 'var(--_' + def.body + ')' : hueOf(color, this.getAttribute('theme'));
+      if (hue) el.style.setProperty('--_body', hue);
       if (this.getAttribute('activity')) svg('title', {}, el).textContent = (name || 'Agent') + ': ' + this.getAttribute('activity');
       var clip = svg('clipPath', { id: 'face' }, svg('defs', {}, el));
       svg('path', { d: sil.path }, clip);

@@ -5,7 +5,8 @@ Every agent's face is a flat silhouette with two large eyes. Who the agent is de
 | Who | What it looks like |
 | --- | --- |
 | Chief of Staff | The tile, pale, always the same |
-| Its aides | The sprout, in the same colours |
+| The lead of a project | The seedling, a low tile with two leaves, in the main colour of the project's logo |
+| An aide | The sprout, a smaller tile with one leaf, in the colour of whoever split it off |
 | The lead of a domain | One piece with its job: it is the padlock or the piggy bank, or it wears the headset or the hard hat |
 | The lead of a team | One of 24 plain heads with a `flag` planted in it |
 | Everyone else | One of eleven plain shapes with nothing on, told apart by shape and eyes |
@@ -13,6 +14,7 @@ Every agent's face is a flat silhouette with two large eyes. Who the agent is de
 A domain has one colour, and everyone in it wears that colour. No two domains share one. No two leads of a project look alike either, so an outline alone says who it is.
 
 ```vue
+<AgentAvatar name="Rae" rank="project" color="#76b900" />
 <AgentAvatar name="Blair" rank="lead" color="pink" eyes="tall" wear="megaphone" />
 <AgentAvatar name="Ona" rank="lead" color="pink" shape="cloud" wear="flag" />
 <AgentAvatar name="Nova" color="pink" />
@@ -51,7 +53,7 @@ The body stands in 32 by 32 units, and the rest may reach from x -4 to 36 and fr
 4. Most of the picture is the body. The object is one or two big parts of it, and it meets the body along a wide edge, not at a point.
 5. No part and no gap is thinner than 2, and no detail thinner than 1.4. Two to eight elements in all, and up to three kinds of detail.
 6. Nothing reads as a mouth or a second pair of eyes: no short line under the eyes, no two round holes side by side.
-7. No letters and no logos, but for the one sign that names a thing, such as `$` on a money bag. A leaf is the sprout's, a flag and a bulb are a team lead's.
+7. No letters and no logos, but for the one sign that names a thing, such as `$` on a money bag. A leaf is the seedling's and the sprout's, a flag and a bulb are a team lead's.
 8. Look at it at 28px, asleep and awake, in both themes, before you keep it.
 
 To add one to the set, put it in `objects` in `utils/ink-avatar.js`, keys in alphabetical order.
