@@ -28,7 +28,7 @@ const emit = defineEmits<{ select: [name: string] }>();
     type="button"
     @click="emit('select', agent.name)"
   >
-    <AgentAvatar v-bind="Agent.face(agent)" :rank="rank" :size="size" />
+    <AgentAvatar v-bind="Agent.face(agent)" :rank="agent.rank ?? rank" :size="size" />
     <span class="ink-org__text">
       <span class="ink-org__name">
         {{ agent.name }}

@@ -712,10 +712,11 @@ Props: `activity`, `color`, `current`, `eyes`, `name*`, `rank`, `shape`, `state`
 
 ### OrgTree
 
-The whole team in one view: the Chief of Staff on top, one lead per domain under it, and each lead's contributors below.
+The whole team in one view: the Chief of Staff on top, one lead per domain under it, and each lead's contributors below. Or every project in one view, with a lead per project and the leads of its domains below.
 
 - This is the map of who hands work to whom. Use it for the team overview and for picking a channel; use `RosterRow` for the everyday sidebar.
 - `chief` is one agent. `domains` is a list of `{ name, lead, members }`; every agent is `{ name, state, activity, waiting }` and may carry its `shape`, `eyes`, `color` and `wear`.
+- An agent's face follows its place in the chart, unless it says its own `rank`. For every project in one view, `domains` holds the projects, each `lead` has `rank: "project"` and each member `rank: "lead"`.
 - It lays itself out by the width it is given, not the screen: a chart with `line-strong` connectors when there is room, an indented outline under 520px (phone, sidebar). Same markup, same reading order.
 - Each agent is a button. Pass `current` (a name) to mark the open one and listen to `@select`, which carries the name, to open another.
 - `activity` is one line, present tense. `waiting` shows the inverted count, only for items that need the person.
