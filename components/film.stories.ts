@@ -18,22 +18,22 @@ const SCRIPT: Script = {
     {
       members: team("orchid", ["Iris", "Hollis", "Juno"]),
       name: "Product",
-      who: { name: "Pax", color: "orchid", eyes: "specs", rank: "lead", wear: "parcel" },
+      who: { name: "Pax", color: "orchid", eyes: "round", rank: "lead", wear: "mushroom" },
     },
     {
       members: team("sky", ["Kai", "Nova", "Remy"]),
       name: "Engineering",
-      who: { name: "Wren", color: "sky", eyes: "half", rank: "lead", wear: "hard-hat" },
+      who: { name: "Wren", color: "sky", eyes: "round", rank: "lead", wear: "cactus" },
     },
     {
       members: team("amber", ["Theo", "Milo", "Sol"]),
       name: "Applied AI",
-      who: { name: "Chip", color: "amber", eyes: "band", rank: "lead", wear: "chip" },
+      who: { name: "Chip", color: "amber", eyes: "round", rank: "lead", wear: "onion" },
     },
     {
       members: team("lime", ["Lena", "Hugo"]),
       name: "Marketing",
-      who: { name: "Blair", color: "lime", eyes: "tall", rank: "lead", wear: "megaphone" },
+      who: { name: "Blair", color: "lime", eyes: "tall", rank: "lead", wear: "tulip" },
     },
   ],
   folders: ["Cela", "cela", "cli", "design", "sage", "sidecar", "sites"],

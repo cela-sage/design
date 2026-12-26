@@ -101,6 +101,7 @@ interface Paint {
   worn: Record<string, string>;
 }
 const shadeOf = (body: string): Paint["worn"] => ({
+  dark: "light-dark(var(--ink), var(--canvas))",
   detail: `color-mix(in oklab, ${body} 76%, var(--canvas))`,
   object: `color-mix(in oklab, ${body} 50%, var(--ink))`,
 });
@@ -180,6 +181,10 @@ export const actor = (parent: Element, who: Who): Actor => {
     draw(group, "circle", { cy: eye.pupilY ?? 0, r: eyeAt(eye, offset).pupil });
     return { group, offset };
   });
+  const lenses = (body.lenses ?? []).map((offset) => {
+    const ring = { fill: "none", r: rig.lens, stroke: paint.worn["object"] ?? "none", "stroke-width": 2 };
+    return { node: draw(figure, "circle", ring), offset };
+  });
   const wear = drawWorn(figure, { parts: worn, shades: paint.worn, stand: body.wear ?? [0, rig.wear] });
 
   const act = ({ color = 1, form = 1, open = 1, opacity = 1, pose = {}, shape, size, x, y }: Act): void => {
@@ -215,6 +220,10 @@ export const actor = (parent: Element, who: Who): Actor => {
       const spot = project({ pitch, yaw }, { ...feature, offset });
       const width = 0.55 + 0.45 * open;
       place(group, { ...spot, scale: spot.scale * width, scaleY: spot.scaleY * Math.max(0.05, lid * open) });
+    }
+    for (const { node: lens, offset } of lenses) {
+      show(lens, open);
+      place(lens, project({ pitch, yaw }, { ...feature, offset }));
     }
     const lead = (turn: number): number => turn + rig.pupilLead * Math.sin(turn * DEGREE);
     for (const { group, offset } of pupils) {

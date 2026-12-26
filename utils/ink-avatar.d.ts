@@ -22,14 +22,15 @@ export type InkAvatarTarget = 'pointer' | string | Element | { x: number; y: num
 /** How a face stands: the head in degrees, the lid from 0 to 1, and in its 32 units how far the body is lifted. */
 export interface InkAvatarPose { dy: number; lid: number; pitch: number; sq: number; tilt: number; yaw: number }
 export interface InkAvatarLook { shape: InkAvatarShape; eyes: InkAvatarEyes; color: InkAvatarColor | InkAvatarLogo; wear?: string }
-/** One shape of what a lead wears, whose fill and stroke are `body`, `object`, `detail` or `none`. The `body` is the head it is part of, and its `eyes` is how far down the eyes sit. */
+/** One shape of what a lead wears, whose fill and stroke are `body`, `object`, `detail`, `dark` or `none`. The `body` is the head it is part of, its `eyes` is how far down the eyes sit, and its `lenses` puts a monocle (1) or glasses (2) on them. */
 export interface InkAvatarPart { tag: 'circle' | 'ellipse' | 'line' | 'path' | 'polygon' | 'rect'; at: Record<string, string> }
-/** `leaf` stands above the body's 32 units, flat in the colour of its edge. `middle` is how far down the face's middle is and `lift` how far the eyes sit above it. `wear` is how far right and down an object moves to stand on this body. The rig has what one leaves out. */
+/** `leaf` stands above the body's 32 units, flat in the colour of its edge. `middle` is how far down the face's middle is and `lift` how far the eyes sit above it. `wear` is how far right and down an object moves to stand on this body, and `lenses` how far each lens stands from the middle of the face. The rig has what one leaves out. */
 export interface InkAvatarSilhouette {
   path: string;
   leaf?: string;
   face: [number, number];
   base: number;
+  lenses?: number[];
   lift?: number;
   middle?: number;
   wear?: [number, number];
@@ -79,11 +80,11 @@ export interface InkAvatarSpec {
     joined?: boolean; single?: boolean; mirror?: boolean; other?: { white: InkAvatarWhite; pupil: number };
   }>;
   glyphs: Record<string, string>;
-  /** What a lead can wear by name, each as markup in the words `body`, `object` and `detail`. */
+  /** What a lead can wear by name, each as markup in the words `body`, `object`, `detail` and `dark`. */
   objects: Record<string, string>;
   colors: Record<string, { dark: string; light: string }>;
   roles: Record<string, { silhouettes: string[]; eyes?: string[]; colors?: string[] }>;
-  rig: { edge: number; eyeLift: number; lean: number; pupilLead: number; squashWidth: number; wear: number; [part: string]: unknown };
+  rig: { edge: number; eyeLift: number; lean: number; lens: number; pupilLead: number; squashWidth: number; wear: number; [part: string]: unknown };
   states: Record<string, InkAvatarMotion>;
   gestures: Record<string, InkAvatarMotion>;
   /** Presence, not a state: its own colour, eyes shut and still, for an agent that is not running. */
@@ -98,7 +99,7 @@ export interface InkAvatarElement extends HTMLElement {
   shape: InkAvatarShape | null;
   eyes: InkAvatarEyes | null;
   color: InkAvatarColor | InkAvatarLogo | null;
-  /** What a lead wears: a name in the spec's objects, or markup of plain shapes in the words `body`, `object` and `detail`. */
+  /** What a lead wears: a name in the spec's objects, or markup of plain shapes in the words `body`, `object`, `detail` and `dark`. */
   wear: string | null;
   /** Only matters without Ink's tokens on the page: which fallback colours to use. */
   theme: 'dark' | 'light' | null;
