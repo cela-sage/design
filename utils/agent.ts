@@ -3,6 +3,7 @@ import "./ink-avatar.js";
 import type {
   InkAvatarColor,
   InkAvatarEyes,
+  InkAvatarLogo,
   InkAvatarLook,
   InkAvatarRank,
   InkAvatarShape,
@@ -21,7 +22,7 @@ export interface Agent {
 }
 
 export namespace Agent {
-  export type Color = InkAvatarColor;
+  export type Color = InkAvatarColor | InkAvatarLogo;
   export type Eyes = InkAvatarEyes;
   export type Look = InkAvatarLook;
   export type Rank = InkAvatarRank;
@@ -42,8 +43,7 @@ const LABEL: Record<Agent.State, string> = {
 };
 
 // An agent's colour as a value, for the live marks that carry it. The Chief of Staff is ink, a pale face with no colour of its own, so it has none.
-const hue = (color?: Agent.Color): string | undefined =>
-  color && color !== "ink" ? `var(--agent-${color})` : undefined;
+const hue = (color?: Agent.Color): string | undefined => color && InkAvatar.hue(color);
 
 // Working and Thinking are the two live states, the ones that carry the agent's colour.
 const isLive = (state: Agent.State): boolean => state === "working" || state === "thinking";
