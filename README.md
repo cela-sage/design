@@ -247,11 +247,12 @@ Sidecar is one space (principle 16): the person never loses their place, because
 - **One prompt.** It stays at the foot of the window at every depth, and only who hears it changes: its face and its words turn to whoever the person is looking at, and ⌘K turns them to the Chief of Staff. What it needs, such as commands, an ask or a file, rises out of its top edge as a tray and folds back into it (`Composer` with `#start` and `#tray`).
 - **Where it ends.** A real interruption may be a modal, because stopping the person is the point: confirming the delete of a domain and its teams. The test is whether the person is going deeper into something or being stopped.
 
-There are four ways to get from one screen to the next. `Space` draws the first two, and the third when there is a `Flow` around the page:
+There are five ways to get from one screen to the next. `Space` draws the first three, and the fourth when there is a `Flow` around the page:
 
 | Move | What it is for | How |
 | --- | --- | --- |
 | Grow and fold | A thing opens into its detail: a project into its board, a card into its ticket | Its box travels to its new place and size, corners and fill with it. What was inside leaves, and the detail arrives in the room it made. |
+| Zoom | A whole screen that is one thing among others on the next: a project and its row in the list of projects | Its picture gets smaller until it is the row, and comes back out of it over the list. |
 | Carry | Whatever is on both screens: a title, an agent, a tag | It travels whole. It is never faded out in one place and in at another. |
 | Flow | What is given to an agent, and what comes out of one | Its ink flows to its new place while the boxes travel under it ([Live ink](#live-ink)). |
 | Pour | Work turning into agents, in a scene | Ink ([Scenes](#scenes)). |

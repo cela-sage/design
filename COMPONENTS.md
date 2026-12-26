@@ -490,6 +490,8 @@ Scenes for the moments that are motion graphics: a first run, an arrival, a hero
 
 - Give a thing the same `data-space` key on both screens and it is one thing: a project's card and its board, a ticket's card and its page. Its box grows from one to the other and folds back, with its corners and its fill.
 - `data-space-move="carry"` is for what looks the same on both, such as a title, a face or a tag. It travels whole.
+- `data-space-move="zoom"` goes on a whole screen that is a small thing on the next one, such as a project that is a row in a list of projects. Its picture gets smaller with its box until it is the row, and pressing the row brings it back over the list.
+- `data-space-hold` goes on the part of a growing thing that both screens show, such as the prompt of a chat that gets the whole window. That part never fades, and the box opens around it.
 - `data-space-from` names what a new thing opens out of when it has no counterpart of its own, and it folds back into the same.
 - Make the change inside `move`: it reads the screen before and after. What has no counterpart leaves where it stands, and what is new with a key arrives once there is room, one piece after another.
 - What stays where it is stays live, so it can be pressed while the rest moves. A second `move` takes the screen to where the first was going and starts from there.
