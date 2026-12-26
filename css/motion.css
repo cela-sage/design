@@ -321,13 +321,65 @@
   animation: ink-out var(--duration-base) var(--ease-out) both;
 }
 
+/* Both pictures stand on the part they share, so one melts into the other while the box opens around them. */
+::view-transition-old(.ink-hold),
+::view-transition-new(.ink-hold) {
+  mix-blend-mode: plus-lighter;
+}
+::view-transition-old(.ink-hold) {
+  animation: ink-out var(--duration-instant) linear var(--duration-instant) both;
+}
+::view-transition-new(.ink-hold) {
+  --dy: 0;
+  animation: ink-in var(--duration-instant) linear var(--duration-instant) both;
+}
+
+/* A whole screen gets smaller until it is the small thing, under what travels, and comes back over what it leaves. */
+::view-transition-group(.ink-zoom) {
+  overflow: clip;
+}
+::view-transition-group(.ink-zoom-out) {
+  z-index: -1;
+}
+::view-transition-group(.ink-zoom-in) {
+  z-index: 1;
+}
+::view-transition-group(.ink-carry) {
+  z-index: 2;
+}
+::view-transition-old(.ink-zoom),
+::view-transition-new(.ink-zoom) {
+  --dy: 0;
+  mix-blend-mode: normal;
+}
+::view-transition-old(.ink-zoom-in),
+::view-transition-new(.ink-zoom-out) {
+  inline-size: auto;
+  block-size: auto;
+  object-fit: none;
+  object-position: left top;
+}
+::view-transition-old(.ink-zoom-in) {
+  animation: ink-out var(--duration-quick) var(--ease-out) both;
+}
+::view-transition-new(.ink-zoom-in) {
+  animation: ink-in var(--duration-quick) var(--ease-out) both;
+}
+::view-transition-old(.ink-zoom-out),
+:root[data-space-zoom="in"]::view-transition-old(.ink-space):only-child {
+  animation: ink-out var(--duration-base) var(--ease-in) calc(var(--duration-travel) - var(--duration-base)) both;
+}
+::view-transition-new(.ink-zoom-out) {
+  animation: ink-in var(--duration-base) var(--ease-out) calc(var(--duration-travel) - var(--duration-base)) both;
+}
+
 /* Live ink stays live, over the pictures of everything that travels. */
 :root[data-space-moving] .ink-flow__sheet {
   view-transition-name: var(--name);
   view-transition-class: ink-flow;
 }
 ::view-transition-group(.ink-flow) {
-  z-index: 1;
+  z-index: 3;
   animation: none;
 }
 ::view-transition-old(.ink-flow) {
