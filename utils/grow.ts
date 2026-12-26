@@ -62,7 +62,7 @@ const copy = (trigger: HTMLElement, mouth: HTMLElement): void => {
   if (!(twin instanceof HTMLElement)) return;
   chevronOf(controlOf(twin))?.setAttribute("data-turns", "true");
   for (const named of twin.querySelectorAll("[id]")) named.removeAttribute("id");
-  delete controlOf(twin).dataset.held;
+  delete controlOf(twin).dataset.lent;
   twin.inert = true;
   mouth.replaceChildren(twin);
 };
@@ -129,7 +129,7 @@ const take = ({ panel, trigger }: Growth): void => {
   if (!trigger) return;
   const control = controlOf(trigger);
   holders.set(control, panel);
-  control.dataset.held = "true";
+  control.dataset.lent = "true";
 };
 
 /** Hands the trigger back, unless another panel took it meanwhile. */
@@ -137,7 +137,7 @@ const release = (trigger: HTMLElement, panel?: HTMLElement): void => {
   const control = controlOf(trigger);
   if (panel && holders.get(control) !== panel) return;
   holders.delete(control);
-  delete control.dataset.held;
+  delete control.dataset.lent;
 };
 
 const growing = new WeakMap<HTMLElement, Animation[]>();
