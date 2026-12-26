@@ -47,7 +47,7 @@ let settle = (): void => {};
 
 const holdOf = (element: HTMLElement): Point | undefined => {
   const rect = element.querySelector("[data-space-hold]")?.getBoundingClientRect();
-  return rect && { x: rect.x + rect.width / 2, y: rect.bottom };
+  return rect && { x: rect.x, y: rect.bottom };
 };
 
 /** A corner says more than its box can show, such as a pill's, and halfway to a bigger box it would show that. */
@@ -249,10 +249,11 @@ const move = async (change: () => Promise<void> | void): Promise<void> => {
   };
 
   const transition = document.startViewTransition(async () => {
+    const pictured = look();
     if (own === turn) unname(old);
     const after = await apply();
     if (own !== turn) return;
-    plan = planOf(before, after, ids);
+    plan = planOf(pictured, after, ids);
     if (plan.reshaped.some(({ to }) => to.move === "zoom")) root.dataset.spaceZoom = "in";
     arrive(plan.arriving);
   });
