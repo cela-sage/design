@@ -64,6 +64,13 @@ const send = (): void => {
   emit("send", text.value);
   if (!slots.input) text.value = "";
 };
+
+/** Enter also confirms a word on a Chinese or Japanese keyboard. Safari ends the composition before that press, which only keyCode 229 gives away. */
+const pressEnter = (event: KeyboardEvent): void => {
+  if (event.isComposing || event.keyCode === 229) return;
+  event.preventDefault();
+  send();
+};
 </script>
 
 <template>
@@ -79,7 +86,7 @@ const send = (): void => {
           :placeholder="placeholder"
           class="ink-composer__input"
           rows="1"
-          @keydown.enter.exact.prevent="send"
+          @keydown.enter.exact="pressEnter"
         />
       </slot>
       <slot name="end" />
