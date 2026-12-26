@@ -62,6 +62,7 @@ const copy = (trigger: HTMLElement, mouth: HTMLElement): void => {
   if (!(twin instanceof HTMLElement)) return;
   chevronOf(controlOf(twin))?.setAttribute("data-turns", "true");
   for (const named of twin.querySelectorAll("[id]")) named.removeAttribute("id");
+  delete controlOf(twin).dataset.held;
   twin.inert = true;
   mouth.replaceChildren(twin);
 };
@@ -121,6 +122,24 @@ const strayOf = ({ corner, home, panel, twin }: Growth): string | undefined => {
   return `translate(${x}px, ${y}px)`;
 };
 
+const holders = new WeakMap<HTMLElement, HTMLElement>();
+
+/** The trigger is drawn by the panel while the panel is there, or its words show twice wherever the window's edge pushes the panel off it. */
+const take = ({ panel, trigger }: Growth): void => {
+  if (!trigger) return;
+  const control = controlOf(trigger);
+  holders.set(control, panel);
+  control.dataset.held = "true";
+};
+
+/** Hands the trigger back, unless another panel took it meanwhile. */
+const release = (trigger: HTMLElement, panel?: HTMLElement): void => {
+  const control = controlOf(trigger);
+  if (panel && holders.get(control) !== panel) return;
+  holders.delete(control);
+  delete control.dataset.held;
+};
+
 const growing = new WeakMap<HTMLElement, Animation[]>();
 const folded = new WeakMap<HTMLElement, () => void>();
 
@@ -154,6 +173,7 @@ const rest = (panel: HTMLElement): void => {
 };
 
 const open = async (growth: Growth): Promise<void> => {
+  take(growth);
   if (Clock.reduced()) return;
   const { body, panel } = growth;
   rest(panel);
@@ -167,8 +187,11 @@ const open = async (growth: Growth): Promise<void> => {
 
 /** One that closes while it still opens turns round from where it is. A press on the way reaches the trigger under it. */
 const close = async (growth: Growth): Promise<void> => {
-  if (Clock.reduced()) return;
-  const { body, panel } = growth;
+  const { body, panel, trigger } = growth;
+  if (Clock.reduced()) {
+    if (trigger) release(trigger, panel);
+    return;
+  }
   const opening = growing.get(panel);
   for (const one of opening ?? []) {
     one.effect?.updateTiming({ fill: "both" });
@@ -183,8 +206,9 @@ const close = async (growth: Growth): Promise<void> => {
     letGo?.();
   });
   await settled(moves);
+  if (trigger) release(trigger, panel);
 };
 
 const isGrowing = (panel: HTMLElement): boolean => growing.has(panel);
 
-export const Grow = { close, copy, homeOf, isGrowing, open, rest, seat };
+export const Grow = { close, copy, homeOf, isGrowing, open, release, rest, seat };
