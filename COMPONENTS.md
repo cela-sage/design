@@ -891,6 +891,19 @@ Several things compared on the same points: an agent's comparison in a chat answ
 
 Props: `dim`, `stack` · Slots: `#default`
 
+### LineChart
+
+One thing that fills up over time, drawn small under its name: how much of a limit is used, and whether it lasts until it starts again.
+
+- It takes only numbers. Each of `points` is `{ x, y }`, both from 0 to 1: how far along, and how full. The last one is now, and it gets the dot.
+- The dotted line on top is full. `ahead` is where it is heading, dotted from the last point, and `empty` how far along nothing is left, from where the ground is grey.
+- The line takes the text's colour, so set `color` on it, and only where the number beside it has the same one.
+- It fills its container's width and is 36px high. Give it a height where it stands alone.
+- It has no axis, no numbers and no legend, because the words beside it say them. `label` says it all to a screen reader.
+- Not for several lines, or for values someone has to read off: that is a `Table`, or a drawing ([DRAWINGS.md](./DRAWINGS.md)).
+
+Props: `ahead`, `empty`, `label*`, `points*`
+
 ## Assistant
 
 ### ReviewQueue

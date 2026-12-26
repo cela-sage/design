@@ -407,6 +407,7 @@ Each one has a page in Storybook and a how-to in [COMPONENTS.md](./COMPONENTS.md
 - `FileList`: The files an agent changed, with what happened to each and how much.
 - `DiffBlock`: What an agent changed in one file: line numbers, a + or - sign and a row tint, in Geist Mono.
 - `Table`: Rows compared on the same points, with hairlines between rows, grey column names and a label column in weight 500.
+- `LineChart`: One thing that fills up over time, such as how much of a limit is used, drawn small under its name.
 
 **Assistant**
 
