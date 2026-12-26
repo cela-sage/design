@@ -11,7 +11,7 @@ import type { Gathering } from "./gather";
 import type { Landing } from "./landing";
 import { BEAT, lifted, poured, type FirstRun, type Layout } from "./script";
 
-/** Act two. The pool leaps to the top, pours down the lines an organization is drawn with, every drop becomes someone, and all of it runs back up into the chief. */
+/** Act two. The pool leaps to the top, pours down the lines an organization is drawn with, every drop becomes someone, and all of it runs back up. Whoever else leads it turns to the ink that wakes as Chief of Staff. */
 export const organization = (
   stage: Stage,
   { domains, who = CHIEF }: FirstRun,
@@ -19,7 +19,8 @@ export const organization = (
 ): ((now: number, inks: Ink[]) => void) => {
   const { chief: top, lead, middle, team } = at;
   const chart = draw(stage.back, "g");
-  const chief = actor(stage.cast, who);
+  const above = actor(stage.cast, who);
+  const chief = who.rank === "chief" ? undefined : actor(stage.cast, CHIEF);
   const drop = (top.size / 32) * 15;
   const full = gathered.radius(BEAT.leap);
   const jump = leap({
@@ -119,11 +120,22 @@ export const organization = (
 
     const [px, py] = jump.at(now);
     const settling = spring(now - BEAT.pour - 0.34, { damping: 0.55, hz: 2.6 });
-    const soft = blend(circle(15), chief.silhouette, settling);
-    chief.act({
-      color: Ease.out(share(now, BEAT.pour + 0.34, 0.34)),
-      open: spring(now - BEAT.pour - 0.62, { damping: 0.6, hz: 3.4 }),
-      opacity: formed > 0 ? 1 : 0,
+    const melted = chief ? Ease.inOut(share(now, BEAT.melt, BEAT.lift - BEAT.melt)) : 0;
+    const spot = {
+      size: mix(top.size, face.size, lift),
+      x: mix(px, face.x, lift),
+      y: mix(py, face.y, lift),
+    };
+    chief?.act({
+      ...waking(now - BEAT.lift),
+      opacity: melted < 1 ? 0 : 1,
+      pose: { lid: blink(now, BEAT.end - 0.12) },
+      ...spot,
+    });
+    above.act({
+      color: Ease.out(share(now, BEAT.pour + 0.34, 0.34)) * (1 - melted),
+      open: spring(now - BEAT.pour - 0.62, { damping: 0.6, hz: 3.4 }) * (1 - melted),
+      opacity: formed > 0 && melted < 1 ? 1 : 0,
       pose: {
         ...glance(
           [
@@ -140,10 +152,8 @@ export const organization = (
         ...hop(now - BEAT.lift + 0.2, 3),
         lid: Math.min(...[BEAT.pour + 1.35, BEAT.back + 0.12, BEAT.end - 0.12].map((shut) => blink(now, shut))),
       },
-      ...(formed < 1 && { shape: soft }),
-      size: mix(top.size, face.size, lift),
-      x: mix(px, face.x, lift),
-      y: mix(py, face.y, lift),
+      ...((formed < 1 || melted > 0) && { shape: blend(circle(15), above.silhouette, settling * (1 - melted)) }),
+      ...spot,
     });
 
     for (const [

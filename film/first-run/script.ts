@@ -31,6 +31,7 @@ export const BEAT = {
   life: 4.6,
   still: 4.8,
   back: 5.6,
+  melt: 6.76,
   lift: 7.12,
   name: 7.6,
   full: 7.92,
