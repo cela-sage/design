@@ -262,6 +262,8 @@ watch(
 
 onBeforeUnmount(() => {
   unnest?.();
+  const held = seat.value && source();
+  if (held) Grow.release(held);
   hoverCards.delete(close);
   clearTimeout(timer);
   stopWatching();

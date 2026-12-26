@@ -293,6 +293,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-popover__trigger { display: inline-flex; }
 .ink-popover__trigger--block { display: flex; flex-direction: column; width: 100%; min-width: 0; }
 .ink-popover__trigger--inline { display: inline; }
+[data-held="true"] { opacity: 0 !important; }
 /* A panel over its trigger draws the trigger again: on its first line, or in the corner that first line stops before. When it opens upward, that is its last line. */
 .ink-popover[data-over="start"] { align-items: flex-start; min-width: calc(var(--ink-seat-width) + var(--ink-seat-x) + var(--ink-inset)); }
 .ink-popover[data-over="end"] { align-items: flex-end; }
