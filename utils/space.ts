@@ -2,19 +2,33 @@ import { nextTick } from "vue";
 
 import { Clock } from "./clock";
 
+type Move = "carry" | "grow" | "zoom";
+const MOVES: readonly Move[] = ["carry", "grow", "zoom"];
+
+interface Point {
+  x: number;
+  y: number;
+}
+
 interface Place {
   element: HTMLElement;
   /** The key of the thing it opens out of and folds back into. */
   from?: string;
-  isCarried: boolean;
-  look: { backgroundColor: string; borderRadius: string };
+  hold?: Point;
+  look: { backgroundColor: string; borderRadius: string; boxShadow: string };
+  move: Move;
   rect: DOMRect;
 }
 type Places = Map<string, Place>;
+interface Reshape {
+  from: Place;
+  id: string;
+  to: Place;
+}
 interface Plan {
   arriving: HTMLElement[];
   named: HTMLElement[];
-  reshaped: { from: Place; id: string; to: Place }[];
+  reshaped: Reshape[];
 }
 
 /** `lift` runs before the browser takes its picture of the page, so nothing that will move is left in it. */
@@ -31,6 +45,17 @@ let count = 0;
 let turn = 0;
 let settle = (): void => {};
 
+const holdOf = (element: HTMLElement): Point | undefined => {
+  const rect = element.querySelector("[data-space-hold]")?.getBoundingClientRect();
+  return rect && { x: rect.x + rect.width / 2, y: rect.bottom };
+};
+
+/** A corner says more than its box can show, such as a pill's, and halfway to a bigger box it would show that. */
+const cornerOf = (borderRadius: string, { height, width }: DOMRect): string => {
+  const most = Math.min(height, width) / 2;
+  return borderRadius.replaceAll(/[\d.e+]+px/g, (corner) => `${Math.min(Number.parseFloat(corner), most)}px`);
+};
+
 const look = (): Places => {
   const places: Places = new Map();
   for (const element of document.querySelectorAll<HTMLElement>("[data-space]")) {
@@ -38,12 +63,13 @@ const look = (): Places => {
     const rect = element.getBoundingClientRect();
     const isSeen = rect.width > 0 && rect.height > 0 && element.checkVisibility({ visibilityProperty: true });
     if (!key || places.has(key) || !isSeen) continue;
-    const { backgroundColor, borderRadius } = getComputedStyle(element);
+    const { backgroundColor, borderRadius, boxShadow } = getComputedStyle(element);
     places.set(key, {
       element,
       from,
-      isCarried: spaceMove === "carry",
-      look: { backgroundColor, borderRadius },
+      hold: holdOf(element),
+      look: { backgroundColor, borderRadius: cornerOf(borderRadius, rect), boxShadow },
+      move: MOVES.find((one) => one === spaceMove) ?? "grow",
       rect,
     });
   }
@@ -55,9 +81,15 @@ const isSameSize = (a: DOMRect, b: DOMRect): boolean =>
 const isSamePlace = (a: DOMRect, b: DOMRect): boolean =>
   isSameSize(a, b) && Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1;
 
-const nameAs = ({ element, isCarried }: Place, id: string): HTMLElement => {
+const kindOf = ({ from, to }: Pick<Reshape, "from" | "to">): string => {
+  if (to.move === "carry") return "ink-carry";
+  if (to.move === "zoom") return "ink-zoom ink-zoom-in";
+  if (from.move === "zoom") return "ink-zoom ink-zoom-out";
+  return from.hold && to.hold ? "ink-grow ink-hold" : "ink-grow";
+};
+const nameAs = ({ element }: Place, id: string, kind: string): HTMLElement => {
   element.style.setProperty("view-transition-name", id);
-  element.style.setProperty("view-transition-class", `ink-space ${isCarried ? "ink-carry" : "ink-grow"}`);
+  element.style.setProperty("view-transition-class", `ink-space ${kind}`);
   return element;
 };
 const unname = (elements: Iterable<HTMLElement>): void => {
@@ -90,8 +122,8 @@ const planOf = (before: Places, after: Places, ids: Map<string, string>): Plan =
       continue;
     }
     const id = (was && ids.get(key)) ?? nextId();
-    plan.named.push(nameAs(to, id));
-    if (!to.isCarried) plan.reshaped.push({ from, id, to });
+    plan.named.push(nameAs(to, id, kindOf({ from, to })));
+    if (to.move !== "carry") plan.reshaped.push({ from, id, to });
   }
   for (const [key, from] of before) {
     const [id, home] = [ids.get(key), after.get(from.from ?? "")];
@@ -100,16 +132,25 @@ const planOf = (before: Places, after: Places, ids: Map<string, string>): Plan =
   return plan;
 };
 
-const frameOf = ({ look: { backgroundColor, borderRadius }, rect }: Place): Keyframe => ({
-  backgroundColor,
-  borderRadius,
+const frameOf = ({ look, rect }: Place): Keyframe => ({
+  ...look,
   height: `${rect.height}px`,
   transform: `translate(${rect.x}px, ${rect.y}px)`,
   width: `${rect.width}px`,
 });
 
-/** The browser moves a box without its corners or its fill, and some frames blend its move with ours, so ours replaces it. */
-const reshape = ({ from, id, to }: Plan["reshaped"][number]): Animation => {
+/** Where each picture stands in its box, so that the part on both screens is in one place all the way. */
+const holding = ({ from, to }: Reshape): Partial<Record<"new" | "old", [Point, Point]>> => {
+  if (!from.hold || !to.hold) return {};
+  const x = to.hold.x - from.hold.x - (to.rect.x - from.rect.x);
+  const y = to.hold.y - from.hold.y - (to.rect.y - from.rect.y);
+  const still = { x: 0, y: 0 };
+  return { new: [{ x: -x, y: -y }, still], old: [still, { x, y }] };
+};
+
+/** The browser moves a box without its corners, its fill or its shadow, and some frames blend its move with ours, so ours replaces it. */
+const reshape = (shape: Reshape): Animation[] => {
+  const { from, id, to } = shape;
   const root = document.documentElement;
   const pseudoElement = `::view-transition-group(${id})`;
   const { animationDuration, animationTimingFunction } = getComputedStyle(root, pseudoElement);
@@ -117,12 +158,18 @@ const reshape = ({ from, id, to }: Plan["reshaped"][number]): Animation => {
     if (animation.effect instanceof KeyframeEffect && animation.effect.pseudoElement === pseudoElement)
       animation.cancel();
   }
-  return root.animate([frameOf(from), frameOf(to)], {
+  const timing: KeyframeAnimationOptions = {
     duration: Number.parseFloat(animationDuration) * 1000,
     easing: animationTimingFunction,
     fill: "both",
-    pseudoElement,
-  });
+  };
+  const pictures = Object.entries(holding(shape)).map(([side, points]) =>
+    root.animate(
+      points.map(({ x, y }) => ({ left: `${x}px`, top: `${y}px` })),
+      { ...timing, pseudoElement: `::view-transition-${side}(${id})` },
+    ),
+  );
+  return [root.animate([frameOf(from), frameOf(to)], { ...timing, pseudoElement }), ...pictures];
 };
 
 const arrive = (elements: HTMLElement[]): void => {
@@ -186,7 +233,9 @@ const move = async (change: () => Promise<void> | void): Promise<void> => {
   const root = document.documentElement;
   const before = look();
   const ids = new Map([...before.keys()].map((key) => [key, nextId()]));
-  const old = [...before].map(([key, place]) => nameAs(place, ids.get(key) ?? "none"));
+  const old = [...before].map(([key, place]) =>
+    nameAs(place, ids.get(key) ?? "none", kindOf({ from: place, to: place })),
+  );
   let plan: Plan = { arriving: [], named: [], reshaped: [] };
   let shapes: Animation[] = [];
   root.dataset.spaceMoving = "true";
@@ -196,6 +245,7 @@ const move = async (change: () => Promise<void> | void): Promise<void> => {
     settled(plan.arriving);
     for (const shape of shapes) shape.cancel();
     delete root.dataset.spaceMoving;
+    delete root.dataset.spaceZoom;
   };
 
   const transition = document.startViewTransition(async () => {
@@ -203,12 +253,13 @@ const move = async (change: () => Promise<void> | void): Promise<void> => {
     const after = await apply();
     if (own !== turn) return;
     plan = planOf(before, after, ids);
+    if (plan.reshaped.some(({ to }) => to.move === "zoom")) root.dataset.spaceZoom = "in";
     arrive(plan.arriving);
   });
   // A move that another one cuts short is never ready, and that is fine: the screen is already where it was going.
   transition.ready.then(
     () => {
-      if (own === turn) shapes = plan.reshaped.map(reshape);
+      if (own === turn) shapes = plan.reshaped.flatMap(reshape);
     },
     () => undefined,
   );
