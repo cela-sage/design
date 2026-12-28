@@ -24,7 +24,7 @@ export interface InkAvatarPose { dy: number; lid: number; pitch: number; sq: num
 export interface InkAvatarLook { shape: InkAvatarShape; eyes: InkAvatarEyes; color: InkAvatarColor | InkAvatarLogo; wear?: string }
 /** One shape of what a lead wears, whose fill and stroke are `body`, `object`, `detail`, `dark` or `none`. The `body` is the head it is part of, its `eyes` is how far down the eyes sit, and its `lenses` puts a monocle (1) or glasses (2) on them. */
 export interface InkAvatarPart { tag: 'circle' | 'ellipse' | 'line' | 'path' | 'polygon' | 'rect'; at: Record<string, string> }
-/** `leaf` stands above the body's 32 units, flat in the colour of its edge. `middle` is how far down the face's middle is and `lift` how far the eyes sit above it. `wear` is how far right and down an object moves to stand on this body, and `lenses` how far each lens stands from the middle of the face. The rig has what one leaves out. */
+/** `leaf` stands above the body's 32 units, one flat fill. `middle` is how far down the face's middle is and `lift` how far the eyes sit above it. `wear` is how far right and down an object moves to stand on this body, and `lenses` how far each lens stands from the middle of the face. The rig has what one leaves out. */
 export interface InkAvatarSilhouette {
   path: string;
   leaf?: string;
@@ -118,6 +118,7 @@ export interface InkAvatarElement extends HTMLElement {
   readonly look: InkAvatarLook | null;
   pose: InkAvatarPose | null;
   readonly body: SVGPathElement | null;
+  readonly leaf: SVGPathElement | null;
   /** What lies inside the edge of the Chief of Staff's body. Every other body is one flat fill. */
   readonly skin: SVGPathElement | null;
   /** The object it wears. */
@@ -134,6 +135,8 @@ export interface InkAvatarApi {
   look(name: string, rank?: InkAvatarRank): InkAvatarLook;
   /** The colour a face is drawn in, as CSS. The Chief of Staff's has none. */
   hue(color: InkAvatarColor | InkAvatarLogo): string | undefined;
+  /** The colour of the leaves on a face in this colour, as CSS. The Chief of Staff's has none. */
+  leaf(color: InkAvatarColor | InkAvatarLogo): string | undefined;
   /** The shapes of an object by its name, or of a drawing, with anything that is not a plain shape left out. */
   parts(wear?: string): InkAvatarPart[];
   /** The head an agent has: the body of what it wears, where that is drawn with one, or else the silhouette of its shape. */

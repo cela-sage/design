@@ -5,8 +5,8 @@ Every agent's face is a flat silhouette with two large eyes. Who the agent is de
 | Who | What it looks like |
 | --- | --- |
 | Chief of Staff | The tile, pale, always the same |
-| The lead of a project | The seedling, a low tile with two leaves, in the main colour of the project's logo |
-| An aide | The sprout, a smaller tile with one leaf, in the colour of whoever split it off |
+| The lead of a project | The seedling, a low tile in the main colour of the project's logo, white or black too, with two leaves one step greener |
+| An aide | The sprout, a smaller tile with one leaf, in the colours of whoever split it off |
 | The lead of a domain | The plant that does what its job does: a cactus for engineering, a sunflower for sales |
 | The lead of a team | One of 24 plain heads with a `flag` planted in it |
 | Everyone else | One of eleven plain shapes with nothing on, told apart by shape and eyes |

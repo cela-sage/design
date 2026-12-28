@@ -42,14 +42,20 @@ const LABEL: Record<Agent.State, string> = {
   working: "Working",
 };
 
-// An agent's colour as a value, for the live marks that carry it. The Chief of Staff is ink, a pale face with no colour of its own, so it has none.
-const hue = (color?: Agent.Color): string | undefined => color && InkAvatar.hue(color);
+const body = (color?: Agent.Color): string | undefined => color && InkAvatar.hue(color);
+
+// A pale logo's marks would vanish on a light ground, so they go darker there. The Chief of Staff has no colour, and so no marks of its own.
+const hue = (color?: Agent.Color): string | undefined => {
+  const drawn = body(color);
+  return color?.startsWith("#") ? `light-dark(oklab(from ${drawn} min(l, 0.58) a b), ${drawn})` : drawn;
+};
 
 // Working and Thinking are the two live states, the ones that carry the agent's colour.
 const isLive = (state: Agent.State): boolean => state === "working" || state === "thinking";
 
 export const Agent = {
   LABEL,
+  body,
   hue,
   isLive,
   /** The colour an agent's face is drawn in, so its live marks can match it. */
