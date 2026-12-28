@@ -106,7 +106,7 @@ const shadeOf = (body: string): Paint["worn"] => ({
   object: `color-mix(in oklab, ${body} 50%, var(--ink))`,
 });
 const paintOf = (hue: Agent.Color): Paint => {
-  const body = Agent.hue(hue) ?? "var(--chief-edge)";
+  const body = Agent.body(hue) ?? "var(--chief-edge)";
   const worn = shadeOf(body);
   const bright = { body, eye: "var(--chief-eye)", pupil: "var(--chief)", worn };
   if (hue === "ink") return { ...bright, skin: "var(--chief)" };
