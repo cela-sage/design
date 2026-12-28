@@ -40,7 +40,7 @@ export const Aide: Story = {
 export const Project: Story = {
   render: () => ({
     components: { AgentAvatar },
-    setup: () => ({ logos: ["#76b900", "#4285f4", "#d97757", "#a2aaad", "#ffe01b", "#0a2540"] }),
+    setup: () => ({ logos: ["#76b900", "#4285f4", "#d97757", "#a2aaad", "#ffe01b", "#0a2540", "#ededed", "#7455c3"] }),
     template: `<div style="display: flex; flex-direction: column; gap: 24px"><div class="ink-stage" style="gap: 32px"><div v-for="l in logos" :key="l" style="display: flex; align-items: flex-end; gap: 12px"><AgentAvatar name="Rae" rank="project" :color="l" :size="56" /><AgentAvatar name="Sprout" rank="aide" :color="l" :size="32" /></div></div><div class="ink-stage" style="gap: 24px"><div v-for="s in ['idle', 'working', 'thinking', 'needs', 'blocked', 'done', 'error']" :key="s" style="display: flex; flex-direction: column; align-items: center; gap: 10px"><AgentAvatar name="Rae" rank="project" color="#76b900" :size="48" :state="s" /><span class="ink-label">{{ s }}</span></div></div></div>`,
   }),
 };

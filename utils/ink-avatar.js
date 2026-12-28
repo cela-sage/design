@@ -1113,6 +1113,10 @@
     var hue = SPEC.colors[color];
     return hue && 'var(--agent-' + color + ',' + (theme === 'light' ? hue.light : hue.dark) + ')';
   }
+  /* One step toward green from any colour, so every seedling's leaves follow one rule, and white, which has no hue to turn, gets green ones. */
+  function leafOf(hue) {
+    return 'light-dark(oklab(from ' + hue + ' calc(l - .08) calc(a - .1) calc(b + .1)),oklab(from ' + hue + ' calc(l + .07) calc(a - .1) calc(b + .1)))';
+  }
   /* ---------- what a lead wears, and the head it is part of: a drawing as plain markup, read into parts and nothing else ---------- */
 
   var TAGS = /^(path|circle|ellipse|rect|polygon|line)$/;
@@ -1244,6 +1248,7 @@
     get spec() { return SPEC; },
     look: function (name, role) { var l = lookFor(name, role); return { shape: l.shape, eyes: l.eyes, color: l.color }; },
     hue: function (color) { return hueOf(color); },
+    leaf: function (color) { var hue = hueOf(color); return hue && leafOf(hue); },
     parts: partsOf,
     head: headOf,
     states: function () { return Object.keys(SPEC.states); },
@@ -1381,7 +1386,7 @@
       '--_chief:var(--chief,#fbfbfb);--_chief-eye:var(--chief-eye,#262626);--_chief-edge:var(--chief-edge,#787878)}' +
     ':host([hidden]){display:none}' +
     'svg{display:block;width:100%;height:100%;overflow:visible}' +
-    '.body{fill:var(--_body,var(--_ink))}' +
+    '.body,.leaf{fill:var(--_body,var(--_ink))}' +
     'svg{--_object:color-mix(in oklab,var(--_body,var(--_ink)) 50%,var(--_ink));--_detail:color-mix(in oklab,var(--_body,var(--_ink)) 76%,var(--_canvas));--_dark:light-dark(var(--_ink),var(--_canvas))}' +
     '.wear{stroke-linejoin:round}' +
     '.lens{fill:none;stroke:var(--_object);stroke-width:2}' +
@@ -1389,7 +1394,7 @@
     '.pupil{fill:var(--_ink)}' +
     '.line{fill:none;stroke:var(--_canvas);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}' +
     '.ring{fill:none;stroke:var(--invert,var(--_ink));stroke-width:1.6}' +
-    '.chief .body{fill:var(--_chief-edge)}' +
+    '.chief :is(.body,.leaf){fill:var(--_chief-edge)}' +
     '.skin,:is(.chief,.logo) .pupil{fill:var(--_chief)}' +
     ':is(.chief,.logo) .white{fill:var(--_chief-eye)}' +
     ':is(.chief,.logo) .line{stroke:var(--_chief-eye)}';
@@ -1469,6 +1474,7 @@
     }
     get features() { return this._rec ? this._rec.feats.map(function (f) { return f.el; }) : []; }
     get body() { return this._svg ? this._svg.querySelector('.body') : null; }
+    get leaf() { return this._svg ? this._svg.querySelector('.leaf') : null; }
     get worn() { return this._svg ? this._svg.querySelector('.wear') : null; }
     get skin() { return this._svg ? this._svg.querySelector('.skin') : null; }
     /* Play a one-shot gesture over the current state: 'nod', 'hop', 'shake', 'spin', or any other in the spec. */
@@ -1511,8 +1517,11 @@
       svg('path', { d: sil.path }, clip);
       var rigEl = svg('g', {}, el);
       if (ringed) svg('path', { 'class': 'ring', d: sil.path, transform: 'translate(16 16) scale(' + rig.ring + ') translate(-16 -16)' }, rigEl);
+      if (sil.leaf) {
+        var leaf = svg('path', { 'class': 'leaf', d: sil.leaf }, rigEl);
+        if (hue && !def.body) leaf.style.fill = leafOf(hue);
+      }
       svg('path', { 'class': 'body', d: sil.path }, rigEl);
-      if (sil.leaf) svg('path', { 'class': 'body', d: sil.leaf }, rigEl);
       if (pale) svg('path', { 'class': 'skin', d: sil.path, transform: 'translate(16 16) scale(' + rig.edge + ') translate(-16 -16)' }, rigEl);
       var faceEl = svg('g', { 'clip-path': 'url(#face)' }, rigEl);
       var feats = [];

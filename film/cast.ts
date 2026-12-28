@@ -96,6 +96,7 @@ const project = ({ pitch, yaw }: Spot, { face: [rx, ry], lift, middle, offset }:
 interface Paint {
   body: string;
   eye: string;
+  leaf: string;
   pupil: string;
   skin?: string;
   worn: Record<string, string>;
@@ -107,11 +108,12 @@ const shadeOf = (body: string): Paint["worn"] => ({
 });
 const paintOf = (hue: Agent.Color): Paint => {
   const body = Agent.body(hue) ?? "var(--chief-edge)";
+  const leaf = window.InkAvatar.leaf(hue) ?? body;
   const worn = shadeOf(body);
-  const bright = { body, eye: "var(--chief-eye)", pupil: "var(--chief)", worn };
+  const bright = { body, leaf, eye: "var(--chief-eye)", pupil: "var(--chief)", worn };
   if (hue === "ink") return { ...bright, skin: "var(--chief)" };
   if (hue.startsWith("#")) return bright;
-  return { body, eye: "var(--canvas)", pupil: "var(--ink)", worn };
+  return { body, leaf, eye: "var(--canvas)", pupil: "var(--ink)", worn };
 };
 
 const partsOf = (who: Who) => {
@@ -166,7 +168,7 @@ export const actor = (parent: Element, who: Who): Actor => {
 
   const node = draw(parent, "g");
   const figure = draw(node, "g");
-  const leaf = body.leaf ? draw(draw(figure, "g", { fill: paint.body }), "path", { d: body.leaf }) : undefined;
+  const leaf = body.leaf ? draw(draw(figure, "g", { fill: paint.leaf }), "path", { d: body.leaf }) : undefined;
   const skin = draw(figure, "path", { fill: "var(--ink)" });
   const tints = [{ node: draw(figure, "path", { fill: paint.body }), reach: 1 }];
   if (paint.skin) tints.push({ node: draw(figure, "path", { fill: paint.skin }), reach: rig.edge });

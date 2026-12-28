@@ -12,7 +12,7 @@ export interface Likeness {
   copies: Element[];
   features: SVGGElement[];
   fill: string;
-  leaf?: string;
+  leaf?: { fill: string; path: string };
   silhouette?: string;
   skin?: string;
   worn?: Element;
@@ -46,7 +46,7 @@ const silhouetteOf = ({ look }: InkAvatarElement) => look && window.InkAvatar.he
 
 /** Copied, because the avatar may be off the page by the time its face is drawn. */
 export const likenessOf = (avatar: InkAvatarElement): Likeness => {
-  const { body, features, skin, worn } = avatar;
+  const { body, features, leaf, skin, worn } = avatar;
   const fill = body ? getComputedStyle(body).fill : "var(--ink)";
   const silhouette = silhouetteOf(avatar);
   return {
@@ -54,7 +54,7 @@ export const likenessOf = (avatar: InkAvatarElement): Likeness => {
     copies: features.map(copyOf),
     features,
     fill,
-    leaf: silhouette?.leaf,
+    leaf: leaf && silhouette?.leaf ? { fill: getComputedStyle(leaf).fill, path: silhouette.leaf } : undefined,
     silhouette: silhouette?.path,
     skin: skin ? getComputedStyle(skin).fill : undefined,
     worn: worn ? copyOf(worn) : undefined,
@@ -80,8 +80,8 @@ export const faceOf = (parent: Element, start: Likeness): Face => {
   const eyes = draw(node, "g", { transform: `translate(${-MIDDLE} ${-MIDDLE})` });
   const wear = draw(node, "g");
   const paint = (): void => {
-    leaf.setAttribute("d", likeness.leaf ?? "");
-    leaf.setAttribute("fill", likeness.fill);
+    leaf.setAttribute("d", likeness.leaf?.path ?? "");
+    leaf.setAttribute("fill", likeness.leaf?.fill ?? "none");
     tint.setAttribute("fill", likeness.fill);
     skin.setAttribute("fill", likeness.skin ?? "none");
     wear.replaceChildren(...(likeness.worn ? [likeness.worn] : []));
