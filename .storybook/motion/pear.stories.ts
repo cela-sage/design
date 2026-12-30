@@ -13,7 +13,7 @@ const meta = {
 
 export default meta;
 
-/** The smallest whole film: drops that fall, join, ring and become something, then hand over to the real thing. FILM.md goes through it line by line. */
+/** The smallest whole film: drops that fall, join, ring and become something, then hand over to the real thing. */
 export const Playground: Story = {};
 
 /** `clock="frame"`: drag `now` to look at any moment while you draw one. */

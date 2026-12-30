@@ -61,7 +61,7 @@ export const Heads: Story = {
   }),
 };
 
-/** Every drawing a lead can have by name. FACES.md says how another is drawn. */
+/** Every drawing a lead can have by name. */
 export const Objects: Story = {
   render: () => ({
     components: { AgentAvatar },

@@ -10,7 +10,7 @@ const meta = {
   render: (args) => ({
     components: { Disclosure },
     setup: () => ({ args }),
-    template: `<div style="width: 320px"><Disclosure v-bind="args"><p style="margin: 0; padding: 4px 8px">app/components/menu.vue</p><p style="margin: 0; padding: 4px 8px">css/ink.css</p><p style="margin: 0; padding: 4px 8px">COMPONENTS.md</p></Disclosure></div>`,
+    template: `<div style="width: 320px"><Disclosure v-bind="args"><p style="margin: 0; padding: 4px 8px">app/components/menu.vue</p><p style="margin: 0; padding: 4px 8px">css/ink.css</p><p style="margin: 0; padding: 4px 8px">README.md</p></Disclosure></div>`,
   }),
   title: "Sidecar/Disclosure",
 } satisfies Meta<typeof Disclosure>;

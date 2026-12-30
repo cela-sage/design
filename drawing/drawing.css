@@ -1,4 +1,4 @@
-/* For a frame that holds one drawing or widget and nothing else. DRAWINGS.md says what each part is for. */
+/* For a frame that holds one drawing or widget and nothing else. */
 
 /* Words an svg draws take their fill from here, because a rule on `text` would beat the `fill` an older drawing wrote on it.
    The line height has no unit, so a word a drawing sizes itself keeps its lines apart. */
