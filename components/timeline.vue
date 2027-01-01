@@ -28,6 +28,9 @@ const { items } = defineProps<{
       <span aria-hidden="true" class="ink-timeline__mark">
         <Icon v-if="(item.state ?? 'done') === 'done'" :size="12" name="check" />
         <Icon v-else-if="item.state === 'error'" :size="12" name="x" />
+        <span v-else-if="item.state === 'working'" class="ink-timeline__dot ink-live">
+          <span class="ink-live__ring" />
+        </span>
       </span>
       <div class="ink-timeline__main">
         <div class="ink-timeline__title">
@@ -43,7 +46,6 @@ const { items } = defineProps<{
 
 <style scoped>
 @media (prefers-reduced-motion: reduce) {
-  .ink-timeline__mark::before,
   .ink-timeline__mark::after {
     animation: none !important;
   }
@@ -101,28 +103,19 @@ const { items } = defineProps<{
 .ink-timeline__item--thinking .ink-timeline__mark {
   border-color: var(--ink);
 }
-.ink-timeline__item--working .ink-timeline__mark::after,
 .ink-timeline__item--thinking .ink-timeline__mark::after {
-  --ink-live: var(--ink);
   content: "";
   width: 6px;
   height: 6px;
   border-radius: var(--radius-full);
   background: var(--ink);
-}
-.ink-timeline__item--working .ink-timeline__mark::after,
-.ink-timeline__item--thinking .ink-timeline__mark::after {
-  grid-area: 1 / 1;
   animation: ink-breathe-dot 2s var(--ease-in-out) infinite;
 }
-.ink-timeline__item--working .ink-timeline__mark::before {
+.ink-timeline__dot {
   --ink-live: var(--ink);
-  content: "";
-  grid-area: 1 / 1;
   width: 6px;
   height: 6px;
   border-radius: var(--radius-full);
-  animation: ink-ripple 2s var(--ease-out) infinite;
 }
 .ink-timeline__item--needs .ink-timeline__mark {
   background: var(--invert);

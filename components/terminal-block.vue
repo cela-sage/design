@@ -33,7 +33,7 @@ const failed = computed(() => exited.value && exitCode !== 0);
       <span aria-hidden="true" class="ink-term__prompt">$</span>
       <code class="ink-term__cmd">{{ command }}</code>
       <span v-if="running" class="ink-term__status">
-        <span aria-hidden="true" class="ink-tool__dot ink-live" />
+        <span aria-hidden="true" class="ink-tool__dot ink-live"><span class="ink-live__ring" /></span>
         running
       </span>
       <span v-else-if="exited" class="ink-term__status">
