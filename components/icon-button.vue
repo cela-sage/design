@@ -15,7 +15,7 @@ const {
   icon?: IconName;
   label: string;
   pressed?: boolean;
-  size?: "md" | "sm";
+  size?: "md" | "sm" | "xs";
 }>();
 </script>
 
@@ -24,10 +24,10 @@ const {
     :aria-current="current ? 'page' : undefined"
     :aria-label="label"
     :aria-pressed="pressed"
-    :class="{ 'ink-iconbtn--sm': size === 'sm' }"
+    :class="`ink-iconbtn--${size}`"
     class="ink-iconbtn"
     type="button"
   >
-    <slot><Icon v-if="icon" :name="icon" /></slot>
+    <slot><Icon v-if="icon" :name="icon" :size="size === 'xs' ? 12 : 16" /></slot>
   </button>
 </template>
