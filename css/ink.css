@@ -249,7 +249,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-tool__chev { flex: none; display: inline-grid; place-items: center; width: 12px; height: 12px; }
 .ink-tool--error .ink-tool__status { color: var(--danger); }
 .ink-tool--stopped .ink-tool__status { color: var(--ink-tertiary); }
-.ink-tool__body { margin: 2px 0 var(--space-2) 15px; padding: var(--space-1) var(--space-3); border-left: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; line-height: 18px; color: var(--ink-secondary); white-space: pre-wrap; overflow-wrap: anywhere; max-height: calc(18px * 20); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.ink-tool__body { margin: 2px 0 var(--space-2) 15px; padding: var(--space-1) var(--space-3); border-left: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; line-height: 18px; color: var(--ink-secondary); white-space: pre-wrap; overflow-wrap: anywhere; max-height: calc(18px * 20); overflow: auto; scrollbar-width: thin; scrollbar-color: transparent transparent; }
 .ink-tool__body:hover { scrollbar-color: var(--line-strong) transparent; }
 
 /* ---------- TextField, Select ---------- */
