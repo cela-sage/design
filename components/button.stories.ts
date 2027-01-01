@@ -45,3 +45,10 @@ export const OnALine: Story = {
     </div>`,
   }),
 };
+
+export const States: Story = {
+  render: () => ({
+    components: { Button },
+    template: `<div class="ink-stage"><Button variant="ghost">Closed menu</Button><Button aria-expanded="true" aria-haspopup="menu" variant="ghost">Open menu</Button><Button disabled>Disabled</Button><Button aria-disabled="true">Can't yet, its tooltip says why</Button><Button aria-disabled="true" variant="primary">Merge it</Button></div>`,
+  }),
+};
