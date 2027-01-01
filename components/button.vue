@@ -5,7 +5,7 @@ const {
   variant = "secondary",
 } = defineProps<{
   kbd?: string;
-  size?: "lg" | "md" | "sm";
+  size?: "lg" | "md" | "sm" | "xs";
   variant?: "danger" | "ghost" | "primary" | "secondary";
 }>();
 </script>

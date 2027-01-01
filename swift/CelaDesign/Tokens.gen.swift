@@ -68,6 +68,7 @@ public enum Radius {
 }
 
 public enum Size {
+  public static let controlXs: CGFloat = 16
   public static let controlSm: CGFloat = 28
   public static let controlMd: CGFloat = 32
   public static let controlLg: CGFloat = 40
