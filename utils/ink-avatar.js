@@ -745,6 +745,10 @@
         "ring": 22,
         "length": 1
       },
+      "rest": {
+        "after": 2,
+        "over": 0.32
+      },
       "follow": {
         "yaw": 38,
         "pitch": 30,
@@ -807,6 +811,7 @@
       },
       "working": {
         "label": "Working",
+        "news": "start",
         "loop": 1.6,
         "stagger": true,
         "head": [
@@ -871,6 +876,7 @@
       },
       "thinking": {
         "label": "Thinking",
+        "news": "start",
         "loop": 4.8,
         "stagger": true,
         "mirror": true,
@@ -907,6 +913,7 @@
       },
       "needs": {
         "label": "Needs you",
+        "news": "needs",
         "loop": 3.6,
         "ring": true,
         "head": [
@@ -971,6 +978,7 @@
       },
       "done": {
         "label": "Done",
+        "news": "done",
         "face": "arc",
         "breath": 1,
         "breathAfter": 2.2,
@@ -1002,6 +1010,7 @@
       },
       "error": {
         "label": "Failed",
+        "news": "fail",
         "face": "cross",
         "body": "danger",
         "head": [
@@ -1243,8 +1252,15 @@
     return { yaw: s.yaw || 0, pitch: s.pitch || 0, lid: def.lid === undefined ? 1 : def.lid, dy: 0, sq: s.sq === undefined ? -(def.slump || 0) : s.sq, tilt: s.tilt || 0 };
   }
 
+  /* The one pose of a face at rest: eyes ahead, head upright, body at its own height. Asleep keeps its own. */
+  function restPose(def) {
+    if (def === SPEC.asleep) return stillPose(def);
+    return { yaw: 0, pitch: 0, lid: def.lid === undefined ? 1 : def.lid, dy: 0, sq: 0, tilt: 0 };
+  }
+  function level(yaw) { return ((yaw + 180) % 360 + 360) % 360 - 180; }
+
   var api = {
-    version: '2.0.0',
+    version: '2.1.0',
     get spec() { return SPEC; },
     look: function (name, role) { var l = lookFor(name, role); return { shape: l.shape, eyes: l.eyes, color: l.color }; },
     hue: function (color) { return hueOf(color); },
@@ -1264,8 +1280,24 @@
   var all = [];        /* every connected element */
   var live = [];       /* the records being animated right now */
   var raf = 0, clock = 0;
+  var rests = false;
   var pointer = null, pointerBound = false;
   var reduce = root.matchMedia ? root.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  function seconds() { return root.performance.now() / 1000; }
+  function poseOf(def) { return rests ? restPose(def) : stillPose(def); }
+  /* Where an app lets faces rest, one that follows something still moves all the time. */
+  function holds(rec) { return rests && !rec.el.follow; }
+  function isCalm(rec) { return rec.news === null && !rec.ease && !rec.gesture; }
+  function isAtRest(rec) {
+    var to = restPose(rec.def);
+    for (var key in to) if (Math.abs(rec.pose[key] - to[key]) > 0.001) return false;
+    return true;
+  }
+  function easeBack(rec, t) {
+    rec.news = null;
+    rec.ease = { from: Object.assign({}, rec.pose, { yaw: level(rec.pose.yaw) }), at: t };
+  }
 
   function bindPointer() {
     if (pointerBound) return;
@@ -1312,51 +1344,71 @@
     rec.rig.setAttribute('transform', rigTransform(pose, rec.sil, !!rec.def.spin || !!(x && x.spinning)));
     rec.shown = pose;
   }
+  /* One frame of the state's own motion. */
+  function act(rec, now, dt) {
+    var t = now / 1000;
+    var S = SPEC.rig.springs, F = SPEC.rig.follow;
+    var k = 1 - Math.exp(-dt * S.head), kl = 1 - Math.exp(-dt * S.lid), kb = 1 - Math.exp(-dt * S.body);
+    if (rec.start === null) rec.start = t;
+    var local = t - rec.start;
+    var goal = sample(rec.def, local, rec.seed);
+    if (!goal.direct) {
+      var aim = aimOf(rec, now);
+      if (aim) {
+        var box = rec.el.getBoundingClientRect();
+        if (box.width) {
+          var reach = Math.max(24, box.width) * F.reach;
+          var dx = (aim.x - (box.left + box.width / 2)) / reach, dy = (aim.y - (box.top + box.height / 2)) / reach;
+          goal.yaw = F.yaw * dx / Math.sqrt(1 + dx * dx);
+          goal.pitch = -F.pitch * dy / Math.sqrt(1 + dy * dy);
+          if (goal.tapped) goal.sq = SPEC.rig.breath.depth * Math.sin(local * SPEC.rig.breath.rate); /* taps belong to the scripted steps */
+        }
+      }
+    }
+    var p = rec.pose;
+    if (goal.direct) p.yaw = goal.yaw; else p.yaw += (goal.yaw - p.yaw) * k;
+    p.pitch += (goal.pitch - p.pitch) * k;
+    p.lid += (goal.lid - p.lid) * kl;
+    p.dy += (goal.dy - p.dy) * kb;
+    p.sq += (goal.sq - p.sq) * kb;
+    p.tilt += (goal.tilt - p.tilt) * k;
+  }
+  /* One frame of the way back to rest, from wherever the motion left the face. */
+  function settle(rec, t) {
+    if (rec.news !== null) easeBack(rec, t);
+    if (!rec.ease) return;
+    var from = rec.ease.from, to = restPose(rec.def);
+    var u = Math.min(1, (t - rec.ease.at) / SPEC.rig.rest.over), e = 1 - Math.pow(1 - u, 3);
+    for (var key in to) rec.pose[key] = from[key] + (to[key] - from[key]) * e;
+    if (u === 1) rec.ease = null;
+  }
+  function gesture(rec, t) {
+    var g = rec.gesture;
+    if (!g) return;
+    if (g.start === null) g.start = t;
+    if (t - g.start >= g.def.length) { rec.gesture = null; rec.extra = null; }
+    else { var e = sample(g.def, t - g.start, rec.seed); rec.extra = { yaw: e.yaw, dy: e.dy, sq: e.sq, spinning: e.spinning }; }
+  }
   function step(now) {
     raf = 0;
     var t = now / 1000;
     var dt = Math.min(0.05, Math.max(0.001, t - clock));
     clock = t;
-    var S = SPEC.rig.springs, F = SPEC.rig.follow;
-    var k = 1 - Math.exp(-dt * S.head), kl = 1 - Math.exp(-dt * S.lid), kb = 1 - Math.exp(-dt * S.body);
-    for (var i = 0; i < live.length; i++) {
-      var rec = live[i];
-      if (rec.start === null) rec.start = t;
-      var local = t - rec.start;
-      var goal = sample(rec.def, local, rec.seed);
-      if (!goal.direct) {
-        var aim = aimOf(rec, now);
-        if (aim) {
-          var box = rec.el.getBoundingClientRect();
-          if (box.width) {
-            var reach = Math.max(24, box.width) * F.reach;
-            var dx = (aim.x - (box.left + box.width / 2)) / reach, dy = (aim.y - (box.top + box.height / 2)) / reach;
-            goal.yaw = F.yaw * dx / Math.sqrt(1 + dx * dx);
-            goal.pitch = -F.pitch * dy / Math.sqrt(1 + dy * dy);
-            if (goal.tapped) goal.sq = SPEC.rig.breath.depth * Math.sin(local * SPEC.rig.breath.rate); /* taps belong to the scripted steps */
-          }
-        }
-      }
-      var p = rec.pose;
-      if (goal.direct) p.yaw = goal.yaw; else p.yaw += (goal.yaw - p.yaw) * k;
-      p.pitch += (goal.pitch - p.pitch) * k;
-      p.lid += (goal.lid - p.lid) * kl;
-      p.dy += (goal.dy - p.dy) * kb;
-      p.sq += (goal.sq - p.sq) * kb;
-      p.tilt += (goal.tilt - p.tilt) * k;
-      var g = rec.gesture;
-      if (g) {
-        if (g.start === null) g.start = t;
-        if (t - g.start >= g.def.length) { rec.gesture = null; rec.extra = null; }
-        else { var e = sample(g.def, t - g.start, rec.seed); rec.extra = { yaw: e.yaw, dy: e.dy, sq: e.sq, spinning: e.spinning }; }
-      }
+    for (var i = live.length - 1; i >= 0; i--) {
+      var rec = live[i], held = holds(rec);
+      if (!held || (rec.news !== null && t - rec.news < SPEC.rig.rest.after)) act(rec, now, dt);
+      else settle(rec, t);
+      gesture(rec, t);
       draw(rec);
+      if (held && isCalm(rec)) rest(rec);
     }
     if (live.length) raf = root.requestAnimationFrame(step);
   }
   function wake(rec) {
     if (live.indexOf(rec) === -1) live.push(rec);
-    if (!raf) raf = root.requestAnimationFrame(step);
+    if (raf) return;
+    clock = seconds();
+    raf = root.requestAnimationFrame(step);
   }
   function rest(rec) {
     var i = live.indexOf(rec);
@@ -1430,6 +1482,8 @@
       this._rec = null;
       this._ready = false;
       this._seen = true;
+      this._told = null;
+      this._hearing = false;
       this._follow = undefined;
       this._shadow = this.attachShadow({ mode: 'open' });
       if (shared) this._shadow.adoptedStyleSheets = [shared];
@@ -1440,7 +1494,9 @@
       if (all.indexOf(this) === -1) all.push(this);
       if (watcher) watcher.observe(this);
       this._ready = true;
+      if (this._rec && rests && seconds() - this._rec.news > SPEC.rig.rest.after) { this._rec.news = null; this._rec.pose = poseOf(this._rec.def); }
       this._render(true);
+      if (!this._hearing) this._told = this._tell();
       this._sync();
     }
     disconnectedCallback() {
@@ -1452,9 +1508,26 @@
     }
     attributeChangedCallback(name, before, after) {
       if (before === after || !this._ready) return;
-      if (name === 'follow') { if (after === 'pointer') bindPointer(); return; }
+      if (name === 'follow') { if (after === 'pointer') bindPointer(); if (rests) this._sync(); return; }
       if (name === 'animated') { this._sync(); return; }
       this._render(name === 'state' || name === 'asleep');
+      this._sync();
+      if (this._hearing) return;
+      this._hearing = true;
+      Promise.resolve().then(this._hear.bind(this));
+    }
+    _tell() {
+      var rec = this._rec;
+      return { who: [this.getAttribute('name'), this.getAttribute('rank'), rec.shape, rec.eyes, rec.color, rec.wear].join('|'), news: rec.def.news };
+    }
+    /* Attributes land one by one, so what changed is read once they all have: another agent in the same place is a face that just came on, and no news. */
+    _hear() {
+      this._hearing = false;
+      var rec = this._rec, before = this._told, after = this._told = this._tell();
+      if (before.who !== after.who) { rec.news = null; if (rests) rec.pose = poseOf(rec.def); }
+      else if (after.news && after.news !== before.news) rec.news = seconds();
+      else return;
+      rec.ease = null;
       this._sync();
     }
     /* What the avatar looks at: 'pointer', a CSS selector, an element, a point { x, y } in the viewport, or null. */
@@ -1462,6 +1535,7 @@
     set follow(value) {
       this._follow = value === undefined ? undefined : value || null;
       if (value === 'pointer') bindPointer();
+      if (rests) this._sync();
     }
     /* The face this avatar has: { shape, eyes, color }, and what it wears. */
     get look() { return this._rec ? { shape: this._rec.shape, eyes: this._rec.eyes, color: this._rec.color, wear: this._rec.wear } : null; }
@@ -1471,6 +1545,7 @@
       var p = this._rec.pose;
       for (var key in p) if (typeof p[key] === 'number') p[key] = from[key];
       draw(this._rec);
+      if (rests && this._moves()) { this._rec.ease = null; this._sync(); }
     }
     get features() { return this._rec ? this._rec.feats.map(function (f) { return f.el; }) : []; }
     get body() { return this._svg ? this._svg.querySelector('.body') : null; }
@@ -1480,7 +1555,7 @@
     /* Play a one-shot gesture over the current state: 'nod', 'hop', 'shake', 'spin', or any other in the spec. */
     play(gesture) {
       var def = SPEC.gestures[gesture];
-      if (def && this._rec && live.indexOf(this._rec) !== -1) this._rec.gesture = { def: def, start: null };
+      if (def && this._rec && this._moves()) { this._rec.gesture = { def: def, start: null }; wake(this._rec); }
       return this;
     }
     _render(restart) {
@@ -1501,8 +1576,8 @@
       var wear = this.getAttribute('wear') || undefined;
       var sil = headOf(shape, wear), eye = SPEC.eyes[eyes], rig = SPEC.rig;
       var old = this._rec;
-      var pose = old ? old.pose : stillPose(def);
-      if (old && old.state !== state) pose.yaw = ((pose.yaw + 180) % 360 + 360) % 360 - 180;
+      var pose = old ? old.pose : poseOf(def);
+      if (old && old.state !== state) pose.yaw = level(pose.yaw);
 
       this._style.textContent = (shared ? '' : CSS) + ':host{width:' + size + 'px;height:' + size + 'px}';
       if (this._svg) this._shadow.removeChild(this._svg);
@@ -1554,23 +1629,29 @@
         shape: shape, eyes: eyes, color: color, wear: wear, pose: pose,
         start: old && !restart && old.state === state ? old.start : null,
         gesture: old && old.state === state ? old.gesture : null, extra: null,
+        news: old ? old.news : null, ease: old ? old.ease : null,
         query: null, target: null, retry: 0
       };
       if (old) rest(old);
       if (this.getAttribute('follow') === 'pointer') bindPointer();
       draw(this._rec);
     }
-    /* Decide whether this avatar moves right now: not when told to hold still, not under reduced motion, not off screen. */
+    /* Not when told to hold still, and not under reduced motion. */
+    _animates() {
+      return this.getAttribute('animated') !== 'false' && this._rec.state !== 'asleep' && typeof root.requestAnimationFrame === 'function' && !(reduce && reduce.matches);
+    }
+    _moves() { return this._ready && this._seen && this._animates(); }
     _sync() {
       var rec = this._rec;
       if (!rec || !this._ready) return;
-      var still = this.getAttribute('animated') === 'false' || rec.state === 'asleep' || typeof root.requestAnimationFrame !== 'function' || (reduce && reduce.matches);
-      if (still) {
-        rest(rec);
-        rec.pose = stillPose(rec.def); rec.extra = null; rec.gesture = null;
-        draw(rec);
-      } else if (this._seen) wake(rec);
-      else rest(rec);
+      if (this._moves()) {
+        if (holds(rec) && isCalm(rec) && !isAtRest(rec)) easeBack(rec, seconds());
+        if (!holds(rec) || !isCalm(rec)) { wake(rec); return; }
+      }
+      rest(rec);
+      if (this._animates() && !holds(rec)) return; /* only off screen, so it goes on from there */
+      rec.pose = poseOf(rec.def); rec.extra = null; rec.gesture = null; rec.news = null; rec.ease = null;
+      draw(rec);
     }
   }
 
@@ -1596,6 +1677,13 @@
   });
 
   api.Element = InkAvatarElement;
+  Object.defineProperty(api, 'rests', {
+    get: function () { return rests; },
+    set: function (v) {
+      rests = !!v;
+      for (var i = 0; i < all.length; i++) all[i]._sync();
+    }
+  });
   api.use = function (spec) {
     SPEC = spec;
     worn = {};

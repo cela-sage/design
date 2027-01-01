@@ -64,6 +64,8 @@ export interface InkAvatarMotion {
   slump?: number;
   ring?: boolean;
   face?: 'arc' | 'cross' | 'shut';
+  /** What a face that rests moves for: coming from a state with other news, or none. */
+  news?: string;
   body?: 'danger';
   still?: { yaw?: number; pitch?: number; tilt?: number; sq?: number };
   /** Gestures only: how long it lasts. */
@@ -109,7 +111,7 @@ export interface InkAvatarElement extends HTMLElement {
   mono: boolean;
   /** Not running: its own colour, eyes shut, still. Needs you keeps its ring. */
   asleep: boolean;
-  /** false holds the still pose of the state. */
+  /** false holds the still pose of the state, or the one pose at rest where `InkAvatar.rests` is on. */
   animated: boolean;
   get follow(): InkAvatarTarget;
   /** Undefined goes back to what its attribute says. */
@@ -142,6 +144,8 @@ export interface InkAvatarApi {
   /** The head an agent has: the body of what it wears, where that is drawn with one, or else the silhouette of its shape. */
   head(shape: string, wear?: string): InkAvatarSilhouette | undefined;
   states(): string[];
+  /** Off at first. On, every face on the page looks ahead and holds still, moves for about 2 seconds when its agent starts, needs the user, fails or is done, and eases back. A face that follows something moves all the time. */
+  rests: boolean;
   /** Swap the spec at run time; every avatar on the page redraws. */
   use(spec: InkAvatarSpec): void;
   Element: { new (): InkAvatarElement };
