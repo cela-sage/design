@@ -33,7 +33,7 @@ export const Tray: Story = {
       <Composer v-bind="args">
         <template #start><AgentAvatar v-bind="face" :size="24" /></template>
         <template #tray>
-          <div role="menu"><MenuItem icon="appWindow">Go to Cela</MenuItem><MenuItem icon="appWindow">Go to Sites</MenuItem></div>
+          <div role="menu"><MenuItem icon="appWindow">Go to Fernway</MenuItem><MenuItem icon="appWindow">Go to Sites</MenuItem></div>
         </template>
       </Composer>
     </div>`,

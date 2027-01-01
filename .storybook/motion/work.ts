@@ -27,13 +27,13 @@ export const COLUMNS = ["Backlog", "In progress", "Done"] as const;
 export const PROJECTS: Project[] = [
   {
     about: "4 tickets, 2 agents working",
-    id: "cela",
+    id: "fernway",
     leads: [
       { name: "Maya", rank: "lead" },
       { name: "Theo", rank: "lead" },
       { name: "Ada", rank: "lead" },
     ],
-    name: "Cela",
+    name: "Fernway",
     tickets: [
       {
         about: "Five failed sign-ins lock an account for 15 minutes, and the person is told when to try again.",
@@ -45,13 +45,13 @@ export const PROJECTS: Project[] = [
         title: "Rate limit sign-in",
       },
       {
-        about: "The brief prints at 384px, in ink on canvas, with dashed rules between its sections.",
+        about: "A trip prints on one page, in ink on canvas, with dashed rules between its days.",
         agent: nova,
         column: "In progress",
         doing: "Nova is reading the print spec",
         id: "print",
-        team: "Brief",
-        title: "Print the morning brief",
+        team: "Trips",
+        title: "Print a trip plan",
       },
       {
         about: "Search answers from the last 90 days first, and says so.",
