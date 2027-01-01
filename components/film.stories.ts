@@ -36,7 +36,7 @@ const SCRIPT: Script = {
       who: { name: "Blair", color: "lime", eyes: "tall", rank: "lead", wear: "tulip" },
     },
   ],
-  folders: ["Cela", "cela", "cli", "design", "sage", "sidecar", "sites"],
+  folders: ["Fernway", "api", "app", "brand", "design", "docs", "website"],
 };
 
 const meta = {

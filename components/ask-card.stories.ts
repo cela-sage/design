@@ -43,8 +43,8 @@ const route = {
   action: "Route it",
   agent: chief,
   kicker: "Chief of Staff routes",
-  reason: "The editor is product direction for Sidecar, so its Domain Lead decides it.",
-  runs: "a handover to Jude in #cela-product",
+  reason: "The editor is product direction, so its Domain Lead decides it.",
+  runs: "a handover to Jude in #fernway-product",
   target: product,
   targets: places,
   title: "Route this to Product with the analysis attached?",
@@ -103,7 +103,7 @@ export const Sent: Story = {
     components: { AskCard, Tag },
     setup: () => ({ jude, route }),
     template: `<div style="width: 600px"><AskCard v-bind="route" state="sent" when="15:02" open="Open thread">
-      <template #sent>Routed to <Tag kind="agent" :agent="jude">Jude</Tag> in <Tag kind="channel">cela-product</Tag></template>
+      <template #sent>Routed to <Tag kind="agent" :agent="jude">Jude</Tag> in <Tag kind="channel">fernway-product</Tag></template>
     </AskCard></div>`,
   }),
 };
@@ -112,7 +112,7 @@ export const Failed: Story = {
   render: () => ({
     components: { AskCard },
     setup: () => ({ route }),
-    template: `<div style="width: 600px"><AskCard v-bind="route" state="failed" error="Not sent. Sidecar lost #cela-product before it relayed, so nothing reached Jude.">${handover}</AskCard></div>`,
+    template: `<div style="width: 600px"><AskCard v-bind="route" state="failed" error="Not sent. Sidecar lost #fernway-product before it relayed, so nothing reached Jude.">${handover}</AskCard></div>`,
   }),
 };
 
@@ -128,7 +128,7 @@ export const PressingAgain: Story = {
   render: () => ({
     components: { AskCard },
     setup: () => ({ route }),
-    template: `<div style="width: 600px"><AskCard v-bind="route" state="pressing" error="Not sent. Sidecar lost #cela-product before it relayed, so nothing reached Jude.">${handover}</AskCard></div>`,
+    template: `<div style="width: 600px"><AskCard v-bind="route" state="pressing" error="Not sent. Sidecar lost #fernway-product before it relayed, so nothing reached Jude.">${handover}</AskCard></div>`,
   }),
 };
 
@@ -166,7 +166,7 @@ export const FixedTarget: Story = {
   render: () => ({
     components: { AskCard },
     setup: () => ({ jude, target: { agent: rina, id: "rina", label: "Rina", note: "Solution Lead of Product" } }),
-    template: `<div style="width: 600px"><AskCard :agent="jude" kicker="Jude routes, in Product" title="Hand the design round to Rina?" reason="Product's design work is hers, so she draws it before anyone builds." action="Hand it over" runs="a handover to Rina in #cela-product" :target="target" /></div>`,
+    template: `<div style="width: 600px"><AskCard :agent="jude" kicker="Jude routes, in Product" title="Hand the design round to Rina?" reason="Product's design work is hers, so she draws it before anyone builds." action="Hand it over" runs="a handover to Rina in #fernway-product" :target="target" /></div>`,
   }),
 };
 
@@ -215,7 +215,7 @@ const actions: AskRow[] = [
   {
     action: "Create",
     badge: "Create",
-    detail: "Backlog of #cela-product",
+    detail: "Backlog of #fernway-product",
     id: "create",
     title: "Each agent gets a page",
   },
@@ -260,7 +260,7 @@ export const Created: Story = {
   render: () => ({
     components: { AskCard },
     template: `<div style="width: 600px"><AskCard title="Create this ticket in Product's backlog?" action="Create ticket" state="sent" when="15:40" open="Open">
-      <template #sent><code style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-tertiary)">CELA-151</code> Each agent gets a page, in Product's backlog</template>
+      <template #sent><code style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-tertiary)">FW-151</code> Each agent gets a page, in Product's backlog</template>
     </AskCard></div>`,
   }),
 };

@@ -12,9 +12,9 @@ import Scene from "./scene.vue";
 
 type Story = StoryObj<typeof meta>;
 
-const FOLDERS = ["Cela", "cela", "cli", "design", "sage", "sidecar"].map((name, index) => ({
+const FOLDERS = ["Fernway", "api", "app", "brand", "docs", "website"].map((name, index) => ({
   name,
-  path: index ? `~/Notes/projects/Cela/${name}` : "~/Notes/projects/Cela",
+  path: index ? `~/Fernway/${name}` : "~/Fernway",
 }));
 
 const meta = {
