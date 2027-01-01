@@ -36,7 +36,9 @@ const word = computed(() => label ?? (state === "unread" ? "Unread" : Agent.LABE
       aria-hidden="true"
       :class="{ 'ink-live': state === 'working' }"
       class="ink-mark__dot"
-    />
+    >
+      <span v-if="state === 'working'" class="ink-live__ring" />
+    </span>
   </span>
 </template>
 
@@ -66,6 +68,7 @@ const word = computed(() => label ?? (state === "unread" ? "Unread" : Agent.LABE
 }
 .ink-mark--working .ink-mark__dot {
   --ink-live: var(--ink-agent, var(--ink));
+  --ink-live-size: 7;
 }
 .ink-mark--thinking .ink-mark__dot {
   animation: ink-breathe-dot 2s var(--ease-in-out) infinite;

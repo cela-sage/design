@@ -72,7 +72,9 @@ const toggle = (): void => {
       <span v-if="$slots.actions" class="ink-tool__actions"><slot name="actions" /></span>
       <span class="ink-tool__end" @click="toggle">
         <span class="ink-tool__status">
-          <span v-if="status === 'running'" aria-hidden="true" class="ink-tool__dot ink-live" />
+          <span v-if="status === 'running'" aria-hidden="true" class="ink-tool__dot ink-live">
+            <span class="ink-live__ring" />
+          </span>
           <Icon v-else :name="MARKS[status]" :size="12" />
           <span :id="`${id}-status`" class="ink-sr">{{ STATUS[status] }}</span>
         </span>

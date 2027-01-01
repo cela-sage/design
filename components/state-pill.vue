@@ -26,7 +26,9 @@ const agent = computed(() => Agent.hue(color));
   >
     <Icon v-if="state === 'done'" :size="12" name="check" />
     <Icon v-else-if="state === 'error'" :size="12" name="x" />
-    <span v-else aria-hidden="true" :class="{ 'ink-live': state === 'working' }" class="ink-pill__dot" />
+    <span v-else aria-hidden="true" :class="{ 'ink-live': state === 'working' }" class="ink-pill__dot">
+      <span v-if="state === 'working'" class="ink-live__ring" />
+    </span>
     <slot>{{ Agent.LABEL[state] }}</slot>
   </span>
 </template>

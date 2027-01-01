@@ -55,22 +55,25 @@ body {
   font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: var(--ink);
 }
 
-/* A live dot pulses on ::before and ripples on ::after, so the pulse never dims or shrinks the ring. */
+/* A live dot pulses on ::before and ripples in its .ink-live__ring, so the pulse never dims or shrinks the ring. */
+/* The ring is a disc that only scales and fades under a mask with a hole the size of the dot, --ink-live-size in px, because animating a shadow repaints at every frame. */
 @keyframes ink-ripple {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink-live, var(--ink)) 0%, transparent); }
-  20% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink-live, var(--ink)) 60%, transparent); }
-  100% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ink-live, var(--ink)) 0%, transparent); }
+  0% { opacity: 0; transform: scale(calc(var(--ink-live-size) / (var(--ink-live-size) + 10))); }
+  20% { opacity: 0.6; transform: scale(calc((var(--ink-live-size) + 2) / (var(--ink-live-size) + 10))); }
+  100% { opacity: 0; transform: scale(1); }
 }
-.ink-live { position: relative; background: transparent; }
-.ink-live::before, .ink-live::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-full); }
+.ink-live { --ink-live-size: 6; position: relative; background: transparent; }
+.ink-live::before, .ink-live__ring::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius-full); }
 .ink-live::before { background: var(--ink-live); animation: ink-breathe-dot 2s var(--ease-in-out) infinite; }
-.ink-live::after { animation: ink-ripple 2s var(--ease-out) infinite; }
+.ink-live__ring { position: absolute; inset: -5px; mask: radial-gradient(closest-side, transparent calc(100% - 5.1px), #000 calc(100% - 4.9px)); }
+.ink-live__ring::before { background: var(--ink-live); animation: ink-ripple 2s var(--ease-out) infinite; }
 @keyframes ink-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 @keyframes ink-breathe-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.2; transform: scale(0.7); } }
 .ink-breathe { animation: ink-breathe 2s var(--ease-in-out) infinite; }
 @media (prefers-reduced-motion: reduce) {
   .ink-breathe { animation: none; }
-  .ink-live::before, .ink-live::after { animation: none !important; }
+  .ink-live::before { animation: none; }
+  .ink-live__ring { display: none; }
   .ink-btn[aria-busy="true"], .ink-question__option[aria-busy="true"] { animation: none; }
   .ink-btn[aria-busy="true"] { opacity: 0.6; }
 }
