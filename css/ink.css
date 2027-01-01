@@ -349,6 +349,7 @@ button.ink-tool__head:focus-visible { outline: none; }
 
 /* ---------- IconButton ---------- */
 .ink-iconbtn { appearance: none; -webkit-appearance: none; flex: none; display: inline-grid; place-items: center; width: var(--control-md); height: var(--control-md); padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink-secondary); cursor: pointer; transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out), transform var(--duration-instant) var(--ease-out); }
+.ink-iconbtn--xs { width: var(--control-xs); height: var(--control-xs); }
 .ink-iconbtn--sm { width: var(--control-sm); height: var(--control-sm); }
 .ink-iconbtn:hover:not(:disabled), .ink-iconbtn[aria-pressed="true"], .ink-iconbtn[aria-current="page"] { background: var(--ink-fill, var(--surface-raised)); color: var(--ink); }
 .ink-iconbtn:active:not(:disabled) { transform: scale(0.94); }

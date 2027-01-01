@@ -20,3 +20,10 @@ export const InARow: Story = {
     template: `<div class="ink-stage"><IconButton icon="org" label="Org" current /><IconButton icon="board" label="Board" /><IconButton icon="terminal" label="Terminal" /><IconButton icon="layers" label="Artifacts" :pressed="true" /><IconButton icon="more" label="More" size="sm" /></div>`,
   }),
 };
+
+export const Sizes: Story = {
+  render: () => ({
+    components: { IconButton },
+    template: `<div class="ink-stage"><IconButton icon="undo" label="Undo" size="xs" /><IconButton icon="undo" label="Undo" size="sm" /><IconButton icon="undo" label="Undo" /></div>`,
+  }),
+};
