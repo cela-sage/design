@@ -352,6 +352,8 @@ button.ink-tool__head:focus-visible { outline: none; }
 .ink-iconbtn--xs { width: var(--control-xs); height: var(--control-xs); }
 .ink-iconbtn--sm { width: var(--control-sm); height: var(--control-sm); }
 .ink-iconbtn:hover:not(:disabled), .ink-iconbtn[aria-pressed="true"], .ink-iconbtn[aria-current="page"] { background: var(--ink-fill, var(--surface-raised)); color: var(--ink); }
+.ink-iconbtn[data-does="start"]:not(:disabled) { color: var(--success); }
+.ink-iconbtn[data-does="stop"]:not(:disabled) { color: var(--danger); }
 .ink-iconbtn:active:not(:disabled) { transform: scale(0.94); }
 .ink-iconbtn:disabled { color: var(--ink-disabled); cursor: not-allowed; }
 

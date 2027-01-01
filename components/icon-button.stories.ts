@@ -27,3 +27,10 @@ export const Sizes: Story = {
     template: `<div class="ink-stage"><IconButton icon="undo" label="Undo" size="xs" /><IconButton icon="undo" label="Undo" size="sm" /><IconButton icon="undo" label="Undo" /></div>`,
   }),
 };
+
+export const StartAndStop: Story = {
+  render: () => ({
+    components: { IconButton },
+    template: `<div class="ink-stage"><IconButton does="start" icon="play" label="Run" size="sm" /><IconButton does="start" icon="play" label="Run" /><IconButton does="stop" icon="stop" label="Stop" size="sm" /><IconButton does="stop" icon="stop" label="Stop" /><IconButton does="start" disabled icon="play" label="Run" /><IconButton does="stop" disabled icon="stop" label="Stop" /></div>`,
+  }),
+};
