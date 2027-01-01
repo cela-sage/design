@@ -29,6 +29,19 @@ export const Variants: Story = {
 export const Sizes: Story = {
   render: () => ({
     components: { Button },
-    template: `<div class="ink-stage"><Button size="sm">Small</Button><Button size="md">Medium</Button><Button size="lg">Large</Button></div>`,
+    template: `<div class="ink-stage"><Button size="xs">Extra small</Button><Button size="sm">Small</Button><Button size="md">Medium</Button><Button size="lg">Large</Button></div>`,
+  }),
+};
+
+export const OnALine: Story = {
+  render: () => ({
+    components: { Button },
+    setup: () => ({ variants: ["ghost", "secondary"] }),
+    template: `<div style="display: grid; gap: var(--space-4); width: 480px">
+      <div v-for="variant of variants" :key="variant" style="display: flex; justify-content: space-between; padding-left: var(--space-2); border-radius: var(--radius-lg); background: var(--surface-raised); --ink-fill: var(--line)">
+        <span class="ink-text-meta">mkdir -p maps</span>
+        <Button size="xs" :variant="variant">Ask Theo</Button>
+      </div>
+    </div>`,
   }),
 };
