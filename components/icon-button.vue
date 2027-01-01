@@ -6,12 +6,14 @@ import Icon from "./icon.vue";
 // pressed defaults to undefined, not false: only a toggle may announce aria-pressed.
 const {
   current = false,
+  does,
   icon,
   label,
   pressed = undefined,
   size = "md",
 } = defineProps<{
   current?: boolean;
+  does?: "start" | "stop";
   icon?: IconName;
   label: string;
   pressed?: boolean;
@@ -25,6 +27,7 @@ const {
     :aria-label="label"
     :aria-pressed="pressed"
     :class="`ink-iconbtn--${size}`"
+    :data-does="does"
     class="ink-iconbtn"
     type="button"
   >
