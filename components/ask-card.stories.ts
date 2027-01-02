@@ -222,7 +222,7 @@ const actions: AskRow[] = [
   {
     action: "Start",
     badge: "Start",
-    detail: "#navigation, tested by QA and you",
+    detail: "#navigation, reviewed by you",
     id: "start",
     sent: "Moved to todo, 15:44",
     title: "Every channel stays open",
