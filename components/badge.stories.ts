@@ -32,3 +32,10 @@ export const NeedsYou: Story = {
     template: `<div class="ink-stage"><Badge needs>2</Badge><Badge needs>14</Badge></div>`,
   }),
 };
+
+export const NamesALine: Story = {
+  render: () => ({
+    components: { Badge },
+    template: `<div class="ink-stage"><Badge hue="var(--agent-mint)">share-climb</Badge><Badge hue="var(--agent-orchid)">elevation-profile</Badge><Badge hue="var(--agent-sky)">upload-retries</Badge><Badge>main</Badge></div>`,
+  }),
+};

@@ -15,3 +15,5 @@ export default meta;
 export const Playground: Story = {};
 
 export const Checked: Story = { args: { checked: true, label: "Mark as not done" } };
+
+export const Mixed: Story = { args: { label: "Commit this folder", mixed: true } };
