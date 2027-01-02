@@ -101,6 +101,7 @@ Each one has a page in [Storybook](https://design.madong.me), with every prop do
 
 **Overlays**
 
+- `Modal`: A question that stops the person before something they can't take back, such as a push or a delete. It is always the same size, so its buttons never move.
 - `Popover`: A panel that grows out of the control that opens it, or stands beside one or at a point, stays inside the window, and closes on Escape or a click outside.
 - `Menu`: A button that opens a short list of actions.
 - `MenuList`, `MenuItem`, `MenuLabel`, `MenuSeparator` and `MenuField`: The parts of every menu, for one that holds more than `Menu`'s list: groups, checks, a second line, a filter.

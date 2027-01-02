@@ -13,6 +13,7 @@ import {
   type VNode,
 } from "vue";
 
+import { Layer } from "../utils/layer";
 import { place, type Side } from "../utils/place";
 
 const {
@@ -40,7 +41,6 @@ const bubble = useTemplateRef<HTMLSpanElement>("bubble");
 const hovered = ref(false);
 const pressed = ref(false);
 const spot = ref<{ left: number; top: number; side: Side }>();
-// What fills the screen hides everything outside it, so there the hint is drawn inside it.
 const home = shallowRef<Element | string>("body");
 const shown = computed(() => open ?? (hovered.value && !pressed.value));
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -95,7 +95,7 @@ watch(
     spot.value = undefined;
     window.removeEventListener("scroll", onScroll, true);
     if (!isShown) return;
-    home.value = document.fullscreenElement ?? "body";
+    home.value = Layer.homeOf(wrap.value);
     await nextTick();
     measure();
     window.addEventListener("scroll", onScroll, true);

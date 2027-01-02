@@ -41,6 +41,7 @@ export { default as MenuLabel } from "./components/menu-label.vue";
 export { default as MenuList } from "./components/menu-list.vue";
 export { default as MenuSeparator } from "./components/menu-separator.vue";
 export { default as Message } from "./components/message.vue";
+export { default as Modal } from "./components/modal.vue";
 export { default as OrgTree } from "./components/org-tree.vue";
 export { default as Player } from "./components/player.vue";
 export { default as Popover } from "./components/popover.vue";
