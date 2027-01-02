@@ -70,7 +70,7 @@ Each one has a page in [Storybook](https://design.madong.me), with every prop do
 
 - `StatePill`: The fixed vocabulary of agent state as a small label: Needs you, Failed, Working, Thinking, Blocked, Done, Idle.
 - `StateMark`: A state as one mark at the end of a row, without its word, in a fixed column so the marks line up.
-- `Badge`: A small rectangle you read and never press: where a ticket stands, what a check found, what an action will do.
+- `Badge`: A small rectangle you read and never press: where a ticket stands, what a check found, what an action will do. `hue` ties it to a line or a face in the same view.
 - `AgentAvatar`: An agent's face: a flat coloured silhouette with two large eyes that sit on an implied sphere.
 
 **The curtain**. What an agent's work looks like: one line while it runs, one line when it lands, one card when it needs you.
