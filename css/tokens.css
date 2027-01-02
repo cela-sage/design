@@ -18,6 +18,8 @@
   --success: #4ade80;
   --danger: #f87171;
   --caution: #fb923c;
+  --pending: #f5b638;
+  --merged: #c08bff;
   --diff-add-bg: rgba(74, 222, 128, 0.12);
   --diff-remove-bg: rgba(248, 113, 113, 0.12);
   --scrim: rgba(0, 0, 0, 0.4);
@@ -64,6 +66,8 @@
   --success: #166534;
   --danger: #b61819;
   --caution: #c2410c;
+  --pending: #864f00;
+  --merged: #7635ca;
   --diff-add-bg: rgba(190, 236, 204, 0.55);
   --diff-remove-bg: rgba(255, 208, 204, 0.5);
   --scrim: rgba(0, 0, 0, 0.4);

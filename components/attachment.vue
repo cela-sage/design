@@ -12,7 +12,8 @@ const {
   disabled?: boolean;
   icon?: IconName;
   label: string;
-  tone?: "danger" | "success";
+  /** How it stands, as the colour of its icon: ready or passed, stuck or failed, still running, merged or solved. `quiet` is for one that asks for nothing yet, such as a draft. */
+  tone?: "danger" | "merged" | "pending" | "quiet" | "success";
 }>();
 defineSlots<{ default?: () => unknown; lead?: () => unknown }>();
 </script>
@@ -68,6 +69,15 @@ defineSlots<{ default?: () => unknown; lead?: () => unknown }>();
 }
 .ink-attachment[data-tone="danger"] .ink-attachment__lead {
   color: var(--danger);
+}
+.ink-attachment[data-tone="pending"] .ink-attachment__lead {
+  color: var(--pending);
+}
+.ink-attachment[data-tone="merged"] .ink-attachment__lead {
+  color: var(--merged);
+}
+.ink-attachment[data-tone="quiet"] .ink-attachment__lead {
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 .ink-attachment__label,
 .ink-attachment__detail {
