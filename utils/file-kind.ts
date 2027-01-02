@@ -1,6 +1,7 @@
 import { JETBRAINS, SETI } from "./file-icons";
+import { MATERIAL, MATERIAL_ENDINGS } from "./file-icons-material";
 
-const SHAPES = { ...SETI, ...JETBRAINS };
+const SHAPES = { ...MATERIAL, ...SETI, ...JETBRAINS };
 
 type FileKind = keyof typeof SHAPES;
 
@@ -232,7 +233,7 @@ const ENDINGS: Partial<Record<FileKind, readonly string[]>> = {
 const isKind = (name: string): name is FileKind => Object.hasOwn(SHAPES, name);
 
 const KIND_OF = new Map(
-  Object.entries(ENDINGS).flatMap(([kind, endings]) =>
+  Object.entries({ ...MATERIAL_ENDINGS, ...ENDINGS }).flatMap(([kind, endings]) =>
     isKind(kind) ? endings.map((ending) => [ending, kind] as const) : [],
   ),
 );

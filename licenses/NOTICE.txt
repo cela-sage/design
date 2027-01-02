@@ -1,4 +1,4 @@
-The file icons in utils/file-icons.ts come from two sets.
+The file icons in utils/file-icons.ts and utils/file-icons-material.ts come from three sets.
 
 1. Under JETBRAINS, JetBrains' own files: WebStorm,
 https://github.com/JetBrains/intellij-community and https://github.com/JetBrains/intellij-plugins.
@@ -22,5 +22,13 @@ Copyright (c) 2014 Jesse Weed.
 Licensed under the MIT License, whose text is in MIT-seti-ui.txt beside this file.
 
 Ink changed the files: each is only its shapes, fitted to one size and drawn in the colours of the first set.
+
+3. Under MATERIAL, for what neither of them has: Material Icon Theme,
+https://github.com/material-extensions/vscode-material-icon-theme
+
+Copyright (c) 2025 Material Extensions.
+Licensed under the MIT License, whose text is in MIT-material-icon-theme.txt beside this file.
+
+Ink changed the files as it did the first ones, and fitted them to one size.
 
 The logos among them belong to the projects they stand for, and are here only to say what a file is.
