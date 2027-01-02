@@ -1,0 +1,6 @@
+The file icons in utils/file-icons.ts, under THEIRS, are JetBrains' own.
+
+Copyright 2000-2026 JetBrains s.r.o. and contributors.
+Licensed under the Apache License, Version 2.0, whose text is in Apache-2.0.txt beside this file.
+
+Ink changed the files: each is only its shapes, with its light and its dark drawing joined in one.
