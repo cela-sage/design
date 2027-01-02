@@ -39,3 +39,13 @@ export const Tray: Story = {
     </div>`,
   }),
 };
+
+/** `float` lifts it off a surface of its own grey, such as the code it stands in. */
+export const Float: Story = {
+  args: { attach: false, float: true, hint: undefined, placeholder: "Say what to change" },
+  render: (args) => ({
+    components: { Composer },
+    setup: () => ({ args }),
+    template: `<div style="width: 560px; padding: 32px; background: var(--surface-raised)"><Composer v-bind="args" /></div>`,
+  }),
+};
