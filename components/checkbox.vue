@@ -1,20 +1,25 @@
 <script lang="ts" setup>
 import Icon from "./icon.vue";
 
-const { label } = defineProps<{ label: string }>();
+const { label, mixed = false } = defineProps<{
+  label: string;
+  /** Only some of what it stands for is picked. A press then picks all of it. */
+  mixed?: boolean;
+}>();
 const checked = defineModel<boolean>("checked", { default: false });
 </script>
 
 <template>
   <button
-    :aria-checked="checked"
+    :aria-checked="mixed ? 'mixed' : checked"
     :aria-label="label"
     class="ink-checkbox"
     role="checkbox"
     type="button"
-    @click="checked = !checked"
+    @click="checked = mixed || !checked"
   >
-    <Icon v-if="checked" name="check" :size="12" />
+    <span v-if="mixed" class="ink-checkbox__dash" />
+    <Icon v-else-if="checked" name="check" :size="12" />
   </button>
 </template>
 
@@ -34,7 +39,13 @@ const checked = defineModel<boolean>("checked", { default: false });
   color: var(--ink);
   cursor: pointer;
 }
-.ink-checkbox[aria-checked="true"] {
+.ink-checkbox__dash {
+  width: 8px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+.ink-checkbox:is([aria-checked="true"], [aria-checked="mixed"]) {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--canvas);
