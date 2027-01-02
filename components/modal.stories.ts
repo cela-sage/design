@@ -19,7 +19,7 @@ const FILES = [
 ];
 
 const meta = {
-  args: { open: true, sub: "to origin/social/share-climb, which is new there", title: "Push 3 commits" },
+  args: { open: true, title: "Push 3 commits" },
   component: Modal,
   render: (args) => ({
     components: { Button, FileList, ListRow, Modal },
@@ -27,10 +27,10 @@ const meta = {
     template: `
       <Modal v-bind="args">
         <div style="padding: var(--space-3)"><ListRow v-for="one in COMMITS" :key="one">{{ one }}</ListRow></div>
-        <div style="flex: none; width: 320px; padding: var(--space-3); border-left: 1px solid var(--line)"><FileList :files="FILES" /></div>
+        <div style="padding: var(--space-3)"><FileList :files="FILES" /></div>
         <template #actions="{ close }">
           <Button variant="ghost" @click="close">Cancel</Button>
-          <Button autofocus variant="primary">Push</Button>
+          <Button autofocus kbd="⌘↵" variant="primary" @click="close">Push</Button>
         </template>
       </Modal>`,
   }),
@@ -42,7 +42,7 @@ export default meta;
 export const Playground: Story = {};
 
 export const Refused: Story = {
-  args: { sub: "Its folder and its branch go, and what it pushed stays on origin", title: "Delete share-climb" },
+  args: { title: "Delete share-climb" },
   render: (args) => ({
     components: { Button, ErrorLine, ListRow, Modal },
     setup: () => ({ args, COMMITS }),

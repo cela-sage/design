@@ -1,7 +1,9 @@
 <script lang="ts" setup>
 import { nextTick, useId, useTemplateRef, watch } from "vue";
 
-const { sub, title } = defineProps<{ sub?: string; title: string }>();
+defineProps<{ title: string }>();
+
+const emit = defineEmits<{ confirm: [] }>();
 
 const open = defineModel<boolean>("open", { default: false });
 
@@ -11,6 +13,10 @@ let before: Element | undefined;
 
 const close = (): void => {
   open.value = false;
+};
+
+const confirm = ({ repeat }: KeyboardEvent): void => {
+  if (!repeat) emit("confirm");
 };
 
 const giveBack = (): void => {
@@ -35,18 +41,15 @@ watch(
       <dialog
         v-if="open"
         ref="stage"
-        :aria-describedby="sub ? `${id}-sub` : undefined"
         :aria-labelledby="id"
-        class="ink-modal ink-float"
+        class="ink-modal"
         @cancel.prevent="close"
         @keydown.esc.stop.prevent="close"
+        @keydown.meta.enter.prevent="confirm"
         @pointerdown.self="close"
       >
         <div class="ink-modal__card">
-          <header class="ink-modal__head">
-            <h2 :id="id" class="ink-modal__title ink-text-heading">{{ title }}</h2>
-            <p v-if="sub" :id="`${id}-sub`" class="ink-modal__sub ink-text-body">{{ sub }}</p>
-          </header>
+          <h2 :id="id" class="ink-modal__title ink-text-body-strong">{{ title }}</h2>
           <div class="ink-modal__body"><slot :close="close" /></div>
           <footer class="ink-modal__foot">
             <div class="ink-modal__note"><slot name="note" /></div>
@@ -61,13 +64,17 @@ watch(
 <style scoped>
 /* One size for every question, so the buttons are always where the hand last found them. */
 .ink-modal {
-  width: 840px;
+  width: 800px;
   max-width: calc(100vw - var(--space-16));
-  height: 540px;
+  height: 480px;
   max-height: calc(100vh - var(--space-16));
+  box-sizing: border-box;
   margin: auto;
   padding: 0;
   border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
   overflow: clip;
   color: var(--ink);
   outline: none;
@@ -80,37 +87,36 @@ watch(
   flex-direction: column;
   height: 100%;
 }
-.ink-modal__head {
+.ink-modal__title {
   flex: none;
-  padding: var(--space-5) var(--space-5) var(--space-4);
-}
-.ink-modal__title,
-.ink-modal__sub {
   margin: 0;
+  padding: var(--space-3) var(--space-5);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.ink-modal__sub {
-  color: var(--ink-secondary);
+  border-bottom: 1px solid var(--line);
 }
 .ink-modal__body {
   flex: 1;
   display: flex;
   min-height: 0;
-  border-block: 1px solid var(--line);
 }
 .ink-modal__body > :deep(*) {
   flex: 1;
   min-width: 0;
+  box-sizing: border-box;
+}
+.ink-modal__body > :deep(* + *) {
+  border-left: 1px solid var(--line);
 }
 .ink-modal__foot {
   flex: none;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  height: 64px;
-  padding: 0 var(--space-4) 0 var(--space-5);
+  gap: var(--space-2);
+  height: 56px;
+  padding: 0 var(--space-3) 0 var(--space-5);
+  border-top: 1px solid var(--line);
 }
 .ink-modal__foot > :deep(.ink-btn) {
   min-width: 96px;
