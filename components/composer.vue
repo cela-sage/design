@@ -15,6 +15,7 @@ const {
   busy = false,
   canSend,
   error,
+  float = false,
   hint,
   hintOpens = false,
   hintTip,
@@ -28,6 +29,7 @@ const {
   busy?: boolean;
   canSend?: boolean;
   error?: string;
+  float?: boolean;
   hint?: string;
   hintOpens?: boolean;
   hintTip?: string;
@@ -75,7 +77,7 @@ const pressEnter = (event: KeyboardEvent): void => {
 
 <template>
   <div class="ink-composer-field">
-    <div v-bind="$attrs" class="ink-composer">
+    <div v-bind="$attrs" class="ink-composer" :class="{ 'ink-composer--float': float }">
       <Fold v-if="slots.tray" :open="trayOpen" class="ink-composer__tray"><slot name="tray" /></Fold>
       <span v-if="slots.start" class="ink-composer__start"><slot name="start" /></span>
       <IconButton v-if="attach" :label="attachLabel" icon="plus" @click="emit('attach')" />
@@ -113,6 +115,14 @@ const pressEnter = (event: KeyboardEvent): void => {
 <style scoped>
 .ink-composer-field {
   display: contents;
+}
+.ink-composer--float {
+  box-shadow: var(--shadow-float);
+}
+.ink-composer--float:focus-within {
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    var(--shadow-float);
 }
 .ink-composer:has(> .ink-composer__tray) {
   flex-wrap: wrap;
