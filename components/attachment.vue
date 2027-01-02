@@ -3,6 +3,9 @@ import type { IconName } from "../utils/icons";
 
 import Icon from "./icon.vue";
 
+/** How a thing stands: ready or passed, stuck or failed, running or waiting, merged or solved, or nothing to do yet. */
+export type AttachmentTone = "danger" | "merged" | "pending" | "quiet" | "success";
+
 const {
   disabled = false,
   icon,
@@ -12,7 +15,7 @@ const {
   disabled?: boolean;
   icon?: IconName;
   label: string;
-  tone?: "danger" | "success";
+  tone?: AttachmentTone;
 }>();
 defineSlots<{ default?: () => unknown; lead?: () => unknown }>();
 </script>
@@ -68,6 +71,15 @@ defineSlots<{ default?: () => unknown; lead?: () => unknown }>();
 }
 .ink-attachment[data-tone="danger"] .ink-attachment__lead {
   color: var(--danger);
+}
+.ink-attachment[data-tone="pending"] .ink-attachment__lead {
+  color: var(--pending);
+}
+.ink-attachment[data-tone="merged"] .ink-attachment__lead {
+  color: var(--merged);
+}
+.ink-attachment[data-tone="quiet"] .ink-attachment__lead {
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 .ink-attachment__label,
 .ink-attachment__detail {

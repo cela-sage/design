@@ -21,6 +21,7 @@ export { default as DiffBlock } from "./components/diff-block.vue";
 export { default as Disclosure } from "./components/disclosure.vue";
 export { default as Drop } from "./components/drop.vue";
 export { default as ErrorLine } from "./components/error-line.vue";
+export { default as FileIcon } from "./components/file-icon.vue";
 export { default as FileList } from "./components/file-list.vue";
 export { default as Film } from "./components/film.vue";
 export { default as Flow } from "./components/flow.vue";
@@ -76,6 +77,7 @@ export { default as Trace } from "./components/trace.vue";
 
 export type { AskRow } from "./components/ask-card.vue";
 export type { AskTarget, AskTargetGroup } from "./components/ask-target.vue";
+export type { AttachmentTone } from "./components/attachment.vue";
 export type { BriefSection } from "./components/brief-card.vue";
 export type { DiffLine } from "./components/diff-block.vue";
 export type { ChangedFile } from "./components/file-list.vue";

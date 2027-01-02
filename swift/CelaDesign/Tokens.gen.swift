@@ -17,6 +17,8 @@ public enum Palette {
   public static let success = Color.cela(light: 0x166534FF, dark: 0x4ADE80FF)
   public static let danger = Color.cela(light: 0xB61819FF, dark: 0xF87171FF)
   public static let caution = Color.cela(light: 0xC2410CFF, dark: 0xFB923CFF)
+  public static let pending = Color.cela(light: 0x864F00FF, dark: 0xF5B638FF)
+  public static let merged = Color.cela(light: 0x7635CAFF, dark: 0xC08BFFFF)
   public static let diffAddBg = Color.cela(light: 0xBEECCC8C, dark: 0x4ADE801F)
   public static let diffRemoveBg = Color.cela(light: 0xFFD0CC80, dark: 0xF871711F)
   public static let scrim = Color.cela(light: 0x00000066, dark: 0x00000066)

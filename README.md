@@ -140,6 +140,7 @@ Each one has a page in [Storybook](https://design.madong.me), with every prop do
 - `ToolCall`: One thing an agent did with a tool: what kind, on what, how it went and how long it took.
 - `Timeline`: What happened on a task, in order: a time, who, what, and how each step stands.
 - `TerminalBlock`: A command an agent ran and what came back: the command, its exit status, how long it took, and the tail of the output.
+- `FileIcon`: A file's own icon, told from its name: its language, its tool or what it holds. Or a folder's.
 - `FileList`: The files an agent changed, with what happened to each and how much.
 - `DiffBlock`: What an agent changed in one file: line numbers, a + or - sign and a row tint, in Geist Mono.
 - `Table`: Rows compared on the same points, with hairlines between rows, grey column names and a label column in weight 500.
@@ -173,3 +174,5 @@ That opens Storybook at `http://localhost:6007`. `pnpm gen` writes `css/tokens.c
 ## Licence
 
 The code is MIT, as [LICENSE](./LICENSE) says. The agents' faces, the characters Chief of Staff and Sprout, and Sidecar's name and logo are all rights reserved, and [BRAND.md](./BRAND.md) says what you can do with them.
+
+`FileIcon`'s drawings are JetBrains' file icons, Copyright 2000-2026 JetBrains s.r.o. and contributors, under the [Apache License 2.0](./licenses/Apache-2.0.txt), except the letter tiles, which are Ink's. An app that ships them ships the `licenses` folder too.
