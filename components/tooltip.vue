@@ -14,9 +14,10 @@ import {
 } from "vue";
 
 import { Layer } from "../utils/layer";
-import { place, type Side } from "../utils/place";
+import { place, type Align, type Side } from "../utils/place";
 
 const {
+  align = "center",
   delay = 400,
   id: given,
   kbd,
@@ -24,6 +25,7 @@ const {
   open = undefined,
   side = "top",
 } = defineProps<{
+  align?: Align;
   delay?: number;
   id?: string;
   kbd?: string;
@@ -84,7 +86,7 @@ const measure = (): void => {
     anchor,
     panel: { width: card.offsetWidth, height: card.offsetHeight },
     side,
-    align: "center",
+    align,
     gap: GAP,
   });
 };

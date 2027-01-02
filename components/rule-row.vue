@@ -9,6 +9,7 @@ import Icon from "./icon.vue";
 import MenuItem from "./menu-item.vue";
 import MenuList from "./menu-list.vue";
 import Popover from "./popover.vue";
+import Tooltip from "./tooltip.vue";
 
 const {
   add = "Add one",
@@ -30,6 +31,7 @@ const {
 const emit = defineEmits<{ pick: [taker: string]; remove: []; write: [text: string] }>();
 
 const isPicking = ref(false);
+const isWriting = ref(false);
 const field = useTemplateRef<HTMLTextAreaElement>("field");
 const button = useTemplateRef<HTMLButtonElement>("button");
 const taker = computed(() => takers?.find(({ id }) => id === line?.taker));
@@ -56,16 +58,26 @@ const pick = (id: string): void => {
     @click.self="field?.focus()"
   >
     <span class="ink-rule__mark"><Icon v-if="!line" :size="14" name="plus" /></span>
-    <textarea
-      ref="field"
-      :aria-label="label"
-      :placeholder="line ? 'Write it here' : add"
-      :readonly="readonly"
-      :value="line?.text ?? ''"
-      class="ink-rule__text"
-      rows="1"
-      @input="write"
-    />
+    <Tooltip
+      :label="line?.note ?? ''"
+      :open="isWriting || !line?.note ? false : undefined"
+      align="start"
+      class="ink-rule__field"
+    >
+      <textarea
+        ref="field"
+        :aria-description="line?.note"
+        :aria-label="label"
+        :placeholder="line ? 'Write it here' : add"
+        :readonly="readonly"
+        :value="line?.text ?? ''"
+        class="ink-rule__text"
+        rows="1"
+        @blur="isWriting = false"
+        @focus="isWriting = true"
+        @input="write"
+      />
+    </Tooltip>
     <template v-if="takers && !isEmpty">
       <span v-if="readonly && taker" class="ink-rule__taker">
         <AgentAvatar v-bind="Agent.face(taker.agent)" :size="18" />
@@ -151,8 +163,12 @@ const pick = (id: string): void => {
   background: currentColor;
   content: "";
 }
-.ink-rule:has(> .ink-rule__text:focus):not([data-readonly="true"]) > .ink-rule__mark {
+.ink-rule:has(.ink-rule__text:focus):not([data-readonly="true"]) > .ink-rule__mark {
   color: var(--ink-agent, var(--ink));
+}
+.ink-rule__field {
+  flex: 1;
+  min-width: 0;
 }
 .ink-rule__text {
   display: block;

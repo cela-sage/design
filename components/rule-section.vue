@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useId } from "vue";
+import { computed, useId } from "vue";
 
 import type { RuleLine, RulePart, RuleTaker } from "../utils/rules";
 
@@ -19,6 +19,7 @@ const emit = defineEmits<{
   remove: [row: number];
 }>();
 const id = useId();
+const rows = computed(() => (readonly || part.add === false ? lines : [...lines, undefined]));
 </script>
 
 <template>
@@ -26,9 +27,9 @@ const id = useId();
     <h3 :id="id" class="ink-rules__label">{{ part.label }}</h3>
     <div class="ink-rules__lines">
       <RuleRow
-        v-for="(line, row) in readonly ? lines : [...lines, undefined]"
+        v-for="(line, row) in rows"
         :key="row"
-        :add="part.add"
+        :add="part.add || undefined"
         :label="`${part.label}, line ${row + 1}`"
         :line="line"
         :readonly="readonly"
