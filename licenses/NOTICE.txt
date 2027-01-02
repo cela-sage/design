@@ -1,4 +1,6 @@
-The file icons in utils/file-icons.ts, under THEIRS, come from JetBrains' own files: WebStorm,
+The file icons in utils/file-icons.ts come from two sets.
+
+1. Under JETBRAINS, JetBrains' own files: WebStorm,
 https://github.com/JetBrains/intellij-community and https://github.com/JetBrains/intellij-plugins.
 
 Copyright 2000-2026 JetBrains s.r.o. and contributors.
@@ -12,5 +14,13 @@ Three of them name someone else too:
 
 Ink changed the files: each is only its shapes, with its light and its dark drawing joined in one,
 and a flat colour where a drawing had a gradient.
+
+2. Under SETI, for what JetBrains has no open icon for: Seti UI, the icons VS Code ships,
+https://github.com/jesseweed/seti-ui
+
+Copyright (c) 2014 Jesse Weed.
+Licensed under the MIT License, whose text is in MIT-seti-ui.txt beside this file.
+
+Ink changed the files: each is only its shapes, fitted to one size and drawn in the colours of the first set.
 
 The logos among them belong to the projects they stand for, and are here only to say what a file is.
