@@ -19,6 +19,7 @@
     "types.ts",
     "components/**/*",
     "editor/**/*",
+    "syntax/**/*.ts",
     "film/**/*.ts",
     "flow/**/*.ts",
     "utils/**/*.ts",

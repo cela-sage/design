@@ -39,7 +39,9 @@ import { AskCard, StatusLine } from "@cela/design";
 
 A Nuxt app can register `node_modules/@cela/design/components` as a components directory instead, with `extensions: ["vue"]` so the stories beside them are left out.
 
-**The editor.** `CodeEditor` and `DiffEditor` are Monaco in Ink, from `@cela/design/editor`, so the few megabytes of Monaco stay out of every page that shows no code. The app adds `monaco-editor` itself.
+**The editor.** `CodeEditor` and `DiffEditor` are Monaco in Ink, from `@cela/design/editor`, so the few megabytes of Monaco stay out of every page that shows no code. The app adds `monaco-editor` and `shiki` itself.
+
+**Code in colour.** `await Syntax.html({ language: "vue", text })` from `@cela/design/syntax` gives the text as HTML in Ink's code colours, with VS Code's grammars, and the editor above reads code the same way. For a text that grows while it is shown, `const read = Syntax.reader("vue")` and then `await read(text)` reads only what changed. `language` is a name such as `ts` or a file's ending, and `Syntax.languageOf(path)` tells it from a file's name. Each grammar loads the first time it is asked for. The app adds `shiki` itself.
 
 **Themes.** Dark is the default. Put `data-theme="light"` on `<html>`, or on any element to draw that subtree light, and `data-theme="dark"` to force a subtree dark.
 

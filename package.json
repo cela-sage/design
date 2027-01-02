@@ -27,15 +27,20 @@
     "./components/*": "./components/*",
     "./editor": "./editor/index.ts",
     "./film": "./film/index.ts",
+    "./syntax": "./syntax/index.ts",
     "./utils/ink-avatar": "./utils/ink-avatar.js",
     "./package.json": "./package.json"
   },
   "peerDependencies": {
-    "vue": "^3.5.34",
-    "monaco-editor": "^0.57.0"
+    "monaco-editor": "^0.57.0",
+    "shiki": "^4.8.3",
+    "vue": "^3.5.34"
   },
   "peerDependenciesMeta": {
     "monaco-editor": {
+      "optional": true
+    },
+    "shiki": {
       "optional": true
     }
   },
@@ -47,6 +52,7 @@
     "@vitejs/plugin-vue": "^6.0.10",
     "monaco-editor": "^0.57.0",
     "prettier": "^3.10.1",
+    "shiki": "^4.8.3",
     "storybook": "^10.6.3",
     "typescript": "^6.0.3",
     "vite": "^8.3.5",
