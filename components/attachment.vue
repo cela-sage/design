@@ -3,6 +3,9 @@ import type { IconName } from "../utils/icons";
 
 import Icon from "./icon.vue";
 
+/** How a thing stands: ready or passed, stuck or failed, running or waiting, merged or solved, or nothing to do yet. */
+export type AttachmentTone = "danger" | "merged" | "pending" | "quiet" | "success";
+
 const {
   disabled = false,
   icon,
@@ -12,8 +15,7 @@ const {
   disabled?: boolean;
   icon?: IconName;
   label: string;
-  /** How it stands, as the colour of its icon: ready or passed, stuck or failed, still running, merged or solved. `quiet` is for one that asks for nothing yet, such as a draft. */
-  tone?: "danger" | "merged" | "pending" | "quiet" | "success";
+  tone?: AttachmentTone;
 }>();
 defineSlots<{ default?: () => unknown; lead?: () => unknown }>();
 </script>

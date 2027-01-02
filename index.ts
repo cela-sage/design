@@ -77,6 +77,7 @@ export { default as Trace } from "./components/trace.vue";
 
 export type { AskRow } from "./components/ask-card.vue";
 export type { AskTarget, AskTargetGroup } from "./components/ask-target.vue";
+export type { AttachmentTone } from "./components/attachment.vue";
 export type { BriefSection } from "./components/brief-card.vue";
 export type { DiffLine } from "./components/diff-block.vue";
 export type { ChangedFile } from "./components/file-list.vue";
