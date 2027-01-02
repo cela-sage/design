@@ -175,4 +175,4 @@ That opens Storybook at `http://localhost:6007`. `pnpm gen` writes `css/tokens.c
 
 The code is MIT, as [LICENSE](./LICENSE) says. The agents' faces, the characters Chief of Staff and Sprout, and Sidecar's name and logo are all rights reserved, and [BRAND.md](./BRAND.md) says what you can do with them.
 
-`FileIcon`'s drawings are JetBrains' file icons, Copyright 2000-2026 JetBrains s.r.o. and contributors, under the [Apache License 2.0](./licenses/Apache-2.0.txt), except the letter tiles, which are Ink's. An app that ships them ships the `licenses` folder too.
+`FileIcon`'s drawings are JetBrains' file icons, Copyright 2000-2026 JetBrains s.r.o. and contributors, under the [Apache License 2.0](./licenses/Apache-2.0.txt), and [the notice](./licenses/NOTICE.txt) names who else drew one. The ones under `OURS`, such as the letter tiles, are Ink's. An app that ships them ships the `licenses` folder too.

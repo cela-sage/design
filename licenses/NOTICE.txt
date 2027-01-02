@@ -1,6 +1,16 @@
-The file icons in utils/file-icons.ts, under THEIRS, are JetBrains' own.
+The file icons in utils/file-icons.ts, under THEIRS, come from JetBrains' own files: WebStorm,
+https://github.com/JetBrains/intellij-community and https://github.com/JetBrains/intellij-plugins.
 
 Copyright 2000-2026 JetBrains s.r.o. and contributors.
 Licensed under the Apache License, Version 2.0, whose text is in Apache-2.0.txt beside this file.
 
-Ink changed the files: each is only its shapes, with its light and its dark drawing joined in one.
+Three of them name someone else too:
+- handlebars: Copyright 2012 Daniel Marcotte, under the same Apache License.
+- makefile: Copyright (c) 2016 Victor Kropp, under the MIT License, whose text is in MIT-makefile.txt beside this file.
+- go: the Go gopher was designed by Renee French, under the Creative Commons Attribution 4.0 license,
+  https://creativecommons.org/licenses/by/4.0/
+
+Ink changed the files: each is only its shapes, with its light and its dark drawing joined in one,
+and a flat colour where a drawing had a gradient.
+
+The logos among them belong to the projects they stand for, and are here only to say what a file is.
