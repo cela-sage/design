@@ -29,6 +29,16 @@ export const Removable: Story = {
 export const InASentence: Story = {
   render: () => ({
     components: { Tag },
-    template: `<p class="ink-text-body-lg" style="max-width: 520px; margin: 0; line-height: 28px"><Tag kind="agent" :agent="{ name: 'Nova' }">Nova</Tag> opened <Tag kind="ticket">Rate limiting on login</Tag> in <Tag kind="channel">auth</Tag> and landed <Tag kind="commit">Limit sign-in attempts</Tag> after reading <Tag kind="file">login.ts, line 24</Tag> and <Tag kind="page">Login flow</Tag></p>`,
+    template: `<p class="ink-text-body-lg" style="max-width: 520px; margin: 0; line-height: 28px"><Tag kind="agent" :agent="{ name: 'Nova' }">Nova</Tag> opened <Tag kind="ticket">Rate limiting on login</Tag> in <Tag kind="channel">auth</Tag> and landed <Tag kind="commit">Limit sign-in attempts</Tag> after reading <Tag kind="file" file="login.ts">login.ts, line 24</Tag> and <Tag kind="page">Login flow</Tag></p>`,
+  }),
+};
+
+export const Files: Story = {
+  render: () => ({
+    components: { Tag },
+    setup: () => ({
+      files: ["login.ts", "login-page.vue", "limits.md", "package.json", "guide.pdf", "Dockerfile", "notes"],
+    }),
+    template: `<p class="ink-text-body-lg" style="max-width: 520px; margin: 0; line-height: 28px">It reads <template v-for="file in files" :key="file"><Tag kind="file" :file="file">{{ file }}</Tag>{{ " " }}</template></p>`,
   }),
 };
