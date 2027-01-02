@@ -83,6 +83,26 @@ export const Suggested: Story = {
   args: { proposed: [{ part: "rules", text: "Nothing ships after four on a Friday" }] },
 };
 
+/** What an agent remembers: a line says on hover where it is from, and only the last part takes a new one. */
+export const Memory: Story = {
+  args: {
+    agent: { color: "orchid", name: "Nora", rank: "lead" },
+    guess: undefined,
+    modelValue: {
+      chosen: [
+        { id: "1", note: "From Nora's chat, 13:16", text: "Downloads stay small, because people hike with old phones" },
+        { id: "2", note: "From Nora's chat, 13:16", text: "A shared trip opens without an account" },
+      ],
+      learned: [{ id: "3", note: "You wrote it, 14:02", text: "Old phones slow down past 200 MB a region" }],
+    },
+    parts: [
+      { add: false, id: "chosen", label: "What you chose" },
+      { add: "Remember something new", id: "learned", label: "What I learned" },
+    ],
+    takers: [],
+  },
+};
+
 /** The rules while an agent writes them, or for somebody who may only read them. */
 export const Readonly: Story = {
   args: { readonly: true },

@@ -43,8 +43,11 @@ const root = useTemplateRef<HTMLDivElement>("root");
 const color = computed(() => agent && Agent.hue(Agent.colorOf(agent)));
 
 const linesOf = (part: string): RuleLine[] => lines.value[part] ?? [];
+const isClosed = (part: string): boolean => parts.some(({ add, id }) => id === part && add === false);
 const spots = computed<RuleSpot[]>(() =>
-  parts.flatMap(({ id: part }) => Array.from({ length: linesOf(part).length + 1 }, (_, row) => ({ part, row }))),
+  parts.flatMap(({ id: part }) =>
+    Array.from({ length: linesOf(part).length + (isClosed(part) ? 0 : 1) }, (_, row) => ({ part, row })),
+  ),
 );
 
 const fields = (): HTMLTextAreaElement[] => [
@@ -52,7 +55,7 @@ const fields = (): HTMLTextAreaElement[] => [
 ];
 const spotOf = (target: EventTarget | null): RuleSpot | undefined =>
   target instanceof Node
-    ? spots.value[fields().findIndex((field) => field.parentElement?.contains(target))]
+    ? spots.value[fields().findIndex((field) => field.closest(".ink-rule")?.contains(target))]
     : undefined;
 
 const point = async (spot: RuleSpot | undefined, caret = Infinity): Promise<void> => {
@@ -73,7 +76,8 @@ const travel = (step: () => void): void => {
 
 const edit = (spot: RuleSpot, text: string): void => {
   const isPasted = text.includes("\n");
-  const [first = "", ...rest] = isPasted ? Rules.parse(text) : [text];
+  const pasted = isPasted ? Rules.parse(text) : [text];
+  const [first = "", ...rest] = isClosed(spot.part) ? [pasted.join(" ")] : pasted;
   const line = { ...linesOf(spot.part)[spot.row], text: first };
   const run = isPasted ? undefined : `${spot.part}-${spot.row}`;
   write(Rules.replace(lines.value, spot, line, ...rest.map((one) => ({ text: one }))), run);
@@ -113,6 +117,10 @@ const join = ({ event, field, spot: { part, row } }: Press): void => {
 const split = ({ event, field, spot }: Press): void => {
   event.preventDefault();
   const { part, row } = spot;
+  if (isClosed(part)) {
+    point({ part, row: row + 1 });
+    return;
+  }
   const head = field.value.slice(0, field.selectionStart).trimEnd();
   const tail = field.value.slice(field.selectionEnd).trimStart();
   if (!head) return;
@@ -184,7 +192,12 @@ watch(lines, (now) => {
 
 watch(rules, (now) => {
   const next = Rules.tidy(now);
-  if (!isSame(next, Rules.tidy(lines.value))) write(next, "app");
+  if (Rules.isReworded(lines.value, next)) {
+    write(next, "app");
+    return;
+  }
+  const annotated = Rules.annotated(lines.value, next);
+  if (!isSame(annotated, lines.value)) amend(annotated);
 });
 
 onMounted(() => {
