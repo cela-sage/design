@@ -3,6 +3,7 @@ import { Agent } from "../utils/agent";
 import type { IconName } from "../utils/icons";
 
 import AgentAvatar from "./agent-avatar.vue";
+import FileIcon from "./file-icon.vue";
 import Icon from "./icon.vue";
 
 type Kind = "agent" | "channel" | "commit" | "file" | "page" | "ticket";
@@ -18,6 +19,7 @@ const MARK: Record<Exclude<Kind, "agent">, IconName> = {
 const {
   agent,
   asleep = false,
+  file,
   gone = false,
   href,
   kind = "ticket",
@@ -27,6 +29,8 @@ const {
   agent?: Agent;
   /** The agent it names isn't running, so its face shuts its eyes. */
   asleep?: boolean;
+  /** The name or the path of the file it names, for that file's own icon. */
+  file?: string;
   gone?: boolean;
   href?: string;
   kind?: Kind;
@@ -60,6 +64,7 @@ const emit = defineEmits<{ remove: [] }>();
         :size="14"
         state="idle"
       />
+      <FileIcon v-else-if="kind === 'file' && file" :name="file" :size="14" />
       <Icon v-else-if="kind !== 'agent'" :name="MARK[kind]" :size="14" />
       <span class="ink-tag__name"><slot /></span>
     </component>
@@ -160,7 +165,7 @@ const emit = defineEmits<{ remove: [] }>();
   align-self: center;
   color: var(--ink-tertiary);
 }
-.ink-tag :deep(ink-avatar) {
+.ink-tag :deep(:is(ink-avatar, .ink-file-icon)) {
   flex: none;
   align-self: center;
 }
