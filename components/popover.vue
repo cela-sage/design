@@ -4,9 +4,10 @@ const hoverCards = new Set<() => void>();
 </script>
 
 <script lang="ts" setup>
-import { inject, nextTick, onBeforeUnmount, provide, ref, useTemplateRef, watch } from "vue";
+import { inject, nextTick, onBeforeUnmount, provide, ref, shallowRef, useTemplateRef, watch } from "vue";
 
 import { Grow, type Growth, type Hold, type Seat } from "../utils/grow";
+import { Layer } from "../utils/layer";
 import { place, type Align, type Box, type Side } from "../utils/place";
 import { PopoverScope } from "../utils/popover";
 import { useScrollEdge } from "../utils/scroll-edge";
@@ -58,6 +59,7 @@ const body = useTemplateRef<HTMLDivElement>("body");
 const mouth = useTemplateRef<HTMLDivElement>("mouth");
 const { end: edgeEnd, start: edgeStart } = useScrollEdge(body);
 const spot = ref<{ left: number; top: number }>();
+const home = shallowRef<Element | string>("body");
 const placed = ref<Side>(side);
 const seat = ref<Seat>();
 let frame = 0;
@@ -241,6 +243,7 @@ watch(
     if (!isOpen) return;
     if (hover) hoverCards.add(close);
     else for (const card of hoverCards) if (!lineage.includes(card)) card();
+    home.value = Layer.homeOf(anchor ?? source());
     seen = "";
     spot.value = undefined;
     seat.value = undefined;
@@ -296,7 +299,7 @@ defineExpose({ close, open: show, toggle });
   >
     <slot :open="open" name="trigger" />
   </span>
-  <Teleport to="body">
+  <Teleport :to="home">
     <Transition :css="false" @leave="leavePanel">
       <div
         v-if="open"
