@@ -21,6 +21,7 @@ export { default as DiffBlock } from "./components/diff-block.vue";
 export { default as Disclosure } from "./components/disclosure.vue";
 export { default as Drop } from "./components/drop.vue";
 export { default as ErrorLine } from "./components/error-line.vue";
+export { default as FileIcon } from "./components/file-icon.vue";
 export { default as FileList } from "./components/file-list.vue";
 export { default as Film } from "./components/film.vue";
 export { default as Flow } from "./components/flow.vue";
