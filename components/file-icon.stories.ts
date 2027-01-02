@@ -103,6 +103,7 @@ export const Names: Story = {
     template: `
       <div style="display: grid; grid-template-columns: repeat(4, 160px); gap: 12px; color: var(--ink)">
         <span class="ink-text-small" style="display: flex; align-items: center; gap: 8px"><FileIcon folder />map</span>
+        <span class="ink-text-small" style="display: flex; align-items: center; gap: 8px"><FileIcon folder open />map, open</span>
         <span v-for="name in names" :key="name" class="ink-text-small" style="display: flex; align-items: center; gap: 8px"><FileIcon :name="name" />{{ name }}</span>
       </div>`,
   }),
