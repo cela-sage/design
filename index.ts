@@ -100,6 +100,7 @@ export { Cues } from "./utils/cues";
 export { Grow, type Growth } from "./utils/grow";
 export { ICONS } from "./utils/icons";
 export type { Align, Side } from "./utils/place";
+export { Pulse } from "./utils/pulse";
 export { useScrollEdge } from "./utils/scroll-edge";
 export { useSeenOnce } from "./utils/seen-once";
 export { Space } from "./utils/space";
