@@ -1,5 +1,6 @@
 import type * as MonacoApi from "monaco-editor";
 
+import { EditorLanguages } from "./languages";
 import { EditorTheme, type EditorThemeName } from "./theme";
 
 let loading: Promise<typeof MonacoApi> | undefined;
@@ -31,6 +32,7 @@ const load = (): Promise<typeof MonacoApi> => {
       razor: () => new html.default(),
       scss: () => new css.default(),
       typescript: () => new ts.default(),
+      ...Object.fromEntries(EditorLanguages.MARKUP.map((id) => [id, () => new html.default()])),
     };
     self.MonacoEnvironment = {
       getWorker: (_id: string, label: string): Worker => (workers[label] ?? (() => new editor.default()))(),
@@ -39,6 +41,8 @@ const load = (): Promise<typeof MonacoApi> => {
       defaults.setDiagnosticsOptions({ noSemanticValidation: true, noSyntaxValidation: false });
     }
     monaco.json.jsonDefaults.setDiagnosticsOptions({ allowComments: true, trailingCommas: "ignore", validate: true });
+    monaco.json.jsonDefaults.setModeConfiguration({ ...monaco.json.jsonDefaults.modeConfiguration, tokens: false });
+    EditorLanguages.register(monaco);
     for (const theme of EditorTheme.THEMES) {
       monaco.editor.defineTheme(EditorTheme.nameOf(theme), EditorTheme.themeOf(theme));
     }
@@ -53,46 +57,6 @@ const load = (): Promise<typeof MonacoApi> => {
     return monaco;
   })();
   return loading;
-};
-
-const languageOf = (path: string): string | undefined => {
-  const byExtension: Record<string, string> = {
-    astro: "html",
-    cfg: "ini",
-    conf: "ini",
-    env: "shell",
-    fish: "shell",
-    json5: "json",
-    jsonc: "json",
-    ksh: "shell",
-    plist: "xml",
-    svelte: "html",
-    svg: "xml",
-    toml: "ini",
-    vue: "html",
-    zsh: "shell",
-  };
-  const byName: Record<string, string> = {
-    ".bashrc": "shell",
-    ".dockerignore": "shell",
-    ".envrc": "shell",
-    ".gitignore": "shell",
-    ".npmrc": "ini",
-    ".profile": "shell",
-    ".zprofile": "shell",
-    ".zshenv": "shell",
-    ".zshrc": "shell",
-    Brewfile: "ruby",
-    Gemfile: "ruby",
-    Makefile: "shell",
-    Podfile: "ruby",
-    Rakefile: "ruby",
-  };
-  const name = path.split("/").pop() ?? "";
-  const extension = name.includes(".") ? name.split(".").pop()?.toLowerCase() : undefined;
-  if (byName[name]) return byName[name];
-  if (name.startsWith(".env")) return "shell";
-  return extension ? byExtension[extension] : undefined;
 };
 
 // Monaco measures its font once, so the family is read from Ink's token when an editor is made, never passed as var().
@@ -113,4 +77,4 @@ const optionsOf = (): MonacoApi.editor.IEditorOptions => ({
   wordWrap: "on",
 });
 
-export const Monaco = { LINE_HEIGHT, languageOf, load, optionsOf };
+export const Monaco = { LINE_HEIGHT, languageOf: EditorLanguages.ofPath, load, optionsOf };

@@ -1,5 +1,6 @@
 import type * as MonacoApi from "monaco-editor";
 
+import { SyntaxRoles, type SyntaxRole } from "../syntax/roles";
 import tokens from "../tokens.json";
 
 export type EditorThemeName = "dark" | "light";
@@ -53,42 +54,19 @@ const colorsOf = (theme: EditorThemeName): MonacoApi.editor.IColors => {
   };
 };
 
+const tokenOf = (role: SyntaxRole): string => `ink.${role}`;
+
 const themeOf = (theme: EditorThemeName): MonacoApi.editor.IStandaloneThemeData => {
   const roles: [token: string, color: string, fontStyle?: string][] = [
     ["", "ink"],
-    ["comment", "code-comment"],
-    ["keyword", "code-keyword"],
-    ["keyword.json", "code-type"],
-    ["keyword.md", "code-keyword"],
-    ["operator", "ink"],
-    ["delimiter", "ink"],
-    ["string", "code-string"],
-    ["string.escape", "code-number"],
-    ["string.key.json", "code-function"],
-    ["string.link", "code-function"],
-    ["regexp", "code-number"],
-    ["number", "code-number"],
-    ["constant", "code-number"],
-    ["type", "code-type"],
-    ["identifier", "ink"],
-    ["variable", "ink"],
-    ["variable.predefined", "code-type"],
-    ["predefined", "code-function"],
-    ["annotation", "code-function"],
-    ["tag", "code-keyword"],
-    ["metatag", "code-keyword"],
-    ["key", "code-function"],
-    ["attribute.name", "code-function"],
-    ["attribute.name.css", "ink"],
-    ["attribute.value", "code-string"],
-    ["invalid", "code-error"],
-    ["emphasis", "ink", "italic"],
-    ["strong", "ink", "bold"],
+    ...SyntaxRoles.names.map((role): [string, string] => [tokenOf(role), SyntaxRoles.colorOf(role)]),
+    ["ink.bold", "ink", "bold"],
+    ["ink.italic", "ink", "italic"],
   ];
   return {
     base: theme === "dark" ? "vs-dark" : "vs",
     colors: colorsOf(theme),
-    inherit: true,
+    inherit: false,
     rules: roles.map(([token, color, fontStyle]) => ({
       foreground: hexOf({ name: color, theme }).slice(1),
       token,
@@ -101,4 +79,4 @@ const nameOf = (theme: EditorThemeName): string => `ink-${theme}`;
 
 const THEMES: EditorThemeName[] = ["dark", "light"];
 
-export const EditorTheme = { nameOf, themeOf, THEMES };
+export const EditorTheme = { nameOf, themeOf, THEMES, tokenOf };

@@ -18,6 +18,29 @@ const ASKED = RULE.replace(
   "- Engineering owns the server; Product asks its lead first.",
 );
 
+const COMPONENT = `<script setup lang="ts">
+import type { Trail } from "~/types/trail";
+
+const { trail, isOpen = false } = defineProps<{ trail: Trail; isOpen?: boolean }>();
+const km = computed((): string => \`\${Math.round(trail.metres / 1000)} km\`);
+</script>
+
+<template>
+  <button type="button" :data-open="isOpen" @click="$emit('open', trail.id)">
+    <Icon name="route" /> {{ trail.name }} <small v-if="isOpen">{{ km }}</small>
+  </button>
+</template>
+
+<style scoped>
+button {
+  @apply rounded-md bg-surface;
+
+  &:hover {
+    color: var(--ink);
+  }
+}
+</style>`;
+
 const meta = {
   component: CodeEditor,
   title: "Editor/Monaco",
@@ -34,6 +57,11 @@ export const Code: Story = {
     setup: () => ({ args, text: ref(args.modelValue) }),
     template: `<div style="width: 640px; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden"><CodeEditor v-bind="args" v-model="text" /></div>`,
   }),
+};
+
+export const Vue: Story = {
+  args: { label: "A trail", modelValue: COMPONENT, path: "trail.vue" },
+  render: Code.render,
 };
 
 export const DiffInline: Story = {
