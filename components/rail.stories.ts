@@ -24,3 +24,20 @@ const meta = {
 export default meta;
 
 export const Playground: Story = {};
+
+export const Named: Story = {
+  args: {
+    bottom: [],
+    items: [
+      { icon: "message", label: "Chats", kbd: "⌘1", needs: 4 },
+      { icon: "board", label: "Board", kbd: "⌘2" },
+      { icon: "code", label: "Code", kbd: "⌘3", current: true },
+    ],
+    named: true,
+  },
+  render: (args) => ({
+    components: { Rail },
+    setup: () => ({ args }),
+    template: `<div style="height: 320px; display: flex"><Rail v-bind="args" /></div>`,
+  }),
+};
