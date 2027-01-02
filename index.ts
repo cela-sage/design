@@ -2,6 +2,7 @@ export { default as AgentAvatar } from "./components/agent-avatar.vue";
 export { default as AgentCard } from "./components/agent-card.vue";
 export { default as ApprovalBar } from "./components/approval-bar.vue";
 export { default as AskCard } from "./components/ask-card.vue";
+export { default as Attachment } from "./components/attachment.vue";
 export { default as Badge } from "./components/badge.vue";
 export { default as Blot } from "./components/blot.vue";
 export { default as BoardCard } from "./components/board-card.vue";

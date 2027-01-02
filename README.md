@@ -130,6 +130,7 @@ Each one has a page in [Storybook](https://design.madong.me), with every prop do
 - `AgentCard`: One agent's profile: who it is, what it is doing now, a few facts, and what you can do with it.
 - `Message`: One entry in a channel's timeline: an agent's message, a person's message, or a system event.
 - `Bubble`: One message in a chat between a person and an agent, in the colour of who says it, with its reactions on the corner.
+- `Attachment`: A thing a message brings that opens when you press it: a file, a pull request, a ticket, a link, an agent.
 - `Quote`: Words someone said before, over what is said about them now: a thin line on the left and quieter text.
 - `Reaction`: One emoji under a message, with how many put it there and who.
 - `BoardCard`: A ticket on the board: its title, its team, and the one line that says where it stands.
