@@ -20,7 +20,7 @@ const hexOf = ({ name, theme, alpha = "" }: { name: string; theme: EditorThemeNa
 const colorsOf = (theme: EditorThemeName): MonacoApi.editor.IColors => {
   const of = (name: string, alpha?: string): string => hexOf({ alpha, name, theme });
   return {
-    "diffEditor.diagonalFill": of("line"),
+    "diffEditor.diagonalFill": of("line-strong", "5c"),
     "diffEditor.insertedLineBackground": of("diff-add-bg"),
     "diffEditor.insertedTextBackground": of("diff-add-bg"),
     "diffEditor.removedLineBackground": of("diff-remove-bg"),
